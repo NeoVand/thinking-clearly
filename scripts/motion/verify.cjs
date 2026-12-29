@@ -1,5 +1,6 @@
 // Decode every GIF from disk. A GIF header alone doesn't imply motion.
 const fs=require('node:fs'),path=require('node:path');
+const {kept}=require('./plates.cjs');
 const {createHash}=require('node:crypto');
 process.chdir(path.resolve(__dirname,'../..'));
 const sharp=require(require.resolve('sharp',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
@@ -19,6 +20,15 @@ async function check(id){
  }
  const data=await image.removeAlpha().raw().toBuffer();
  const stride=meta.width*meta.pageHeight*3;
+ // A refresh of the old print sheets used to replace the resting pose.
+ // Compare the entire first frame after GIF and WebP palette conversion.
+ if(!kept.has(id)){
+   const src='edition/art/'+(/^[ps]/.test(id)?'prints/':'press-')+id+'.webp';
+   const still=await sharp(src).removeAlpha().raw().toBuffer();
+   let diff=0;
+   for(let i=0;i<stride;i++)diff+=Math.abs(data[i]-still[i]);
+   if(still.length!==stride||diff/stride>13)errors.push('Resting print does not match film: '+id);
+ }
  let moving=0,peak=0,peakFrame=0,transitions=0,lastChange=0;
  for(let off=stride;off<data.length;off+=stride){
    let changed=0,step=0;
@@ -35,7 +45,7 @@ async function check(id){
  const duration=meta.delay.reduce((sum,t)=>sum+t,0);
  const percent=Math.round(peak*30000/stride)/100;
  if(transitions<4||duration<1700||duration>3100||!peak)errors.push('Check movement: '+id);
- // The die holds its own rendered landing. All paper scenes return to
+ // The die holds its own rendered landing. Other films return to
  // the source impression before the browser swaps back to the still.
  if(!/^(wide)?5$/.test(id)&&lastChange>stride/3000)errors.push('Loop seam: '+id);
  results.push({id,frames:meta.pages,moving,transitions,peakFrame,percent,duration,bytes:bytes.length});

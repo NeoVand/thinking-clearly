@@ -4,8 +4,8 @@ const entries = [
     question: 'What would change my mind?',
     idea: 'Once we have a hunch, we give evidence that fits it an easier test than evidence that challenges it.',
     cases: [
-      ['The sunny apartment', 'You love the kitchen. Five tenants mention the noise. One says she slept fine. By the time you sign the lease, hers is the only review you can quote.', 'An open window with a billowing curtain.'],
-      ['A second opinion', '“I love this pitch. What do you think?” Your AI assistant loves it too. You count that as a second vote, even though you supplied the first one in the question.', 'Two speech bubbles hover above a laptop.']
+      ['The sunny apartment', 'You love the kitchen. Five tenants mention the noise. One says she slept fine. By the time you sign the lease, hers is the only review you can quote.', 'Curtains billow through an open window in the sunshine.'],
+      ['A second opinion', '“I love this pitch. What do you think?” Your AI assistant loves it too. You count that as a second vote, even though you supplied the first one in the question.', 'A red speech bubble rises from a laptop. A black one echoes it.']
     ],
     limit: 'If the one quiet review is from your exact unit and the others face a busy road, giving it more weight makes sense.',
     action: 'Before reading reviews, write down one deal-breaker. Then search for it by name.',
@@ -21,8 +21,8 @@ const entries = [
     question: 'Would I still choose this today?',
     idea: 'Time or money we can’t get back can persuade us to spend even more, long after the next step has stopped being worthwhile.',
     cases: [
-      ['One more repair', 'A shop quotes $180 to fix your old bike. A similar bike in better shape costs $140. You approve the repair because you’ve already spent $300 on this one.', 'A bicycle and a wrench.'],
-      ['The wrong size', 'Twelve evenings into a sweater, you try it on. It’s too small. You keep knitting the second sleeve because unraveling the first feels unbearable.', 'A ball of yarn and knitting needles.']
+      ['One more repair', 'A shop quotes $180 to fix your old bike. A similar bike in better shape costs $140. You approve the repair because you’ve already spent $300 on this one.', 'A wrench turns a nut on the front wheel of a red bicycle.'],
+      ['The wrong size', 'Twelve evenings into a sweater, you try it on. It’s too small. You keep knitting the second sleeve because unraveling the first feels unbearable.', 'Two knitting needles pop out of a ball of red yarn.']
     ],
     limit: 'If a $25 repair buys another year of riding, keeping the bike may be the better deal. That year is still ahead of you.',
     action: 'Cover up the old receipts. Compare what each choice costs from today and what you’ll get in return.',
@@ -34,8 +34,8 @@ const entries = [
     question: 'Who made up their own mind?',
     idea: 'We take other people’s choices as clues. When everyone copies the same person, a crowd can look like dozens of independent opinions.',
     cases: [
-      ['The long line', 'Two ice cream stands open. A family of six picks one at random. You join the longer line for the better ice cream. Now the next person sees seven votes.', 'An ice cream stand with a striped awning.'],
-      ['The first sticker', 'Your team votes on three posters. Poster A picks up the first few stars. You liked C, but now you wonder what you missed. You put your star on A too.', 'A row of posters with stars marking a favorite.']
+      ['The long line', 'Two ice cream stands open. A family of six picks one at random. You join the longer line for the better ice cream. Now the next person sees seven votes.', 'A striped awning unfurls over an ice cream stand.'],
+      ['The first sticker', 'Your team votes on three posters. Poster A picks up the first few stars. You liked C, but now you wonder what you missed. You put your star on A too.', 'Gold stars pile up on the first of three posters.']
     ],
     limit: 'If six friends try both flavors separately and all pick the pistachio, you’ve learned something about the ice cream.',
     action: 'Have everyone write down a choice in private. Reveal the votes together, then compare reasons.',
@@ -47,8 +47,8 @@ const entries = [
     question: 'Who picked the first number?',
     idea: 'The first number we see can pull our estimate toward it, even when that number tells us very little.',
     cases: [
-      ['The used camera', 'The seller asks $800. You talk her down to $650 and leave pleased. That evening you find three recent sales of the same model in similar condition for $480.', 'A camera with a price tag.'],
-      ['The tasting', 'The baker shows you a $900 wedding cake, then asks what a simpler one might cost. You guess $600. The price on the next page is $325.', 'An elaborate tiered wedding cake.']
+      ['The used camera', 'The seller asks $800. You talk her down to $650 and leave pleased. That evening you find three recent sales of the same model in similar condition for $480.', 'A camera with a red price tag extends its bellows and flashes.'],
+      ['The tasting', 'The baker shows you a $900 wedding cake, then asks what a simpler one might cost. You guess $600. The price on the next page is $325.', 'A wedding cake grows taller as tiers and red roses appear.']
     ],
     limit: 'A recent sale of the same camera with the same lens is a useful starting point. Its value comes from how closely it matches.',
     action: 'Write down a fair range before opening the quote. Find two independent comparisons to support it.',
@@ -63,8 +63,8 @@ const entries = [
     question: 'How long did it take last time?',
     idea: 'We picture the steps going smoothly and predict an early finish, even when similar jobs have always taken longer.',
     cases: [
-      ['One coat by lunch', 'You can roll a bedroom wall in twenty minutes. You promise the room by noon. At eleven, you’re still scraping tape off the trim from the last paint job.', 'A roller leaves a streak of red paint.'],
-      ['The half-hour show', 'The interview runs thirty minutes. You allow an hour to edit it. The last three episodes each took a day once you included fact-checks and guest approvals.', 'A studio microphone.']
+      ['One coat by lunch', 'You can roll a bedroom wall in twenty minutes. You promise the room by noon. At eleven, you’re still scraping tape off the trim from the last paint job.', 'A roller paints a broad red stripe across a wall.'],
+      ['The half-hour show', 'The interview runs thirty minutes. You allow an hour to edit it. The last three episodes each took a day once you included fact-checks and guest approvals.', 'A studio microphone swings into view on its cord.']
     ],
     limit: 'An earlier deadline can be reasonable if this guest has already approved the transcript. Count the time that step usually takes.',
     action: 'Start with the actual finish times of three similar jobs. Change your estimate only for differences you can name.',
@@ -76,8 +76,8 @@ const entries = [
     question: 'Can the next roll remember?',
     idea: 'After a streak, it feels as if the opposite result is due. If the game stays the same and each turn is independent, the streak changes nothing.',
     cases: [
-      ['Waiting for six', 'You need a six to get your last piece home. Ten rolls without one feel like good news. On a fair die, your next roll still gives you one chance in six.', 'A red game piece waits on a chequered board.'],
-      ['The prize bowl', 'Every visitor draws a ball, puts it back and mixes the bowl. A dozen people have missed the red one. You hurry over before someone takes “your” win.', 'A red ball among blue balls in a bowl.']
+      ['Waiting for six', 'You need a six to get your last piece home. Ten rolls without one feel like good news. On a fair die, your next roll still gives you one chance in six.', 'A red game piece hops across a checkered board.'],
+      ['The prize bowl', 'Every visitor draws a ball, puts it back and mixes the bowl. A dozen people have missed the red one. You hurry over before someone takes “your” win.', 'A red ball drops into a bowl full of blue balls.']
     ],
     limit: 'If players keep the blue balls they draw, the red ball makes up more of what remains. Now a miss really does improve your odds.',
     action: 'Ask what changed between turns. Check whether anything was removed, added or altered.',

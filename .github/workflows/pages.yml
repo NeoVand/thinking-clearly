@@ -38,6 +38,7 @@ jobs:
           trap 'kill "$server"' EXIT
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:4179/ -o /dev/null
           node scripts/qa/devices.cjs --quick
+          node scripts/qa/families.cjs
           node scripts/qa/motion.cjs
       - name: Record checksums for the live site
         id: verify
@@ -45,7 +46,7 @@ jobs:
         run: |
           {
             echo "checksums<<END"
-            sha256sum index.html board.css board.js stories.js motion.js fonts/dm-sans.woff2 art/motion/wide0.gif
+            sha256sum index.html board.css board.js stories.js motion.js marks.js marks.css fonts/dm-sans.woff2 art/motion/wide0.gif art/motion/p78.gif art/motion/s0.gif
             echo "END"
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

@@ -1,0 +1,6 @@
+edition/art/prints/s0.webp
+Animation asset sheet for four separate illustrated GIFs. LANDSCAPE 3:2 aspect ratio. EXACT rigid GRID of SIX columns and FOUR rows: 24 equal SQUARE cells, exactly six frames moving left to right per row. Full bleed color in every single square, NO gutters, no lines, no labels, no text, no margins. Match the attached relief print style with gutsy tapered engraved marks in dense black, cream and spot color on a vivid solid colour background. Each ROW is a DIFFERENT short film. Each COLUMN within a row is one successive pose of its action. Fixed camera, consistent subject and framing throughout that row. Every frame includes the whole subject. Show six distinct phases of each action, from start to finish. Use big, clear silhouettes.
+Row 1 (6 panels): Yellow. A striped pass on red lanyard swings around like pendulum.
+Row 2 (6 panels): Turquoise. Whole watermelon splits into halves, scattering black seeds.
+Row 3 (6 panels): Blue. Black cloud rolls in and it pours rain on wicker picnic basket with checked cloth.
+Row 4 (6 panels): Cream. Red flower wilts, pot fractures, loses petals.

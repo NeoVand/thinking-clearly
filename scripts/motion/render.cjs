@@ -1,6 +1,8 @@
 // Offline encoder. The website ships these GIFs and has no runtime dependencies.
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
 process.chdir(path.resolve(__dirname,'../..'));
+const {kept,engraved}=require('./plates.cjs');
+const etch=require('./etch.cjs');
 const {stage,sharp}=require('./stage.cjs');
 const output='edition/art/motion';
 const names=Array.from({length:18},(_,i)=>String(i)).concat(Array.from({length:6},(_,i)=>'wide'+i),Array.from({length:81},(_,i)=>'p'+i),Array.from({length:162},(_,i)=>'s'+i));
@@ -11,7 +13,7 @@ const { once }=require('node:events');
 async function encode(id,frames,w,h,rate,delay){
  const file=output+'/'+id+'.gif';
  // A single palette and a fixed background keep the ink texture stable.
- const colors=id==="5"||id==="wide5"?192:96;
+ const colors=kept.has(id) ? (/^(wide)?5$/.test(id)?192:96) : 128;
  const palette=`split[x][y];[x]palettegen=max_colors=${colors}:stats_mode=diff[p];[y][p]paletteuse=dither=none:diff_mode=rectangle`;
  const p=spawn('ffmpeg',['-loglevel','error','-y','-threads','1','-f','rawvideo','-pix_fmt','rgba','-s',w+'x'+h,'-r',String(rate),'-i','-','-filter_complex_threads','1','-filter_complex',palette,'-loop','0','-final_delay',String(delay),'-f','gif',file+'.tmp'],{stdio:['pipe','ignore','inherit']});
  const completion=once(p,'close');
@@ -42,6 +44,15 @@ async function die(id){
  await encode(id,frames,w,h,25,4);
 }
 async function render(id){
+ if(kept.has(id)&&!args.includes('--legacy'))return;
+ if(!kept.has(id)){
+   const {frames,w,h,rate,delay=23}=engraved[id]?await etch(id):await require('./cells.cjs')(id);
+   const file='edition/art/'+(/^[ps]/.test(id)?'prints/'+id:'press-'+id);
+   const image=sharp(frames[0],{raw:{width:w,height:h,channels:4}}).removeAlpha();
+   await image.clone().webp({quality:94,effort:5}).toFile(file+'.webp');
+   if(id==='wide1')await image.clone().resize(414,207).webp({quality:90}).toFile('edition/art/press-small1.webp');
+   return encode(id,frames,w,h,rate,delay);
+ }
  if(id==='5'||id==='wide5')return die(id);
 
  const {w,h,frame}=await stage(id);
@@ -53,7 +64,7 @@ async function render(id){
  await encode(id,frames(),w,h,fps,22);
 }
 async function main(){
- const queue=ids.length?ids:names.filter(id=>!args.includes('--missing')||!fs.existsSync(output+'/'+id+'.gif'));
+ const queue=ids.length?ids:args.includes('--etch')?Object.keys(engraved):names.filter(id=>!args.includes('--missing')||!fs.existsSync(output+'/'+id+'.gif'));
  let cursor=0,done=0;
  async function worker(){
   while(cursor<queue.length){

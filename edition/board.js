@@ -3,7 +3,7 @@ const dialog = document.querySelector('dialog');
 const modes = ['map','all','posters','life'];
 const views = ['Map','All ideas','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
-const asset = window.resolvePlate || (path=>path);
+const asset = window.resolvePlate || (path=>path+'?edition=3');
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');
@@ -12,6 +12,7 @@ function img(file,alt='',cls='') {
   return `<img data-motion="${file}" class="${cls}" ${cls==="thumbnail"?'loading="lazy" decoding="async"':""} ${choices} src="${url}" alt="${escapeText(alt)}" draggable="false">`;
 }
 const icon=window.inkIcon;
+const familyLabel=family=>window.familyIcon(family)+family;
 for(const a of document.querySelectorAll('header nav a')){
   a.insertAdjacentHTML('afterbegin',icon(a.hash.slice(1)));
 }
@@ -64,7 +65,7 @@ function drawMap(){
   const doors=sections.map(({id,index,lead,family,articles})=>`
    <a href="#${id}" class="door t${index}">
      <div class="print">${img(lead.plate,lead.art,lead.id)}</div>
-     <div class="legend"><h2>${family}</h2><span class="count">${articles.length} ideas</span>
+     <div class="legend"><h2>${familyLabel(family)}</h2><span class="count">${articles.length} ideas</span>
      <p><strong>${lead.name}.</strong> ${lead.line}</p></div>
    </a>`).join('');
   main.innerHTML=`<section class="compass" aria-label="Six families of thinking traps">
@@ -120,19 +121,19 @@ function drawExamples(){
 }
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const normalize=s=>s.toLowerCase().replace(/[’'\-]/g,'');
-const siblings=group=>`<nav class="siblings" aria-label="Explore families">${sections.map(g=>`<a href="#${g.id}" aria-current="${g===group?'page':'false'}">${g.family}</a>`).join('')}</nav>`;
+const siblings=group=>`<nav class="siblings" aria-label="Explore families">${sections.map(g=>`<a href="#${g.id}" aria-current="${g===group?'page':'false'}">${familyLabel(g.family)}</a>`).join('')}</nav>`;
 function tile(e,showFamily=false){
  return `<a href="${pathFor(e)}" class="cut">
    <div>${img(e.plate,e.art,'thumbnail')}</div>
-   ${showFamily?`<b>${e.family}</b>`:''}
+   ${showFamily?`<b>${familyLabel(e.family)}</b>`:''}
    <h3>${e.name}</h3><p>${e.line}</p>
   </a>`;
 }
 function shelfRow(g){
- return `<section class="row"><a class="section-title" href="#${g.id}"><h2>${g.family} ${icon('next')}</h2><span>${g.prompt}</span></a><div class="cuts">${g.articles.map(e=>tile(e)).join('')}</div></section>`;
+ return `<section class="row"><a class="section-title" href="#${g.id}"><h2>${familyLabel(g.family)} ${icon('next')}</h2><span>${g.prompt}</span></a><div class="cuts">${g.articles.map(e=>tile(e)).join('')}</div></section>`;
 }
 const directory=()=>`<div class="columns">${sections.map(g=>`<section class="col t${g.index}">
-  <a class="cover" href="#${g.id}">${print(g,true)}<div><h2>${g.family}</h2><span>${g.articles.length}</span></div></a>
+  <a class="cover" href="#${g.id}">${print(g,true)}<div><h2>${familyLabel(g.family)}</h2><span>${g.articles.length}</span></div></a>
   ${g.articles.map(e=>`<a class="topic" href="${pathFor(e)}">${e.name}</a>`).join('')}
 </section>`).join('')}</div>`;
 const haystack=atlas.map(e=>normalize([e.name,e.family,e.line,e.thought,e.question,e.idea,e.action,e.limit,...e.cases.flatMap(c=>c.slice(0,2))].join(' ')));
@@ -171,7 +172,7 @@ function drawSection(group){
  const {family,articles,prompt,index}=group;
  main.innerHTML=`<section class="chapter t${index} wrap">
   ${siblings(group)}
-  <div class="family-title"><h1>${family}</h1><p>${prompt}</p></div>
+  <div class="family-title"><h1>${familyLabel(family)}</h1><p>${prompt}</p></div>
   <div class="cuts">${articles.map(e=>tile(e)).join('')}</div>
   <a class="another" href="#${sections[(index+1)%sections.length].id}">Next family · ${sections[(index+1)%sections.length].family} ${icon('next')}</a>
  </section>`;

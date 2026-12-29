@@ -8,12 +8,12 @@ const stories = {
       [
         "The second viewing",
         "After touring a studio where the bed blocks the fridge, you call the next place palatial. Your sofa gets stuck halfway through the door.",
-        "A sofa with red cushions wedged in a doorway."
+        "A sofa with red cushions tilts as it jams in a doorway."
       ],
       [
         "The dessert cart",
         "You take a bite of lemon tart after a spoonful of caramel. It tastes fiercely sour. You ask the baker to sweeten the whole batch.",
-        "A slice of lemon tart with cream and raspberries."
+        "A slice of lemon tart disappears bite by bite, leaving only crumbs."
       ]
     ],
     "action": "Bring the dimensions of the furniture you plan to keep. Measure the doorways, too.",
@@ -41,12 +41,12 @@ const stories = {
       [
         "The courier’s promise",
         "A courier promises 95 of every 100 parcels will arrive on time. You’re ready to sign. Your partner says, “So five in every hundred arrive late?” Now you hesitate.",
-        "A parcel tied with red and white string."
+        "A red ribbon unties itself and the parcel springs open."
       ],
       [
         "Peach season",
         "One grower promises nine unbruised peaches in every ten. A second warns that one in ten will bruise. You pay extra for the first grower’s basket.",
-        "Ripe peaches in a wicker basket."
+        "Peaches tumble into a wicker basket until it overflows."
       ]
     ],
     "action": "Translate both offers into successes and failures per hundred. Compare them again.",
@@ -74,12 +74,12 @@ const stories = {
       [
         "The shortlist",
         "You remember the first applicant’s firm handshake and the last one’s terrific joke. Who spotted the error in the budget? You draw a blank.",
-        "An empty chair at a desk with books and a lamp."
+        "A desk lamp lights up a stack of books beside an empty chair."
       ],
       [
         "Six little bottles",
         "At the perfume counter, you remember the first scent, all roses, and the last, all smoke. The one you liked best is somewhere in between.",
-        "Three perfume bottles, one with a red squeeze bulb."
+        "A puff of perfume drifts from a bottle with a red squeeze bulb."
       ]
     ],
     "action": "Give each candidate a score on the same tasks while the interview is fresh. Keep the notes.",
@@ -92,7 +92,7 @@ const stories = {
       ]
     ],
     "plate": "p2",
-    "art": "Only the first and last matches in a row are alight.",
+    "art": "A flame runs along a row of matches. Only the first and last stay lit.",
     "spots": [
       "s4",
       "s5"
@@ -107,12 +107,12 @@ const stories = {
       [
         "The logo emergency",
         "A customer posts a furious video about your new logo. You call a design meeting while forty quiet refund requests sit unopened in the mailroom.",
-        "A stack of envelopes with a red wax seal on top."
+        "Envelopes sealed with red wax land in a growing stack."
       ],
       [
         "Tea for twelve",
         "One chipped cup catches your eye at the flea market. You haggle over that tiny flaw and get home with twelve cups and only eight saucers.",
-        "A floral teacup with a chip in its rim."
+        "A floral cup tips over and spills tea across its saucer."
       ]
     ],
     "action": "Make a second pass. Rank each problem by how many people it affects and how badly.",
@@ -140,12 +140,12 @@ const stories = {
       [
         "Eight perfect turns",
         "You watch the recital video twice to count your daughter’s turns. Only on the third viewing do you spot the dog trotting across the stage.",
-        "A spotted dog trots across a stage between red curtains."
+        "A spotted dog bounds across a stage between red curtains."
       ],
       [
         "A familiar face",
         "You scan a park bench for your friend’s red hat and tell her the bicycle she locked there is gone. She asks you to look again. There it is.",
-        "A red bicycle with a basket beside a park bench."
+        "A red bicycle rolls up to a park bench."
       ]
     ],
     "action": "Watch again with a different task. Follow the background action or scan the edges of the scene.",
@@ -158,7 +158,7 @@ const stories = {
       ]
     ],
     "plate": "p4",
-    "art": "A lighthouse beam crosses a huge breaching whale just below its eye.",
+    "art": "A huge whale breaches in the beam of a tiny lighthouse.",
     "spots": [
       "s8",
       "s9"
@@ -173,12 +173,12 @@ const stories = {
       [
         "Perfect service",
         "Your shop hasn’t had a single complaint all week. You’re about to congratulate the team when you realize the usual flood of delivery questions has vanished too.",
-        "An open, empty mailbox with its red flag raised."
+        "An empty mailbox swings open and its red flag goes up."
       ],
       [
         "The long rehearsal",
         "You always stop practicing when the cuckoo calls at six. Tonight you play straight through dinner. The clock stopped hours ago.",
-        "A bird peeks out of a wooden cuckoo clock."
+        "A blue bird pops out of a wooden cuckoo clock."
       ]
     ],
     "action": "Name one signal you expect even on a good day. Send a test question through the customer form.",
@@ -191,7 +191,7 @@ const stories = {
       ]
     ],
     "plate": "p5",
-    "art": "A gap interrupts the row of white piano keys.",
+    "art": "Piano keys move up and down on either side of a missing white key.",
     "spots": [
       "s10",
       "s11"
@@ -206,12 +206,12 @@ const stories = {
       [
         "Lights out",
         "A friend tells you exactly what she found in the seams of a hotel mattress. By bedtime you’re convinced half the hotels in town have bedbugs.",
-        "A suitcase with red straps beside a neatly made bed."
+        "A suitcase springs open beside a bed, tossing clothes into the air."
       ],
       [
         "The long walk",
         "You still remember walking six miles home with a broken bike chain. You pack a spare and leave the patch kit behind. You’ve had five flats since that walk.",
-        "Two ragged ends of a snapped bicycle chain."
+        "A bicycle chain snaps, scattering broken links."
       ]
     ],
     "action": "Count the incidents over a set period. Include the uneventful nights or rides in your total.",
@@ -224,7 +224,7 @@ const stories = {
       ]
     ],
     "plate": "p6",
-    "art": "A shark bursts from a floral teacup.",
+    "art": "A shark bursts from a teacup decorated with red leaves.",
     "spots": [
       "s12",
       "s13"
@@ -239,12 +239,12 @@ const stories = {
       [
         "Outgrown sleeves",
         "A boy in a video shows how his sleeves stop at his elbows. You send his family the whole winter coat fund. Three equally cold families sent in plain forms.",
-        "A small red hooded coat with fluffy white trim."
+        "A red coat twirls on a hanger, its white cuffs flying out."
       ],
       [
         "Meet Pickle",
         "The shelter posts a photo of Pickle with a bandaged paw. You earmark your donation for him alone. Three equally injured puppies are still waiting for their photographs.",
-        "A puppy with a bandage around one front leg."
+        "A puppy sits up and offers a bandaged paw."
       ]
     ],
     "action": "Compare the needs on one sheet before you open the photos. Then decide how to divide the money.",
@@ -272,12 +272,12 @@ const stories = {
       [
         "The slow signal",
         "Every canceled train makes the local paper. The ten minutes you lose at the same signal each morning go unreported. You blame cancellations for most of your lost time.",
-        "A passenger train beside a red signal."
+        "A steam train pulls up to a red signal."
       ],
       [
         "Rough water",
         "Your sailing club’s newsletter runs a dramatic photograph every time a sail tears. You order spare sails. The repair log shows most boats sit idle for want of rope.",
-        "A red boat rides the waves with a torn sail."
+        "A sail tears as a red boat pitches through heavy seas."
       ]
     ],
     "action": "Find the full record for one month. Compare lost hours by cause, including the routine delays.",
@@ -305,12 +305,12 @@ const stories = {
       [
         "Connected cooking",
         "You replace your kitchen scale with one that sends weights to your phone. Two cakes later you’re back to writing every measurement on the flour bag.",
-        "A red kitchen scale heaped with flour beside a flour bag."
+        "Flour pours onto a kitchen scale, sending the needle around the dial."
       ],
       [
         "The fern upgrade",
         "At the garden shop you try a watering can with seven spray patterns. You carry it home to your one fern, which you water from a saucer.",
-        "A watering can beside a potted fern."
+        "A potted fern spreads its fronds as a watering can pours."
       ]
     ],
     "action": "Picture using it on an ordinary Tuesday six months from now. Which recurring problem disappears?",
@@ -323,7 +323,7 @@ const stories = {
       ]
     ],
     "plate": "p9",
-    "art": "An open gift box reveals a smaller wrapped gift in a burst of light.",
+    "art": "A gift box opens to reveal a smaller gift tied with the same red bow.",
     "spots": [
       "s18",
       "s19"
@@ -338,12 +338,12 @@ const stories = {
       [
         "Apple season",
         "You fall for a cottage the moment you see the orchard. On the way out, the crack above the front door looks almost charming.",
-        "A thatched cottage in the shade of an apple tree."
+        "Red apples drop from a tree beside a thatched cottage."
       ],
       [
         "The birthday jump",
         "Your friends show you a film of a parachute jump at sunset. Suddenly the same jump you turned down yesterday seems safer. All you’ve learned is how beautiful it looks.",
-        "A red and white striped parachute with its canopy open."
+        "A red and white parachute billows open above a skydiver."
       ]
     ],
     "action": "Write down the risks before watching the pitch. Change each estimate only when you learn something relevant.",
@@ -356,7 +356,7 @@ const stories = {
       ]
     ],
     "plate": "p10",
-    "art": "A wolf bares its teeth under the fleece of a smiling lamb.",
+    "art": "A wolf bares its teeth beneath the fleece of a smiling lamb.",
     "spots": [
       "s20",
       "s21"
@@ -371,12 +371,12 @@ const stories = {
       [
         "A bigger arrow",
         "You design signs for a living. When visitors keep walking past the entrance, you start sketching a bigger arrow. The caretaker trims the hedge.",
-        "A thick hedge blocks a wooden garden gate."
+        "A thick hedge grows over a wooden garden gate."
       ],
       [
         "The mysterious buzz",
         "You repair violins for a living. When yours buzzes during rehearsal, you check every seam. The pianist asks you to take off your necklace. The buzzing stops.",
-        "A red violin and its bow."
+        "A musician draws a bow across a red violin."
       ]
     ],
     "action": "Imagine your favorite fix is unavailable. Ask someone in another trade what they’d inspect first.",
@@ -389,7 +389,7 @@ const stories = {
       ]
     ],
     "plate": "p11",
-    "art": "A giant hammer looms over a hillside studded with nails.",
+    "art": "A giant hammer strikes one of the nails dotting a hillside.",
     "spots": [
       "s22",
       "s23"
@@ -404,12 +404,12 @@ const stories = {
       [
         "Opening night",
         "You play the opening bars easily at home. At the audition you start naming every finger movement in your head and stumble over the first chord.",
-        "A black grand piano with its lid propped open."
+        "A grand piano opens and a ripple runs along the keys."
       ],
       [
         "Oil by the liter",
         "You need a liter of oil. The little bottle looks cheaper at $6, until you notice it holds half a liter. Two cost $12. The full liter costs $10.",
-        "A round jug and a tall bottle of olive oil."
+        "Olive oil pours from a round jug into a tall bottle."
       ]
     ],
     "action": "Check a price against the quantity you need. At the piano, try listening for the whole phrase.",
@@ -426,7 +426,7 @@ const stories = {
       ]
     ],
     "plate": "p12",
-    "art": "A hare sleeps in the lower chamber of an hourglass.",
+    "art": "A sleeping hare wakes and yawns inside an hourglass.",
     "spots": [
       "s24",
       "s25"
@@ -441,12 +441,12 @@ const stories = {
       [
         "The last appliance",
         "By the time you’ve picked tiles, taps and handles, you agree to the oven that comes with the kitchen. Your roasting pan won’t fit.",
-        "A red roasting pan in front of an oven."
+        "A steaming roast slides out of an oven in a red pan."
       ],
       [
         "The boot counter",
         "After a whole afternoon fitting the kids for winter, you take the first pair of boots the clerk brings out for you. You can barely wiggle your toes.",
-        "Red winter boots with thick soles and white cuffs."
+        "Red boots with wool cuffs splash through slush."
       ]
     ],
     "action": "Choose the oven before the handles. If you hear yourself saying “anything,” save the next choice for tomorrow.",
@@ -474,12 +474,12 @@ const stories = {
       [
         "Daily bread",
         "Every bakery left on your street sells sourdough. You put a deposit on a stone oven. Then you learn the four bakeries that closed all baked sourdough too.",
-        "A round loaf of sourdough scored with a cross."
+        "A round loaf rises, its scored crust splitting open."
       ],
       [
         "Life on tour",
         "Every guitarist in a documentary about famous bands quit a day job to tour. The musicians who quit, toured and went back to work never got a call.",
-        "An acoustic guitar in an open case lined with red velvet."
+        "A black case opens to reveal a guitar nestled in red velvet."
       ]
     ],
     "action": "Start with everyone who set out. Compare success rates for those who used the strategy and those who didn’t.",
@@ -507,12 +507,12 @@ const stories = {
       [
         "Summer portraits",
         "An art camp shows off dazzling portraits painted by ten-year-olds in a week. To earn a place, each child had to submit three finished portraits.",
-        "Four brushes in a paint-spattered jar."
+        "Paint splashes from a jar of brushes."
       ],
       [
         "Prize slippers",
         "A ballet slipper company boasts that dancers who wear its shoes win more prizes. It offers free shoes to anyone who’s already won a national medal.",
-        "A pair of ballet shoes with ribbons tied in a bow."
+        "A dancer rises onto tiptoe and leaps, red ribbons flying."
       ]
     ],
     "action": "Ask to see work from before and after the course. Compare progress with similar students who stayed home.",
@@ -540,12 +540,12 @@ const stories = {
       [
         "The library vote",
         "Your library asks visitors at noon whether it should open later. Few say yes. People who work across town until six never see the survey.",
-        "A stack of four books with red and black covers."
+        "Books drop one by one onto a growing stack."
       ],
       [
         "The missing riders",
         "The bus company asks passengers how easy it is to climb aboard. Anyone who stopped riding when the buses got steeper steps misses the survey.",
-        "Three empty red seats on a bus."
+        "A bus passes outside the window behind two empty seats."
       ]
     ],
     "action": "Write down who the result is meant to describe. Find another way to reach anyone your invitation misses.",
@@ -573,12 +573,12 @@ const stories = {
       [
         "Hill practice",
         "A coach assigns runners by lottery to hills or flat laps. Tired hill runners move to the flat group. Come race day, the remaining hill runners look remarkably fast.",
-        "A pair of running shoes by a path winding through hills."
+        "Red running shoes jog along a path through the hills."
       ],
       [
         "The knitting circle",
         "Beginners draw lots for a video course or a weekly class. Frustrated video learners join the class. The teacher gets blamed when her group needs extra help.",
-        "Knitting needles tucked into a ball of red yarn."
+        "A ball of red yarn rolls up to a pair of knitting needles."
       ]
     ],
     "action": "To judge the offer, keep everyone’s results with the group they first drew. Check whose results are missing.",
@@ -591,7 +591,7 @@ const stories = {
       ]
     ],
     "plate": "p17",
-    "art": "A red fish leaps from one bowl toward another.",
+    "art": "A red fish leaps from one bowl into another.",
     "spots": [
       "s34",
       "s35"
@@ -606,12 +606,12 @@ const stories = {
       [
         "Grand reopening",
         "The café owner says sales doubled after the remodel. His chart starts on the day scaffolding blocked the front door. Sales are back to normal.",
-        "Scaffolding surrounds the entrance to a café."
+        "Scaffolding goes up across a café entrance."
       ],
       [
         "A perfect round",
         "You shoot ten rounds of arrows and send the coach a photo of your tightest group. She moves you up a class. You keep the other nine photos to yourself.",
-        "Three arrows clustered in the center of an archery target."
+        "Three arrows land together at the center of a target."
       ]
     ],
     "action": "Ask for the full run of results. Pick a fair comparison period before you look at the numbers.",
@@ -639,12 +639,12 @@ const stories = {
       [
         "Perfect publicity",
         "Your publicity coach calls a full inbox proof the campaign worked. An empty inbox? That means customers are giving the offer serious thought. Either way, the invoice arrives.",
-        "Envelopes spill out of an open mailbox."
+        "Letters spill from an overstuffed mailbox."
       ],
       [
         "The lemon tonic",
         "A seller says new leaves prove his tonic works. When your lemon tree sheds its leaves, he says it’s putting all that energy into its roots.",
-        "A lemon tree in a red pot."
+        "A seedling grows into a lemon tree laden with fruit."
       ]
     ],
     "action": "Agree on an observable result, a deadline and a reason to stop. Write them down before paying.",
@@ -657,7 +657,7 @@ const stories = {
       ]
     ],
     "plate": "p19",
-    "art": "A rooster on a weather vane faces rain with sunshine at its back.",
+    "art": "A rooster weather vane turns between sunshine and rain.",
     "spots": [
       "s38",
       "s39"
@@ -672,12 +672,12 @@ const stories = {
       [
         "Outdoor service",
         "A heat wave brings the café tables out onto the pavement. Lemonade sales double. You order ten more tables, expecting the same trick to work in November.",
-        "A pitcher and glass of lemonade under a striped parasol."
+        "A pitcher pours lemonade into a glass under a striped parasol."
       ],
       [
         "The spring eggs",
         "You switch the hens to a pricier feed just as the days get longer. The egg basket fills up. You give the feed a glowing review.",
-        "A white hen sits on eggs in a straw nest."
+        "A white hen rises to reveal the eggs beneath her."
       ]
     ],
     "action": "Compare equally hot days with and without the tables. Check what else differed between those days.",
@@ -705,12 +705,12 @@ const stories = {
       [
         "The rainy weekend",
         "You tell everyone a rainy weekend inspired your first novel. Then an old friend forwards an email. You sent her the first three chapters the previous spring.",
-        "A typewriter beside a rain-streaked window."
+        "A page feeds through a typewriter beside a rain-streaked window."
       ],
       [
         "The broken cup",
         "The club newsletter says a rival cracked the team trophy, inspiring a furious comeback. A video turns up. There’s the captain dropping it during the victory parade.",
-        "A jagged crack splits a golden trophy cup."
+        "A gold trophy cracks down the middle and splits in two."
       ]
     ],
     "action": "Put dated facts on a timeline. Mark each connecting explanation you had to invent. Try a second version.",
@@ -723,7 +723,7 @@ const stories = {
       ]
     ],
     "plate": "p21",
-    "art": "A strip of film forms a bow with a red knot.",
+    "art": "A strip of film curls into a bow with a red knot.",
     "spots": [
       "s42",
       "s43"
@@ -738,12 +738,12 @@ const stories = {
       [
         "The perfect desk",
         "The secondhand desk fits your alcove perfectly. You love the deep drawers. Then you learn your least favorite boss once owned it. Suddenly you’d rather keep looking.",
-        "A wooden writing desk with books and a quill."
+        "A quill leaps off the page and dips into an inkwell."
       ],
       [
         "A lucky catch",
         "A collector offers you two identical baseball gloves. You pay double for the one your favorite pitcher wore once, convinced it will help your daughter catch better.",
-        "A well-worn leather baseball glove."
+        "A baseball glove snaps shut around a flying ball."
       ]
     ],
     "action": "Price the object for the job it needs to do. Decide separately what the connection is worth to you.",
@@ -771,12 +771,12 @@ const stories = {
       [
         "The personality quiz",
         "Your report says you enjoy company but sometimes need a quiet evening. You’re impressed by its accuracy until your roommate reads the same sentence from her envelope.",
-        "Two matching envelopes sealed with red wax."
+        "Two winged envelopes sealed with red wax fly side by side."
       ],
       [
         "A private reading",
         "A fortune teller senses an unfinished project you still think about. You picture the half-built canoe in the shed. You walk out wondering how she knew about the boat.",
-        "A crystal ball on an ornate red stand."
+        "A dark cloud swirls inside a crystal ball."
       ]
     ],
     "action": "Hide the names on several reports. Try to pick yours, then ask which details ruled the others out.",
@@ -789,7 +789,7 @@ const stories = {
       ]
     ],
     "plate": "p23",
-    "art": "Four matching theater masks each have a single red cheek.",
+    "art": "A smiling mask with one red cheek multiplies into a row of copies.",
     "spots": [
       "s46",
       "s47"
@@ -804,12 +804,12 @@ const stories = {
       [
         "The window table",
         "You say you pick lunch spots for the food. Then you notice how often you walk past your favorite café when the window table is taken.",
-        "A table for two by a café window under a striped awning."
+        "A striped awning unfurls above a café table for two."
       ],
       [
         "The softer sole",
         "You explain that you chose the blue running shoes because they felt softer. The clerk looks puzzled. You tried the red pair twice. The blue ones never left the shelf.",
-        "A red running shoe in front of a blue one."
+        "A red running shoe and a blue one race side by side."
       ]
     ],
     "action": "Write down what matters before choosing. Predict what you’ll do next time the window table is taken.",
@@ -837,12 +837,12 @@ const stories = {
       [
         "An afternoon swim",
         "The guide explains tide tables beautifully. You feel confident picking a beach. Then you try to work out which one will still have sand at four. You’re stumped.",
-        "Waves break around a striped beach umbrella."
+        "A wave swallows a striped beach umbrella."
       ],
       [
         "A simple stitch",
         "You watch a wonderfully clear sewing lesson and skip the practice scrap. The thread tangles on your first seam. You can repeat the instructor’s words exactly.",
-        "A spool of red thread with a loose loop."
+        "A spool rolls away, leaving loops of red thread behind."
       ]
     ],
     "action": "Close the lesson and try a new example. Ask the speaker to walk you through the first snag.",
@@ -870,12 +870,12 @@ const stories = {
       [
         "Standing room",
         "The chair says the club needs a bigger hall because the current one is too small. Everyone nods. Nobody asks how many people stood at the last meeting.",
-        "Rows of folding chairs face a red stage curtain."
+        "Rows of empty chairs fold up beneath red stage curtains."
       ],
       [
         "The bread knife",
         "A baker says the new knife cuts better because it gives a superior slice. You order one without asking to see what happens to a warm loaf.",
-        "A loaf, a thick slice of bread and a serrated knife."
+        "A knife cuts a thick slice from a loaf of bread."
       ]
     ],
     "action": "Ask for one observation you could check. How many chairs were available, and how many people came?",
@@ -892,7 +892,7 @@ const stories = {
       ]
     ],
     "plate": "p26",
-    "art": "An open red velvet jewelry box sits empty.",
+    "art": "A red velvet jewelry box opens. It’s empty.",
     "spots": [
       "s52",
       "s53"
@@ -907,12 +907,12 @@ const stories = {
       [
         "Special delivery",
         "You spot every fake email in the training quiz. A text about a missed parcel arrives as you leave work. You tap the link before checking who sent it.",
-        "A parcel and an envelope sealed with red wax."
+        "An envelope sealed with red wax lands on a parcel."
       ],
       [
         "Pizza night",
         "You can shade a third of a circle on any worksheet. At dinner someone asks you to save a third of a six-slice pizza. You put three slices aside.",
-        "A pizza cut into six wedges."
+        "A pizza splits into six wedges that slide apart."
       ]
     ],
     "action": "Practice the same rule in three different settings. Say aloud what tells you it applies in each one.",
@@ -940,12 +940,12 @@ const stories = {
       [
         "The wedding ferry",
         "Only one ferry reaches the island before the wedding. You spend an hour comparing lunch menus on all three. The last morning seat sells while you’re reading about soup.",
-        "A passenger ferry sails near a rocky island."
+        "A passenger ferry passes a rocky island."
       ],
       [
         "The flower show",
         "Your wilted tulips have to come out of the display before the doors open. You spend the last ten minutes tracing the delivery date. The tulips are still there.",
-        "Three wilted red tulips droop over the rim of a vase."
+        "Three red tulips wilt and droop over the rim of a vase."
       ]
     ],
     "action": "Before looking anything up, name an answer that would change your next move. If you can’t, decide now.",
@@ -958,7 +958,7 @@ const stories = {
       ]
     ],
     "plate": "p28",
-    "art": "A tiny sailboat rides rough waves beneath a towering stack of open books.",
+    "art": "A tower of open books topples over a tiny sailboat in rough seas.",
     "spots": [
       "s56",
       "s57"
@@ -973,12 +973,12 @@ const stories = {
       [
         "The violin case",
         "A woman boards your flight with a violin. You picture a touring soloist before considering how many students, teachers and weekend players also fly with their instruments.",
-        "A violin in an open case with red lining."
+        "A violin case lined in red snaps shut."
       ],
       [
         "A suspicious spot",
         "In a crate of a thousand apples, only one is rotten. A scanner flags it and nine good ones too. You trust all ten warnings. Nine are false alarms.",
-        "A red apple with a dark spot."
+        "A worm pokes out of a dark spot on a red apple."
       ]
     ],
     "action": "Start with a hundred similar cases. How many fit your explanation before you know that extra detail?",
@@ -1006,12 +1006,12 @@ const stories = {
       [
         "Precious cargo",
         "You’d pay up to $20 to insure Grandma’s vase at a one-in-ten chance of breakage. The courier says it’s one in ten thousand. Your ceiling is still $20.",
-        "A parcel tied with red and white twine."
+        "Red twine winds around a parcel and ties itself in a bow."
       ],
       [
         "The grand prize",
         "You’d pay $30 for one of a hundred tickets to win a convertible. You misread the poster. A million tickets? You’re already picturing the drive home and still offer $30.",
-        "A red convertible with a large bow on its hood."
+        "A red convertible with a bow on its hood speeds away."
       ]
     ],
     "action": "Put a price on the risk. Now change the odds a hundredfold. How far does your price move?",
@@ -1039,12 +1039,12 @@ const stories = {
       [
         "A place by the sea",
         "Your cousin loves surfing. This year, you give her a 60% chance of buying a seaside cottage and a 40% chance of buying any cottage at all.",
-        "A cottage with a red door above a rocky shore."
+        "Waves smash against a cliff beneath a cottage."
       ],
       [
         "The weather bet",
         "With storm clouds piling up, you bet it will rain and turn umbrellas inside out during the picnic. Somehow that seems more likely than rain at the picnic, whatever the wind does.",
-        "An open black umbrella in a puddle of rain."
+        "A black umbrella opens in the rain and blows inside out."
       ]
     ],
     "action": "Circle all the cases that fit the broader prediction. Could the more detailed one ever land outside that circle?",
@@ -1057,7 +1057,7 @@ const stories = {
       ]
     ],
     "plate": "p31",
-    "art": "A small red nesting doll sits inside a larger one.",
+    "art": "A red nesting doll opens to reveal a smaller copy of itself.",
     "spots": [
       "s62",
       "s63"
@@ -1072,12 +1072,12 @@ const stories = {
       [
         "The unbeatable keeper",
         "Your new goalkeeper has saved every penalty she’s faced this season. She’s faced two. One miss on Saturday would take her record from 100% to 67%.",
-        "A soccer ball caught in a goal net."
+        "A soccer ball stretches the goal net as it flies in."
       ],
       [
         "The miracle compost",
         "Both tomato seeds you planted in the new compost sprout. Only fifteen of twenty sprout in the old mix. You order ten bags of the new stuff.",
-        "Two seedlings growing in a red pot."
+        "Two seedlings sprout in a red pot."
       ]
     ],
     "action": "Write the counts beside each percentage. Add one more miss to each record and compare the numbers again.",
@@ -1090,7 +1090,7 @@ const stories = {
       ]
     ],
     "plate": "p32",
-    "art": "A magnifying glass above an acorn shows a full-grown oak.",
+    "art": "Inside a magnifying glass, an acorn grows into a full-sized oak.",
     "spots": [
       "s64",
       "s65"
@@ -1105,12 +1105,12 @@ const stories = {
       [
         "The block party",
         "Nine neighbors donate $10 each. One gives $910. You put the average gift of $100 on next year’s invitation as the suggested contribution.",
-        "A glass jar of coins tied with a red bow."
+        "Gold coins fill a glass jar tied with a red bow."
       ],
       [
         "The taxi queue",
         "On four mornings your taxi arrives in two minutes. On Friday you wait 27 minutes. You tell a visitor to expect a seven-minute wait. You never had one.",
-        "A yellow taxi with a checkered stripe and a roof light."
+        "A yellow taxi rounds a corner and speeds toward us."
       ]
     ],
     "action": "Line up the values in order. Compare the middle with the average and look at both ends.",
@@ -1123,7 +1123,7 @@ const stories = {
       ]
     ],
     "plate": "p33",
-    "art": "A balance weighs one giant pear against a stack of small pears.",
+    "art": "One pan of a scale holds a giant pear. Small pears pile up on the other.",
     "spots": [
       "s66",
       "s67"
@@ -1138,12 +1138,12 @@ const stories = {
       [
         "A new squad",
         "Your slowest runner joins the beginners and becomes their fastest. Both squads’ average speeds go up. Nobody has run another lap.",
-        "A pair of red and white running shoes."
+        "A pair of red running shoes springs into the air."
       ],
       [
         "The pumpkin sort",
         "You move an eight-pound pumpkin from the heavyweight basket to the lightweight one. The smallest there becomes the biggest here. Both groups now have a higher average weight.",
-        "A large pumpkin and a smaller one in separate baskets."
+        "Two pumpkins start the same size. One swells until it dwarfs the other."
       ]
     ],
     "action": "Recalculate both averages with everyone back in their original groups. Then check the combined result.",
@@ -1171,12 +1171,12 @@ const stories = {
       [
         "Three birthday candles",
         "Three of your two hundred wedding guests share a birthday. It feels uncanny until you realize you’d have been just as amazed by any three guests on any date.",
-        "A layer cake with three lit candles."
+        "Three birthday candles blow out, leaving curls of smoke."
       ],
       [
         "Your song",
         "You hum an old tune on the way into a record shop. The owner drops the needle on that very song. How many times have you walked in humming?",
-        "A vinyl record playing on a turntable."
+        "A tonearm swings over a spinning record."
       ]
     ],
     "action": "List the other matches you’d have counted as special. How many chances did each have to happen?",
@@ -1204,12 +1204,12 @@ const stories = {
       [
         "A splash of yellow",
         "After your café’s slowest Saturday in years, you repaint the door. Sales bounce back to normal the following weekend. You order yellow paint for the other branch.",
-        "A yellow café door under a striped awning."
+        "A yellow café door swings open under a striped awning."
       ],
       [
         "A disastrous tip",
         "You bowl the best game of your life. The coach offers you a tip. Your next game is about average, so you decide the tip ruined your swing.",
-        "A red bowling ball and three pins, one knocked flat."
+        "A red bowling ball sends pins flying."
       ]
     ],
     "action": "Look back at other unusually quiet days. How much did sales recover on their own the following week?",
@@ -1237,12 +1237,12 @@ const stories = {
       [
         "Office champion",
         "One of forty coworkers picks the winners of all five opening matches. By Monday, half the office is asking him for the secret to predicting soccer results.",
-        "A soccer ball beside a gold trophy."
+        "A soccer ball bounces across the rim of a gold trophy."
       ],
       [
         "The perfect dive",
         "A photographer captures a kingfisher diving on her first morning by the river. You hire her to teach you how to guarantee a sighting every time.",
-        "A kingfisher on a branch faces a camera on a tripod."
+        "A kingfisher takes flight as a camera flashes."
       ]
     ],
     "action": "Track the winner against the same rivals for the next ten rounds. How often do they stay ahead?",
@@ -1270,12 +1270,12 @@ const stories = {
       [
         "Deep in the stack",
         "You won last year’s raffle with a ticket from the middle of the stack. This year you refuse the top ticket, even though the draw is random.",
-        "A stack of blank raffle tickets with red borders."
+        "A raffle ticket lifts off the top of a stack."
       ],
       [
         "The red gumball",
         "The next gumball is already in the chute. You tap the glass for a red one. Out it rolls. Next time, you tap twice for luck.",
-        "A vintage dispenser filled with red and white gumballs."
+        "Red and white gumballs roll out of a dispenser."
       ]
     ],
     "action": "Trace how the result is decided. Where, exactly, could your ritual change what comes out?",
@@ -1292,7 +1292,7 @@ const stories = {
       ]
     ],
     "plate": "p38",
-    "art": "A large ship’s wheel rides in a paper boat on rough seas.",
+    "art": "A wave engulfs a paper boat with an enormous ship’s wheel.",
     "spots": [
       "s76",
       "s77"
@@ -1307,12 +1307,12 @@ const stories = {
       [
         "The wedding album",
         "You erase your camera’s memory card without checking the backup. Every wedding photo turns out fine, so you tell your assistant to skip the check next time too.",
-        "A camera beside a wedding bouquet tied with a red ribbon."
+        "Red roses and a white lily open in a wedding bouquet."
       ],
       [
         "A good hiding place",
         "You leave a spare key with a trusted neighbor. The one day you lock yourself out, she’s away. Suddenly hiding it under the flowerpot seems brilliant.",
-        "A house key lies in front of a pot of red flowers."
+        "A flowerpot tips over, revealing a hidden key."
       ]
     ],
     "action": "Cover the ending. Write down what the person knew, what they risked and which options they had at the time.",
@@ -1325,7 +1325,7 @@ const stories = {
       ]
     ],
     "plate": "p39",
-    "art": "An egg sits intact on the pavement as bricks fall around it.",
+    "art": "Bricks fall around an egg on the pavement, leaving the shell intact.",
     "spots": [
       "s78",
       "s79"
@@ -1340,12 +1340,12 @@ const stories = {
       [
         "The mystery raffle",
         "You can enter one of two raffles for free. You choose the smaller prize because only that booth tells you how many tickets are in the draw.",
-        "Two gift boxes of different sizes tied with bows."
+        "A small gift pops out of a larger box tied with a red bow."
       ],
       [
         "Pick a color",
         "Two jars hold red and black marbles. To win on black, you pick the jar with equal numbers over the mystery mix. To win on red, you pick the same jar again.",
-        "A glass jar of marbles with red and black swirls."
+        "Red and black marbles bounce into a glass jar."
       ]
     ],
     "action": "Find the odds that would make you switch. Then ask whether you can get the missing number.",
@@ -1373,12 +1373,12 @@ const stories = {
       [
         "The free basement",
         "Your band saves on storage by keeping every instrument in a borrowed basement. One burst pipe could cost more than five years of rent.",
-        "Water drips from a pipe beside an acoustic guitar."
+        "Water drips from a pipe onto an acoustic guitar."
       ],
       [
         "One last trip",
         "You save a minute after each dinner service by stacking all the good china on one tray. One slip could wipe out the restaurant’s wedding set.",
-        "A tall stack of plates with a red flower on the top one."
+        "A stack of plates topples. A red flower tumbles off the top."
       ]
     ],
     "action": "Name one event that could wipe out the savings. What would it cost to keep half your belongings out of its reach?",
@@ -1391,7 +1391,7 @@ const stories = {
       ]
     ],
     "plate": "p41",
-    "art": "A woodpecker taps at the base of a tall house of cards.",
+    "art": "A woodpecker taps the bottom card and a whole house of cards collapses.",
     "spots": [
       "s82",
       "s83"
@@ -1406,12 +1406,12 @@ const stories = {
       [
         "Opening night",
         "The director calls an outdoor premiere the perfect way to celebrate the theater’s birthday. Three actors privately worry about rain. Nobody wants to be the one to suggest a tent.",
-        "Red stage curtains open onto pouring rain."
+        "Red stage curtains part to reveal pouring rain."
       ],
       [
         "Up in the air",
         "Your siblings settle on a balloon ride for Dad’s birthday. Last time someone objected, it started a family feud. To keep the peace, nobody mentions that Dad hates heights.",
-        "A striped hot air balloon floats over snowcapped peaks."
+        "A striped hot-air balloon rises above snowy peaks."
       ]
     ],
     "action": "Ask everyone privately what could spoil the plan. Put the strongest objection on the table before the leader speaks.",
@@ -1443,12 +1443,12 @@ const stories = {
       [
         "The reunion bus",
         "You love a dawn hike, so you book the reunion bus for six in the morning. Half the family asks if there’s a second departure.",
-        "The sun rises behind a red and cream bus on a hillside."
+        "The sun rises as a bus climbs a hillside."
       ],
       [
         "A little heat",
         "You always order extra chilies. For the neighborhood movie night you leave just one pizza plain. It disappears before the opening credits. The spicy ones last through the sequel.",
-        "Red chili peppers and leaves cover a pizza."
+        "Red chilies and green leaves rain down on a pizza."
       ]
     ],
     "action": "Write down your guess about the split. Ask people who’ll be affected before you tell them what you prefer.",
@@ -1461,7 +1461,7 @@ const stories = {
       ]
     ],
     "plate": "p43",
-    "art": "A red parrot sees itself in three mirrors.",
+    "art": "A red parrot bows to three mirrors. All three reflections bow back.",
     "spots": [
       "s86",
       "s87"
@@ -1476,12 +1476,12 @@ const stories = {
       [
         "The language lesson",
         "A Nobel Prize winner in physics calls an app the fastest way to learn French. You buy a year’s subscription before asking whether she’s tried any others.",
-        "A gold medal hangs from a striped ribbon."
+        "A gold medal spins on a striped ribbon."
       ],
       [
         "Perfect timing",
         "A celebrated chef recommends a wristwatch. You trust his judgment on the exact moment to drain pasta. You also take his word for the accuracy of the watch.",
-        "A chef’s hat beside a watch with a red strap."
+        "A chef’s hat puffs up beside a wristwatch."
       ]
     ],
     "action": "Ask what qualifies this person to compare these particular options. Which claims would you want checked by someone else?",
@@ -1494,7 +1494,7 @@ const stories = {
       ]
     ],
     "plate": "p44",
-    "art": "An owl in a graduation cap perches on a long, winding branch.",
+    "art": "An owl on a branch tips its graduation cap with one wing.",
     "spots": [
       "s88",
       "s89"
@@ -1509,12 +1509,12 @@ const stories = {
       [
         "Impeccable presentation",
         "A caterer sends you a beautifully designed menu. You feel certain dinner will be on time, though you’ve never asked anyone who’s booked them.",
-        "A silver serving dome beside a striped napkin."
+        "A silver dome lifts to reveal a roast chicken."
       ],
       [
         "The chess coach",
         "Your chess club hires the best player in town to teach beginners. You assumed anyone that talented would be patient. Halfway through lesson one, he’s playing both sides himself.",
-        "A white chess knight on a red base."
+        "A white chess knight rears up and leaps."
       ]
     ],
     "action": "List the qualities you need. Next to each, write one piece of evidence that speaks to that quality alone.",
@@ -1527,7 +1527,7 @@ const stories = {
       ]
     ],
     "plate": "p45",
-    "art": "A glowing gold halo floats above a scuffed black boot.",
+    "art": "A scuffed boot lands in a puddle. Its golden halo slips down over the laces.",
     "spots": [
       "s90",
       "s91"
@@ -1542,12 +1542,12 @@ const stories = {
       [
         "A shared obsession",
         "You and the car salesman trade rescue dog stories for twenty minutes. By the time he suggests adding a premium cleaning package, you’re nodding along without checking the price.",
-        "A dog leans out of a red car window, tongue out and ears flying."
+        "A dog leans out of a red car window, ears flapping in the wind."
       ],
       [
         "The charming potter",
         "You’re judging a pottery contest. You spend ten minutes laughing with one of the finalists. When you score her mug, you overlook a chip that cost another entry points.",
-        "A red and cream mug with a chip in the rim."
+        "A red and cream mug tips over and a piece of the rim breaks off."
       ]
     ],
     "action": "Take the offer home. Would you accept those same terms from the most irritating person you know?",
@@ -1564,7 +1564,7 @@ const stories = {
       ]
     ],
     "plate": "p46",
-    "art": "A smiling red fox wears a cream bow tie.",
+    "art": "A smiling red fox in a bow tie turns and winks.",
     "spots": [
       "s92",
       "s93"
@@ -1579,12 +1579,12 @@ const stories = {
       [
         "Just a taste",
         "A market vendor offers you a thick slice of peach. You feel awkward walking away, so you buy a whole basket. Your flight leaves tomorrow.",
-        "Three peaches in a wicker basket."
+        "A wicker basket tips and three peaches roll out."
       ],
       [
         "A free sail",
         "A neighbor invites you sailing for the afternoon. At the dock he asks you to sand his deck next weekend. You agree before you remember your own peeling porch.",
-        "A little red sailboat rides the waves."
+        "A small red sailboat leaps over a breaking wave."
       ]
     ],
     "action": "Thank the person for the gift. Give yourself a little time before answering any request that comes with it.",
@@ -1612,12 +1612,12 @@ const stories = {
       [
         "A day late",
         "You let your department submit a proposal a day after the deadline. Last week you turned the warehouse team away for exactly the same delay.",
-        "An hourglass beside an open file folder."
+        "Sand runs through an hourglass as a file folder fills with papers."
       ],
       [
         "The jersey test",
         "A player from your hometown tugs an opponent’s jersey at midfield. You barely notice. When the other player tugs back a minute later, you’re on your feet demanding a yellow card.",
-        "Two striped jerseys, one red and one black."
+        "Two striped jerseys flutter on a clothesline."
       ]
     ],
     "action": "Swap the team names in your account of what happened. Decide which rule you’d apply in both versions.",
@@ -1630,7 +1630,7 @@ const stories = {
       ]
     ],
     "plate": "p48",
-    "art": "One red penguin stands among black and white penguins.",
+    "art": "Black and white penguins turn their backs on a lone red penguin.",
     "spots": [
       "s96",
       "s97"
@@ -1645,12 +1645,12 @@ const stories = {
       [
         "The high note",
         "You’ve sung the solos for years. The new tenor hits every high note with ease. At the audition meeting you argue that the choir already has plenty of tenors.",
-        "A single microphone in a pool of light."
+        "A microphone swings through a spotlight."
       ],
       [
         "Star of the club",
         "You’re famous at the astronomy club for your moon photos. A newcomer captures craters you’ve never managed to show. Suddenly you favor a landscape theme for the annual exhibition.",
-        "A telescope on a tripod against a starry sky."
+        "A telescope follows a shooting star across the night sky."
       ]
     ],
     "action": "Imagine your own place were secure. Would you recommend the same person or set the same rules?",
@@ -1678,12 +1678,12 @@ const stories = {
       [
         "At the library",
         "The librarian rushes you through checkout. You decide she’s rude. Then you spot thirty children waiting around the corner and nobody else on duty.",
-        "A tall, unsteady pile of red and cream books."
+        "A leaning stack of books topples."
       ],
       [
         "The late bus",
         "Your new driver pulls in twelve minutes late every morning. You’re ready to complain about his timekeeping until you ride the whole route and meet the trucks blocking the bridge.",
-        "A city bus and trucks in a traffic jam."
+        "A red light stops a city bus and traffic piles up behind it."
       ]
     ],
     "action": "Describe what happened without using a personality label. Ask what the person was dealing with at the time.",
@@ -1711,12 +1711,12 @@ const stories = {
       [
         "Market day",
         "When the last pie sells by noon, you credit your new pastry recipe. Next week you take half the pies home and blame the rain. Same recipe. Same drizzle.",
-        "A lattice pie under a market stall’s striped awning."
+        "Steam curls from a lattice pie under a striped market awning."
       ],
       [
         "The crooked board",
         "You hit the bull’s-eye and tell everyone about your hours of practice. Your next three darts land near the rim. You ask the bartender to straighten the board.",
-        "Three darts stick in the right side of a dartboard."
+        "Three darts land along the right edge of a dartboard."
       ]
     ],
     "action": "For your last win and your last loss, name one thing you controlled and one thing you didn’t.",
@@ -1729,7 +1729,7 @@ const stories = {
       ]
     ],
     "plate": "p51",
-    "art": "A rooster stands proudly on a shining golden egg.",
+    "art": "A rooster balances on a wobbling golden egg.",
     "spots": [
       "s102",
       "s103"
@@ -1744,12 +1744,12 @@ const stories = {
       [
         "After the feast",
         "There’s a tray of dirty pans for each volunteer. You rinse two spoons and slip outside. By the time anyone notices, somebody else has washed your tray.",
-        "Food drips down a stack of dirty pans."
+        "A stack of dirty pans topples, splattering sauce."
       ],
       [
         "Across the lake",
         "On your own you row hard all the way to the far bank. In a crew of six you dip your oar on every stroke and barely pull.",
-        "Four oars rest across a red rowboat."
+        "Four oars churn the water around a red rowboat."
       ]
     ],
     "action": "Give each volunteer a specific job. Before starting, agree on what a finished job looks like.",
@@ -1762,7 +1762,7 @@ const stories = {
       ]
     ],
     "plate": "p52",
-    "art": "Four red paddles rise from a boat. Only one reaches the water.",
+    "art": "Of four red oars on a boat, only one dips into the water.",
     "spots": [
       "s104",
       "s105"
@@ -1777,12 +1777,12 @@ const stories = {
       [
         "Paper jam",
         "The repair desk rewards staff for closing tickets quickly. Your printer still jams, but each call opens a fresh ticket. By lunch you’ve helped the team close four.",
-        "Crumpled paper lies beside a printer."
+        "A sheet of paper crumples as it comes out of a printer."
       ],
       [
         "A forest by Friday",
         "Your town wants shade along every path. A crew paid by the sapling plants a record number of trees, all within easy reach of the parking lot.",
-        "A row of saplings planted close together."
+        "Closely spaced saplings grow into a dense stand of trees."
       ]
     ],
     "action": "Find the easiest way to earn the reward while leaving the problem unsolved. Check how often that happens.",
@@ -1795,7 +1795,7 @@ const stories = {
       ]
     ],
     "plate": "p53",
-    "art": "A carrot dangles from a stick just beyond a donkey’s nose.",
+    "art": "A donkey chases a carrot dangling just beyond its nose.",
     "spots": [
       "s106",
       "s107"
@@ -1810,12 +1810,12 @@ const stories = {
       [
         "A dollar a book",
         "Your daughter reads for pleasure every night. You start paying a dollar per book. When the payments stop, she asks why she should bother.",
-        "A coin beside an open book with a red cover."
+        "A book snaps shut around a gold coin."
       ],
       [
         "Sunday watercolors",
         "You paint postcards every Sunday for fun. After a summer earning a bonus for each card at a resort, Sunday rolls around and you think, “Why paint for free?”",
-        "Paintbrushes in a jar with a red stripe."
+        "Brushes drop into a striped jar, splashing paint."
       ]
     ],
     "action": "Before offering a prize, ask what someone already enjoys about the activity. Give them more room to choose that part.",
@@ -1847,12 +1847,12 @@ const stories = {
       [
         "The kitchen promise",
         "A builder knows the new windows take eight weeks to arrive. To win your renovation contract, he promises to have the whole kitchen finished in six.",
-        "Red flowers on a windowsill in a brick wall."
+        "Shutters swing open to reveal a pot of red flowers."
       ],
       [
         "A full marina",
         "To win approval for more docks, a marina manager presents bookings from the town’s summer regatta as a typical weekend. She keeps the winter ledger in her drawer.",
-        "Sailboats moored close together in a marina."
+        "A sailboat pitches through waves in a crowded harbor."
       ]
     ],
     "action": "Ask what records support the estimate. Check one key assumption with someone who gains nothing if the deal goes through.",
@@ -1880,12 +1880,12 @@ const stories = {
       [
         "A better memory",
         "A glowing article says a new pillow improves memory. You spot the manufacturer’s sponsorship at the end and scoff. Months later you recommend the pillow, vaguely remembering a study.",
-        "A plump pillow printed with red stars."
+        "A pillow covered in red stars bursts, scattering feathers."
       ],
       [
         "The candle review",
         "You hear a convincing review of a candle that supposedly keeps mosquitoes away. The host then admits she’s never tried it. By camping season, only the recommendation comes to mind.",
-        "A candle burns in a glass jar tied with a red bow."
+        "A candle flares up and goes out, leaving a thin trail of smoke."
       ]
     ],
     "action": "When you save a claim, save its source and your reservations beside it. Look at all three before passing it on.",
@@ -1898,7 +1898,7 @@ const stories = {
       ]
     ],
     "plate": "p56",
-    "art": "Red sound waves spread from the horn of a gramophone.",
+    "art": "A tiny red bird flies out of a crow’s beak and leaves the crow behind.",
     "spots": [
       "s112",
       "s113"
@@ -1913,12 +1913,12 @@ const stories = {
       [
         "Sunday pastry",
         "You spend Sunday folding butter into pastry. Your croissants come out heavy enough to hold a door open. You tell your family the bakery could learn a thing or two.",
-        "Two golden croissants on a plate."
+        "Two croissants vanish bite by bite until only crumbs remain."
       ],
       [
         "The scenic route",
         "You hike a rocky trail for three hours. You swear the view beats the one from the roadside lookout. At home you can barely tell the photos apart.",
-        "A hiking boot with red laces in front of a snowy peak."
+        "A hiking boot with red laces stomps into fresh snow."
       ]
     ],
     "action": "Have someone put your croissant and a bakery one on identical plates. Taste both before they tell you which is yours.",
@@ -1935,7 +1935,7 @@ const stories = {
       ]
     ],
     "plate": "p57",
-    "art": "A red apple sits at the top of a long, steep staircase.",
+    "art": "A red apple bounces down a long, steep staircase.",
     "spots": [
       "s114",
       "s115"
@@ -1950,12 +1950,12 @@ const stories = {
       [
         "The lively neighborhood",
         "You reject three apartments over street noise. Then you sign a lease above a bar. Before your first night there, you’re telling friends you love the lively atmosphere.",
-        "A disco ball hangs above a bed with a red blanket."
+        "A disco ball lowers over a bed and sends beams of light across the room."
       ],
       [
         "Just one cup",
         "You’ve been lobbying for reusable mugs at work. The week you forget yours every morning, you start arguing that one paper cup a day hardly matters.",
-        "Three red paper coffee cups stacked under one lid."
+        "Three red coffee cups stack themselves and a lid lands on top."
       ]
     ],
     "action": "Find a message you wrote before the decision. For each standard you’ve relaxed, name the new evidence.",
@@ -1972,7 +1972,7 @@ const stories = {
       ]
     ],
     "plate": "p58",
-    "art": "An ostrich has its head buried in a hole in the sand.",
+    "art": "An ostrich looks around, then plunges its head back into the sand.",
     "spots": [
       "s116",
       "s117"
@@ -1987,12 +1987,12 @@ const stories = {
       [
         "The spare ticket",
         "You’d pay $20 at most to see the band. A friend gives you a spare ticket. A minute later, someone offers you $40 for it. You’re almost offended.",
-        "A blank ticket with a perforated stub."
+        "A ticket tears along its perforated edge."
       ],
       [
         "The office raffle",
         "Before the office raffle you’d much rather win a lunch voucher than a cactus. Once the cactus lands on your desk, you turn down a colleague’s offer to swap.",
-        "A round cactus with a red flower in a clay pot."
+        "A round cactus sprouts two arms and a red flower."
       ]
     ],
     "action": "Imagine you’re holding the cash someone just offered you. Would you spend it all to get the item back?",
@@ -2020,12 +2020,12 @@ const stories = {
       [
         "The short windfall",
         "Finding a $20 bill on your walk makes you smile. You check your pocket six times on the way home. Losing it now, you think, would ruin the whole day.",
-        "A single banknote sticks out of a black wallet."
+        "A black wallet opens and a banknote flies out."
       ],
       [
         "Extra court time",
         "You skip a tennis club vote on adding ten minutes to each booking. Hardly worth the trip. A proposal to cut ten minutes from your hour gets you there early.",
-        "A tennis racket with a red grip beside a ball."
+        "A tennis ball bounces off a racket with a red grip."
       ]
     ],
     "action": "Would you travel farther to prevent a ten-minute cut than to earn ten extra minutes? Price those minutes both ways.",
@@ -2046,7 +2046,7 @@ const stories = {
       ]
     ],
     "plate": "p60",
-    "art": "Two matching gold coins tip a balance sharply to one side.",
+    "art": "A gold coin with a minus sign outweighs one with a plus sign.",
     "spots": [
       "s120",
       "s121"
@@ -2061,12 +2061,12 @@ const stories = {
       [
         "Your size",
         "You walk past a green jacket twice. Then the clerk mentions it’s the last one in your size. Suddenly you’re checking whether the sleeves could be let out.",
-        "A green zippered jacket on a hanger."
+        "A green jacket unzips and throws up its sleeves."
       ],
       [
         "The last doughnut",
         "At breakfast you skip the coconut doughnuts. You’ve never liked coconut. At eleven there’s one left in the box and you find yourself cutting it in half.",
-        "One iced doughnut with red sprinkles in an open box."
+        "A box opens to reveal one iced doughnut with red sprinkles."
       ]
     ],
     "action": "Picture a fresh delivery tomorrow morning. Decide how much you’d pay if you knew the shelf would be full.",
@@ -2079,7 +2079,7 @@ const stories = {
       ]
     ],
     "plate": "p61",
-    "art": "One strawberry sits in the middle of a huge silver platter.",
+    "art": "Strawberries disappear from a silver platter until just one remains.",
     "spots": [
       "s122",
       "s123"
@@ -2094,12 +2094,12 @@ const stories = {
       [
         "The copper crate",
         "Eight dealers estimate the copper inside a sealed crate. You bid what you think it’s worth and win by a mile. Half the weight turns out to be packing material.",
-        "Copper wire uncoils from a wooden crate."
+        "Copper wire springs out of a wooden crate and uncoils."
       ],
       [
         "The winning quote",
         "Six roofers quote a fixed price to repair a cabin. Your crew wins with the lowest estimate. You’re the only bidder who assumed all the beams were sound.",
-        "Water drips from a red cabin’s roof into a bucket."
+        "Rain drips from a cabin roof into a bucket until it overflows."
       ]
     ],
     "action": "Imagine learning that every other bidder walked away at your price. Which assumption would you check first? Check it before bidding.",
@@ -2131,12 +2131,12 @@ const stories = {
       [
         "Double or nothing",
         "You win $60 at trivia night and stake the lot on a rematch. An hour ago you’d have laughed at the idea of a $60 entry fee.",
-        "A silver trophy filled with coins."
+        "Gold coins spill over the rim of a silver trophy."
       ],
       [
         "The lucky backer",
         "You’d never risk $100 of savings on a crowdfunding campaign for a poker set that might never ship. A surprise $100 bonus lands in your account. You’re in.",
-        "A piggy bank beside stacks of poker chips."
+        "A piggy bank barrels through stacks of poker chips."
       ]
     ],
     "action": "Add the windfall to your regular balance. Tomorrow, decide whether you’d take the same amount out for that bet.",
@@ -2149,7 +2149,7 @@ const stories = {
       ]
     ],
     "plate": "p63",
-    "art": "A red piggy bank rides a breaking wave of gold coins.",
+    "art": "A red piggy bank surfs a wave of gold coins, then tumbles into the foam.",
     "spots": [
       "s126",
       "s127"
@@ -2164,12 +2164,12 @@ const stories = {
       [
         "Free to collect",
         "A free bookcase is yours if you collect it on Saturday. The round trip would take the only afternoon your sister has free before she moves abroad.",
-        "An empty wooden bookcase."
+        "A bookcase empties one shelf at a time."
       ],
       [
         "A brighter trumpet",
         "A gleaming trumpet costs just $120 more than the used one. You stretch your budget for it. There goes the $120 you’d set aside for four lessons.",
-        "A trumpet in an open case lined in red."
+        "A black case opens to reveal a trumpet nestled in red velvet."
       ]
     ],
     "action": "Finish the sentence “For the same money or time, I could…” Put the best answer beside the offer.",
@@ -2197,12 +2197,12 @@ const stories = {
       [
         "Save the date",
         "You’ve settled on the garden for your wedding. When the hotel calls to release your backup date, you pay another month’s fee. It still feels early to say goodbye.",
-        "A wedding arch draped with fabric and red roses."
+        "Red roses bloom all over a wedding arch."
       ],
       [
         "Two Saturdays",
         "Football practice and orchestra rehearsals both start at ten on Saturdays. You’ve chosen violin. With five minutes left to register for football, you pay the fee anyway.",
-        "A football rests on a black violin case."
+        "A soccer ball bounces on a violin case."
       ]
     ],
     "action": "Before paying for another week to decide, name one thing you could learn that week that would change your choice.",
@@ -2215,7 +2215,7 @@ const stories = {
       ]
     ],
     "plate": "p65",
-    "art": "Each open door leads to another open door.",
+    "art": "One open door leads to another and another.",
     "spots": [
       "s130",
       "s131"
@@ -2235,7 +2235,7 @@ const stories = {
       [
         "Dinner music",
         "You have twenty minutes before guests arrive. You pull out a dozen records, then another dozen. By the time the doorbell rings, everyone gets to listen to the dishwasher.",
-        "A stack of black vinyl records with a red label on top."
+        "A vinyl record wobbles as it lands on a stack."
       ]
     ],
     "action": "Write down two things the choice has to do. Compare the first three options that meet both requirements.",
@@ -2248,7 +2248,7 @@ const stories = {
       ]
     ],
     "plate": "p66",
-    "art": "A white rabbit faces a wall of identical keyholes.",
+    "art": "A white rabbit slumps after trying a row of identical keyholes.",
     "spots": [
       "s132",
       "s133"
@@ -2263,12 +2263,12 @@ const stories = {
       [
         "A paper souvenir",
         "You keep every concert ticket on your phone. The ticket site has already checked the box for a printed souvenir. You leave it checked and pay for postage too.",
-        "Three tickets showing a mountain landscape."
+        "Three tickets printed with mountain scenery spread apart."
       ],
       [
         "A generous gesture",
         "The form for a colleague’s birthday collection comes with $20 already filled in. You send twice what you’d planned, figuring that must be the going rate.",
-        "A gift box tied with a large red bow."
+        "A red ribbon ties itself into a bow around a gift."
       ]
     ],
     "action": "Cover the suggested amount or selected option. Say what you’d choose on a blank form, then compare.",
@@ -2281,7 +2281,7 @@ const stories = {
       ]
     ],
     "plate": "p67",
-    "art": "A red-tipped lever stands beside a winding railway track.",
+    "art": "A red-tipped lever switches the rails where a track forks.",
     "spots": [
       "s134",
       "s135"
@@ -2296,12 +2296,12 @@ const stories = {
       [
         "The backstage pass",
         "You’d happily watch the festival from the lawn. Then you imagine seeing a photo of your friends backstage with the singer. You spend your entire food budget on a pass.",
-        "A striped pass on a red lanyard."
+        "A striped pass swings from a red lanyard."
       ],
       [
         "A second melon",
         "You pick a watermelon for the picnic. You imagine cutting it open, finding pale flesh and wishing you’d bought the other one. You take both home.",
-        "Half a watermelon with black seeds in its red flesh."
+        "A watermelon splits open, scattering black seeds."
       ]
     ],
     "action": "Picture tomorrow’s disappointment with each choice. What could you lose by playing it safe, and how likely is either letdown?",
@@ -2329,12 +2329,12 @@ const stories = {
       [
         "A damp lunch",
         "Rain looks likely. You keep the picnic outside because you’d feel responsible if you moved it indoors and the sun came out. If everyone gets soaked, you’ll blame the weather.",
-        "Rain falls on a picnic basket with a checked cloth."
+        "Dark clouds gather and rain pours onto a picnic basket."
       ],
       [
         "The borrowed flower",
         "A friend’s flower is wilting in a cracked pot. You know how to repot it, but if it dies afterward, you’ll feel awful. Leaving it to dry out feels easier.",
-        "A red flower wilts in a cracked pot."
+        "A potted flower sheds its red petals as the pot cracks apart."
       ]
     ],
     "action": "Describe waiting as a choice. For each plan, write down who could be hurt, how badly and how likely that is.",
@@ -2362,12 +2362,12 @@ const stories = {
       [
         "The family archive",
         "Your photo archive doubles every year. Today it fills a quarter of your drive. You reckon you have three years left. Next year it fills half. The year after, all of it.",
-        "A stack of instant photos with a mountain scene on top."
+        "A snowy mountain comes into focus on an instant photo."
       ],
       [
         "The lily pond",
         "Lily pads double their coverage every week. An eighth of your pond is green. You book a gardener for next month. In three weeks the surface is covered.",
-        "A water lily blooms on a floating green pad."
+        "A red water lily opens on a floating green pad."
       ]
     ],
     "action": "Write out the next three steps. For a 10% increase, multiply each new total by 1.1. For doubling, multiply by two.",
@@ -2380,7 +2380,7 @@ const stories = {
       ]
     ],
     "plate": "p70",
-    "art": "Lily pads grow larger along an outward spiral on a pond.",
+    "art": "Lily pads spiral out across a pond as a red water lily blooms.",
     "spots": [
       "s140",
       "s141"
@@ -2395,12 +2395,12 @@ const stories = {
       [
         "Friday off",
         "In April you choose two Fridays off in June over one in May. On that May morning your boss offers the choice again. One day in the hammock suddenly wins.",
-        "A red and cream hammock slung between palm trees."
+        "A striped hammock swings between two palm trees."
       ],
       [
         "The truffle test",
         "Your sister offers you a choice of one truffle on Friday or two on Saturday. You choose two. On Friday she opens the box. You change your mind.",
-        "A chocolate truffle in a fluted paper cup."
+        "A chocolate truffle disappears bite by bite, leaving an empty paper cup."
       ]
     ],
     "action": "Push both rewards a month into the future. If your choice flips, check whether anything besides the timing has changed.",
@@ -2413,7 +2413,7 @@ const stories = {
       ]
     ],
     "plate": "p71",
-    "art": "A single red cherry hangs in front of an entire orchard.",
+    "art": "A single red cherry looms larger than the orchard behind it.",
     "spots": [
       "s142",
       "s143"
@@ -2428,12 +2428,12 @@ const stories = {
       [
         "The unsent reply",
         "You owe a client an awkward apology. Every time you open the email, your stomach knots. Closing the draft feels so good you’ve done it five times today.",
-        "A crumpled letter in an open envelope."
+        "A letter slips out of its envelope and crumples into a ball."
       ],
       [
         "A fresh start",
         "Your muddy running shoes need cleaning before tomorrow’s race. Each time you picture scrubbing the soles, you decide to wait. You feel instantly lighter. The mud sets like cement.",
-        "A pair of running shoes caked with mud."
+        "Running shoes land in a puddle, splashing mud."
       ]
     ],
     "action": "Name the feeling you’re avoiding. Set a two-minute timer and start the smallest uncomfortable step, even if it’s just the first sentence.",
@@ -2446,7 +2446,7 @@ const stories = {
       ]
     ],
     "plate": "p72",
-    "art": "A cat sleeps on a heap of sealed envelopes.",
+    "art": "A cat sleeps on a pile of unopened mail as another letter lands on its head.",
     "spots": [
       "s144",
       "s145"
@@ -2461,12 +2461,12 @@ const stories = {
       [
         "One chair short",
         "Halfway through a movie you remember tomorrow’s dinner party. Nine people, eight chairs. You’ve already counted three times. During the big reveal you’re counting again.",
-        "A single wooden chair with a slatted back."
+        "A wooden chair rocks back and falls over."
       ],
       [
         "Still packing",
         "You still need to pack for tomorrow’s trip. At choir practice you mentally go through your suitcase. By the second verse you’ve missed your cue twice.",
-        "Clothes spill from an open red suitcase."
+        "A red suitcase springs open, spilling clothes."
       ]
     ],
     "action": "Put one concrete step on your calendar. For example, call the neighbor at nine to borrow a folding chair.",
@@ -2483,7 +2483,7 @@ const stories = {
       ]
     ],
     "plate": "p73",
-    "art": "Red yarn trails toward a half-knitted striped scarf.",
+    "art": "A striped scarf unravels as a ball of red yarn grows.",
     "spots": [
       "s146",
       "s147"
@@ -2498,12 +2498,12 @@ const stories = {
       [
         "The kitchen alone",
         "You’re 90% sure you’ll need between nine and eleven boxes to move house. The kitchen alone takes twelve. You still have a garage full of camping gear.",
-        "Three cardboard boxes sealed with red tape."
+        "Three boxes sealed with red tape topple like dominoes."
       ],
       [
         "Count the beans",
         "At the fair you’re sure the jar holds between 480 and 520 jelly beans. Then a friend asks how thick the glass is. Your estimate assumed it was paper thin.",
-        "A glass jar of red, yellow and cream jelly beans."
+        "Jelly beans fill a glass jar and spill over the rim."
       ]
     ],
     "action": "Track your 90% ranges. Over many similar guesses, roughly nine in ten should contain the answer. Falling well short? Widen the next ranges.",
@@ -2516,7 +2516,7 @@ const stories = {
       ]
     ],
     "plate": "p74",
-    "art": "An enormous red sail billows over a tiny boat.",
+    "art": "An enormous red sail lifts a tiny boat clear of the waves.",
     "spots": [
       "s148",
       "s149"
@@ -2531,12 +2531,12 @@ const stories = {
       [
         "The bun forecast",
         "A café’s new software predicts sales of 110 cinnamon buns on Tuesday. You sell 100. Copying last Tuesday’s total of 102 would have been eight buns closer.",
-        "Six iced cinnamon rolls on a baking tray."
+        "Six cinnamon rolls bake to a golden brown and icing pours over them."
       ],
       [
         "The rain expert",
         "Your neighbor predicts rain or shine correctly on 26 of 30 days. You’re ready to trust him with your wedding plans. Predicting sunshine every day would have scored 28.",
-        "A folded red umbrella beside a puddle."
+        "A red umbrella folds up and splashes into a puddle."
       ]
     ],
     "action": "Pick a simple rule before the next forecast. Record both predictions for several weeks and compare the average size of their misses.",
@@ -2549,7 +2549,7 @@ const stories = {
       ]
     ],
     "plate": "p75",
-    "art": "A barometer points between a rain cloud and the sun.",
+    "art": "A barometer needle swings between a rain cloud and the sun.",
     "spots": [
       "s150",
       "s151"
@@ -2564,12 +2564,12 @@ const stories = {
       [
         "A full ferry",
         "For years the eight o’clock ferry has had empty seats. You stroll up at five to eight as usual. Today the bridge is closed for repairs. The line reaches the bakery.",
-        "A red and white ferry plows through choppy waves."
+        "A red and white ferry pitches through choppy waves."
       ],
       [
         "The missing gardener",
         "Every Sunday at six, the garden sprinklers come on. You leave the seedlings out before a trip, forgetting the neighbor who turns the tap is coming with you.",
-        "Water arcs from a sprinkler attached to a red hose."
+        "Water sprays in arcs from a lawn sprinkler."
       ]
     ],
     "action": "Finish the sentence “This should happen again as long as…” Check the most fragile condition before you make plans.",
@@ -2586,7 +2586,7 @@ const stories = {
       ]
     ],
     "plate": "p76",
-    "art": "A black swan leads a winding line of white swans.",
+    "art": "A black swan spreads its wings at the head of a long line of white swans.",
     "spots": [
       "s152",
       "s153"
@@ -2601,12 +2601,12 @@ const stories = {
       [
         "The balcony premium",
         "You pay extra rent for a balcony facing west. The first week, you photograph every sunset. By August, the sky turns pink and you barely look up from your crossword.",
-        "A flowerpot on a balcony overlooking the sunset at sea."
+        "The sun sets over the sea beyond a balcony with a pot of red flowers."
       ],
       [
         "That glorious red",
         "You spend extra for the racing-red bicycle. On day one you take the long way home to see it in shop windows. Three months later you’re admiring someone else’s green one.",
-        "A red road bike with curved handlebars."
+        "A red road bike gathers speed until its wheels blur."
       ]
     ],
     "action": "Picture an ordinary Tuesday six months from now. List the things the upgrade will still do for you once the novelty wears off.",
@@ -2623,7 +2623,7 @@ const stories = {
       ]
     ],
     "plate": "p77",
-    "art": "A white carousel horse circles on a golden pole.",
+    "art": "A white carousel horse turns on a golden pole.",
     "spots": [
       "s154",
       "s155"
@@ -2638,12 +2638,12 @@ const stories = {
       [
         "The new drummer",
         "You expect the new drummer to be shy, so you skip her turn to suggest a song. At rehearsal’s end you point out that she didn’t offer a single idea.",
-        "Two drumsticks rest on a red snare drum."
+        "Two drumsticks strike a red snare drum and bounce back."
       ],
       [
         "A game of fetch",
         "You assume your nephew dislikes dogs. At the park you steer your terrier away from him. On the way home you mention he never once joined in the game of fetch.",
-        "A dog sits beside a red ball and looks up."
+        "A dog catches a red ball in its mouth."
       ]
     ],
     "action": "Offer the same invitation you’d give someone you were sure would say yes. Leave room for an honest answer.",
@@ -2656,7 +2656,7 @@ const stories = {
       ]
     ],
     "plate": "p78",
-    "art": "A kitten casts the shadow of a roaring lion.",
+    "art": "Only one of two seedlings gets water. It grows into a tall red tulip.",
     "spots": [
       "s156",
       "s157"
@@ -2671,7 +2671,7 @@ const stories = {
       [
         "An obvious upset",
         "After the underdog wins the final, you tell everyone you saw it coming. The group chat has you asking which team to pick five minutes before kickoff.",
-        "A football beside a silver trophy."
+        "A rolling soccer ball knocks over a silver trophy."
       ],
       [
         "The fallen branch",
@@ -2689,7 +2689,7 @@ const stories = {
       ]
     ],
     "plate": "p79",
-    "art": "A target on a battered fence surrounds a single arrow.",
+    "art": "An arrow hits a wooden fence. A target takes shape around it.",
     "spots": [
       "s158",
       "s159"
@@ -2704,12 +2704,12 @@ const stories = {
       [
         "The family canoe",
         "Your brother tells the story of the red canoe at every family reunion. You can picture the red paint peeling off the bow. An old photo shows a yellow canoe.",
-        "A paddle leans against a yellow canoe."
+        "A paddler steers a yellow canoe through the waves."
       ],
       [
         "A helpful witness",
         "After a bicycle disappears outside the library, another witness mentions a wicker basket. You describe it to the owner in detail. She’d taken it off that morning.",
-        "A red bicycle with a wicker basket on the handlebars."
+        "Flowers bloom in a wicker basket on a red bicycle."
       ]
     ],
     "action": "Write down what you remember before comparing accounts. Mark anything you learned later with the name of the person who told you.",
@@ -2726,7 +2726,7 @@ const stories = {
       ]
     ],
     "plate": "p80",
-    "art": "A red jigsaw shape stands out in a face made of puzzle pieces.",
+    "art": "A jigsaw face comes apart and reassembles around a red puzzle piece.",
     "spots": [
       "s160",
       "s161"

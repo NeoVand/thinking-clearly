@@ -42,9 +42,9 @@ npm run review
 
 ## Animated artwork
 
-The edition includes 87 main prints, 174 scene drawings and six wide index banners as looping GIFs. The [paper theatre](scripts/motion/stage.cjs) moves cutouts, jointed figures and props in front of reconstructed scenery. The [bird drawings](art/edition/poses) supply wing positions and head turns. The hand-built die uses a separate 3D renderer.
+The edition includes 87 main prints, 174 scene drawings and six wide index banners as looping GIFs. The [animation sheets](art/edition/film) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) set each print’s resting pose and timing. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The hand-built die uses a separate 3D renderer. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
 
-- Use `npm run animate` with FFmpeg on your PATH to regenerate the GIFs, inspect motion frames and update the README preview.
+- Use `npm run animate` with FFmpeg on your PATH to rebuild the revised GIFs and their stills, inspect motion frames and update the README preview.
 - Use `node scripts/motion/render.cjs p4 s82` to render just the lighthouse and leaking pipe. Run `node scripts/motion/proof.cjs` for contact sheets in `reports/animation/`.
 - To check that each GIF decodes, loops and contains actual movement, use `node scripts/motion/verify.cjs`.
 - Compare the drawings at specific points in a cycle with `node scripts/motion/study.cjs reports/poses.jpg 220 1 0,.24,.52,.76 0 1 2 3 4`. The arguments select the output path, panel height, column count, times and print IDs.

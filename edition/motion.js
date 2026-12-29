@@ -56,8 +56,8 @@
     pending = el;
     played.add(el);
     const path = 'art/motion/' + el.dataset.motion + '.gif';
-    // These scenes replaced the original accent loops under the same names.
-    const url = window.resolvePlate ? window.resolvePlate(path) : path + '?edition=2';
+    // Bust the cache of previous GIFs which used the same file names.
+    const url = window.resolvePlate ? window.resolvePlate(path) : path + '?edition=3';
     const preview = new Image();
     preview.onload = () => {
       if(ticket !== generation) return;
