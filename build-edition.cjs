@@ -3,21 +3,21 @@ const fs=require('node:fs'), path=require('node:path');
 fs.mkdirSync(path.join(__dirname,'output'),{recursive:true});
 const source=path.join(__dirname,'edition');
 const read=(name,encoding='utf8')=>fs.readFileSync(path.join(source,name),encoding);
-const files=fs.readdirSync(path.join(source,'art'),{recursive:true}).filter(name=>name.endsWith('.webp'));
+const files=fs.readdirSync(path.join(source,'art'),{recursive:true}).filter(name=>/\.(gif|webp)$/.test(name)&&name!=='tumble.webp');
 const art=Object.fromEntries(files.map(name=>['art/'+name.replaceAll('\\','/'),read('art/'+name,'base64')]));
 const loader=`{
  const data=${JSON.stringify(art)}, urls=Object.create(null);
  window.resolvePlate=path=>{
    if(!urls[path]){
      const bytes=Uint8Array.from(atob(data[path]),s=>s.charCodeAt(0));
-     urls[path]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+     urls[path]=URL.createObjectURL(new Blob([bytes],{type:path.endsWith('.gif')?'image/gif':'image/webp'}));
      delete data[path];
    }
    return urls[path];
  };
 }`;
-const scripts=[loader,...['outline.js','stories.js','ideas.js','experiments.js','board.js'].map(name=>read(name))].join('\n');
-const css=['board.css','atlas.css','collection.css','experiments.css'].map(name=>read(name)).join('\n').replace(/url\((fonts\/[^)]+)\)/g,(_,name)=>'url(data:font/woff2;base64,'+read(name,'base64')+')');
+const scripts=[loader,...['marks.js','outline.js','stories.js','ideas.js','experiments.js','board.js','motion.js'].map(name=>read(name))].join('\n');
+const css=['board.css','atlas.css','collection.css','experiments.css','marks.css'].map(name=>read(name)).join('\n').replace(/url\((fonts\/[^)]+)\)/g,(_,name)=>'url(data:font/woff2;base64,'+read(name,'base64')+')');
 const licenses=['dm-sans','fraunces'].map(name=>read('fonts/'+name+'-LICENSE.txt')).join('\n');
 const result=read('index.html')
  .replace('href="art/press-0.webp"','href="data:image/webp;base64,'+art['art/press-small0.webp']+'"')

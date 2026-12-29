@@ -1,0 +1,38 @@
+/* Keep the host control's size and color, including its focus and hover states. */
+svg.ink-mark {
+  fill: currentColor;
+  stroke: none;
+  pointer-events: none;
+}
+header .actions{gap:clamp(6px,.8vw,14px)}
+#motion,#about{width:39px;height:44px}
+#motion{font-size:20px}
+#motion:hover,.article-motion:hover{color:var(--accent)}
+.layout button{gap:7px}
+.layout svg.ink-mark{width:1em;height:1em}
+.spread .first{position:relative}
+.article-motion{position:absolute;right:10px;top:12px;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;color:#594d3c;font-size:19px}
+@media(min-width:696px) and (max-width:1110px),(max-width:470px){
+ #surprise span{display:none}
+ #surprise{padding:11px}
+}
+@media(max-width:695px){
+ .layout svg.ink-mark{display:none}
+ .actions #motion,.actions #about{width:36px}
+ header .actions{gap:5px}
+ .article-motion{top:5px;right:5px}
+}
+@media(max-width:365px){
+ header .actions{gap:2px}
+ .actions #motion,.actions #about{width:32px}
+ #surprise{padding:10px}
+ .brand{font-size:20px}
+}
+html[data-motion=off] *{transition:none!important}
+html[data-motion=off] .cut:hover img,html[data-motion=off] .door:hover img,html[data-motion=off] .broadside:hover img,html[data-motion=off] #surprise:hover svg{transform:none}
+@media print{[data-switch-motion]{display:none!important}}
+@media(min-width:365px) and (max-width:695px){
+ header nav svg.ink-mark{display:block;width:1.08em;height:1.08em}
+ header nav a{gap:.3em}
+ header nav{gap:1vw}
+}

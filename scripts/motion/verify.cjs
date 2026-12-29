@@ -1,0 +1,45 @@
+// Decode every GIF from disk. A GIF header alone doesn't imply motion.
+const fs=require('node:fs'),path=require('node:path');
+const {createHash}=require('node:crypto');
+process.chdir(path.resolve(__dirname,'../..'));
+const sharp=require(require.resolve('sharp',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
+const folder='edition/art/motion';
+const names=['','p','s','wide'].flatMap((prefix,i)=>Array.from({length:[18,81,162,6][i]},(_,j)=>prefix+j));
+const results=[], errors=[],seen=new Set();
+async function check(id){
+ const file=folder+'/'+id+'.gif';
+ const bytes=fs.readFileSync(file);
+ const hash=createHash('sha256').update(bytes).digest('hex');
+ if(seen.has(hash))errors.push('Duplicate '+id);
+ seen.add(hash);
+ const image=sharp(bytes,{animated:true});
+ const meta=await image.metadata();
+ if(meta.format!=='gif'||meta.pages<12||meta.loop!==0||meta.width!==meta.pageHeight*(id.startsWith('wide')?2:1)){
+    errors.push('Invalid animation '+id);return;
+ }
+ const data=await image.removeAlpha().raw().toBuffer();
+ const stride=meta.width*meta.pageHeight*3;
+ let moving=0,peak=0;
+ for(let off=stride;off<data.length;off+=stride){
+   let changed=0;
+   for(let i=0;i<stride;i+=3){
+     if(Math.abs(data[off+i]-data[i])+Math.abs(data[off+i+1]-data[i+1])+Math.abs(data[off+i+2]-data[i+2])>85)changed++;
+   }
+   peak=Math.max(peak,changed);
+   if(changed>8)moving++;
+ }
+ const duration=meta.delay.reduce((sum,t)=>sum+t,0);
+ const percent=Math.round(peak*30000/stride)/100;
+ if(moving<4||duration<1700||duration>3100||!peak)errors.push('Check movement: '+id);
+ results.push({id,frames:meta.pages,moving,percent,duration,bytes:bytes.length});
+}
+(async()=>{
+ for(const id of names)await check(id);
+ if(fs.readdirSync(folder).filter(file=>file.endsWith('.gif')).length!==names.length)errors.push('Unexpected GIF count');
+ results.sort((a,b)=>a.percent-b.percent);
+ const report={files:seen.size,bytes:results.reduce((s,r)=>s+r.bytes,0),errors,results};
+ fs.mkdirSync('reports',{recursive:true});
+ fs.writeFileSync('reports/animation.json',JSON.stringify(report,null,2)+'\n');
+ console.log(report.files,'animated prints verified,',errors.length,'errors.');
+ if(errors.length){console.error(errors);process.exitCode=1}
+})().catch(error=>{console.error(error);process.exitCode=1});

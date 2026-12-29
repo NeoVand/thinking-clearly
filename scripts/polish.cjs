@@ -12,7 +12,7 @@ const serve=http.createServer((req,res)=>{
     const key=decodeURIComponent(new URL(req.url,'http://localhost').pathname.slice(1)||'index.html');
     const file=key==='proof.html'?path.resolve('output/Second-Look-Complete.html'):path.resolve(folder,key);
     if(key!=='proof.html'&&!file.startsWith(folder+path.sep))throw Error();
-    const type={'.js':'text/javascript','.css':'text/css','.woff2':'font/woff2','.webp':'image/webp','.html':'text/html'}[path.extname(file)];
+    const type={'.js':'text/javascript','.css':'text/css','.gif':'image/gif','.woff2':'font/woff2','.webp':'image/webp','.html':'text/html'}[path.extname(file)];
     if(!type||!fs.statSync(file).isFile())throw Error();
     res.writeHead(200,{'Content-Type':type,'Content-Length':fs.statSync(file).size});
     fs.createReadStream(file).pipe(res);
@@ -38,13 +38,17 @@ serve.listen(0,'127.0.0.1',async()=>{
  try{
   await run('scripts/prints.cjs');
   await run('scripts/review.cjs');
+  if(!quick)await run('scripts/motion/verify.cjs');
   if(!failed.length){
    if(quick)await run('scripts/qa/devices.cjs','--quick');
    else{
      await run('scripts/qa/devices.cjs');
      await run('scripts/qa/devices.cjs','--webkit');
+     await run('scripts/qa/motion.cjs');
+     await run('scripts/qa/motion.cjs','--webkit');
      if(!failed.length&&await run('build-edition.cjs')){
        await run('scripts/qa/devices.cjs','--offline');
+       await run('scripts/qa/motion.cjs','--offline');
        await run('scripts/qa/poster.cjs');
      }
    }

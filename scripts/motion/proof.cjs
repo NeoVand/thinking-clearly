@@ -1,0 +1,30 @@
+// Sample the middle frames so we can check ink placement independently of playback.
+const fs=require('node:fs'),path=require('node:path');
+process.chdir(path.resolve(__dirname,'../..'));
+const sharp=require(require.resolve('sharp',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
+const folder='reports/animation';
+fs.mkdirSync(folder,{recursive:true});
+async function show(name,ids,steps=[.24,.57,.84],cols=1,w=240){
+ const wide=ids[0].startsWith('wide');
+ const h=wide?w/2:w,parts=[];
+ for(const [i,id] of ids.entries()){
+   const f='edition/art/motion/'+id+'.gif';
+   const meta=await sharp(f,{animated:true}).metadata();
+   for(const [j,t] of steps.entries()){
+    const page=Math.floor(t*meta.pages);
+    parts.push({input:await sharp(f,{page}).resize(w,h,{fit:'fill'}).png().toBuffer(),left:(i%cols*steps.length+j)*(w+3),top:Math.floor(i/cols)*(h+4)});
+   }
+ }
+ await sharp({create:{width:(w+3)*cols*steps.length,height:(h+4)*Math.ceil(ids.length/cols),channels:3,background:'#faf7eb'}}).composite(parts).jpeg({quality:93}).toFile(folder+'/'+name+'.jpg');
+}
+async function run(){
+ await show('doors',['0','1','2','3','4','5'],[.18,.43,.77],1,216);
+ await show('banners',['wide0','wide1','wide2','wide3','wide4','wide5'],[.24,.58,.82],1,320);
+ if(process.argv.includes('--doors'))return;
+ await show('original-scenes',Array.from({length:12},(_,i)=>String(6+i)),[.38],4,190);
+ for(let j=0;j<9;j++){
+   await show('covers-'+j,Array.from({length:9},(_,i)=>'p'+(9*j+i)),[.38,.65],3,180);
+   await show('scenes-'+j,Array.from({length:18},(_,i)=>'s'+(18*j+i)),[.42,.63],3,148);
+ }
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

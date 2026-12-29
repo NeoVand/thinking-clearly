@@ -9,14 +9,15 @@ function img(file,alt='',cls='') {
   const wide=typeof file==='string'&&file.startsWith('wide');
   const sizes=mode==='map'?'(max-width: 925px) 43vw, 22vw':'(max-width: 925px) 50vw, 34vw';
   const choices=wide?`srcset="${asset('art/press-'+file.replace('wide','small')+'.webp')} 414w, ${url} 1254w" sizes="${sizes}"`:'';
-  return `<img class="${cls}" ${cls==="thumbnail"?'loading="lazy" decoding="async"':""} ${choices} src="${url}" alt="${escapeText(alt)}" draggable="false">`;
+  return `<img data-motion="${file}" class="${cls}" ${cls==="thumbnail"?'loading="lazy" decoding="async"':""} ${choices} src="${url}" alt="${escapeText(alt)}" draggable="false">`;
 }
-const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{
-  back:'M20 12H4m7-7-7 7 7 7',
-  next:'M4 12h16m-7-7 7 7-7 7',
-  close:'M5 5l14 14M19 5 5 19',
-  up:'M5 19 19 5M5 5h14v14'
-}[name]}"/></svg>`;
+const icon=window.inkIcon;
+for(const a of document.querySelectorAll('header nav a')){
+  a.insertAdjacentHTML('afterbegin',icon(a.hash.slice(1)));
+}
+for(const name of ['surprise','about']){
+  document.getElementById(name).insertAdjacentHTML('afterbegin',icon(name));
+}
 const lens = `<svg class="lens" aria-hidden="true" viewBox="0 0 200 115">
   <defs><clipPath id="lid"><path d="M20 63Q100 -12 180 63 100 136 20 63Z"/></clipPath></defs>
   <g fill="none" stroke="currentColor" stroke-width="2">
@@ -54,7 +55,7 @@ const atlas=sections.flatMap(group=>group.articles);
 const lookup=Object.fromEntries(atlas.map(e=>[e.id,e]));
 const label=()=>byGroup[mode]?.family||views[modes.indexOf(mode)];
 const pathFor=e=>`#${mode}/${e.id}`;
-const searchIcon=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>`;
+const searchIcon=icon('search');
 const print=(group,wide=false)=>img(wide?'wide'+group.index:group.lead.plate,group.lead.art,group.lead.id);
 const routeLines=`<svg class="branches" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
   ${[0,1,2,3,4,5].map(i=>`<path class="line line-${i}" transform="${i%2?'translate(1000 0) scale(-1 1)':''}" d="${['M383 161 C420 161 430 170 459 273','M368 474 H349','M383 836 C428 836 432 796 455 724'][Math.floor(i/2)]}"/>`).join('')}
@@ -71,20 +72,6 @@ function drawMap(){
     <div class="hub">${lens}<h1>How we fool<br> ourselves</h1>
       <a href="#all" class="browse">${searchIcon} Explore all ${atlas.length} ideas</a>
     </div>${doors}</section>`;
-  const die=main.querySelector('.door .gambler');
-  const door=die.closest('a');
-  const prefersMotion=matchMedia('(prefers-reduced-motion: no-preference)');
-  let stopTimer;
-  function animate(){
-    if(!prefersMotion.matches||dialog.open)return;
-    clearTimeout(stopTimer);
-    die.src=asset('art/tumble.webp');
-    stopTimer=setTimeout(()=>die.src=asset('art/press-5.webp'),2950);
-  }
-  door.addEventListener('pointerenter',animate);
-  door.addEventListener('focus',animate);
-  if(!location.hash||location.hash==='#map')animate();
-
 }
 // Interleave families so each new sheet starts somewhere different from the last idea.
 const wall=Array.from({length:Math.max(...sections.map(g=>g.articles.length))},(_,i)=>sections.map(g=>g.articles[i]).filter(Boolean)).flat();
@@ -154,7 +141,7 @@ function drawIndex(){
   main.innerHTML=`<section class="index wrap">
     <div class="head"><h1>All ${atlas.length} ideas</h1>
     <div class="options"><label class="search">${searchIcon}<input type="search" placeholder="Search ideas or situations" aria-label="Search ideas or situations"><button class="clear" type="button" aria-label="Clear search" hidden>${icon('close')}</button></label>
-    <div class="layout"><button type="button">Gallery</button><button type="button">Index</button></div></div></div>
+    <div class="layout"><button type="button">${icon("gallery")}Gallery</button><button type="button">${icon("index")}Index</button></div></div></div>
     ${siblings()}<div id="shelf"></div></section>`;
   const field=main.querySelector('input'),clear=main.querySelector('.clear'),shelf=main.querySelector('#shelf');
   const buttons=main.querySelectorAll('.layout button');
@@ -212,6 +199,7 @@ function study(e){
  return top+`
     <div class="spread">
       <div class="first">
+        <button type="button" data-switch-motion class="article-motion" aria-label="Animated illustrations"></button>
         ${e.id==='gambler'?dieExperiment():img(e.plate,e.art,'main-art')}
         <h1 id="dialog-title" class="${e.name.split(/\s+/).some(w=>w.length>=14)?'long-word':''}">${e.name}</h1>
         <p>${e.idea}</p>
@@ -243,7 +231,7 @@ function openSheet(markup,isAbout=false) {
 let rollTimeout,rolls=[];
 function dieExperiment(){
  return `<div class="die-game">
-   ${img(5,'An ivory die showing five on top.','main-art')}
+   <img class="main-art" src="${asset('art/press-5.webp')}" alt="An ivory die showing five on top.">
    <button id="roll" type="button">Roll the die</button>
    <div role="status" aria-live="polite" class="odds"><span>Chance of a six on the next roll</span> <b>1 in 6</b></div>
  </div>`;
@@ -260,7 +248,7 @@ function roll(button){
    button.disabled=false;
    button.textContent='Roll again';
  };
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();
+ if(!window.printMotion?.enabled)finish();
  else{
    button.disabled=true;
    const from=rolls.at(-1)||5;
@@ -371,7 +359,7 @@ dialog.addEventListener('click',ev=>{
 if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
   window.addEventListener('pointermove',ev=>{
     const eye=document.querySelector('.lens');
-    if(!eye||dialog.open)return;
+    if(!eye||dialog.open||!window.printMotion?.enabled)return;
     const b=eye.getBoundingClientRect();
     const x=ev.clientX-b.x-b.width/2,y=ev.clientY-b.y-b.height/2;
     const d=Math.max(80,Math.hypot(x,y));

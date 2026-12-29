@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "description": "An illustrated guide to 87 thinking traps",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "check": "node scripts/review.cjs",
+    "check": "node scripts/review.cjs && node scripts/motion/verify.cjs",
     "quick": "node scripts/polish.cjs --quick",
     "review": "node scripts/polish.cjs",
-    "offline": "node scripts/assemble.cjs && node build-edition.cjs"
+    "offline": "node scripts/assemble.cjs && node build-edition.cjs",
+    "animate": "node scripts/motion/render.cjs && node scripts/motion/verify.cjs && node scripts/motion/proof.cjs && node scripts/motion/banner.cjs"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
     "playwright": "1.62.1",
     "sharp": "0.35.5"
   }
