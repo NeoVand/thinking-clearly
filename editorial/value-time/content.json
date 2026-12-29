@@ -1,0 +1,662 @@
+{
+  "Effort justification": {
+    "line": "Our own hard work can make ordinary results look extraordinary.",
+    "idea": "After a lot of work, it can hurt to admit the result is ordinary. A glowing review makes the effort feel worthwhile.",
+    "thought": "“Eight hours in the kitchen. They’re delicious.”",
+    "cases": [
+      [
+        "Sunday pastry",
+        "You spend Sunday folding butter into pastry. Your croissants come out heavy enough to hold a door open. You tell your family the bakery could learn a thing or two.",
+        "Two croissants on a plate."
+      ],
+      [
+        "The scenic route",
+        "You hike a rocky trail for three hours. You swear the view beats the one from the roadside lookout. At home you can barely tell the photos apart.",
+        "A hiking boot beside a mountain peak."
+      ]
+    ],
+    "action": "Have someone put your croissant and a bakery one on identical plates. Taste both before they tell you which is yours.",
+    "limit": "The climb itself can be the best part of the day. Give the trail and the view separate ratings.",
+    "note": "In experiments, people valued things they’d assembled themselves more highly. The extra value faded when they couldn’t finish the job. Pride in making something can be rewarding in its own right.",
+    "sources": [
+      [
+        "Norton, Mochon & Ariely (2012), valuing things we make",
+        "https://dash.harvard.edu/entities/publication/73120378-ce76-6bd4-e053-0100007fdf3b"
+      ],
+      [
+        "Inzlicht, Shenhav & Olivola (2018), when effort adds value",
+        "https://pubmed.ncbi.nlm.nih.gov/29477776/"
+      ]
+    ]
+  },
+  "Cognitive dissonance": {
+    "line": "An uncomfortable choice can lead us to revise our beliefs.",
+    "idea": "When something we do clashes with what we believe, we can ease the discomfort by deciding our old rule matters less.",
+    "thought": "“Actually, I sleep better with a bass line.”",
+    "cases": [
+      [
+        "The lively neighborhood",
+        "You reject three apartments over street noise. Then you sign a lease above a bar. Before your first night there, you’re telling friends you love the lively atmosphere.",
+        "A bed beneath a disco ball."
+      ],
+      [
+        "Just one cup",
+        "You’ve been lobbying for reusable mugs at work. The week you forget yours every morning, you start arguing that one paper cup a day hardly matters.",
+        "A stack of disposable coffee cups."
+      ]
+    ],
+    "action": "Find a message you wrote before the decision. For each standard you’ve relaxed, name the new evidence.",
+    "limit": "If you’ve now slept through a whole weekend of live music, you’ve learned something useful about those walls.",
+    "note": "In two experiments, changing an attitude eased discomfort after people argued against their own views. Separate research finds that choosing can change preferences. Discomfort is one possible explanation.",
+    "sources": [
+      [
+        "Elliot & Devine (1994), discomfort and attitude change",
+        "https://devinelab.psych.wisc.edu/wp-content/uploads/sites/1383/2020/05/Motivational-nature-of-cognitive-dissonance.pdf#page=1"
+      ],
+      [
+        "Enisman, Shpitzer & Kleiman (2021), how choosing changes preferences",
+        "https://pubmed.ncbi.nlm.nih.gov/33411557/"
+      ]
+    ]
+  },
+  "Endowment effect": {
+    "line": "Something can seem more valuable as soon as it’s ours.",
+    "idea": "The amount we’d ask to give something up can exceed what we’d have paid for it moments before we got it.",
+    "thought": "“Twenty to buy it. Fifty to say goodbye.”",
+    "cases": [
+      [
+        "The spare ticket",
+        "You’d pay $20 at most to see the band. A friend gives you a spare ticket. A minute later, someone offers you $40 for it. You’re almost offended.",
+        "A concert ticket with a perforated stub."
+      ],
+      [
+        "The office raffle",
+        "Before the office raffle you’d much rather win a lunch voucher than a cactus. Once the cactus lands on your desk, you turn down a colleague’s offer to swap.",
+        "A small cactus in a clay pot."
+      ]
+    ],
+    "action": "Imagine you’re holding the cash someone just offered you. Would you spend it all to get the item back?",
+    "limit": "A cactus grown from your grandmother’s plant has a history you can’t replace at the garden center.",
+    "note": "Experiments often find a gap between buying and selling prices. It varies with the setting and with what people expect to keep. Researchers still debate why.",
+    "sources": [
+      [
+        "Ericson & Fuster (2014), evidence on the endowment effect",
+        "https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080213-041320"
+      ]
+    ]
+  },
+  "Loss aversion": {
+    "line": "A possible loss can outweigh an equal gain in our decisions.",
+    "idea": "We judge changes from a starting point. Giving up something we already count on can matter more than gaining the same amount.",
+    "thought": "“I was perfectly happy before I found that twenty.”",
+    "cases": [
+      [
+        "The short windfall",
+        "Finding a $20 bill on your walk makes you smile. You check your pocket six times on the way home. Losing it now, you think, would ruin the whole day.",
+        "A wallet with a single banknote."
+      ],
+      [
+        "Extra court time",
+        "You skip a tennis club vote on adding ten minutes to each booking. Hardly worth the trip. A proposal to cut ten minutes from your hour gets you there early.",
+        "A tennis racket and ball."
+      ]
+    ],
+    "action": "Would you travel farther to prevent a ten-minute cut than to earn ten extra minutes? Price those minutes both ways.",
+    "limit": "Losing your last $20 might mean missing dinner. An extra $20 after dinner can wait until tomorrow.",
+    "note": "A large review found that losses generally carried more weight in decisions. A reanalysis found little difference in some comparisons. People can also overestimate how bad a loss will feel.",
+    "sources": [
+      [
+        "Brown et al. (2024), estimates of loss aversion",
+        "https://www.aeaweb.org/articles?id=10.1257/jel.20221698"
+      ],
+      [
+        "Yechiam & Zeif (2025), how study design affects estimates",
+        "https://ideas.repec.org/a/eee/joepsy/v107y2025ics0167487025000133.html"
+      ],
+      [
+        "Kermer et al. (2006), predicting how losses will feel",
+        "https://pubmed.ncbi.nlm.nih.gov/16913944/"
+      ]
+    ]
+  },
+  "Scarcity": {
+    "line": "An almost empty shelf can make the last item irresistible.",
+    "idea": "Seeing how few are left can change how much we want something, even when we’ve learned nothing new about its quality.",
+    "thought": "“Funny. I like green now.”",
+    "cases": [
+      [
+        "Your size",
+        "You walk past a green jacket twice. Then the clerk mentions it’s the last one in your size. Suddenly you’re checking whether the sleeves could be let out.",
+        "A single green jacket on a hanger."
+      ],
+      [
+        "The last doughnut",
+        "At breakfast you skip the coconut doughnuts. You’ve never liked coconut. At eleven there’s one left in the box and you find yourself cutting it in half.",
+        "One doughnut left in an open box."
+      ]
+    ],
+    "action": "Picture a fresh delivery tomorrow morning. Decide how much you’d pay if you knew the shelf would be full.",
+    "limit": "If you already chose that jacket and need it for a trip tomorrow, low stock gives you a reason to act today.",
+    "note": "Across 131 studies, scarcity could raise people’s stated interest in buying. The effect depended on the product and why supplies seemed limited. Interest can still fall short of a sale.",
+    "sources": [
+      [
+        "Barton, Zlatevska & Oppewal (2022), product scarcity and purchase intentions",
+        "https://ideas.repec.org/a/eee/jouret/v98y2022i4p741-758.html"
+      ]
+    ]
+  },
+  "Winner’s curse": {
+    "line": "Winning an auction can mean you made the biggest overestimate.",
+    "idea": "When bidders guess the same hidden value, the highest guess tends to win. Paying your full estimate leaves little protection against being too optimistic.",
+    "thought": "“Great news. Nobody else thought it was worth that.”",
+    "cases": [
+      [
+        "The copper crate",
+        "Eight dealers estimate the copper inside a sealed crate. You bid what you think it’s worth and win by a mile. Half the weight turns out to be packing material.",
+        "A wooden crate with coiled copper wire."
+      ],
+      [
+        "The winning quote",
+        "Six roofers quote a fixed price to repair a cabin. Your crew wins with the lowest estimate. You’re the only bidder who assumed all the beams were sound.",
+        "A small cabin with a leaking roof."
+      ]
+    ],
+    "action": "Imagine learning that every other bidder walked away at your price. Which assumption would you check first? Check it before bidding.",
+    "limit": "Your crew might have the right beams left over from another job. Lower costs could explain your winning quote.",
+    "note": "Auction theory explains how winning can reveal that your estimate was unusually optimistic. This matters when bidders are estimating a shared, uncertain value or cost. A winning bid can still be profitable.",
+    "sources": [
+      [
+        "Royal Swedish Academy of Sciences (2020), common values in auctions",
+        "https://www.nobelprize.org/uploads/2020/09/advanced-economicsciencesprize2020.pdf#page=11"
+      ],
+      [
+        "Dyer, Kagel & Levin (1989), experiments with construction executives and students",
+        "https://www.cs.princeton.edu/courses/archive/spr09/cos444/papers/DyerKagelLevin89.pdf#page=7"
+      ]
+    ]
+  },
+  "House-money effect": {
+    "line": "A recent windfall can make the next gamble feel cheaper.",
+    "idea": "We sometimes keep winnings in a separate mental pocket. Losing them feels like getting back to even, though we could have taken them home.",
+    "thought": "“I’m only risking the money I just won.”",
+    "cases": [
+      [
+        "Double or nothing",
+        "You win $60 at trivia night and stake the lot on a rematch. An hour ago you’d have laughed at the idea of a $60 entry fee.",
+        "A trophy filled with coins."
+      ],
+      [
+        "The lucky backer",
+        "You’d never risk $100 of savings on a crowdfunding campaign for a poker set that might never ship. A surprise $100 bonus lands in your account. You’re in.",
+        "A piggy bank beside a pair of dice."
+      ]
+    ],
+    "action": "Add the windfall to your regular balance. Tomorrow, decide whether you’d take the same amount out for that bet.",
+    "limit": "If a prize gives you money to spare after the bills are paid, you may genuinely have room for a small risk.",
+    "note": "A review found that windfalls can change spending and risk taking. Results varied widely across studies, with some showing little change or even greater caution.",
+    "sources": [
+      [
+        "Dan (2025), a review of windfalls and risk taking",
+        "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1549626/full"
+      ]
+    ]
+  },
+  "Opportunity cost": {
+    "line": "A choice can hide the best alternative we’re giving up.",
+    "idea": "Prices catch the eye. It’s easier to miss the visit, lesson or afternoon we could have had with the same money or time.",
+    "thought": "“It’s free. All it costs is Saturday.”",
+    "cases": [
+      [
+        "Free to collect",
+        "A free bookcase is yours if you collect it on Saturday. The round trip would take the only afternoon your sister has free before she moves abroad.",
+        "An empty wooden bookcase."
+      ],
+      [
+        "A brighter trumpet",
+        "A gleaming trumpet costs just $120 more than the used one. You stretch your budget for it. There goes the $120 you’d set aside for four lessons.",
+        "A trumpet in an open case."
+      ]
+    ],
+    "action": "Finish the sentence “For the same money or time, I could…” Put the best answer beside the offer.",
+    "limit": "If the used trumpet needs $150 in repairs before you can play it, the gleaming one saves money.",
+    "note": "In a review of 39 experiments, reminders about other uses for resources shifted choices by less than early research suggested. Most studies involved hypothetical decisions.",
+    "sources": [
+      [
+        "Maguire, Persson & Tinghög (2023), a review of opportunity cost neglect",
+        "https://www.cambridge.org/core/journals/journal-of-the-economic-science-association/article/opportunity-cost-neglect-a-metaanalysis/CD8A1CA4C2BE6A665C0A244E0422C0A3"
+      ]
+    ]
+  },
+  "Keeping options open": {
+    "line": "Keeping a choice alive can cost more than it’s worth.",
+    "idea": "When an option is about to disappear, we may pay to keep it around even though we’re almost certain we won’t use it.",
+    "thought": "“We’ve narrowed it down to both.”",
+    "cases": [
+      [
+        "Save the date",
+        "You’ve settled on the garden for your wedding. When the hotel calls to release your backup date, you pay another month’s fee. It still feels early to say goodbye.",
+        "A wedding arch draped in flowers."
+      ],
+      [
+        "Two Saturdays",
+        "Football practice and orchestra rehearsals both start at ten on Saturdays. You’ve chosen violin. With five minutes left to register for football, you pay the fee anyway.",
+        "A football balanced on a violin case."
+      ]
+    ],
+    "action": "Before paying for another week to decide, name one thing you could learn that week that would change your choice.",
+    "limit": "The garden’s permit decision comes on Friday. A small fee to hold the hotel until then could save the wedding.",
+    "note": "In experiments, players spent money and effort to keep doors in a game from disappearing, even ones they barely used. A real backup can be worth more when circumstances may change.",
+    "sources": [
+      [
+        "Shin & Ariely (2004), experiments on keeping options available",
+        "https://scholars.duke.edu/publication/849902"
+      ]
+    ]
+  },
+  "Choice overload": {
+    "line": "A longer list can make it harder to choose anything.",
+    "idea": "When the options are hard to compare and we’re unsure what matters, more variety can leave us stuck or dissatisfied.",
+    "thought": "“How many whites can one wall need?”",
+    "cases": [
+      [
+        "A whiter white",
+        "The paint shop offers forty shades of white. After an hour comparing Snow, Fog and Whisper under fluorescent lights, you leave with another sample chart and no paint.",
+        "A fan of pale paint swatches."
+      ],
+      [
+        "Dinner music",
+        "You have twenty minutes before guests arrive. You pull out a dozen records, then another dozen. By the time the doorbell rings, everyone gets to listen to the dishwasher.",
+        "A tall stack of vinyl records."
+      ]
+    ],
+    "action": "Write down two things the choice has to do. Compare the first three options that meet both requirements.",
+    "limit": "If you know the exact record you’re after, a bigger collection gives you a better chance of finding it.",
+    "note": "A review found that people struggled more when the options were complicated and they were unsure what they wanted. There’s no magic number of choices.",
+    "sources": [
+      [
+        "Chernev, Böckenholt & Goodman (2015), when variety complicates decisions",
+        "https://onlinelibrary.wiley.com/doi/full/10.1016/j.jcps.2014.08.002"
+      ]
+    ]
+  },
+  "Default effect": {
+    "line": "We often keep whichever option someone picked for us.",
+    "idea": "A preselected option takes the least effort. It can also feel like a recommendation, even when nobody has asked what we need.",
+    "thought": "“Somebody must have ticked that for a reason.”",
+    "cases": [
+      [
+        "A paper souvenir",
+        "You keep every concert ticket on your phone. The ticket site has already checked the box for a printed souvenir. You leave it checked and pay for postage too.",
+        "A strip of souvenir tickets."
+      ],
+      [
+        "A generous gesture",
+        "The form for a colleague’s birthday collection comes with $20 already filled in. You send twice what you’d planned, figuring that must be the going rate.",
+        "A wrapped parcel with a large bow."
+      ]
+    ],
+    "action": "Cover the suggested amount or selected option. Say what you’d choose on a blank form, then compare.",
+    "limit": "If the organizer based the suggestion on a gift everyone approved and divided the cost evenly, you’ve saved yourself the arithmetic.",
+    "note": "A review of 58 studies found that defaults often changed choices, with wide variation. The effect was stronger when people saw the default as an endorsement or as something they already had.",
+    "sources": [
+      [
+        "Jachimowicz et al. (2019), a review of default effects",
+        "https://business.columbia.edu/faculty/research/when-and-why-defaults-influence-decisions-meta-analysis-default-effects"
+      ]
+    ]
+  },
+  "Anticipated regret": {
+    "line": "The thought of blaming ourselves later can steer today’s choice.",
+    "idea": "We picture discovering we picked the wrong option. The more vividly we imagine that moment, the more we may pay to avoid it.",
+    "thought": "“I’ll kick myself when I see the photos.”",
+    "cases": [
+      [
+        "The backstage pass",
+        "You’d happily watch the festival from the lawn. Then you imagine seeing a photo of your friends backstage with the singer. You spend your entire food budget on a pass.",
+        "A backstage pass on a lanyard."
+      ],
+      [
+        "A second melon",
+        "You pick a watermelon for the picnic. You imagine cutting it open, finding pale flesh and wishing you’d bought the other one. You take both home.",
+        "A ripe watermelon cut in half."
+      ]
+    ],
+    "action": "Picture tomorrow’s disappointment with each choice. What could you lose by playing it safe, and how likely is either letdown?",
+    "limit": "If you promised dessert for thirty people and the nearest shop is an hour away, a spare melon is useful insurance.",
+    "note": "In gambling experiments, changing which results people would see afterward changed their choices. Avoiding a painful comparison could lead them to pick either the safer or the riskier option.",
+    "sources": [
+      [
+        "Zeelenberg et al. (1996), expected feedback and regret",
+        "https://www.sciencedirect.com/science/article/pii/S0749597896900138"
+      ]
+    ]
+  },
+  "Acting and standing by": {
+    "line": "Doing nothing can feel less blameworthy than causing the same harm.",
+    "idea": "Doing harm can feel worse than letting it happen. That difference can make standing by tempting even when stepping in would help.",
+    "thought": "“At least nobody can say I touched it.”",
+    "cases": [
+      [
+        "A damp lunch",
+        "Rain looks likely. You keep the picnic outside because you’d feel responsible if you moved it indoors and the sun came out. If everyone gets soaked, you’ll blame the weather.",
+        "A picnic basket beneath a rain cloud."
+      ],
+      [
+        "The borrowed flower",
+        "A friend’s flower is wilting in a cracked pot. You know how to repot it, but if it dies afterward, you’ll feel awful. Leaving it to dry out feels easier.",
+        "A drooping plant in a cracked flowerpot."
+      ]
+    ],
+    "action": "Describe waiting as a choice. For each plan, write down who could be hurt, how badly and how likely that is.",
+    "limit": "If the flower is already recovering and moving it could damage new roots, there’s a good reason to wait.",
+    "note": "A review found that people often judged harm from inaction less harshly than comparable harm from action. The difference was clearer in judgments of blame than in what people chose to do.",
+    "sources": [
+      [
+        "Yeung, Yay & Feldman (2022), judgments of action and inaction",
+        "https://pubmed.ncbi.nlm.nih.gov/34496694/"
+      ]
+    ]
+  },
+  "Exponential growth": {
+    "line": "Repeated percentage increases can outrun the steady gains we picture.",
+    "idea": "Each time an amount doubles, the next increase doubles too. Projecting the latest increase forward as a fixed amount can leave us far short.",
+    "thought": "“Plenty of room. It’s only half full.”",
+    "cases": [
+      [
+        "The family archive",
+        "Your photo archive doubles every year. Today it fills a quarter of your drive. You reckon you have three years left. Next year it fills half. The year after, all of it.",
+        "A stack of instant photo prints."
+      ],
+      [
+        "The lily pond",
+        "Lily pads double their coverage every week. An eighth of your pond is green. You book a gardener for next month. In three weeks the surface is covered.",
+        "A lily pad floating on a pond."
+      ]
+    ],
+    "action": "Write out the next three steps. For a 10% increase, multiply each new total by 1.1. For doubling, multiply by two.",
+    "limit": "If you take the same number of photos every year and keep the file sizes constant, adding a fixed amount makes sense.",
+    "note": "Experiments with number sequences and graphs found that people could substantially underestimate exponential growth. The calculations here assume a steady doubling rate. Real growth can slow.",
+    "sources": [
+      [
+        "Wagenaar & Sagaria (1975), estimates of exponential growth",
+        "https://link.springer.com/content/pdf/10.3758/BF03204114.pdf#page=1"
+      ]
+    ]
+  },
+  "Present bias": {
+    "line": "An immediate reward can overturn a choice we made in advance.",
+    "idea": "We’ll often wait for a larger reward when both options lie ahead. Once the smaller reward is right here, waiting can feel much harder.",
+    "thought": "“Yesterday I was very good at waiting.”",
+    "cases": [
+      [
+        "Friday off",
+        "In April you choose two Fridays off in June over one in May. On that May morning your boss offers the choice again. One day in the hammock suddenly wins.",
+        "A striped hammock between two palms."
+      ],
+      [
+        "The truffle test",
+        "Your sister offers you a choice of one truffle on Friday or two on Saturday. You choose two. On Friday she opens the box. You change your mind.",
+        "A single chocolate truffle in a paper cup."
+      ]
+    ],
+    "action": "Push both rewards a month into the future. If your choice flips, check whether anything besides the timing has changed.",
+    "limit": "If you need today off to meet a family member at the airport, today really is more valuable.",
+    "note": "In a Kenyan experiment with money, researchers found a strong pull toward the earlier payment only when participants could get it immediately. Even a short delay mattered in that setting.",
+    "sources": [
+      [
+        "Balakrishnan, Haushofer & Jakiela (2020), timing and present bias",
+        "https://www.cambridge.org/core/journals/experimental-economics/article/abs/how-soon-is-now-evidence-of-present-bias-from-convex-time-budget-experiments/2A2B3E581BF33937E3DB536393216FA4"
+      ]
+    ]
+  },
+  "Procrastination": {
+    "line": "Putting something off can feel good enough to do it again.",
+    "idea": "Putting off an unpleasant task feels good for a moment. That little reward can keep us delaying even as tomorrow’s job gets harder.",
+    "thought": "“I feel much better now that I haven’t done it.”",
+    "cases": [
+      [
+        "The unsent reply",
+        "You owe a client an awkward apology. Every time you open the email, your stomach knots. Closing the draft feels so good you’ve done it five times today.",
+        "An envelope beside a crumpled letter."
+      ],
+      [
+        "A fresh start",
+        "Your muddy running shoes need cleaning before tomorrow’s race. Each time you picture scrubbing the soles, you decide to wait. You feel instantly lighter. The mud sets like cement.",
+        "A pair of muddy running shoes."
+      ]
+    ],
+    "action": "Name the feeling you’re avoiding. Set a two-minute timer and start the smallest uncomfortable step, even if it’s just the first sentence.",
+    "limit": "If the client asked for exact figures and payroll will have them at noon, waiting can spare everyone a second correction.",
+    "note": "Researchers have proposed short-term relief as one reason we delay unpleasant tasks. That explanation says little about a week with more work than hours.",
+    "sources": [
+      [
+        "Sirois & Pychyl (2013), mood and procrastination",
+        "https://aps.onlinelibrary.wiley.com/doi/full/10.1111/spc3.12011"
+      ]
+    ]
+  },
+  "Unfinished tasks": {
+    "line": "Loose ends can keep interrupting whatever we’re doing now.",
+    "idea": "A task we mean to finish can keep coming to mind. A specific plan for picking it up again can help us set it aside.",
+    "thought": "“Lovely film. Where will Aunt Rose sit?”",
+    "cases": [
+      [
+        "One chair short",
+        "Halfway through a movie you remember tomorrow’s dinner party. Nine people, eight chairs. You’ve already counted three times. During the big reveal you’re counting again.",
+        "A lone wooden dining chair."
+      ],
+      [
+        "Still packing",
+        "You still need to pack for tomorrow’s trip. At choir practice you mentally go through your suitcase. By the second verse you’ve missed your cue twice.",
+        "An open suitcase with clothes spilling out."
+      ]
+    ],
+    "action": "Put one concrete step on your calendar. For example, call the neighbor at nine to borrow a folding chair.",
+    "limit": "If you need the chair tonight and the neighbor is about to leave, the interruption arrived just in time.",
+    "note": "In experiments, making a specific plan reduced intrusive thoughts about unfinished goals. A separate review found no general memory advantage for interrupted tasks. A nagging thought is an unreliable reminder.",
+    "sources": [
+      [
+        "Masicampo & Baumeister (2011), planning and intrusive thoughts",
+        "https://pubmed.ncbi.nlm.nih.gov/21688924/"
+      ],
+      [
+        "Ghibellini & Meier (2025), reviewing recall after interruptions",
+        "https://www.nature.com/articles/s41599-025-05000-w"
+      ]
+    ]
+  },
+  "Overconfidence": {
+    "line": "We can be far too sure about the range of possible answers.",
+    "idea": "Putting a low and a high number around a guess feels careful. The gap between them can still be much too small.",
+    "thought": "“I’m allowing a whole box either way.”",
+    "cases": [
+      [
+        "The kitchen alone",
+        "You’re 90% sure you’ll need between nine and eleven boxes to move house. The kitchen alone takes twelve. You still have a garage full of camping gear.",
+        "A stack of cardboard moving boxes."
+      ],
+      [
+        "Count the beans",
+        "At the fair you’re sure the jar holds between 480 and 520 jelly beans. Then a friend asks how thick the glass is. Your estimate assumed it was paper thin.",
+        "A jar of jelly beans."
+      ]
+    ],
+    "action": "Track your 90% ranges. Over many similar guesses, roughly nine in ten should contain the answer. Falling well short? Widen the next ranges.",
+    "limit": "If you’ve packed the same equipment in the same boxes before, a narrow range could be just right.",
+    "note": "In studies of numerical estimates, people’s ranges missed the answer more often than their confidence suggested. This is one kind of overconfidence. It can happen even when the guesses themselves are close.",
+    "sources": [
+      [
+        "Soll & Klayman (2004), confidence in numerical ranges",
+        "https://pubmed.ncbi.nlm.nih.gov/14979805/"
+      ]
+    ]
+  },
+  "Forecast quality": {
+    "line": "A simple guess can put an impressive forecast in perspective.",
+    "idea": "A forecast can sound accurate until we compare its mistakes with a simple rule, such as repeating last week’s sales.",
+    "thought": "“Our software almost beat last Tuesday.”",
+    "cases": [
+      [
+        "The bun forecast",
+        "A café’s new software predicts sales of 110 cinnamon buns on Tuesday. You sell 100. Copying last Tuesday’s total of 102 would have been eight buns closer.",
+        "A tray of cinnamon buns."
+      ],
+      [
+        "The rain expert",
+        "Your neighbor predicts rain or shine correctly on 26 of 30 days. You’re ready to trust him with your wedding plans. Predicting sunshine every day would have scored 28.",
+        "A folded umbrella in a puddle."
+      ]
+    ],
+    "action": "Pick a simple rule before the next forecast. Record both predictions for several weeks and compare the average size of their misses.",
+    "limit": "If missing a storm costs far more than carrying an umbrella, count the cost of each mistake. A lower hit rate could still serve you better.",
+    "note": "Forecasting methods are usually tested on fresh observations and compared with simple alternatives. One result can illustrate the comparison. It takes repeated tests to tell which method usually does better.",
+    "sources": [
+      [
+        "Hyndman & Athanasopoulos (2021), benchmarks and forecast accuracy",
+        "https://otexts.com/fpp3/toolbox.html"
+      ]
+    ]
+  },
+  "Limits of induction": {
+    "line": "A long pattern can break when the conditions behind it change.",
+    "idea": "We count on past experience to tell us what comes next. Even a perfect record can leave a crucial assumption untested.",
+    "thought": "“It’s always been empty at eight.”",
+    "cases": [
+      [
+        "A full ferry",
+        "For years the eight o’clock ferry has had empty seats. You stroll up at five to eight as usual. Today the bridge is closed for repairs. The line reaches the bakery.",
+        "A passenger ferry on the water."
+      ],
+      [
+        "The missing gardener",
+        "Every Sunday at six, the garden sprinklers come on. You leave the seedlings out before a trip, forgetting the neighbor who turns the tap is coming with you.",
+        "A garden sprinkler spraying water."
+      ]
+    ],
+    "action": "Finish the sentence “This should happen again as long as…” Check the most fragile condition before you make plans.",
+    "limit": "If the sprinklers run on a timer you’ve just tested, the neighbor’s travel plans have little bearing on your seedlings.",
+    "note": "Past cases can support a prediction without guaranteeing it. Forecasting from historical data rests on the assumption that some patterns will continue.",
+    "sources": [
+      [
+        "Henderson (2022), the problem of induction",
+        "https://plato.stanford.edu/entries/induction-problem/"
+      ],
+      [
+        "Hyndman & Athanasopoulos (2021), when past data help",
+        "https://otexts.com/fpp3/intro.html"
+      ]
+    ]
+  },
+  "Hedonic adaptation": {
+    "line": "The thrill of an upgrade can fade as it becomes familiar.",
+    "idea": "A welcome change can turn into our new normal. If we budget for years of first-week delight, we might pay too much.",
+    "thought": "“Was there always a sunset out there?”",
+    "cases": [
+      [
+        "The balcony premium",
+        "You pay extra rent for a balcony facing west. The first week, you photograph every sunset. By August, the sky turns pink and you barely look up from your crossword.",
+        "A balcony overlooking the setting sun."
+      ],
+      [
+        "That glorious red",
+        "You spend extra for the racing-red bicycle. On day one you take the long way home to see it in shop windows. Three months later you’re admiring someone else’s green one.",
+        "A bright red bicycle."
+      ]
+    ],
+    "action": "Picture an ordinary Tuesday six months from now. List the things the upgrade will still do for you once the novelty wears off.",
+    "limit": "The bike might save twenty minutes on your commute every day, long after you’ve stopped admiring the paint.",
+    "note": "A three-month study of students tracked how the pleasure of positive changes can fade. Broader research finds that how much people adjust depends partly on what changed.",
+    "sources": [
+      [
+        "Sheldon & Lyubomirsky (2012), changes in happiness over time",
+        "https://pubmed.ncbi.nlm.nih.gov/22361725/"
+      ],
+      [
+        "Luhmann et al. (2012), adaptation to different life events",
+        "https://pubmed.ncbi.nlm.nih.gov/22059843/"
+      ]
+    ]
+  },
+  "Expectations": {
+    "line": "Our expectations can help produce the behavior we predicted.",
+    "idea": "A hunch about someone can change how we treat them. Their response may look like proof we were right all along.",
+    "thought": "“She never speaks up. Shall we skip her?”",
+    "cases": [
+      [
+        "The new drummer",
+        "You expect the new drummer to be shy, so you skip her turn to suggest a song. At rehearsal’s end you point out that she didn’t offer a single idea.",
+        "A pair of drumsticks resting on a snare drum."
+      ],
+      [
+        "A game of fetch",
+        "You assume your nephew dislikes dogs. At the park you steer your terrier away from him. On the way home you mention he never once joined in the game of fetch.",
+        "A dog sitting beside a ball."
+      ]
+    ],
+    "action": "Offer the same invitation you’d give someone you were sure would say yes. Leave room for an honest answer.",
+    "limit": "If the drummer has asked to sit out song selection while she learns the set, honoring her request makes sense.",
+    "note": "A review of classroom studies found that teachers’ expectations could help shape outcomes, usually to a small degree. Teachers also often predicted well because they already knew their students.",
+    "sources": [
+      [
+        "Jussim & Harber (2005), expectations in the classroom",
+        "https://pubmed.ncbi.nlm.nih.gov/15869379/"
+      ]
+    ]
+  },
+  "Hindsight bias": {
+    "line": "Knowing the ending can make us forget yesterday’s uncertainty.",
+    "idea": "Once we know what happened, the clues pointing that way stand out. We can forget how convincing the other clues seemed at the time.",
+    "thought": "“I called it. Right after the whistle.”",
+    "cases": [
+      [
+        "An obvious upset",
+        "After the underdog wins the final, you tell everyone you saw it coming. The group chat has you asking which team to pick five minutes before kickoff.",
+        "A football beside a trophy."
+      ],
+      [
+        "The fallen branch",
+        "A branch snaps in a storm. You remember the crack in the bark and say it was bound to fall. Last week you photographed three other branches you were more worried about.",
+        "A snapped tree branch."
+      ]
+    ],
+    "action": "Before the answer comes in, write down two plausible outcomes and a reason for each. Read both before explaining what happened.",
+    "limit": "A dated message naming that exact branch and the risk of a split is evidence you spotted the danger early.",
+    "note": "Feeling you could see it coming, thinking it was inevitable and misremembering your original prediction are three distinct forms of hindsight. They can occur separately.",
+    "sources": [
+      [
+        "Roese & Vohs (2012), three forms of hindsight bias",
+        "https://www.psychologicalscience.org/journals/perspectives/1745691612454303/"
+      ]
+    ]
+  },
+  "Reconstructed memory": {
+    "line": "Details we learn later can slip into our own memories.",
+    "idea": "When we recall an event, pieces of the original experience can mix with later descriptions. We may even picture details someone else supplied.",
+    "thought": "“I can see it perfectly. In the wrong color.”",
+    "cases": [
+      [
+        "The family canoe",
+        "Your brother tells the story of the red canoe at every family reunion. You can picture the red paint peeling off the bow. An old photo shows a yellow canoe.",
+        "A yellow canoe with a paddle."
+      ],
+      [
+        "A helpful witness",
+        "After a bicycle disappears outside the library, another witness mentions a wicker basket. You describe it to the owner in detail. She’d taken it off that morning.",
+        "A bicycle with a wicker basket."
+      ]
+    ],
+    "action": "Write down what you remember before comparing accounts. Mark anything you learned later with the name of the person who told you.",
+    "limit": "A photo taken that afternoon may settle the color. You can correct the story and still say where the correction came from.",
+    "note": "In experiments, discussing a scene with another witness could change what people later reported seeing. A changed report alone doesn’t establish that the original memory was erased.",
+    "sources": [
+      [
+        "Gabbert, Memon & Wright (2006), how witnesses influence one another",
+        "https://pubmed.ncbi.nlm.nih.gov/17048734/"
+      ],
+      [
+        "Loftus & Hoffman (1989), misleading information and memory",
+        "https://staff.washington.edu/eloftus/Articles/hoff.htm"
+      ]
+    ]
+  }
+}

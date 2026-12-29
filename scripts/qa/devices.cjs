@@ -1,0 +1,186 @@
+// Run with a dedicated loopback server serving edition/ on 4179.
+const fs=require('node:fs'),path=require('node:path');
+process.chdir(path.resolve(__dirname,'../..'));
+const {chromium,webkit}=require(require.resolve('playwright',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
+const safari=process.argv.includes("--webkit");
+const quick=process.argv.includes('--quick'),offline=process.argv.includes('--offline');
+const base='http://127.0.0.1:'+(process.env.EDITION_PORT||'4179')+'/'+(offline?'proof.html':'');
+const sizes=offline?[[390,844],[1366,768]]:quick?[[1440,900],[390,844],[768,1024]]:[[1440,900],[1366,768],[1280,720],[1024,768],[834,1194],[768,1024],[1024,1366],[820,1180],[430,932],[390,844],[375,667],[360,800],[320,568],[844,390],[1920,1080],[926,836],[700,920]];
+const errors=new Set(),files=new Set();
+let count=0,stories=0;
+function expect(ok,...args){count++;if(!ok)errors.add(args.join(' '))}
+const dir='reports/screens';
+fs.mkdirSync(dir,{recursive:true});
+async function run(){
+ const browser=safari?await webkit.launch({headless:true}):await chromium.launch({channel:'chrome',headless:true});
+ try{
+ const p=await browser.newPage({deviceScaleFactor:1,hasTouch:true,reducedMotion:'reduce'});
+ p.on('pageerror',e=>errors.add(e.message));
+ p.on('response',r=>{if(r.status()>=400)files.add(r.url())});
+ p.setDefaultTimeout(5000);
+ const goto=async(href)=>{
+   await p.goto(base+'#'+href,{waitUntil:'domcontentloaded'});
+   await p.waitForFunction(s=>document.body.dataset.mode===s.split('/')[0]&&Boolean(document.querySelector('dialog[open]'))===(s.includes('/')&&!s.includes('/page-')),href);
+   await p.evaluate(()=>document.fonts.ready);
+ };
+ const snap=async(tag)=>{if(offline)return;
+  await p.evaluate(()=>Promise.all(Array.from(document.images).filter(img=>{
+    const box=img.getBoundingClientRect();
+    return box.height&&box.bottom>0&&box.top<innerHeight;
+  }).map(img=>img.decode().catch(()=>{}))));
+  await p.screenshot({path:dir+'/'+(safari?'webkit-':'')+tag+'.jpg',quality:88})};
+ const check=async(label)=>{
+  const result=await p.evaluate(()=>{
+    const root=document.querySelector('dialog[open]')||document.body;
+    const bad=[];
+    if(document.documentElement.scrollWidth>innerWidth+1)bad.push('page wider by '+(document.documentElement.scrollWidth-innerWidth));
+    for(let el of root.querySelectorAll('h1,h2,h3,p,.legend,.first,.case,.bar,.cut,.vignette,.broadside,.detail,.exp-controls,.read-on,.siblings,.options,.brand,header,.actions,nav,.leaf,.layout,.door')){
+      if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)bad.push(el.className||el.textContent.slice(0,20));
+    }
+    if(/undefined|\[object Object\]|short draft/.test(root.innerText))bad.push('invalid copy');
+    const noOverlap=els=>{
+      const a=[...els].map(el=>el.getBoundingClientRect()).filter(b=>b.width);
+      return a.every((r,i)=>a.slice(i+1).every(s=>r.right<=s.left+1||s.right<=r.left+1||r.bottom<=s.top+1||s.bottom<=r.top+1));
+    };
+    for(let s of ['header>*','header nav a','.legend','.bar>*','.head .layout,.head h1','.counter h1,.counter .leaf']){
+      if(!noOverlap(root.querySelectorAll(s)))bad.push('overlap '+s);
+    }
+    return bad;
+  });
+  expect(!result.length,label,result.join(', '));
+ };
+ await p.goto(base);
+ for(const [width,height] of sizes){
+  const label=width+'x'+height;
+  const keep=[1440,390,768,375,1024,320].includes(width);
+  await p.setViewportSize({width,height});
+  if(safari)await p.reload();
+  await goto('map');
+  await check(label+' map');
+  expect(await p.locator('.door').count()===6,label,'map incomplete');
+  if(width>=360&&height>=667)expect(await p.evaluate(()=>[...document.querySelectorAll('.legend')].every(e=>e.getBoundingClientRect().bottom<=innerHeight+5)),label,'last family below fold');
+  if(keep)await snap(label+'-map');
+  for(let route of ['all','attention','posters','life','evidence/confirmation','chance/gambler','all/inattentional-blindness']){
+    await goto(route);
+    await check(label+' '+route);
+    if(keep)await snap(label+'-'+route.replace('/','-'));
+    if(route==='all'){
+      expect(await p.locator('.cut').count()===87,label,'missing tiles');
+      await p.getByRole('button',{name:'Index',exact:true}).click();
+      await check(label+' compact index');
+      expect(await p.locator('.topic').count()===87,label,'index incomplete');
+      await p.getByRole('button',{name:'Gallery',exact:true}).click();
+    }
+  }
+  if(quick)continue;
+  if([1440,768,390,320].includes(width)||offline){
+    await goto('all/confirmation');
+    const issues=await p.evaluate(async isWebKit=>{
+      const result=[],names=new Set();
+      const sheet=document.querySelector('dialog');
+      for(let i=0;i<87;i++){
+        const title=sheet.querySelector('h1').textContent;
+        names.add(title);
+        const details=sheet.querySelector('details');
+        details.open=true;
+        const pictures=[...sheet.querySelectorAll('img')];
+        await Promise.all(pictures.map(img=>img.decode().catch(()=>result.push('decode '+title))));
+        if(pictures.length!==3||pictures.some(p=>!p.alt||p.naturalWidth<100)||sheet.querySelectorAll('.case').length!==2||!details.querySelector('a[href^="https://"]'))result.push('assets '+title);
+        if(sheet.scrollWidth>sheet.clientWidth+2||[...sheet.querySelectorAll('h1,h2,h3,p,.bar,.experiment,.read-on')].some(e=>e.scrollWidth>e.clientWidth+2))result.push('overflow '+title);
+        if(sheet.scrollTop>1)result.push('scroll reset '+title);
+        const next=sheet.querySelector('.paging a:last-child');
+        // WebKit rate limits repeated navigation. Use the rendered article template
+        // to inspect all 87 layouts there and exercise real paging separately.
+        if(isWebKit){
+          const nextEntry=lookup[next.hash.split('/')[1]];
+          openSheet(study(nextEntry));
+          window.experiments.mount(sheet,nextEntry.id);
+        }else{
+          const expected=next.hash;
+          next.click();
+          if(location.hash!==expected)result.push('did not turn '+title);
+        }
+      }
+      if(names.size!==87)result.push('visited '+names.size);
+      return result;
+    },safari);
+    stories+=87;
+    expect(!issues.length,label,issues.join(', '));
+  }
+  if([390,1440].includes(width)){
+    for(const path of ['posters','life']){
+      await goto(path);
+      const found=new Set();
+      for(let i=0;i<15;i++){
+        const ids=await p.locator('.deck>a').evaluateAll(a=>a.map(x=>x.hash));
+        ids.forEach(id=>found.add(id));
+        expect(await p.evaluate(async()=>Promise.all([...document.querySelectorAll('.deck img')].map(i=>i.decode().then(()=>true,()=>false))).then(r=>r.every(Boolean))),label,path,'wall illustration missing on sheet '+i);
+        await check(label+' '+path+' sheet '+(i+1));
+        if(i===3||i===14)await snap(label+'-'+path+'-'+i);
+        await p.locator('.counter [data-shift="1"]').click();
+      }
+      expect(found.size===87,label,path,'visited',found.size);
+    }
+  }
+ }
+ await p.setViewportSize({width:390,height:844});
+ await goto('all');
+ const q=p.getByRole('searchbox');
+ await q.fill('zzzz');
+ expect(await p.locator('.results').innerText().then(x=>x.startsWith('0 ')),'zero results');
+ await q.fill('camera');
+ await p.locator('.cut').first().click();
+ await p.waitForSelector('dialog[open]');
+ await p.keyboard.press('Escape');
+ await p.waitForSelector('dialog:not([open])',{state:'attached'});
+ expect(await q.inputValue()==='camera','lost search');
+ await p.locator('.clear').click();
+ expect(await p.locator('.cut').count()===87,'search reset');
+ for(const id of ['confirmation','social-proof','sunk-cost','anchoring','planning']){
+   await goto('all/'+id);
+   const activity=p.locator('.experiment');
+   await p.locator('.jump').click();
+   expect(await activity.evaluate(el=>el.contains(document.activeElement)),id,'jump focus');
+   const feedback=activity.locator('.exp-answer');
+   const before=await feedback.innerText();
+   if(id==='sunk-cost')await activity.locator('input').press('ArrowRight');
+   else await activity.locator('button').first().click();
+   expect(await feedback.innerText()!==before,id,'no feedback');
+   await check(id+' active');
+   await snap(id+'-active');
+ }
+ await goto('all/confirmation');
+ await p.evaluate(()=>{
+   const surface=document.querySelector('.spread');
+   surface.dispatchEvent(Object.assign(new Event('touchstart',{bubbles:true}),{touches:[{clientX:286,clientY:420}]}));
+   surface.dispatchEvent(Object.assign(new Event('touchend',{bubbles:true}),{changedTouches:[{clientX:61,clientY:410}]}));
+ });
+ expect(await p.locator('#dialog-title').innerText()==='Survivorship bias','swipe forward');
+ await p.keyboard.press('ArrowLeft');
+ expect(await p.locator('#dialog-title').innerText()==='Confirmation bias','arrow return');
+ await goto('chance/gambler');
+ await p.locator('#roll').click();
+ expect(await p.locator('#roll').innerText()==='Roll again','reduced motion');
+ await p.emulateMedia({reducedMotion:'no-preference'});
+ await p.locator('#roll').click();
+ await p.waitForSelector('#roll:enabled');
+ expect(await p.locator('.odds b').innerText()==='1 in 6','rolling odds');
+ await p.keyboard.press('ArrowRight');
+ await p.waitForFunction(()=>!document.getElementById('roll'));
+ await p.locator('button[data-dismiss]').click();
+ await p.waitForSelector('.family-title');
+ await p.locator('#about').click();
+ await p.waitForSelector('dialog.about[open]');
+ await p.keyboard.press('Escape');
+ await p.locator('#surprise').click();
+ await p.waitForSelector('dialog.detail[open]');
+ await check('surprise');
+ }finally{await browser.close()}
+}
+run().catch(e=>{errors.add(e.stack);console.error(e)}).finally(()=>{
+ const report={viewports:sizes,checks:count,fullStoriesChecked:stories,errors:[...errors],unavailable:[...files]};
+ fs.writeFileSync('reports/'+(safari?'webkit':offline?'offline':quick?'quick':'devices')+'.json',JSON.stringify(report,null,2)+'\n');
+ console.log(count,'checks,',stories,'stories,',errors.size,'errors,',files.size,'missing assets.');
+ console.log([...errors].slice(0,12));
+ if(errors.size||files.size)process.exitCode=1;
+})

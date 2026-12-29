@@ -1,0 +1,182 @@
+{
+  "Contrast effect": {
+    "line": "An ordinary room looks enormous after a broom closet."
+  },
+  "First and last impressions": {
+    "line": "We often remember the ends of a list better than the middle."
+  },
+  "Missing signals": {
+    "line": "Sometimes the most useful clue is the thing that didn’t happen."
+  },
+  "Availability heuristic": {
+    "line": "We often judge frequency by how easily examples come to mind."
+  },
+  "News as a sample": {
+    "line": "What makes an event newsworthy often makes it a terrible sample."
+  },
+  "Novelty": {
+    "line": "The newest option gets a head start before anyone tests it."
+  },
+  "The professional lens": {
+    "line": "With a hammer in reach, it’s easy to see nails everywhere."
+  },
+  "When to slow down": {
+    "line": "Double-check a guess. Think twice about micromanaging a practiced move."
+  },
+  "Survivorship bias": {
+    "line": "Winners tell us what worked. Who tried the same thing and lost?"
+  },
+  "Sampling bias": {
+    "line": "Who gets asked shapes the answer before anyone speaks."
+  },
+  "Cherry-picking": {
+    "line": "Pick the right start date and even a falling stock looks promising."
+  },
+  "Untestable promises": {
+    "line": "A promise passes every test when every outcome counts as success."
+  },
+  "Narrative bias": {
+    "line": "The smoother the story, the easier it is to miss a gap."
+  },
+  "The Forer effect": {
+    "line": "A description that fits almost anyone feels written just for you."
+  },
+  "The limits of introspection": {
+    "line": "A confident answer to “Why?” is sometimes our best guess."
+  },
+  "Fluent explanations": {
+    "line": "It sounds simple until you try to explain it yourself."
+  },
+  "Empty reasons": {
+    "line": "Sometimes the only reason we hear is the word “because.”"
+  },
+  "Transfer of learning": {
+    "line": "A skill learned in one setting doesn’t always travel well."
+  },
+  "Information bias": {
+    "line": "We keep gathering facts long after they’ve stopped changing the decision."
+  },
+  "Base-rate neglect": {
+    "line": "One vivid clue and we forget how rare the thing is."
+  },
+  "Probability neglect": {
+    "line": "We picture the disaster so clearly we barely register the odds."
+  },
+  "Conjunction fallacy": {
+    "line": "Extra details make a prediction sound likelier while narrowing the possibilities."
+  },
+  "Small samples": {
+    "line": "Perfect records are easier to come by after two games."
+  },
+  "Misleading averages": {
+    "line": "One huge number is enough to put nearly everyone below average."
+  },
+  "The Will Rogers phenomenon": {
+    "line": "Move one person. Both group averages rise. Nobody improved."
+  },
+  "Luck and skill": {
+    "line": "Among enough guessers, a few will look like experts."
+  },
+  "Illusion of control": {
+    "line": "We give a lucky ritual credit for a random result."
+  },
+  "Outcome bias": {
+    "line": "When a gamble pays off, we’re quick to call it wise."
+  },
+  "Rare shocks": {
+    "line": "Years of small gains offer little comfort after one ruinous loss."
+  },
+  "Groupthink": {
+    "line": "In the rush to agree, a group may silence its own doubts."
+  },
+  "False consensus": {
+    "line": "We often think our preferences are more popular than they are."
+  },
+  "Authority bias": {
+    "line": "We let a title do some of the arguing."
+  },
+  "Halo effect": {
+    "line": "We see one impressive quality and fill in the rest."
+  },
+  "Liking": {
+    "line": "A friendly face makes it harder to spot a bad deal."
+  },
+  "Reciprocity": {
+    "line": "We feel obliged to return a favor we never asked for."
+  },
+  "Attribution error": {
+    "line": "We see the rude stranger. We miss the day they’ve had."
+  },
+  "Self-serving bias": {
+    "line": "Skill gets the credit. Bad luck gets the blame."
+  },
+  "Social loafing": {
+    "line": "It’s easier to coast when only the team’s effort shows."
+  },
+  "Misaligned incentives": {
+    "line": "Sometimes the fastest way to earn the reward defeats its purpose."
+  },
+  "Strategic misrepresentation": {
+    "line": "A rosy estimate may be a calculated bid for approval."
+  },
+  "The sleeper effect": {
+    "line": "A claim may grow more persuasive as its dubious source fades."
+  },
+  "Effort justification": {
+    "line": "After all that work, the result had better be good."
+  },
+  "Endowment effect": {
+    "line": "Once it’s ours, we often want more than we’d have paid."
+  },
+  "Scarcity": {
+    "line": "The last one on the shelf looks strangely attractive."
+  },
+  "Winner’s curse": {
+    "line": "Winning the auction may mean making the biggest overestimate."
+  },
+  "House-money effect": {
+    "line": "Money we just won somehow feels cheaper to risk."
+  },
+  "Opportunity cost": {
+    "line": "Every yes costs us the best thing we turned down."
+  },
+  "Choice overload": {
+    "line": "Faced with a hundred good options, we sometimes choose none."
+  },
+  "Anticipated regret": {
+    "line": "We picture kicking ourselves tomorrow, then choose accordingly."
+  },
+  "Acting and standing by": {
+    "line": "We judge the same harm more gently when it comes from doing nothing."
+  },
+  "Exponential growth": {
+    "line": "With a steady growth rate, each increase builds on the last."
+  },
+  "Present bias": {
+    "line": "Our plans change when one reward moves within reach."
+  },
+  "Procrastination": {
+    "line": "Putting it off feels so good we do it again tomorrow."
+  },
+  "Unfinished tasks": {
+    "line": "An unfinished task has a way of interrupting the next one."
+  },
+  "Overconfidence": {
+    "line": "We often leave too little room for error in our estimates."
+  },
+  "Forecast quality": {
+    "line": "How much better is that clever forecast than a simple guess?"
+  },
+  "Limits of induction": {
+    "line": "A long run of the same result is no guarantee of another."
+  },
+  "Hedonic adaptation": {
+    "line": "Yesterday’s luxury becomes today’s normal."
+  },
+  "Hindsight bias": {
+    "line": "Once we know the ending, it feels as if we always knew."
+  },
+  "Reconstructed memory": {
+    "line": "We sometimes remember a detail we only heard about later."
+  }
+}

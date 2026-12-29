@@ -1,0 +1,14 @@
+Reference art/press1.png
+
+Use case: a new coordinated SQUARE art print for an illustrated book about the quirks of human judgment. Reference shows the matching edition's ink and drawing style only. Completely replace the subjects. IMPORTANT: Different grid. Create ONE RECTILINEAR SQUARE 3 by 3 PRINT of NINE equally sized SQUARE pictures. THREE columns, THREE rows, exactly nine separate images. All tiles touch. The top row ends at exactly one third height. Middle row ends at two thirds height. Straight edges. No outlines or margins around the cells. No blank spaces or gutters. No text, letters, numerals, logo, typography or tiny writing ANYWHERE. NO hands.
+Art direction: match the example's sophisticated woodblock prints, dense carbon-black silhouettes and curving relief cuts, buttery ivory highlights, vivid poppy red accents and rich solid spot-color backgrounds. Irregular hand-cut hatching and dry paper print texture. Dynamic with crisp, simplified details. NO clip art, generic icon sheets, sticker outlines, cartoon faces, gradients, digital airbrush, drama lighting, 3D, or decorative clutter. Let the color of each background go fully to its four edges. Use one big boldly framed subject per tile. Keep all key details and silhouettes in the central 80% of each tile. Allow deliberate tactile ink skip, make every scene legible at a glance. These are simple everyday vignettes of objects. Draw each one with the same loving attention an artist would give a book cover, correct shapes and construction.
+Top left on golden yellow: a parcel beside a sealed envelope.
+Top middle on sky blue: a pizza sliced into wedges.
+Top right on golden yellow: a ferry approaching an island.
+Middle left on sky blue: a vase of wilted tulips.
+Dead center on blush pink: a violin in its open case.
+Middle right on warm cream: a red apple with a dark spot.
+Bottom left on deep turquoise: a parcel tied with twine.
+Bottom middle on poppy orange-red: a shiny convertible with a bow.
+Bottom right on peacock teal: a seaside cottage above the waves.
+One perfectly regular 3x3 matrix, nine equally large square designs in total. No words.

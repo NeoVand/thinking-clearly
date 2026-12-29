@@ -1,0 +1,28 @@
+// Build only from the checked edition content, images and licensed fonts.
+const fs=require('node:fs'), path=require('node:path');
+fs.mkdirSync(path.join(__dirname,'output'),{recursive:true});
+const source=path.join(__dirname,'edition');
+const read=(name,encoding='utf8')=>fs.readFileSync(path.join(source,name),encoding);
+const files=fs.readdirSync(path.join(source,'art'),{recursive:true}).filter(name=>name.endsWith('.webp'));
+const art=Object.fromEntries(files.map(name=>['art/'+name.replaceAll('\\','/'),read('art/'+name,'base64')]));
+const loader=`{
+ const data=${JSON.stringify(art)}, urls=Object.create(null);
+ window.resolvePlate=path=>{
+   if(!urls[path]){
+     const bytes=Uint8Array.from(atob(data[path]),s=>s.charCodeAt(0));
+     urls[path]=URL.createObjectURL(new Blob([bytes],{type:'image/webp'}));
+     delete data[path];
+   }
+   return urls[path];
+ };
+}`;
+const scripts=[loader,...['outline.js','stories.js','ideas.js','experiments.js','board.js'].map(name=>read(name))].join('\n');
+const css=['board.css','atlas.css','collection.css','experiments.css'].map(name=>read(name)).join('\n').replace(/url\((fonts\/[^)]+)\)/g,(_,name)=>'url(data:font/woff2;base64,'+read(name,'base64')+')');
+const licenses=['dm-sans','fraunces'].map(name=>read('fonts/'+name+'-LICENSE.txt')).join('\n');
+const result=read('index.html')
+ .replace('href="art/press-0.webp"','href="data:image/webp;base64,'+art['art/press-small0.webp']+'"')
+ .replace(/<link rel="stylesheet"[^>]+>/g,'').replace(/<script defer src="[^"]+"><\/script>/g,'')
+ .replace('</head>',()=>'<style>'+css+'</style>\n<!--\n'+licenses.replaceAll('--','—')+'\n-->\n</head>')
+ .replace('</body>',()=>'<script>'+scripts+'</script>\n</body>');
+fs.writeFileSync(path.join(__dirname,'output','Second-Look-Complete.html'),result);
+console.log('Self-contained edition with '+files.length+' image assets');

@@ -1,0 +1,14 @@
+Reference art/press.png
+
+Use case: a new coordinated SQUARE art print for an illustrated book about the quirks of human judgment. Reference shows the matching edition's ink and drawing style only. Completely replace the subjects. IMPORTANT: Different grid. Create ONE RECTILINEAR SQUARE 3 by 3 PRINT of NINE equally sized SQUARE pictures. THREE columns, THREE rows, exactly nine separate images. All tiles touch. The top row ends at exactly one third height. Middle row ends at two thirds height. Straight edges. No outlines or margins around the cells. No blank spaces or gutters. No text, letters, numerals, logo, typography or tiny writing ANYWHERE. NO hands.
+Art direction: match the example's sophisticated woodblock prints, dense carbon-black silhouettes and curving relief cuts, buttery ivory highlights, vivid poppy red accents and rich solid spot-color backgrounds. Irregular hand-cut hatching and dry paper print texture. Dynamic with crisp, simplified details. NO clip art, generic icon sheets, sticker outlines, cartoon faces, gradients, digital airbrush, drama lighting, 3D, or decorative clutter. Let the color of each background go fully to its four edges. Use one big boldly framed subject per tile. Keep all key details and silhouettes in the central 80% of each tile. Allow deliberate tactile ink skip, make every scene legible at a glance. Surreal, wry editorial cover art. Play with scale. Let each absurdity feel serious, like a classic literary poster.
+Top left on warm cream: a cherry tree laden with black cherries and one brilliant red cherry singled out by a small magnifying glass.
+Top middle on deep turquoise: a weathervane rooster balanced between sunshine and a pouring raincloud.
+Top right on poppy orange-red: a tall cock crowing to a giant red rising sun.
+Middle left on peacock teal: a very long ribbon of old film twisting itself into a neat red bow.
+Dead center on golden yellow: a red rose casting the shadow of a thorny cactus.
+Middle right on sky blue: several identical black theater masks each with one painted red cheek.
+Bottom left on golden yellow: a large solemn engraved human eye reflected in an ornate round mirror.
+Bottom middle on sky blue: a brass gramophone spilling a beautiful curving ribbon that ties itself in a knot.
+Bottom right on blush pink: a splendid empty red velvet jewelry box with its lid open.
+One perfectly regular 3x3 matrix, nine equally large square designs in total. No words.

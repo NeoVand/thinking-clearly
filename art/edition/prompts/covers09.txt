@@ -1,0 +1,14 @@
+Reference art/press.png
+
+Use case: a new coordinated SQUARE art print for an illustrated book about the quirks of human judgment. Reference shows the matching edition's ink and drawing style only. Completely replace the subjects. IMPORTANT: Different grid. Create ONE RECTILINEAR SQUARE 3 by 3 PRINT of NINE equally sized SQUARE pictures. THREE columns, THREE rows, exactly nine separate images. All tiles touch. The top row ends at exactly one third height. Middle row ends at two thirds height. Straight edges. No outlines or margins around the cells. No blank spaces or gutters. No text, letters, numerals, logo, typography or tiny writing ANYWHERE. NO hands.
+Art direction: match the example's sophisticated woodblock prints, dense carbon-black silhouettes and curving relief cuts, buttery ivory highlights, vivid poppy red accents and rich solid spot-color backgrounds. Irregular hand-cut hatching and dry paper print texture. Dynamic with crisp, simplified details. NO clip art, generic icon sheets, sticker outlines, cartoon faces, gradients, digital airbrush, drama lighting, 3D, or decorative clutter. Let the color of each background go fully to its four edges. Use one big boldly framed subject per tile. Keep all key details and silhouettes in the central 80% of each tile. Allow deliberate tactile ink skip, make every scene legible at a glance. Surreal, wry editorial cover art. Play with scale. Let each absurdity feel serious, like a classic literary poster.
+Top left on golden yellow: a sleepy cat lying atop a huge pile of unopened envelopes.
+Top middle on sky blue: a ball of red yarn with a loose end stretching to an unfinished striped scarf.
+Top right on blush pink: a huge proud red sail on a comically tiny fragile boat.
+Middle left on warm cream: a bright weather vane shaped like a rooster in a heavy downpour.
+Dead center on deep turquoise: a black swan gliding into a long line of white swans.
+Middle right on poppy orange-red: a beautiful carousel horse on a pole going round in a circle.
+Bottom left on peacock teal: a tiny black kitten casting a huge roaring lion shadow on the wall.
+Bottom middle on golden yellow: a target painted exactly around a single arrow stuck in a battered wooden fence.
+Bottom right on sky blue: a human profile constructed of simple jigsaw pieces, one red piece missing from the forehead.
+One perfectly regular 3x3 matrix, nine equally large square designs in total. No words.

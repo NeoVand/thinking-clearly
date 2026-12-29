@@ -1,0 +1,28 @@
+# Local source reading and drafts
+*.pdf
+/research/
+/concept/
+/round-two/
+/atlas/
+/build-offline.cjs
+/check-atlas.cjs
+
+# Retain only the source material used for this edition
+/art/*
+!/art/edition/
+!/art/press.png
+!/art/press1.png
+!/art/atlas/
+/art/atlas/*
+!/art/atlas/die/
+
+# Rebuildable proofs and dependencies
+/output/
+/reports/*
+!/reports/REVIEW.md
+node_modules/
+.env*
+.DS_Store
+.openai/
+*.log
+*.tmp

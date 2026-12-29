@@ -1,0 +1,14 @@
+const fs=require('node:fs'), path=require('node:path');
+process.chdir(path.resolve(__dirname,'..'));
+const plates=require('../editorial/plates.json');
+const optional=f=>fs.existsSync('editorial/'+f+'.json')?require('../editorial/'+f+'.json'):{};
+const alts={...optional('cover-alts'),...optional('scenes-a-alts'),...optional('scenes-b-alts'),...optional('repairs')};
+const edits=optional('edits');
+const contents=Object.fromEntries(plates.map(({title,part,cover},i)=>{
+  const story={...require('../editorial/'+part+'/content.json')[title],...edits[title]};
+  const plate='p'+i,spots=['s'+i*2,'s'+(i*2+1)];
+  const cases=story.cases.map(([k,v,a],j)=>[k,v,alts[spots[j]]||a]);
+  return [title,{...story,plate,art:alts[plate]||cover[0].toUpperCase()+cover.slice(1)+'.',spots,cases,example:cases[0][1]}];
+}));
+fs.writeFileSync('edition/stories.js','// Generated from editorial/ by scripts/assemble.cjs\nconst stories = '+JSON.stringify(contents,null,2)+';\n');
+console.log('Compiled',plates.length,'stories with',Object.keys(alts).length,'reviewed illustration descriptions.');

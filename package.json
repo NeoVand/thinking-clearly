@@ -1,0 +1,17 @@
+{
+  "name": "second-look",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An illustrated guide to 87 thinking traps",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "check": "node scripts/review.cjs",
+    "quick": "node scripts/polish.cjs --quick",
+    "review": "node scripts/polish.cjs",
+    "offline": "node scripts/assemble.cjs && node build-edition.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "sharp": "0.35.5"
+  }
+}

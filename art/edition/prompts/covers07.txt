@@ -1,0 +1,14 @@
+Reference art/press.png
+
+Use case: a new coordinated SQUARE art print for an illustrated book about the quirks of human judgment. Reference shows the matching edition's ink and drawing style only. Completely replace the subjects. IMPORTANT: Different grid. Create ONE RECTILINEAR SQUARE 3 by 3 PRINT of NINE equally sized SQUARE pictures. THREE columns, THREE rows, exactly nine separate images. All tiles touch. The top row ends at exactly one third height. Middle row ends at two thirds height. Straight edges. No outlines or margins around the cells. No blank spaces or gutters. No text, letters, numerals, logo, typography or tiny writing ANYWHERE. NO hands.
+Art direction: match the example's sophisticated woodblock prints, dense carbon-black silhouettes and curving relief cuts, buttery ivory highlights, vivid poppy red accents and rich solid spot-color backgrounds. Irregular hand-cut hatching and dry paper print texture. Dynamic with crisp, simplified details. NO clip art, generic icon sheets, sticker outlines, cartoon faces, gradients, digital airbrush, drama lighting, 3D, or decorative clutter. Let the color of each background go fully to its four edges. Use one big boldly framed subject per tile. Keep all key details and silhouettes in the central 80% of each tile. Allow deliberate tactile ink skip, make every scene legible at a glance. Surreal, wry editorial cover art. Play with scale. Let each absurdity feel serious, like a classic literary poster.
+Top left on golden yellow: a single red flower growing from a pile of golden coins.
+Top middle on sky blue: the top of a tall black mountain hidden by an enormous cloud.
+Top right on golden yellow: a small red sound wave rippling out from an abandoned gramophone horn.
+Middle left on sky blue: a tiny red apple sitting proudly at the top of a huge long staircase.
+Dead center on blush pink: a proud ostrich hiding its head in a tiny black hole in the sand.
+Middle right on warm cream: a hen hugging a giant golden egg with both wings.
+Bottom left on deep turquoise: one black falling feather pulling down a balance against a heavy golden weight.
+Bottom middle on poppy orange-red: one lone red strawberry on an enormous silver platter.
+Bottom right on peacock teal: a gold trophy cup sprung a leak, heavy coins fall from its base.
+One perfectly regular 3x3 matrix, nine equally large square designs in total. No words.

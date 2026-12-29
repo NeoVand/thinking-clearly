@@ -1,0 +1,731 @@
+[
+  {
+    "title": "Contrast effect",
+    "part": "attention-evidence",
+    "spots": [
+      "a sofa stuck in a doorway",
+      "a slice of lemon tart"
+    ],
+    "cover": "a tiny black mouse casts a colossal cat-shaped shadow on a wall"
+  },
+  {
+    "title": "Framing",
+    "part": "attention-evidence",
+    "spots": [
+      "a parcel tied with string",
+      "a basket of ripe peaches"
+    ],
+    "cover": "an ornate empty gold picture frame crops a dark stormy sea to show just a bright island"
+  },
+  {
+    "title": "First and last impressions",
+    "part": "attention-evidence",
+    "spots": [
+      "a vacant chair facing a desk",
+      "a row of perfume bottles"
+    ],
+    "cover": "a long row of black matchsticks, only the outer two blazing red"
+  },
+  {
+    "title": "Salience",
+    "part": "attention-evidence",
+    "spots": [
+      "a stack of unopened envelopes",
+      "a single chipped teacup"
+    ],
+    "cover": "one giant bright red poppy towering over a field of small black poppies"
+  },
+  {
+    "title": "Inattentional blindness",
+    "part": "attention-evidence",
+    "spots": [
+      "a dog trotting between stage curtains",
+      "a bicycle beside a park bench"
+    ],
+    "cover": "a little lighthouse beam shining straight past an enormous dark whale"
+  },
+  {
+    "title": "Missing signals",
+    "part": "attention-evidence",
+    "spots": [
+      "an empty open mailbox",
+      "a wooden cuckoo clock"
+    ],
+    "cover": "a clear gap like a missing tooth in a row of upright black piano keys"
+  },
+  {
+    "title": "Availability heuristic",
+    "part": "attention-evidence",
+    "spots": [
+      "a suitcase beside a hotel bed",
+      "a bicycle with a snapped chain"
+    ],
+    "cover": "a giant silhouette of a shark looming out of a little teacup"
+  },
+  {
+    "title": "The identifiable victim",
+    "part": "attention-evidence",
+    "spots": [
+      "a small hooded winter coat",
+      "a puppy with a bandaged paw"
+    ],
+    "cover": "one lone red mitten in a snowdrift beside dozens of small black footprints"
+  },
+  {
+    "title": "News as a sample",
+    "part": "attention-evidence",
+    "spots": [
+      "a train at a signal",
+      "a sailboat with a torn sail"
+    ],
+    "cover": "a folded newspaper with only abstract columns erupts into a volcanic plume"
+  },
+  {
+    "title": "Novelty",
+    "part": "attention-evidence",
+    "spots": [
+      "a kitchen scale and flour bag",
+      "a watering can beside a fern"
+    ],
+    "cover": "a fancy gift box opening to reveal another tinier gift box, a burst of light"
+  },
+  {
+    "title": "Affect heuristic",
+    "part": "attention-evidence",
+    "spots": [
+      "a cottage beside an apple tree",
+      "a brightly striped parachute"
+    ],
+    "cover": "a red heart-shaped hot air balloon carries a black iron weight"
+  },
+  {
+    "title": "The professional lens",
+    "part": "attention-evidence",
+    "spots": [
+      "a hedge blocking a gate",
+      "a violin beside a bow"
+    ],
+    "cover": "an enormous carpenter hammer in a landscape where every tree is an iron nail"
+  },
+  {
+    "title": "When to slow down",
+    "part": "attention-evidence",
+    "spots": [
+      "a grand piano with open lid",
+      "two mismatched bottles of olive oil"
+    ],
+    "cover": "a hare asleep under an hourglass"
+  },
+  {
+    "title": "Decision fatigue",
+    "part": "attention-evidence",
+    "spots": [
+      "a roasting pan beside an oven",
+      "a pair of winter boots"
+    ],
+    "cover": "a weary upright candle melted down to its very last drop in a forest of other candles"
+  },
+  {
+    "title": "Survivorship bias",
+    "part": "attention-evidence",
+    "spots": [
+      "a round scored loaf of sourdough",
+      "a guitar in an open case"
+    ],
+    "cover": "one brilliant red ship sails across the surface, dark wrecks visible under water"
+  },
+  {
+    "title": "Selection into a program",
+    "part": "attention-evidence",
+    "spots": [
+      "brushes in a paint spattered jar",
+      "a pair of ballet slippers"
+    ],
+    "cover": "a graduation cap perched on a fully grown tree that sprouted through a tiny flowerpot"
+  },
+  {
+    "title": "Sampling bias",
+    "part": "attention-evidence",
+    "spots": [
+      "a pile of library books",
+      "a row of empty bus seats"
+    ],
+    "cover": "a fishing net holding one big fish with little red fish swimming through its holes"
+  },
+  {
+    "title": "Switching groups in a trial",
+    "part": "attention-evidence",
+    "spots": [
+      "running shoes on a winding hill",
+      "a pair of knitting needles and yarn"
+    ],
+    "cover": "a red fish leaping from one round water-filled fishbowl to another"
+  },
+  {
+    "title": "Cherry-picking",
+    "part": "attention-evidence",
+    "spots": [
+      "a café door behind scaffolding",
+      "a gleaming archery target"
+    ],
+    "cover": "a cherry tree laden with black cherries and one brilliant red cherry singled out by a small magnifying glass"
+  },
+  {
+    "title": "Untestable promises",
+    "part": "attention-evidence",
+    "spots": [
+      "an overflowing mailbox",
+      "a potted lemon tree"
+    ],
+    "cover": "a weathervane rooster balanced between sunshine and a pouring raincloud"
+  },
+  {
+    "title": "Causal shortcuts",
+    "part": "attention-evidence",
+    "spots": [
+      "a lemonade pitcher beneath a parasol",
+      "a hen sitting on eggs"
+    ],
+    "cover": "a tall cock crowing to a giant red rising sun"
+  },
+  {
+    "title": "Narrative bias",
+    "part": "attention-evidence",
+    "spots": [
+      "a typewriter beside a rainy window",
+      "a cracked trophy cup"
+    ],
+    "cover": "a very long ribbon of old film twisting itself into a neat red bow"
+  },
+  {
+    "title": "Associations and contagion",
+    "part": "attention-evidence",
+    "spots": [
+      "an old wooden writing desk",
+      "a well worn baseball glove"
+    ],
+    "cover": "a red rose casting the shadow of a thorny cactus"
+  },
+  {
+    "title": "The Forer effect",
+    "part": "attention-evidence",
+    "spots": [
+      "two identical sealed envelopes",
+      "a crystal ball on a stand"
+    ],
+    "cover": "several identical black theater masks each with one painted red cheek"
+  },
+  {
+    "title": "The limits of introspection",
+    "part": "attention-evidence",
+    "spots": [
+      "a café table by a window",
+      "a row of running shoes"
+    ],
+    "cover": "a large solemn engraved human eye reflected in an ornate round mirror"
+  },
+  {
+    "title": "Fluent explanations",
+    "part": "attention-evidence",
+    "spots": [
+      "a beach umbrella surrounded by waves",
+      "a tangled spool of thread"
+    ],
+    "cover": "a brass gramophone spilling a beautiful curving ribbon that ties itself in a knot"
+  },
+  {
+    "title": "Empty reasons",
+    "part": "attention-evidence",
+    "spots": [
+      "folding chairs in a small hall",
+      "a loaf beside a bread knife"
+    ],
+    "cover": "a splendid empty red velvet jewelry box with its lid open"
+  },
+  {
+    "title": "Transfer of learning",
+    "part": "attention-evidence",
+    "spots": [
+      "a parcel beside a sealed envelope",
+      "a pizza sliced into wedges"
+    ],
+    "cover": "a chess knight leaping off a chessboard toward a distant hill"
+  },
+  {
+    "title": "Information bias",
+    "part": "attention-evidence",
+    "spots": [
+      "a ferry approaching an island",
+      "a vase of wilted tulips"
+    ],
+    "cover": "a tiny sailing boat sinking beneath an enormous stack of open books"
+  },
+  {
+    "title": "Base-rate neglect",
+    "part": "chance-influence",
+    "spots": [
+      "a violin in its open case",
+      "a red apple with a dark spot"
+    ],
+    "cover": "a single black zebra among many silhouettes of cream horses"
+  },
+  {
+    "title": "Probability neglect",
+    "part": "chance-influence",
+    "spots": [
+      "a parcel tied with twine",
+      "a shiny convertible with a bow"
+    ],
+    "cover": "a tiny black raincloud overshadowing a single huge open umbrella"
+  },
+  {
+    "title": "Conjunction fallacy",
+    "part": "chance-influence",
+    "spots": [
+      "a seaside cottage above the waves",
+      "a black umbrella in the rain"
+    ],
+    "cover": "two red nesting dolls with the smaller inside the open base of the larger"
+  },
+  {
+    "title": "Small samples",
+    "part": "chance-influence",
+    "spots": [
+      "a soccer ball in a goal net",
+      "two tiny seedlings in a pot"
+    ],
+    "cover": "an enormous magnifying glass making one acorn look like a huge oak tree"
+  },
+  {
+    "title": "Misleading averages",
+    "part": "chance-influence",
+    "spots": [
+      "a donation jar full of coins",
+      "a yellow taxi with roof light"
+    ],
+    "cover": "a single colossal pear on one pan of a balance and a dozen tiny pears on the other"
+  },
+  {
+    "title": "The Will Rogers phenomenon",
+    "part": "chance-influence",
+    "spots": [
+      "a pair of running shoes",
+      "two baskets of different sized pumpkins"
+    ],
+    "cover": "a lone blackbird in flight between two flocks of different sizes"
+  },
+  {
+    "title": "Clusters and coincidences",
+    "part": "chance-influence",
+    "spots": [
+      "a birthday cake with three candles",
+      "a turntable playing a vinyl record"
+    ],
+    "cover": "a red constellation of dots in the shape of a fish against scattered tiny stars"
+  },
+  {
+    "title": "Regression to the mean",
+    "part": "chance-influence",
+    "spots": [
+      "a freshly painted yellow café door",
+      "a bowling ball beside fallen pins"
+    ],
+    "cover": "a pendulum with red brass bob swinging back toward the center"
+  },
+  {
+    "title": "Luck and skill",
+    "part": "chance-influence",
+    "spots": [
+      "a soccer ball beside a trophy",
+      "a camera aimed at a kingfisher"
+    ],
+    "cover": "a bright red dart right in the middle of a target and other black darts way off to the side"
+  },
+  {
+    "title": "Illusion of control",
+    "part": "chance-influence",
+    "spots": [
+      "a stack of blank raffle tickets",
+      "a vintage gumball machine"
+    ],
+    "cover": "a ship's wheel on a tiny paper boat carried by huge curling waves"
+  },
+  {
+    "title": "Outcome bias",
+    "part": "chance-influence",
+    "spots": [
+      "a camera beside a wedding bouquet",
+      "a house key beneath a flowerpot"
+    ],
+    "cover": "a fragile unbroken egg lying on the pavement surrounded by falling bricks"
+  },
+  {
+    "title": "Ambiguity aversion",
+    "part": "chance-influence",
+    "spots": [
+      "two gift boxes with different sizes",
+      "a glass jar of assorted marbles"
+    ],
+    "cover": "a clear glass jar full of marbles beside a mysterious black sealed jar"
+  },
+  {
+    "title": "Rare shocks",
+    "part": "chance-influence",
+    "spots": [
+      "a guitar beneath a leaking pipe",
+      "a tall stack of porcelain plates"
+    ],
+    "cover": "a small woodpecker pecking at the base of a towering house of cards"
+  },
+  {
+    "title": "Groupthink",
+    "part": "chance-influence",
+    "spots": [
+      "velvet stage curtains in the rain",
+      "a hot air balloon above mountains"
+    ],
+    "cover": "a flock of cream sheep pressing together to fit under a single red umbrella"
+  },
+  {
+    "title": "False consensus",
+    "part": "chance-influence",
+    "spots": [
+      "a bus at sunrise",
+      "a pizza covered in chili peppers"
+    ],
+    "cover": "a lone parrot looking into a row of mirrors filled with identical parrots"
+  },
+  {
+    "title": "Authority bias",
+    "part": "chance-influence",
+    "spots": [
+      "a gold medal on a ribbon",
+      "a chef’s hat beside a wristwatch"
+    ],
+    "cover": "an owl in a graduation cap perched on the end of an absurdly long branch"
+  },
+  {
+    "title": "Halo effect",
+    "part": "chance-influence",
+    "spots": [
+      "a silver serving dome and napkin",
+      "a knight chess piece"
+    ],
+    "cover": "a tarnished black boot with a radiant golden halo floating above it"
+  },
+  {
+    "title": "Liking",
+    "part": "chance-influence",
+    "spots": [
+      "a happy dog in a car",
+      "a chipped handmade ceramic mug"
+    ],
+    "cover": "a very charming red fox wearing a neatly tied cream bow tie"
+  },
+  {
+    "title": "Reciprocity",
+    "part": "chance-influence",
+    "spots": [
+      "a basket of ripe peaches",
+      "a small sailboat on gentle waves"
+    ],
+    "cover": "a red ribbon tied around an unsuspecting black anvil like a present"
+  },
+  {
+    "title": "In-group favoritism",
+    "part": "chance-influence",
+    "spots": [
+      "a folder beside an hourglass",
+      "two striped sports jerseys"
+    ],
+    "cover": "a tightly packed flock of black penguins around one red penguin"
+  },
+  {
+    "title": "Status and envy",
+    "part": "chance-influence",
+    "spots": [
+      "a single microphone in a spotlight",
+      "a telescope pointing at the stars"
+    ],
+    "cover": "two ladders side by side, one much taller, leading toward a golden crown"
+  },
+  {
+    "title": "Attribution error",
+    "part": "chance-influence",
+    "spots": [
+      "a teetering stack of library books",
+      "a city bus stuck behind trucks"
+    ],
+    "cover": "a gigantic iceberg above and below the water, deceptively tiny tip"
+  },
+  {
+    "title": "Self-serving bias",
+    "part": "chance-influence",
+    "spots": [
+      "a lattice pie on a market stall",
+      "a dartboard with darts near the edge"
+    ],
+    "cover": "a proud rooster standing on a large shining golden egg"
+  },
+  {
+    "title": "Social loafing",
+    "part": "chance-influence",
+    "spots": [
+      "a stack of dirty kitchen pans",
+      "a rowing boat with several oars"
+    ],
+    "cover": "several red oars on one rowing boat, only one oar touching the water"
+  },
+  {
+    "title": "Misaligned incentives",
+    "part": "chance-influence",
+    "spots": [
+      "a printer with crumpled paper",
+      "a row of closely planted saplings"
+    ],
+    "cover": "a tiny carrot suspended from a curving stick in front of a stubborn donkey"
+  },
+  {
+    "title": "Rewards and motivation",
+    "part": "chance-influence",
+    "spots": [
+      "an open book and a coin",
+      "a jar of artist’s paintbrushes"
+    ],
+    "cover": "a single red flower growing from a pile of golden coins"
+  },
+  {
+    "title": "Strategic misrepresentation",
+    "part": "chance-influence",
+    "spots": [
+      "a new window in a brick wall",
+      "a marina full of sailboats"
+    ],
+    "cover": "the top of a tall black mountain hidden by an enormous cloud"
+  },
+  {
+    "title": "The sleeper effect",
+    "part": "chance-influence",
+    "spots": [
+      "a plump pillow with stars",
+      "a scented candle in a glass jar"
+    ],
+    "cover": "a small red sound wave rippling out from an abandoned gramophone horn"
+  },
+  {
+    "title": "Effort justification",
+    "part": "value-time",
+    "spots": [
+      "two golden croissants on a plate",
+      "a hiking boot beside a mountain peak"
+    ],
+    "cover": "a tiny red apple sitting proudly at the top of a huge long staircase"
+  },
+  {
+    "title": "Cognitive dissonance",
+    "part": "value-time",
+    "spots": [
+      "a bed beneath a disco ball",
+      "a stack of disposable coffee cups"
+    ],
+    "cover": "a proud ostrich hiding its head in a tiny black hole in the sand"
+  },
+  {
+    "title": "Endowment effect",
+    "part": "value-time",
+    "spots": [
+      "a plain perforated concert ticket",
+      "a tiny cactus in a clay pot"
+    ],
+    "cover": "a hen hugging a giant golden egg with both wings"
+  },
+  {
+    "title": "Loss aversion",
+    "part": "value-time",
+    "spots": [
+      "a billfold with a single banknote",
+      "a tennis racket and ball"
+    ],
+    "cover": "one black falling feather pulling down a balance against a heavy golden weight"
+  },
+  {
+    "title": "Scarcity",
+    "part": "value-time",
+    "spots": [
+      "a single green jacket on a hanger",
+      "one last doughnut in an open box"
+    ],
+    "cover": "one lone red strawberry on an enormous silver platter"
+  },
+  {
+    "title": "Winner’s curse",
+    "part": "value-time",
+    "spots": [
+      "a wooden crate with coiled copper wire",
+      "a small cabin with a leaky roof"
+    ],
+    "cover": "a gold trophy cup sprung a leak, heavy coins fall from its base"
+  },
+  {
+    "title": "House-money effect",
+    "part": "value-time",
+    "spots": [
+      "a trivia trophy filled with coins",
+      "a piggy bank and poker chips"
+    ],
+    "cover": "a bright red piggy bank riding a wild cresting wave of gold coins"
+  },
+  {
+    "title": "Opportunity cost",
+    "part": "value-time",
+    "spots": [
+      "an empty wooden bookcase",
+      "a gleaming trumpet in its open case"
+    ],
+    "cover": "a plain forked railway track dividing toward a distant town and the sea"
+  },
+  {
+    "title": "Keeping options open",
+    "part": "value-time",
+    "spots": [
+      "a wedding arch draped in flowers",
+      "a football balanced on a violin case"
+    ],
+    "cover": "an enormous heavy bunch of antique keys hanging from a small keyhole"
+  },
+  {
+    "title": "Choice overload",
+    "part": "value-time",
+    "spots": [
+      "a fan of pale paint swatches",
+      "a tall stack of vinyl records"
+    ],
+    "cover": "a white rabbit frozen before a wall of identical keyholes"
+  },
+  {
+    "title": "Default effect",
+    "part": "value-time",
+    "spots": [
+      "a strip of souvenir tickets",
+      "a small parcel with a big bow"
+    ],
+    "cover": "a single curving railway track with a lever left pointing to the main line"
+  },
+  {
+    "title": "Anticipated regret",
+    "part": "value-time",
+    "spots": [
+      "a backstage pass on a lanyard",
+      "a ripe watermelon cut in half"
+    ],
+    "cover": "a red umbrella in full sunshine under a cloudless sky"
+  },
+  {
+    "title": "Acting and standing by",
+    "part": "value-time",
+    "spots": [
+      "a picnic basket beneath a rain cloud",
+      "a cracked flowerpot and drooping plant"
+    ],
+    "cover": "a tall row of falling black dominoes stopped by a single upright red one"
+  },
+  {
+    "title": "Exponential growth",
+    "part": "value-time",
+    "spots": [
+      "a stack of instant photo prints",
+      "a lily pad floating on a pond"
+    ],
+    "cover": "a swelling spiral of lily pads covering a round pond"
+  },
+  {
+    "title": "Present bias",
+    "part": "value-time",
+    "spots": [
+      "a striped hammock between two palms",
+      "a chocolate truffle in a paper cup"
+    ],
+    "cover": "one bright ripe red cherry dangling just in front of a distant full orchard"
+  },
+  {
+    "title": "Procrastination",
+    "part": "value-time",
+    "spots": [
+      "an envelope with a crumpled letter",
+      "a pair of muddy running shoes"
+    ],
+    "cover": "a sleepy cat lying atop a huge pile of unopened envelopes"
+  },
+  {
+    "title": "Unfinished tasks",
+    "part": "value-time",
+    "spots": [
+      "a lone wooden dining chair",
+      "a small suitcase with clothes spilling out"
+    ],
+    "cover": "a ball of red yarn with a loose end stretching to an unfinished striped scarf"
+  },
+  {
+    "title": "Overconfidence",
+    "part": "value-time",
+    "spots": [
+      "a stack of cardboard moving boxes",
+      "a jar of colorful jelly beans"
+    ],
+    "cover": "a huge proud red sail on a comically tiny fragile boat"
+  },
+  {
+    "title": "Forecast quality",
+    "part": "value-time",
+    "spots": [
+      "a baking tray of cinnamon buns",
+      "a folded umbrella in a puddle"
+    ],
+    "cover": "a bright weather vane shaped like a rooster in a heavy downpour"
+  },
+  {
+    "title": "Limits of induction",
+    "part": "value-time",
+    "spots": [
+      "a little passenger ferry on waves",
+      "a garden sprinkler spraying water"
+    ],
+    "cover": "a black swan gliding into a long line of white swans"
+  },
+  {
+    "title": "Hedonic adaptation",
+    "part": "value-time",
+    "spots": [
+      "a balcony overlooking the setting sun",
+      "a shiny red bicycle"
+    ],
+    "cover": "a beautiful carousel horse on a pole going round in a circle"
+  },
+  {
+    "title": "Expectations",
+    "part": "value-time",
+    "spots": [
+      "two drumsticks across a snare drum",
+      "a dog sitting beside a ball"
+    ],
+    "cover": "a tiny black kitten casting a huge roaring lion shadow on the wall"
+  },
+  {
+    "title": "Hindsight bias",
+    "part": "value-time",
+    "spots": [
+      "a football beside a trophy",
+      "a snapped tree branch"
+    ],
+    "cover": "a target painted exactly around a single arrow stuck in a battered wooden fence"
+  },
+  {
+    "title": "Reconstructed memory",
+    "part": "value-time",
+    "spots": [
+      "a yellow canoe with a single paddle",
+      "a bicycle with a wicker basket"
+    ],
+    "cover": "a human profile constructed of simple jigsaw pieces, one red piece missing from the forehead"
+  }
+]
