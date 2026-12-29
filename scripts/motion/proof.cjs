@@ -1,4 +1,4 @@
-// Sample the middle frames so we can check ink placement independently of playback.
+// Compare poses throughout the action and inspect the quietest prints at peak movement.
 const fs=require('node:fs'),path=require('node:path');
 process.chdir(path.resolve(__dirname,'../..'));
 const sharp=require(require.resolve('sharp',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
@@ -11,7 +11,7 @@ async function show(name,ids,steps=[.24,.57,.84],cols=1,w=240){
    const f='edition/art/motion/'+id+'.gif';
    const meta=await sharp(f,{animated:true}).metadata();
    for(const [j,t] of steps.entries()){
-    const page=Math.floor(t*meta.pages);
+    const page=typeof t==='function'?t(id):Math.floor(t*meta.pages);
     parts.push({input:await sharp(f,{page}).resize(w,h,{fit:'fill'}).png().toBuffer(),left:(i%cols*steps.length+j)*(w+3),top:Math.floor(i/cols)*(h+4)});
    }
  }
@@ -21,7 +21,12 @@ async function run(){
  await show('doors',['0','1','2','3','4','5'],[.18,.43,.77],1,216);
  await show('banners',['wide0','wide1','wide2','wide3','wide4','wide5'],[.24,.58,.82],1,320);
  if(process.argv.includes('--doors'))return;
- await show('original-scenes',Array.from({length:12},(_,i)=>String(6+i)),[.38],4,190);
+ await show('original-scenes',Array.from({length:12},(_,i)=>String(6+i)),[0,.28,.54,.76],2,162);
+ if(fs.existsSync('reports/animation.json')){
+   const quiet=JSON.parse(fs.readFileSync('reports/animation.json','utf8')).results
+     .filter(row=>!row.id.startsWith('wide')&&Number.isInteger(row.peakFrame)).slice(0,18);
+   if(quiet.length)await show('quiet',quiet.map(row=>row.id),[0,id=>quiet.find(row=>row.id===id).peakFrame],3,160);
+ }
  for(let j=0;j<9;j++){
    await show('covers-'+j,Array.from({length:9},(_,i)=>'p'+(9*j+i)),[.38,.65],3,180);
    await show('scenes-'+j,Array.from({length:18},(_,i)=>'s'+(18*j+i)),[.42,.63],3,148);

@@ -26,9 +26,11 @@ The scripts use a recent Node.js, Sharp, Playwright, its WebKit browser, and ins
 
 ## Motion review
 
-Decode each animated GIF, then compare two frames from each scene against the ink print. The [motion proof script](../scripts/motion/proof.cjs) writes these panels into the local reports folder. Watch for stray marks and off-center effects at the edges. Use the static option to compare the detail in the moving and resting frames. Check that scrolling, hovering or opening a story stops any previous movement. Test the settings again after a reload.
+Run `node scripts/motion/verify.cjs` and then `node scripts/motion/proof.cjs`. The first checks decoded frames, transitions, timing and the return to the resting print. The second makes contact sheets including `reports/animation/quiet.jpg`, which pairs the least active prints with their biggest pose changes. A small action such as a car taking a hairpin bend can be clear even when the area that changes is small.
 
-The article die chooses an outcome for each roll. Its GIF on the map is a choreographed preview. Both use the original rendered geometry. The other illustrations keep the ink fixed and draw new, timed movements over it.
+Watch a full loop at the size a reader sees. Can you tell what the subject did and how that relates to the idea? Check how moving parts attach, what appears behind them, and where they come to rest. Look for holes in the scenery, doubled edges, clipping and sudden changes in ink texture. Compare the moving and resting frames. Check that scrolling, hovering or opening a story stops any previous movement. Test pause and reduced motion after a reload.
+
+The article die chooses an outcome for each roll. Its GIF on the map is a choreographed preview. Both use the original rendered geometry. The other illustrations use layered cutouts, timed drawings and moving props. The [bird poses](../art/edition/poses) include the two source sheets and the prompts used to produce them.
 
 ## Source files
 

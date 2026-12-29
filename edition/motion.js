@@ -56,7 +56,8 @@
     pending = el;
     played.add(el);
     const path = 'art/motion/' + el.dataset.motion + '.gif';
-    const url = window.resolvePlate ? window.resolvePlate(path) : path;
+    // These scenes replaced the original accent loops under the same names.
+    const url = window.resolvePlate ? window.resolvePlate(path) : path + '?edition=2';
     const preview = new Image();
     preview.onload = () => {
       if(ticket !== generation) return;
@@ -66,7 +67,8 @@
       el.removeAttribute('srcset');
       el.src = url;
       el.dataset.playing = '';
-      const ms = /^(s|[6-9]$|1[0-7]$)/.test(el.dataset.motion) ? 2290 : 2510;
+      // Stop within the final held pose, before the loop restarts.
+      const ms = /^(wide)?5$/.test(el.dataset.motion) ? 2510 : 2540;
       stopTimer = setTimeout(()=>{clear();queue(390)},ms);
     };
     preview.onerror = () => {

@@ -19,19 +19,26 @@ async function check(id){
  }
  const data=await image.removeAlpha().raw().toBuffer();
  const stride=meta.width*meta.pageHeight*3;
- let moving=0,peak=0;
+ let moving=0,peak=0,peakFrame=0,transitions=0,lastChange=0;
  for(let off=stride;off<data.length;off+=stride){
-   let changed=0;
+   let changed=0,step=0;
    for(let i=0;i<stride;i+=3){
      if(Math.abs(data[off+i]-data[i])+Math.abs(data[off+i+1]-data[i+1])+Math.abs(data[off+i+2]-data[i+2])>85)changed++;
+     const k=off+i;
+     if(Math.abs(data[k]-data[k-stride])+Math.abs(data[k+1]-data[k+1-stride])+Math.abs(data[k+2]-data[k+2-stride])>85)step++;
    }
-   peak=Math.max(peak,changed);
+   if(changed>peak){peak=changed;peakFrame=off/stride}
+   if(step>8)transitions++;
+   lastChange=changed;
    if(changed>8)moving++;
  }
  const duration=meta.delay.reduce((sum,t)=>sum+t,0);
  const percent=Math.round(peak*30000/stride)/100;
- if(moving<4||duration<1700||duration>3100||!peak)errors.push('Check movement: '+id);
- results.push({id,frames:meta.pages,moving,percent,duration,bytes:bytes.length});
+ if(transitions<4||duration<1700||duration>3100||!peak)errors.push('Check movement: '+id);
+ // The die holds its own rendered landing. All paper scenes return to
+ // the source impression before the browser swaps back to the still.
+ if(!/^(wide)?5$/.test(id)&&lastChange>stride/3000)errors.push('Loop seam: '+id);
+ results.push({id,frames:meta.pages,moving,transitions,peakFrame,percent,duration,bytes:bytes.length});
 }
 (async()=>{
  for(const id of names)await check(id);
