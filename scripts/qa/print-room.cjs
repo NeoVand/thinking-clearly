@@ -16,7 +16,15 @@ async function run(){
     const buttons=p.locator('.print-card .view-print');
     const viewer=p.getByRole('dialog',{name:'Poster preview'});
     const ready=()=>viewer.locator('[aria-busy=false] canvas:visible').waitFor();
-    await buttons.first().focus();
+    // Exercise tab order before the browser takes focus for a file save.
+    // macOS WebKit uses Option-Tab to include links and buttons.
+    const tab=safari && process.platform==='darwin'?'Alt+Tab':'Tab';
+    const links=p.locator('.broadside');
+    await links.first().press(tab);
+    assert.equal(await p.locator('.deck :focus').getAttribute('data-print'),'confirmation');
+    await p.keyboard.press(tab);
+    assert.equal(await p.locator('.deck :focus').getAttribute('href'),await links.nth(1).getAttribute('href'));
+    await links.first().press(tab);
     await p.keyboard.press('Enter');
     await ready();
     assert.equal(await buttons.count(),8);
@@ -35,13 +43,6 @@ async function run(){
     await p.keyboard.press('Escape');
     await viewer.waitFor({state:'detached'});
     assert.ok(await buttons.first().evaluate(b=>document.activeElement===b));
-    // macOS WebKit uses Option-Tab to include links and buttons.
-    const tab=safari && process.platform==='darwin'?'Alt+Tab':'Tab';
-    await p.locator('.broadside').nth(1).focus();
-    await p.keyboard.press(tab);
-    assert.ok(await buttons.nth(1).evaluate(b=>b===document.activeElement));
-    await p.keyboard.press(tab);
-    assert.ok(await p.locator('.broadside').nth(2).evaluate(a=>a===document.activeElement));
     for(const width of [346,390,536,555,820,1080,1132,1366,1440]){
       await p.setViewportSize({width,height:width===1366?768:960});
       const clear=await p.locator('.print-card').evaluateAll(cards=>cards.every(card=>{
