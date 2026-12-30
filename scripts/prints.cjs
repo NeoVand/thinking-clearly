@@ -10,7 +10,8 @@ fs.mkdirSync(audit,{recursive:true});
 async function sheet(main,index){
  const stem=audit+'/'+(main?'covers':'scenes')+String(index+1).padStart(2,'0');
  const contact=[],labels=[];
- for(let k=0;k<9;k++){
+ const end=plates.length*(main?1:2);
+ for(let k=0;k<9&&index*9+k<end;k++){
    const n=index*9+k, id=(main?'p':'s')+n;
    const file='edition/art/prints/'+id+'.webp';
    const thumb=await sharp(file).resize(192,192,{fit:'cover'}).png().toBuffer();
@@ -21,9 +22,11 @@ async function sheet(main,index){
  fs.writeFileSync(stem+'.json',JSON.stringify(labels,null,1)+'\n');
 }
 (async()=>{
- for(let i=0;i<18;i++){
-   if(i<9)await sheet(true,i);
-   await sheet(false,i);
+ let count=0;
+ for(const main of [true,false]){
+   const sheets=Math.ceil(plates.length*(main?1:2)/9);
+   for(let i=0;i<sheets;i++)await sheet(main,i);
+   count+=sheets;
  }
- console.log('27 proof sheets generated from current gallery and example prints.');
+ console.log(count,'proof sheets generated from current gallery and example prints.');
 })().catch(e=>{console.error(e);process.exitCode=1});

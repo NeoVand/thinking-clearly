@@ -4,7 +4,7 @@
 
 [![The map, the octopus gallery, a reading spread and the harborside Examples page](docs/reading-edition.webp)](https://neovand.github.io/thinking-clearly/#posters)
 
-An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and its share of the 87 ideas. Each entry opens with a plain-language definition, followed by two everyday scenes, an exception, a practical check and research notes.
+An illustrated field guide to 96 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and leads to 16 ideas. Each entry opens with a plain-language definition, followed by two everyday scenes, an exception, a practical check and research notes.
 
 ## After dark
 
@@ -12,15 +12,17 @@ An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead 
 
 Open [the night map](https://neovand.github.io/thinking-clearly/?theme=dark#map) or [the daylight gallery](https://neovand.github.io/thinking-clearly/?theme=light#posters). A first visit follows the device setting. Use the moon or sun beside the navigation to save a choice on this device. Preview links leave that choice alone.
 
-The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. All 87 ideas keep their original prints and animated films. The [landscapes](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
+The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. All 96 ideas keep their original prints and animated films. The [landscapes](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
 
 The six [night map illustrations and prompts](art/edition/twilight/) use gold, vermilion and turquoise on black. Evidence, Influence and Value follow the [daylight drawings](art/edition/impressions/) pose by pose, from the upward glance to the red goose’s honk and the sinking of the paper boat. The two editions share [timing and frame order](scripts/motion/impressions.cjs). The [night renderer](scripts/motion/twilight.cjs) animates the swinging anchor, climbing car and spinning die.
 
 ## Explore the guide
 
 - [**Posters**](https://neovand.github.io/thinking-clearly/#posters) pairs each print with a thought, a name and a plain-language explanation. Filter by family or switch to **Index**. Open an illustration to read the article, or choose **View print** to zoom, print or save an individual poster at 2400 × 3600 pixels.
-- **All in one poster** gathers the complete collection on a single sheet, even when browsing one family. Download the PNG at 4800 × 6000 pixels on desktop or 3200 × 4000 on touch and low-memory devices. Opening the source HTML directly from disk supports printing. Use the live or standalone edition for PNG downloads.
-- [**Examples**](https://neovand.github.io/thinking-clearly/#life) shows all 87 situations on a single page. Try **Guess the bias** for three choices per scene, a short explanation and a running score. Your answers and reading position survive switches between the quiz and the examples. Use **Next unanswered** at the end to pick up a skipped question.
+- **All in one poster** gathers the six families in matching 4 × 4 grids on a single sheet, even when browsing one family. Download the PNG at 4800 × 6000 pixels on desktop or 3200 × 4000 on touch and low-memory devices. Opening the source HTML directly from disk supports printing. Use the live or standalone edition for PNG downloads.
+- [**Examples**](https://neovand.github.io/thinking-clearly/#life) shows all 96 situations on a single page. Try **Guess the bias** for three choices per scene, a short explanation and a running score. Your answers and reading position survive switches between the quiz and the examples. Use **Next unanswered** at the end to pick up a skipped question.
+
+[![All 96 ideas on one poster, with sixteen prints per family](docs/collection.webp)](https://neovand.github.io/thinking-clearly/#posters)
 
 [![Evidence, Influence, Attention, Value, Time and Chance in daylight and at night](docs/chapters.webp)](https://neovand.github.io/thinking-clearly/#evidence)
 
@@ -34,7 +36,7 @@ Prints animate one at a time as they come into view. Hover or focus a card to re
 
 ## Publishing
 
-Each push to `main` runs [Publish Second Look](https://github.com/NeoVand/thinking-clearly/actions/workflows/pages.yml). The workflow assembles the stories, checks the artwork and tests the guide in Chrome at desktop, tablet and phone sizes. The build copies `edition/` into `reports/publish/` and adds 87 article addresses and 88 unique preview images. GitHub Pages publishes that directory once the checks pass. The last step compares the public homepage, a sample article address, cards and core files with the build.
+Each push to `main` runs [Publish Second Look](https://github.com/NeoVand/thinking-clearly/actions/workflows/pages.yml). The workflow assembles the stories, checks the artwork and tests the guide in Chrome at desktop, tablet and phone sizes. The build copies `edition/` into `reports/publish/` and adds 96 article addresses and 97 unique preview images. GitHub Pages publishes that directory once the checks pass. The last step compares the public homepage, a sample article address, cards and core files with the build.
 
 To redeploy without a new commit, select **Run workflow** on the workflow page and choose `main`.
 
@@ -67,11 +69,11 @@ The six chapters, Posters and Examples use [32 illustrated headings](edition/art
 
 The [map and reader illustrations](art/edition/atelier) include a hand-lettered title, six chapter scenes, six horizons and a set of small engravings. Each cloud has its own wind speed, vertical drift and response to the pointer. A small WebGL canvas adds reflected light to the water. The complete print remains in place when WebGL is unavailable.
 
-The [reading edition](art/edition/folio) adds 86 portrait illustrations. Each pairs a large still image with a smaller moving print. [Gambler’s fallacy](https://neovand.github.io/thinking-clearly/#chance/gambler) keeps its interactive die. The large eye on the Map follows the pointer, glances at taps and blinks when motion is enabled.
+The [reading edition](art/edition/folio) adds 95 portrait illustrations. Each pairs a large still image with a smaller moving print. [Gambler’s fallacy](https://neovand.github.io/thinking-clearly/#chance/gambler) keeps its interactive die. The large eye on the Map follows the pointer, glances at taps and blinks when motion is enabled.
 
 [![Six animated prints from Second Look](docs/second-look.gif)](https://neovand.github.io/thinking-clearly/)
 
-The 279 films include 87 main prints, 174 scene drawings, six wide index banners and twelve Map illustrations split between daylight and night. The [original sheets](art/edition/film) and [new sheets](art/edition/impressions) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) and [new sequences](scripts/motion/impressions.cjs) set each print’s resting pose and timing. The player keeps the still in place and starts each animation with its own clock, including repeat hovers. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The [Map die](scripts/motion/map-die.cjs) renders a tumbling 3D solid with fixed pips. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
+The 306 films include 96 main prints, 192 scene drawings, six wide index banners and twelve Map illustrations split between daylight and night. The [original sheets](art/edition/film) and [new sheets](art/edition/impressions) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) and [new sequences](scripts/motion/impressions.cjs) set each print’s resting pose and timing. The player keeps the still in place and starts each animation with its own clock, including repeat hovers. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The [Map die](scripts/motion/map-die.cjs) renders a tumbling 3D solid with fixed pips. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
 
 - Use `npm run animate` with FFmpeg on your PATH to rebuild the revised GIFs and their stills, inspect motion frames and update the README preview.
 - Use `node scripts/motion/render.cjs p4 s82` to render just the lighthouse and leaking pipe. Run `node scripts/motion/proof.cjs` for contact sheets in `reports/animation/`.

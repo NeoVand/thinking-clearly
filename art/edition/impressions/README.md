@@ -10,7 +10,7 @@ node scripts/qa/screens.cjs reports/round4/before path/to/previous/edition/index
 
 ## Films
 
-Each of the 33 numbered poster sheets and five Map sheets contains sixteen complete drawings in reading order. [The sequence list](../../../scripts/motion/impressions.cjs) selects the opening image, turn and return. The selected first drawing also supplies the still. For example, run `node scripts/motion/render.cjs p8 p21 map3` to render News as a sample, Narrative bias and the coin boat.
+Each of the 42 numbered poster sheets and five Map sheets contains sixteen complete drawings in reading order. [The sequence list](../../../scripts/motion/impressions.cjs) selects the opening image, turn and return. The selected first drawing also supplies the still. For example, run `node scripts/motion/render.cjs p8 p21 map3` to render News as a sample, Narrative bias and the coin boat.
 
 The sixth Map print uses a [3D die](../../../scripts/motion/map-die.cjs) to keep the pips attached to the same faces throughout the tumble. The interactive die in the guide has its own set of rolls.
 

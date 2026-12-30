@@ -1,6 +1,7 @@
 // The edition is assembled and checked from the same inputs as the browser.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const {createHash}=require('node:crypto');
+const {familyNames,perFamily,ideaCount,nonLeads}=require('./qa/catalogue.cjs');
 process.chdir(path.resolve(__dirname,'..'));
 require('./assemble.cjs');
 const src=['outline.js','ideas.js','stories.js'].map(f=>fs.readFileSync('edition/'+f,'utf8')).join('\n');
@@ -41,13 +42,16 @@ function checkPlate(e){
 const {connections}=vm.runInNewContext(fs.readFileSync('edition/connections.js','utf8')+'\nwindow',{window:{}});
 const families=new Map();
 const summary={};
+check(sequence.map(lead=>lead.family).join()===familyNames.join(),'All six family leads in map order');
+check(Object.keys(outline).length===familyNames.length,'One outline per family');
 for(const [group,topics] of Object.entries(outline)){
  const lead=sequence.find(x=>x.family===group);
+ check(topics.length===perFamily,group+' · expected '+perFamily+' ideas, got '+topics.length);
  check(lead&&topics.some(([title])=>lead.name===title),group+' lead');
  summary[group]=topics.length;
  for(const [name,question] of topics){
   titles.add(name);
-  const e=name===lead.name?lead:stories[name];
+  const e=name===lead?.name?lead:stories[name];
   if(!e){errors.push('Missing story '+name);continue}
   const id=e.id||name.toLowerCase().replaceAll('’','').replace(/[^a-z0-9]+/g,'-');
   unique('id',id,name);
@@ -76,9 +80,14 @@ for(const [group,topics] of Object.entries(outline)){
   }
  }
 }
-check(titles.size===87&&Object.keys(stories).length===81&&sequence.length===6,'Full coverage');
-check(marks.size===261&&read.size===261,'All 261 images');
-check(plates.size===86&&Object.keys(folioArt).length===85&&fs.readdirSync('edition/art/folio').filter(f=>f.endsWith('.webp')).length===85,'86 distinct feature prints');
+check(titles.size===ideaCount&&families.size===ideaCount&&Object.keys(stories).length===nonLeads,'Full coverage');
+const images=ideaCount*3; // The cover and both scene illustrations.
+check(marks.size===images&&read.size===images,'All '+images+' unique illustrations');
+// The die is interactive, and the whale uses a dedicated engraving.
+const features=ideaCount-1,folios=features-1;
+check(plates.size===features&&Object.keys(folioArt).length===folios&&
+ fs.readdirSync('edition/art/folio').filter(f=>f.endsWith('.webp')).length===folios,
+ features+' distinct feature prints');
 // A reader should be able to explore the whole book by following “See also”.
 check(Object.keys(connections).length===families.size,'One set of suggestions per story');
 let suggestions=0;
@@ -104,7 +113,10 @@ for(const key of Object.keys(summary)){
  }
 }
 const reviewed=Object.assign({},...['cover-alts','scenes-a-alts','scenes-b-alts'].map(f=>fs.existsSync('editorial/'+f+'.json')?require('../editorial/'+f+'.json'):{}));
-check(Object.keys(reviewed).length===243,'Manual art pass');
+check(Object.keys(reviewed).length===nonLeads*3,'Manual art pass');
+for(const key of read){
+ if(typeof key==='string')check(reviewed[key]?.trim().length>6,'Missing reviewed illustration description '+key);
+}
 for(let i=1;i<=6;i++){
   check(fs.existsSync('edition/art/faces/'+i+'.webp'),'Face '+i);
   for(let j=1;j<=6;j++)check(fs.existsSync('edition/art/rolls/'+i+'-'+j+'.webp'),'Roll '+i+'-'+j);

@@ -2,6 +2,7 @@
 // browser edition. The output is generated at release time, never on a visit.
 // node scripts/share-pages.cjs [publish-directory]
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+const {familyNames,perFamily,ideaCount}=require('./qa/catalogue.cjs');
 process.chdir(path.resolve(__dirname,'..'));
 const {chromium}=require(require.resolve('playwright',{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
@@ -63,7 +64,7 @@ function landing(e){
 `;
 }
 
-const template=logo=>`<!doctype html>
+const template=(logo,front)=>`<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <style>
 @font-face{font-family:Print;src:url(fonts/fraunces.woff2);font-weight:100 900}
@@ -100,7 +101,7 @@ img{position:absolute;object-fit:contain;mix-blend-mode:multiply}
 .vignette #horizon{mask-image:none}
 </style>
 <header>${logo}Second Look<i></i><b>Field guide</b></header>
-<main><h1>How we fool ourselves</h1><p>87 illustrated ideas for thinking more clearly.</p></main>
+<main><h1>${escape(front.name)}</h1><p>${escape(front.line)}</p></main>
 <img id="horizon"><img id="print">
 </html>`;
 
@@ -140,9 +141,10 @@ async function paint(page,entry){
         return {id,name,family,horizon:family.toLowerCase(),line,idea,alt,image};
       })
     }));
-    if(entries.length!==87||new Set(entries.map(e=>e.id)).size!==entries.length)throw Error('Incomplete atlas');
-    await page.setContent(template(logo));
-    const front={name:'How we fool ourselves',family:'Field guide',horizon:'attention',line:'87 illustrated ideas for thinking more clearly.',image:'atelier/reader'};
+    if(entries.length!==ideaCount||new Set(entries.map(e=>e.id)).size!==ideaCount||
+       familyNames.some(name=>entries.filter(e=>e.family===name).length!==perFamily))throw Error('Incomplete atlas');
+    const front={name:'How we fool ourselves',family:'Field guide',horizon:'attention',line:entries.length+' illustrated ideas for thinking more clearly.',image:'atelier/reader'};
+    await page.setContent(template(logo,front));
     for(const e of [front,...entries]){
       if(e!==front&&(!/^[a-z0-9-]+$/.test(e.id)||!e.alt))throw Error('Invalid article '+e.name);
       const dir=e.id?path.join(root,'ideas',e.id):root;

@@ -84,5 +84,14 @@ window.folioArt = {
   "p77": "A cat yawns on a plush red cushion beside a blazing sunset.",
   "p78": "A watering can favors a blooming tulip over a tiny sprout.",
   "p79": "A red target is painted around an arrow stuck in a fence.",
-  "p80": "A butterfly flies out of an instant camera’s blank photograph."
+  "p80": "A butterfly flies out of an instant camera’s blank photograph.",
+  "p81": "A scarlet chameleon curls its leaf-green tail around a branch.",
+  "p82": "A tiny red fish swims toward a light dangling over an anglerfish’s open jaws.",
+  "p83": "A wedge of golden cheese sits under the raised spring of a mousetrap.",
+  "p84": "Riders throw their arms up at the top of a roller coaster high above the fairground.",
+  "p85": "A scarlet rose blooms on a stem studded with long, curved thorns.",
+  "p86": "A little red rubber duck floats in the shadow of a towering breaker.",
+  "p87": "A squirrel clutches a single acorn almost as big as itself.",
+  "p88": "One red gumball stands out in a dispenser full of black and white ones.",
+  "p89": "A compass tossed in the surf points its red needle straight down."
 };

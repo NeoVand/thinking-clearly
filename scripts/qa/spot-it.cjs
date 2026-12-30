@@ -1,5 +1,6 @@
 // The normal Examples shelf, a keyboard round, and all answer keys on mobile.
 const assert=require('node:assert/strict'),path=require('node:path');
+const {ideaCount,perFamily}=require('./catalogue.cjs');
 process.chdir(path.resolve(__dirname,'../..'));
 const {chromium,webkit}=require(require.resolve('playwright',{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
@@ -15,10 +16,10 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     p.setDefaultTimeout(6000);
     await p.goto(home+'#life');
     const toggle=p.locator('.spot-toggle'), filter=id=>p.locator('.wall-topics [data-group="'+id+'"]').click();
-    assert.equal(await p.locator('.deck>a.vignette').count(),87);
+    assert.equal(await p.locator('.deck>a.vignette').count(),ideaCount);
     // A long collection should keep the same story in view when switching
     // between reading and quiz layouts, even if the rows above have grown.
-    await p.locator('.deck>a.vignette').nth(41).scrollIntoViewIfNeeded();
+    await p.locator('.deck>a.vignette').nth(Math.floor(ideaCount/2)).scrollIntoViewIfNeeded();
     const firstVisible=()=>p.evaluate(()=>{
       const edge=0;
       const heading=[...document.querySelectorAll('.deck h2')].find(h=>h.getBoundingClientRect().top>=edge);
@@ -34,9 +35,9 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     await p.evaluate(()=>scrollTo(0,0));
     await toggle.click();
     assert.equal(await toggle.getAttribute('aria-pressed'),'true');
-    assert.equal(await p.locator('.spot-options button').count(),87*3);
+    assert.equal(await p.locator('.spot-options button').count(),ideaCount*3);
     await p.locator('.spot-card').first().getByRole('button',{name:'Confirmation bias',exact:true}).press('Enter');
-    assert.equal(await p.locator('.spot-score').textContent(),'1 of 87 answered');
+    assert.equal(await p.locator('.spot-score').textContent(),'1 of '+ideaCount+' answered');
     await p.locator('.spot-result a:focus').press('Enter');
     assert.equal(await p.locator('dialog[open] h1').textContent(),'Confirmation bias');
     await p.keyboard.press('Escape');
@@ -44,6 +45,7 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     await filter('evidence');
     await p.waitForFunction(()=>activeList===byGroup.evidence.articles);
     const count=await p.locator('.spot-card').count();
+    assert.equal(count,perFamily);
     assert.equal(await p.locator('.spot-score').textContent(),'1 of '+count+' answered');
     assert.deepEqual(await p.locator('.spot-progress').evaluate(el=>[el.value,el.max]),[1,count]);
     assert.equal(await p.locator('.spot-card .spot-yes').count(),1);
@@ -77,15 +79,15 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       if(document.documentElement.scrollWidth>innerWidth+1)throw Error('Quiz overflow');
       return tested.size;
     });
-    assert.equal(total,87);
-    assert.equal(await p.locator('.spot-score').textContent(),'1 of 87 correct');
-    assert.deepEqual(await p.locator('.spot-progress').evaluate(el=>[el.value,el.max]),[87,87]);
+    assert.equal(total,ideaCount);
+    assert.equal(await p.locator('.spot-score').textContent(),'1 of '+total+' correct');
+    assert.deepEqual(await p.locator('.spot-progress').evaluate(el=>[el.value,el.max]),[total,total]);
     await p.locator('.spot-finish button').click();
-    assert.equal(await p.locator('.spot-options').count(),87);
-    assert.equal(await p.locator('.spot-score').textContent(),'0 of 87 answered');
+    assert.equal(await p.locator('.spot-options').count(),ideaCount);
+    assert.equal(await p.locator('.spot-score').textContent(),'0 of '+total+' answered');
     await toggle.click();
     assert.equal(await toggle.getAttribute('aria-pressed'),'false');
-    assert.equal(await p.locator('.deck>a.vignette').count(),87);
+    assert.equal(await p.locator('.deck>a.vignette').count(),ideaCount);
     assert.deepEqual(errors,[]);
     console.log('Examples quiz passed for '+total+' scenes');
   }finally{await browser.close()}

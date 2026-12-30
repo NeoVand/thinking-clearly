@@ -3,6 +3,7 @@
 const fs=require("fs"),path=require('path'),{pathToFileURL}=require('url');
 const {chromium}=require(require.resolve('playwright',{paths:[process.cwd(),process.env.HOME+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules']}));
 const {sharp}=require('../../scripts/motion/stage.cjs');
+const {perFamily}=require('./catalogue.cjs');
 process.chdir(path.resolve(__dirname,'../..'));
 const folder=path.resolve(process.argv[2]||'reports/screens/complete')+'/';
 fs.mkdirSync(folder,{recursive:true});
@@ -47,7 +48,8 @@ for(const id of articles){
  await page.evaluate(()=>{const d=document.querySelector('dialog');d.querySelector('details').open=true;d.style.cssText='position:relative;inset:auto;max-height:none;height:auto;overflow:visible;margin:20px auto';});
  await page.locator('dialog').screenshot({path:folder+'article-'+id+'.jpg',quality:85});await page.evaluate(()=>document.querySelector('dialog').removeAttribute('style'));
 }
-await board('stories',articles.map(id=>'read-'+id),162,101,9);
+// Two rows per family keep the six sets together on the contact sheet.
+await board('stories',articles.map(id=>'read-'+id),162,101,perFamily/2);
 await board('families',groups.map(r=>'full-'+r),360,270,3);
 // The collections have different row counts. Preserve both full scrolls and
 // line up their footers on the proof without cropping or stretching either.

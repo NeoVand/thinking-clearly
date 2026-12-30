@@ -1,7 +1,7 @@
 // Independently illustrated frames. Daylight map prints multiply white into
 // the paper. Night prints screen black into the sky.
 const {sharp}=require('./stage.cjs');
-const ids=[15,19,18,21,24,26,25,28,27,47,52,54,55,1,16,8,7,62,67,64,68,69,70,75,77,80,31,30,29,34,38,36,40].map(i=>'p'+i);
+const ids=[15,19,18,21,24,26,25,28,27,47,52,54,55,1,16,8,7,62,67,64,68,69,70,75,77,80,31,30,29,34,38,36,40,81,82,83,84,85,86,87,88,89].map(i=>'p'+i);
 const maps=Array.from({length:6},(_,i)=>'map'+i);
 const revised=new Set([...ids,...maps]);
 const source='art/edition/impressions/';
@@ -16,6 +16,9 @@ const direction={
   p47:{start:12},p52:{start:3},p54:{start:1},p55:{start:12},p62:{start:5},
   p64:{},p67:{skip:[4,5]},p68:{start:3},p69:{start:6},
   p70:{start:13},p75:{start:6},p77:{start:4},p80:{start:8},
+  p81:{start:3},p82:{start:2},p83:{start:0,to:12},
+  p84:{start:5,to:13},p85:{start:12},p86:{start:2},
+  p87:{start:3},p88:{start:0,to:14},p89:{start:2},
   map1:{to:11},map3:{start:3}
 };
 function order({from=0,to=15,loop=false,start=from,skip=[],path}={}){

@@ -727,5 +727,86 @@
       "a bicycle with a wicker basket"
     ],
     "cover": "a butterfly turns red and flies off an instant photo, leaving it blank"
+  },
+  {
+    "title": "Change blindness",
+    "part": "second-press",
+    "spots": [
+      "a teapot changing from red to blue",
+      "a striped big top losing its red flag"
+    ],
+    "cover": "a red chameleon turns green from the tail up as it looks around"
+  },
+  {
+    "title": "Decoy effect",
+    "part": "second-press",
+    "spots": [
+      "three sizes of cinema popcorn",
+      "three rental boats under sail"
+    ],
+    "cover": "a little red fish follows an anglerfish’s glowing lure straight into its jaws"
+  },
+  {
+    "title": "Zero-price effect",
+    "part": "second-press",
+    "spots": [
+      "a chocolate truffle wrapped in gold foil",
+      "a red shuttle bus"
+    ],
+    "cover": "a spring snaps shut over the cheese in a mousetrap"
+  },
+  {
+    "title": "Peak–end rule",
+    "part": "second-press",
+    "spots": [
+      "a roller coaster with fireworks overhead",
+      "a flaming dessert"
+    ],
+    "cover": "a red roller coaster climbs the rails and races down the other side"
+  },
+  {
+    "title": "Rosy retrospection",
+    "part": "second-press",
+    "spots": [
+      "a tent in a downpour",
+      "a nail in a bicycle tire"
+    ],
+    "cover": "a scarlet rose blooms above a stem bristling with thorns"
+  },
+  {
+    "title": "Impact bias",
+    "part": "second-press",
+    "spots": [
+      "a silver singing trophy",
+      "a red motor scooter"
+    ],
+    "cover": "a rubber duck bobs over a towering wave and floats away unharmed"
+  },
+  {
+    "title": "Projection bias",
+    "part": "second-press",
+    "spots": [
+      "a warm winter coat on a hanger",
+      "a slice pulled from a whole pizza"
+    ],
+    "cover": "a squirrel struggles to put away an acorn bigger than its head"
+  },
+  {
+    "title": "Denominator neglect",
+    "part": "second-press",
+    "spots": [
+      "two bowls of red and white jelly beans",
+      "a raffle drum full of tickets"
+    ],
+    "cover": "a red gumball works its way through a crowd of black and white ones"
+  },
+  {
+    "title": "Simpson’s paradox",
+    "part": "second-press",
+    "spots": [
+      "a cycle courier climbing a hill",
+      "a baseball and glove"
+    ],
+    "cover": "the red end of a compass needle swings around to point the other way"
   }
 ]

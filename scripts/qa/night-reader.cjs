@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
 process.chdir(path.resolve(__dirname,'../..'));
+const {ideaCount}=require('./catalogue.cjs');
 const pkg=name=>require(require.resolve(name,{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
 ]}));
@@ -68,10 +69,11 @@ const url=home+'?theme=dark#posters/';
     assert.match(await css('.about .reader','content'),/reader-cat/);
     await noOverflow();
     await p.keyboard.press('Escape');
-    for(const [width,height,id] of [
+    const customExercises=[
       [1440,1100,'confirmation'],[820,1100,'social-proof'],[390,844,'anchoring'],
       [320,568,'sunk-cost'],[390,844,'planning']
-    ]){
+    ];
+    for(const [width,height,id] of customExercises){
       await p.setViewportSize({width,height});
       await open(id);
       assert.ok((await css('.exercise-print','content')).includes('reader-'+id+'.webp'),id);
@@ -96,7 +98,7 @@ const url=home+'?theme=dark#posters/';
     // while the explanation appears, even at the narrowest phone width.
     for(const width of [320,1440]){
       await p.setViewportSize({width,height:900});
-      const count=await p.evaluate(()=>{
+      const count=await p.evaluate(custom=>{
         const sheet=document.querySelector('dialog.detail');
         let tests=0;
         for(const {id} of atlas){
@@ -105,7 +107,8 @@ const url=home+'?theme=dark#posters/';
           sheet.querySelector('.experiment').outerHTML=html;
           window.experiments.mount(sheet,id);
           const exp=sheet.querySelector('.experiment');
-          if(!exp.querySelector('.exp-choices')) continue;
+          if(custom.includes(id))continue;
+          if(!exp.querySelector('.exp-choices'))throw Error('Missing field test for '+id);
           const replies=new Set(),results=new Set();
           const buttons=[...exp.querySelectorAll('button')];
           if(buttons.length!==2||!exp.querySelector('.exp-medallion img'))throw Error('Choices or artwork missing for '+id);
@@ -121,8 +124,8 @@ const url=home+'?theme=dark#posters/';
           tests++;
         }
         return tests;
-      });
-      assert.equal(count,82);
+      },customExercises.map(([,,id])=>id));
+      assert.equal(count,ideaCount-customExercises.length);
     }
     await p.setViewportSize({width:390,height:844});
     await open('gambler');
@@ -138,6 +141,6 @@ const url=home+'?theme=dark#posters/';
     await p.goto(local+'gambler');
     await visibleInk('.die-game .main-art');
     assert.deepEqual(errors,[]);
-    console.log(safari?'WebKit':'Chrome','verified night artwork, theme switching, all 87 exercises, rolling die, notes, sharing and About.');
+    console.log(safari?'WebKit':'Chrome','verified night artwork, theme switching, all',ideaCount,'exercises, rolling die, notes, sharing and About.');
   }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

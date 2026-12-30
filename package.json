@@ -2,7 +2,7 @@
   "name": "second-look",
   "version": "1.0.0",
   "private": true,
-  "description": "An illustrated guide to 87 thinking traps",
+  "description": "An illustrated guide to 96 thinking traps",
   "engines": {
     "node": ">=22.12"
   },

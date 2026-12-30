@@ -8,7 +8,7 @@ const {chromium, webkit} = require(require.resolve('playwright', {paths:[
 ]}));
 const safari = process.argv.includes('--webkit');
 const sizes = [[1440,900],[1191,940],[1024,768],[926,830],[768,1024],[696,880],[430,932],[390,844],[375,667],[360,800],[351,690],[320,568]];
-const names = ['Evidence','Influence','Attention','Value','Time','Chance'];
+const {familyNames:names,perFamily,ideaCount}=require('./catalogue.cjs');
 const out = 'reports/marks';
 fs.mkdirSync(out,{recursive:true});
 
@@ -20,6 +20,11 @@ async function run(){
     page.on('pageerror', err=>errors.push(err.message));
     await page.goto(pathToFileURL('edition/index.html').href);
     await page.evaluate(()=>document.fonts.ready);
+    const groups=await page.evaluate(()=>sections.map(g=>[g.family,g.articles.length]));
+    if(groups.length!==names.length||groups.some(([name,n],i)=>name!==names[i]||n!==perFamily))
+      errors.push('Expected '+perFamily+' ideas per family, got '+JSON.stringify(groups));
+    const counts=await page.locator('.door .count').allTextContents();
+    if(counts.length!==names.length||counts.some(text=>text.trim()!==perFamily+' ideas'))errors.push('incorrect map counts');
     for (const [width,height] of sizes) {
       await page.setViewportSize({width,height});
       const check = async (view,selector) => {
@@ -59,9 +64,9 @@ async function run(){
       const toggle=page.locator('.index-toggle');
       if((await toggle.textContent()).trim()==='Gallery')await toggle.click();
       await check('gallery','.wall-topics a:not([data-group=""])');
-      const gallery = await page.locator('#shelf .broadside').evaluateAll(cards=>cards.length===87 && cards.every((card,i)=>
+      const gallery = await page.locator('#shelf .broadside').evaluateAll((cards,total)=>cards.length===total && cards.every((card,i)=>
         card.hash==='#posters/'+wall[i].id && card.querySelector('img')?.alt &&
-        card.scrollWidth<=card.clientWidth+2 && card.querySelector('.quote b').textContent===wall[i].name && card.querySelector('.caption').textContent===wall[i].idea && card.querySelector('.concise').textContent===wall[i].line));
+        card.scrollWidth<=card.clientWidth+2 && card.querySelector('.quote b').textContent===wall[i].name && card.querySelector('.caption').textContent===wall[i].idea && card.querySelector('.concise').textContent===wall[i].line),ideaCount);
       if (!gallery) errors.push(width+' gallery order, artwork or layout');
       const nav = page.getByRole('navigation',{name:'Filter posters'});
       for (const name of names) {

@@ -24,7 +24,7 @@ window.connections = {
   "switching-groups-in-a-trial": [
     ["selection-into-a-program", "A course can look brilliant just by admitting brilliant students."],
     ["the-will-rogers-phenomenon", "Move one runner and both squads can post faster averages by lunch."],
-    ["causal-shortcuts", "Did hills make runners faster, or did faster runners stick with the hills?"]
+    ["simpsons-paradox", "How can a courier beat a rival on hills and flats yet lose overall?"]
   ],
   "cherry-picking": [
     ["confirmation", "It’s easier to love a chart when it ends exactly where you hoped."],
@@ -42,7 +42,7 @@ window.connections = {
     ["expectations", "Sometimes the prediction itself gives the result a shove."]
   ],
   "narrative-bias": [
-    ["reconstructed-memory", "Tell the story often enough and a good detail can become a memory."],
+    ["rosy-retrospection", "In the best version of the camping story, how long did the rain last?"],
     ["conjunction-fallacy", "Each extra detail gives a satisfying prediction one more way to be wrong."],
     ["causal-shortcuts", "Did the extra tables sell the lemonade, or was it just hot?"]
   ],
@@ -94,7 +94,7 @@ window.connections = {
     ["expectations", "Treat the new drummer as shy and you may never hear her opinion."]
   ],
   "false-consensus": [
-    ["sampling-bias", "A sunrise poll of walkers misses the people still in bed."],
+    ["projection-bias", "At dinner, a dawn hike sounds wonderful. How will it sound at five?"],
     ["social-proof", "Are you guessing what others want or copying what they picked?"],
     ["in-group-favoritism", "Would the deadline seem so flexible if the other team had missed it?"]
   ],
@@ -115,7 +115,7 @@ window.connections = {
   ],
   "reciprocity": [
     ["liking", "Would you feel quite so obliged if you disliked the salesman?"],
-    ["opportunity-cost", "A free afternoon sailing can cost you Saturday sanding someone else’s deck."],
+    ["zero-price-effect", "Would you still take the sample if it cost a penny?"],
     ["rewards-and-motivation", "Put a price on a favorite pastime and see who still volunteers."]
   ],
   "in-group-favoritism": [
@@ -171,7 +171,7 @@ window.connections = {
     ["winners-curse", "At auction, a successful bid means everyone else stopped sooner."]
   ],
   "contrast-effect": [
-    ["anchoring", "A high opening price can make your own estimate climb."],
+    ["decoy-effect", "One overpriced tub of popcorn can make its neighbor look irresistible."],
     ["first-and-last-impressions", "In a row of six scents, what became of the third perfume?"],
     ["hedonic-adaptation", "How roomy will the apartment feel once you’ve forgotten the broom closet?"]
   ],
@@ -183,7 +183,7 @@ window.connections = {
   "first-and-last-impressions": [
     ["halo-effect", "How much can a memorable handshake tell you about someone’s arithmetic?"],
     ["decision-fatigue", "By the sixth interview, accepting the committee’s first choice starts to sound wonderful."],
-    ["reconstructed-memory", "Can you still tell which applicant made that excellent joke?"]
+    ["peak-end-rule", "A terrible solo and a glorious finale can decide your verdict on an entire concert."]
   ],
   "salience": [
     ["inattentional-blindness", "Count the dancer’s turns and even a spaniel can sneak past you."],
@@ -191,7 +191,7 @@ window.connections = {
     ["sampling-bias", "Which customers will you miss if you only ask the loud ones?"]
   ],
   "inattentional-blindness": [
-    ["missing-signals", "A missing sound can be even harder to notice than an unexpected visitor."],
+    ["change-blindness", "You saw the teapot in both shots. Was it the same color?"],
     ["the-professional-lens", "A violin maker hears a loose seam where a pianist hears a rattling necklace."],
     ["unfinished-tasks", "One missing chair at tomorrow’s dinner can steal the ending of tonight’s film."]
   ],
@@ -240,6 +240,11 @@ window.connections = {
     ["choice-overload", "Forty shades of white can make a single decision feel like a whole afternoon’s work."],
     ["when-to-slow-down", "Which decisions still deserve a second look when you’re tired?"]
   ],
+  "change-blindness": [
+    ["inattentional-blindness", "An entire dog can escape notice without the camera cutting away."],
+    ["reconstructed-memory", "A family story can change the color of a canoe long after you’ve seen it."],
+    ["missing-signals", "Would you notice if the office phone quietly stopped ringing?"]
+  ],
 
   // Value
   "sunk-cost": [
@@ -285,7 +290,7 @@ window.connections = {
   "opportunity-cost": [
     ["sunk-cost", "A pile of old repair bills can hide the better bike in the window."],
     ["reciprocity", "A free peach sample can get quite expensive by the time you leave."],
-    ["present-bias", "How many days off next month would you give up for today?"]
+    ["zero-price-effect", "How much trouble would you go to for a bookcase priced at one dollar?"]
   ],
   "keeping-options-open": [
     ["scarcity", "The last jacket in your size has a way of improving in the mirror."],
@@ -294,7 +299,7 @@ window.connections = {
   ],
   "choice-overload": [
     ["decision-fatigue", "What’s more tiring, choosing from forty dishes or making forty choices before dinner?"],
-    ["procrastination", "Is another trip to the paint shop a way to put off painting?"],
+    ["decoy-effect", "Sometimes adding one bad option makes the choice surprisingly easy."],
     ["default-effect", "The longer the list, the more inviting that little preselected box can look."]
   ],
   "default-effect": [
@@ -305,12 +310,22 @@ window.connections = {
   "anticipated-regret": [
     ["keeping-options-open", "A spare wedding venue is a very expensive way to sleep well."],
     ["hindsight-bias", "The right watermelon will look obvious the minute you cut the wrong one open."],
-    ["probability-neglect", "How much would you pay to spare yourself the sound of Grandma’s vase breaking?"]
+    ["impact-bias", "How long would missing out on a backstage pass spoil your mood?"]
   ],
   "acting-and-standing-by": [
     ["anticipated-regret", "Which choice would you rather explain if the picnic gets soaked?"],
     ["outcome-bias", "Should a lucky spell of sunshine earn the picnic organizer a medal?"],
     ["groupthink", "Everyone at the meeting can quietly hope someone else will raise the awkward question."]
+  ],
+  "decoy-effect": [
+    ["contrast-effect", "Why does the second apartment look so spacious after a tour of the first?"],
+    ["anchoring", "Even a price you’d never pay can influence the offer you make."],
+    ["choice-overload", "Add a dozen more sizes and the movie might start without you."]
+  ],
+  "zero-price-effect": [
+    ["opportunity-cost", "How much of your afternoon will that free bus ride cost?"],
+    ["reciprocity", "Why can it feel rude to leave a fruit stand after one free sample?"],
+    ["decoy-effect", "A third chocolate that nobody wants can change which of the first two you buy."]
   ],
 
   // Time
@@ -326,7 +341,7 @@ window.connections = {
   ],
   "present-bias": [
     ["procrastination", "Putting off an apology pays a small, immediate dividend in relief."],
-    ["opportunity-cost", "That Friday in the hammock has a price you can count in days."],
+    ["projection-bias", "Would you order tomorrow’s dinner differently if you’d already eaten tonight?"],
     ["novelty", "The best part of owning the gadget may be the first five minutes."]
   ],
   "procrastination": [
@@ -356,7 +371,7 @@ window.connections = {
   ],
   "hedonic-adaptation": [
     ["novelty", "Try picturing the fiftieth time you use the gadget in the shop window."],
-    ["contrast-effect", "A lovely view can look even better straight after a windowless room."],
+    ["impact-bias", "How many weeks of delight did you expect when you paid extra for the view?"],
     ["status-and-envy", "Somebody else’s shiny new bicycle can take the gloss off your own."]
   ],
   "expectations": [
@@ -371,8 +386,28 @@ window.connections = {
   ],
   "reconstructed-memory": [
     ["the-sleeper-effect", "The claim can stay vivid long after its author slips your mind."],
-    ["narrative-bias", "A good story can give scattered memories a suspiciously tidy plot."],
+    ["change-blindness", "Sometimes a color changes right before your eyes and you miss it."],
     ["hindsight-bias", "A final score can rewrite your memory of a perfectly honest guess."]
+  ],
+  "peak-end-rule": [
+    ["first-and-last-impressions", "Who gets forgotten when you interview six people in a row?"],
+    ["rosy-retrospection", "A camping trip can improve considerably once you’re home and dry."],
+    ["salience", "One burst of fireworks can drown out a lot of grumbling in the queue."]
+  ],
+  "rosy-retrospection": [
+    ["reconstructed-memory", "Can you remember a basket on a bicycle if somebody else supplies the detail?"],
+    ["peak-end-rule", "How much of your five-star review belongs to the last spoonful of dessert?"],
+    ["effort-justification", "Was that bike tour wonderful, or is it hard to admit you pedaled all that way?"]
+  ],
+  "impact-bias": [
+    ["hedonic-adaptation", "When does a brand-new scooter become just the way you get to work?"],
+    ["anticipated-regret", "What would you pay today to avoid kicking yourself tomorrow?"],
+    ["projection-bias", "When you pack for a trip, how much say does today’s weather get?"]
+  ],
+  "projection-bias": [
+    ["false-consensus", "It’s easy to assume the rest of the table is as hungry as you are."],
+    ["present-bias", "How much pizza would you give up to get the first slice right now?"],
+    ["impact-bias", "How long do you expect the thrill of winning to last?"]
   ],
 
   // Chance
@@ -384,10 +419,10 @@ window.connections = {
   "base-rate-neglect": [
     ["conjunction-fallacy", "A touring violinist with a prize to her name makes an even narrower bet."],
     ["availability-heuristic", "One spectacular breakdown can crowd a hundred ordinary commutes out of memory."],
-    ["forecast-quality", "On a sunny island, how good is a forecaster who always predicts sun?"]
+    ["denominator-neglect", "One town has twice as many prizewinners. How many people bought tickets?"]
   ],
   "probability-neglect": [
-    ["rare-shocks", "Even a tiny risk deserves attention if losing once could ruin you."],
+    ["denominator-neglect", "Which bowl would you pick if you could see every winning jelly bean?"],
     ["affect-heuristic", "A sunset can make a parachute jump look safer without changing the odds."],
     ["ambiguity-aversion", "What happens when the raffle seller won’t even tell you the odds?"]
   ],
@@ -403,7 +438,7 @@ window.connections = {
   ],
   "misleading-averages": [
     ["the-will-rogers-phenomenon", "One runner changes teams and two coaches get to boast about faster squads."],
-    ["planning", "How early would you call a taxi if the last train leaves at six?"],
+    ["simpsons-paradox", "A batter can lead a rival two seasons running and still trail over both seasons combined."],
     ["framing", "Would “nine neighbors gave ten dollars” inspire the same generosity as “average gift, $100”?"]
   ],
   "the-will-rogers-phenomenon": [
@@ -445,5 +480,15 @@ window.connections = {
     ["limits-of-induction", "How long must a basement stay dry before you trust it with a violin?"],
     ["news-as-a-sample", "A dramatic photograph tells you little about how often the accident happens."],
     ["misleading-averages", "An average year’s repair bill tells you very little about the worst one."]
+  ],
+  "denominator-neglect": [
+    ["probability-neglect", "How much would the odds have to change before you’d pay less to protect a vase?"],
+    ["small-samples", "A perfect save rate sounds even better if you leave out the number of shots."],
+    ["framing", "Would ten losing tickets in a hundred put you off a raffle with a 90% win rate?"]
+  ],
+  "simpsons-paradox": [
+    ["the-will-rogers-phenomenon", "One runner changes teams and both squads get faster on paper."],
+    ["causal-shortcuts", "Does a café sell more lemonade because it put out more tables?"],
+    ["selection-into-a-program", "Before ranking the art camps, look at the portraits children submit to get in."]
   ]
 };

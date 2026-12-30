@@ -2,6 +2,7 @@
 // Tests never write the system clipboard, open a share sheet or post a link.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto'),{pathToFileURL}=require('node:url');
+const {ideaCount}=require('./catalogue.cjs');
 process.chdir(path.resolve(__dirname,'../..'));
 const pkg=name=>require(require.resolve(name,{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
@@ -23,7 +24,8 @@ async function checkImage(relative){
 }
 async function checkPages(page){
   const ids=await page.evaluate(()=>atlas.map(e=>e.id));
-  assert.equal(ids.length,87);
+  assert.equal(ids.length,ideaCount);
+  assert.equal(new Set(ids).size,ideaCount,'unique article URLs');
   await checkImage('card.jpg');
   const pages=[];
   for(const id of ids){
@@ -31,7 +33,7 @@ async function checkPages(page){
     await checkImage(prefix+'card.jpg');
     pages.push(fs.readFileSync(path.join(output,prefix+'index.html'),'utf8'));
   }
-  assert.equal(images.size,88,'duplicate sharing image');
+  assert.equal(images.size,ids.length+1,'duplicate sharing image');
   const failures=await page.evaluate(({pages,home})=>{
     const failures=[];
     const meta=(doc,key)=>doc.querySelector('meta[property="'+key+'"],meta[name="'+key+'"]')?.content;
@@ -171,6 +173,6 @@ async function checkPages(page){
     assert.equal(await local.locator('.share-options input').inputValue(),home+'ideas/gambler/');
     assert.equal(await local.locator('.share-preview').count(),0);
     assert.deepEqual(errors,[]);
-    console.log(safari?'WebKit':'Chrome','verified 88 cards, 87 idea pages, gallery sharing, device sharing, cancellation, clipboard and local fallback.');
+    console.log(safari?'WebKit':'Chrome','verified',images.size,'cards,',ideaCount,'idea pages, gallery sharing, device sharing, cancellation, clipboard and local fallback.');
   }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

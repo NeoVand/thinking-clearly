@@ -28,9 +28,10 @@ async function run(){
      .filter(row=>!row.id.startsWith('wide')&&Number.isInteger(row.peakFrame)).slice(0,18);
    if(quiet.length)await show('quiet',quiet.map(row=>row.id),[0,id=>quiet.find(row=>row.id===id).peakFrame],3,160);
  }
- for(let j=0;j<9;j++){
-   await show('covers-'+j,Array.from({length:9},(_,i)=>'p'+(9*j+i)),[.38,.65],3,180);
-   await show('scenes-'+j,Array.from({length:18},(_,i)=>'s'+(18*j+i)),[.42,.63],3,148);
+ const plates=require('../../editorial/plates.json').length;
+ for(let j=0;j*9<plates;j++){
+   await show('covers-'+j,Array.from({length:Math.min(9,plates-j*9)},(_,i)=>'p'+(9*j+i)),[.38,.65],3,180);
+   await show('scenes-'+j,Array.from({length:Math.min(18,2*(plates-j*9))},(_,i)=>'s'+(18*j+i)),[.42,.63],3,148);
  }
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

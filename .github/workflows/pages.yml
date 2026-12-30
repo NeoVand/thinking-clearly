@@ -54,7 +54,7 @@ jobs:
           node scripts/qa/print-room.cjs
           node scripts/qa/spot-it.cjs
           node scripts/qa/motion.cjs
-      - name: Print and verify all 88 social previews
+      - name: Print and verify every social preview
         run: |
           npm run build:pages
           node scripts/qa/sharing.cjs
@@ -65,6 +65,7 @@ jobs:
           {
             echo "checksums<<END"
             sha256sum collections.css spot-it.{css,js} print-room.{css,js} art/frontispieces/*.webp art/nocturne/reader-*.webp experiments.js walls.css walls.js spread.css
+            sha256sum art/folio/p{81..89}.webp art/prints/p{81..89}.webp art/motion/p{81..89}.gif
             sha256sum index.html theme.js night.css night-sky.css night-sky.js night-reader.css turn.js turn.css entrance.css entrance.js art/nocturne/{voyage,moonrise}.webp art/press-night{0..5}.webp art/motion/night{0..5}.gif card.jpg ideas/sunk-cost/card.jpg ideas/sunk-cost/index.html map.css light.js light.css weather.js sharing.js sharing.css finder.js finder.css art/atelier/map-title.webp art/atelier/map-sunset.webp board.css ink.css folio.css walls.css spread.css atelier.css favicon.svg connections.js board.js gaze.js artbook.js spread.js walls.js outline.js ideas.js experiments.js stories.js motion.js marks.js marks.css fonts/dm-sans.woff2 fonts/newsreader.woff2 fonts/alegreya-sc.woff2 art/atelier/quill.webp art/atelier/attention.webp art/motion/1.gif art/motion/wide3.gif art/folio/0.webp art/ornaments/tide.webp art/motion/wide0.gif art/ornaments/whale.webp art/motion/map5.gif art/motion/p8.gif art/motion/p78.gif art/motion/s0.gif
             echo "END"
           } >> "$GITHUB_OUTPUT"

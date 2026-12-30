@@ -23,6 +23,7 @@
     'the-professional-lens': ['authority-bias', 'decision-fatigue', 'A sign designer spots a chance to make a sign. The hedge gets a free pass.'],
     'when-to-slow-down': ['information-bias', 'decision-fatigue', 'The hands knew the piece. Giving them step-by-step orders got in the way.'],
     'decision-fatigue': ['scarcity', 'keeping-options-open', 'By the time you get to the oven, you’re ready to be done choosing.'],
+    'change-blindness': ['novelty', 'missing-signals', 'You saw both teapots. The cut made it easy to miss the switch between them.'],
 
     'survivorship-bias': ['luck-and-skill', 'selection-into-a-program', 'Count the closed shops too and sourdough loses its reputation for saving bakeries.'],
     'selection-into-a-program': ['expectations', 'switching-groups-in-a-trial', 'The admissions test picked good painters before the first lesson.'],
@@ -53,6 +54,8 @@
     'outcome-bias': ['hindsight-bias', 'planning', 'Getting the photos back this time makes skipping the check seem safe.'],
     'ambiguity-aversion': ['probability-neglect', 'information-bias', 'You’ll settle for a smaller prize just to know your chances of winning.'],
     'rare-shocks': ['misleading-averages', 'limits-of-induction', 'One flood can wipe out years of savings because every instrument shares a basement.'],
+    'denominator-neglect': ['ambiguity-aversion', 'small-samples', 'Seven red beans look generous until you count the white ones. Your chances drop from 10% to 7%.'],
+    'simpsons-paradox': ['the-will-rogers-phenomenon', 'regression-to-the-mean', 'Ray gets mostly flat routes. Jo spends four trips in five pedaling uphill.'],
 
     groupthink: ['social-loafing', 'false-consensus', 'Everyone keeps quiet to preserve agreement. Three private doubts never meet.'],
     'false-consensus': ['social-proof', 'in-group-favoritism', 'You took a poll of one and booked a bus for everyone.'],
@@ -83,6 +86,8 @@
     'default-effect': ['anchoring', 'social-proof', 'The preselected box turned doing nothing into an order.'],
     'anticipated-regret': ['hindsight-bias', 'keeping-options-open', 'You’re buying relief from the “if only” you imagine feeling tomorrow.'],
     'acting-and-standing-by': ['outcome-bias', 'groupthink', 'Leaving lunch outside is a decision too. It just feels easier to defend.'],
+    'decoy-effect': ['choice-overload', 'default-effect', 'Nobody has to buy the $8 medium. Just seeing it makes the $8 large look like a bargain.'],
+    'zero-price-effect': ['reciprocity', 'decoy-effect', 'The truffle still costs 15¢ more. Now the plain chocolate has one extra selling point. It’s free.'],
 
     'exponential-growth': ['planning', 'limits-of-induction', 'A quarter becomes half, then full. The second year eats twice as much space.'],
     'present-bias': ['opportunity-cost', 'novelty', 'The smaller reward gets a lot more tempting when you can take it right now.'],
@@ -94,7 +99,11 @@
     'hedonic-adaptation': ['contrast-effect', 'scarcity', 'Even a glorious sunset can become part of the wallpaper.'],
     expectations: ['confirmation', 'false-consensus', 'Skipping her turn helped produce the silence you predicted.'],
     'hindsight-bias': ['outcome-bias', 'forecast-quality', 'Knowing the final score makes the result feel obvious in retrospect.'],
-    'reconstructed-memory': ['the-sleeper-effect', 'hindsight-bias', 'Your brother’s story supplied the red paint in a memory that feels like yours.']
+    'reconstructed-memory': ['the-sleeper-effect', 'hindsight-bias', 'Your brother’s story supplied the red paint in a memory that feels like yours.'],
+    'peak-end-rule': ['novelty', 'hedonic-adaptation', 'The biggest thrill and the grand finale get more say in your verdict than all that waiting.'],
+    'rosy-retrospection': ['hindsight-bias', 'hedonic-adaptation', 'The trip looks much sunnier in your memory than it did in your messages home.'],
+    'impact-bias': ['anticipated-regret', 'status-and-envy', 'You knew losing would sting. You overestimated how long it would spoil your mood.'],
+    'projection-bias': ['present-bias', 'false-consensus', 'You let the coldest version of yourself choose a coat for a much warmer day.']
   };
 
   const eye = `<svg class="spot-eye" viewBox="0 0 36 28" aria-hidden="true">

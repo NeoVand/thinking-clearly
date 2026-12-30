@@ -1,5 +1,6 @@
 // Run with a dedicated loopback server serving edition/ on 4179.
 const fs=require('node:fs'),path=require('node:path');
+const {familyNames,ideaCount}=require('./catalogue.cjs');
 process.chdir(path.resolve(__dirname,'../..'));
 const {chromium,webkit}=require(require.resolve('playwright',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
 const safari=process.argv.includes("--webkit");
@@ -57,7 +58,7 @@ async function run(){
   if(safari)await p.reload();
   await goto('map');
   await check(label+' map');
-  expect(await p.locator('.door').count()===6,label,'map incomplete');
+  expect(await p.locator('.door').count()===familyNames.length,label,'map incomplete');
   if(width>=320&&height>=568)expect(await p.evaluate(()=>[...document.querySelectorAll('.legend')].every(e=>e.getBoundingClientRect().bottom<=innerHeight+5)),label,'last family below fold');
   if(keep)await snap(label+'-map');
   for(let route of ['attention','posters','life','evidence/confirmation','chance/gambler','posters/inattentional-blindness']){
@@ -66,14 +67,14 @@ async function run(){
     if(keep)await snap(label+'-'+route.replace('/','-'));
     if(route==='posters'||route==='life'){
       const ids=await p.locator('.deck a').evaluateAll(a=>a.map(x=>x.hash));
-      expect(ids.length===87&&new Set(ids).size===87,label,route,'incomplete collection');
+      expect(ids.length===ideaCount&&new Set(ids).size===ideaCount,label,route,'incomplete collection');
     }
     if(route==='posters'){
-      expect(await p.locator('.broadside').count()===87,label,'missing posters');
+      expect(await p.locator('.broadside').count()===ideaCount,label,'missing posters');
       expect(!await p.locator('input[type=search]').evaluate(el=>el.matches(':focus')),label,'search focused on arrival');
       await p.getByRole('button',{name:'Index',exact:true}).click();
       await check(label+' compact index');
-      expect(await p.locator('.topic').count()===87,label,'index incomplete');
+      expect(await p.locator('.topic').count()===ideaCount,label,'index incomplete');
       await p.getByRole('button',{name:'Gallery',exact:true}).click();
     }
   }
@@ -83,7 +84,7 @@ async function run(){
     const issues=await p.evaluate(async isWebKit=>{
       const result=[],names=new Set();
       const sheet=document.querySelector('dialog');
-      for(let i=0;i<87;i++){
+      for(let i=0;i<atlas.length;i++){
         const title=sheet.querySelector('h1').textContent;
         names.add(title);
         const details=sheet.querySelector('details');
@@ -117,7 +118,7 @@ async function run(){
         if(!second.clientHeight||second.scrollWidth>second.clientWidth+2)result.push('second case '+title);
         const next=sheet.querySelector('.read-on a:last-child');
         // WebKit rate limits repeated navigation. Use the rendered article template
-        // to inspect all 87 layouts there and exercise real paging separately.
+        // to inspect every layout there and exercise real paging separately.
         if(isWebKit){
           const nextEntry=lookup[next.hash.split('/')[1]];
           openSheet(study(nextEntry));
@@ -128,18 +129,18 @@ async function run(){
           if(location.hash!==expected)result.push('did not turn '+title);
         }
       }
-      if(names.size!==87)result.push('visited '+names.size);
-      return result;
+      return {result,visited:names.size};
     },safari);
-    stories+=87;
-    expect(!issues.length,label,issues.join(', '));
+    stories+=issues.visited;
+    expect(issues.visited===ideaCount,label,'visited',issues.visited,'of',ideaCount);
+    expect(!issues.result.length,label,issues.result.join(', '));
   }
   if([390,1440].includes(width)){
     for(const path of ['posters','life']){
       await goto(path);
       // Try real scroll jumps first. Only then fetch every remaining print to
       // verify its file in both the served and the self-contained edition.
-      for(const i of [43,86]){
+      for(const i of [Math.floor(ideaCount/2),ideaCount-1]){
         const card=p.locator('.deck a').nth(i);
         await card.scrollIntoViewIfNeeded();
         // WebKit can reject decode() while switching a newly visible image
@@ -187,7 +188,7 @@ async function run(){
  await p.waitForSelector('dialog:not([open])',{state:'attached'});
  expect(await q.inputValue()==='camera','lost search');
  await p.locator('.clear').click();
- expect(await p.locator('.broadside').count()===87,'search reset');
+ expect(await p.locator('.broadside').count()===ideaCount,'search reset');
  for(const id of ['confirmation','social-proof','sunk-cost','anchoring','planning']){
    await goto('posters/'+id);
    const activity=p.locator('.experiment');

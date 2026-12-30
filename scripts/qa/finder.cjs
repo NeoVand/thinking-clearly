@@ -1,6 +1,7 @@
 // Exercise illustrated suggestions on the real search field, with and without a keyboard.
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
+const {ideaCount}=require('./catalogue.cjs');
 process.chdir(path.resolve(__dirname,'../..'));
 const {chromium,webkit}=require(require.resolve('playwright',{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
@@ -46,7 +47,7 @@ async function run(){
     await p.evaluate(()=>document.fonts.ready);
     await open();
     assert.equal(await q.inputValue(),'');
-    assert.equal(await p.locator('.broadside').count(),87);
+    assert.equal(await p.locator('.broadside').count(),ideaCount);
     if(!mobile){
       // An exact title should win over the same words buried in another story.
       const mismatches=await q.evaluate(field=>{
@@ -120,7 +121,7 @@ async function run(){
     await closed();
     await activate(p.locator('.clear'));
     await closed();
-    assert.equal(await p.locator('.broadside').count(),87);
+    assert.equal(await p.locator('.broadside').count(),ideaCount);
     await q.fill('planning');await open();
     await activate(p.locator('.intro h1'));
     await closed();

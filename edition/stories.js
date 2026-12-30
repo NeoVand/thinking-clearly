@@ -2732,5 +2732,338 @@ const stories = {
       "s161"
     ],
     "example": "At every reunion your brother tells the story of the red canoe. You can picture the flakes of red paint peeling off the bow. Then someone brings out a photo from that trip. There’s the peeling paint. The canoe is yellow."
+  },
+  "Change blindness": {
+    "line": "You saw the teapot twice. You missed it changing color.",
+    "idea": "We can look straight at two versions of a scene and miss a striking difference. A blink, a cut in a film or a passing stranger can hide the instant something changes.",
+    "thought": "“I’d have noticed a thing like that.”",
+    "cases": [
+      [
+        "Tea for two",
+        "In a murder mystery the duchess pours from a red teapot. Cut to the butler looking shifty. Back to the duchess, still pouring, now from a blue teapot. You catch the butler in three lies. Your nine-year-old catches the director in one.",
+        "Steam lifts the lid of a red teapot as the pot turns blue."
+      ],
+      [
+        "The last proof",
+        "The printer sends a new circus poster with the ticket price corrected. You open the old file, then the new one. Everything else looks identical. Two hundred copies later, the ringmaster asks what happened to the red flag on top of the tent.",
+        "A red flag flies off the top of a striped circus tent."
+      ]
+    ],
+    "action": "Line up the two proofs at the same size. Switch between them with no blank screen in between. Watch for a flicker, then check what caused it.",
+    "limit": "If you never spotted the butler while watching the duchess, that’s inattentional blindness. Here you saw the teapot in both shots. What slipped past was the difference.",
+    "note": "In experiments, a brief blank screen between alternating pictures made even large changes hard to spot. In a street study, people carrying a door passed between a pedestrian and a stranger asking for directions. About half the pedestrians missed the switch to a different stranger.",
+    "sources": [
+      [
+        "Rensink, O’Regan & Clark (1997), spotting changes between pictures",
+        "https://cim.mcgill.ca/~clark/vmrl/web-content/papers/jjclark_psych_sci_1997.pdf#page=1"
+      ],
+      [
+        "Simons & Levin (1998), swapping strangers mid-conversation",
+        "https://experts.illinois.edu/en/publications/failure-to-detect-changes-to-people-during-a-real-world-interacti/"
+      ]
+    ],
+    "plate": "p81",
+    "art": "A red chameleon turns green from the tail up as it looks around.",
+    "spots": [
+      "s162",
+      "s163"
+    ],
+    "example": "In a murder mystery the duchess pours from a red teapot. Cut to the butler looking shifty. Back to the duchess, still pouring, now from a blue teapot. You catch the butler in three lies. Your nine-year-old catches the director in one."
+  },
+  "Decoy effect": {
+    "line": "The cinema sells more large tubs by offering a medium nobody wants.",
+    "idea": "A third option can change which of the first two you prefer. It gives just one of them an easy win, like more popcorn for the same money. That easy win can make it look like the best deal of all.",
+    "thought": "“At that price you have to get the large.”",
+    "cases": [
+      [
+        "The empty middle",
+        "At the movies you pick a $4 small popcorn over an $8 large. Then you spot a third striped tub, a medium for $8. Why would anyone take less for the same money? You buy the large. Somehow the small dropped out of the running.",
+        "Popcorn bursts from the largest of three striped tubs."
+      ],
+      [
+        "An extra hour at sea",
+        "At the marina, $30 rents a sailboat for an hour. Two hours cost $50. An hour will do. Then you see a third sign offering 90 minutes for $50. You book two hours and tell your crew you got half an hour free.",
+        "Three sailboats lean into a gust of wind."
+      ]
+    ],
+    "action": "Cover up the option you’d never take. Now finish the sentence “I’d happily pay another $20 for…” and see whether an extra hour of sailing makes the cut.",
+    "limit": "If the 90-minute rental includes a sailing lesson, the extra half hour suddenly has competition. Check what comes with each boat.",
+    "note": "In early experiments, adding an inferior option sometimes increased the share of people choosing the alternative that clearly beat it. Researchers call this the attraction effect. A later study found that its size varied with the order of the options and whether people saw numbers or graphics.",
+    "sources": [
+      [
+        "Huber, Payne & Puto (1982), how a third option shifts a choice",
+        "https://doi.org/10.1086/208899"
+      ],
+      [
+        "Hasan et al. (2025), how the display changes the effect",
+        "https://doi.org/10.1017/jdm.2024.27"
+      ]
+    ],
+    "plate": "p82",
+    "art": "A little red fish follows an anglerfish’s glowing lure straight into its jaws.",
+    "spots": [
+      "s164",
+      "s165"
+    ],
+    "example": "At the movies you pick a $4 small popcorn over an $8 large. Then you spot a third striped tub, a medium for $8. Why would anyone take less for the same money? You buy the large. Somehow the small dropped out of the running."
+  },
+  "Zero-price effect": {
+    "line": "A penny off both chocolates can change your favorite if one becomes free.",
+    "idea": "A price cut can have an outsized pull when it takes the price all the way to zero. You might switch to the free option even when the other one gets exactly the same discount.",
+    "thought": "“Well, in that case I’ll have the plain one.”",
+    "cases": [
+      [
+        "The last penny",
+        "The café offers a plain chocolate for 1¢ or a foil-wrapped truffle for 16¢. You pick the truffle. The cashier takes a penny off both. Now you want the free chocolate. Upgrading to the truffle still costs exactly 15¢.",
+        "Gold foil unfolds to reveal a chocolate truffle."
+      ],
+      [
+        "The scenic shuttle",
+        "You always take the $3 blue bus into town. The $1 red shuttle takes an extra forty minutes. Both fares drop by a dollar. You board the free red shuttle and get a good long look at the airport parking lots.",
+        "A red shuttle bus pulls up and opens its door."
+      ]
+    ],
+    "action": "Put a penny back on both prices. If you suddenly prefer the other option, ask what else the free one will cost you in time, effort or missed treats.",
+    "limit": "If the free bus lets you hop on without buying a transit card or finding a working ticket machine, it just saved you a real errand.",
+    "note": "In chocolate experiments, researchers cut both prices by the same amount. When the cheaper chocolate became free, more people chose it and fewer picked the premium one. A separate set of experiments found that a free breakfast could sway which hotel people preferred.",
+    "sources": [
+      [
+        "Shampanier, Mazar & Ariely (2007), what happens at zero",
+        "https://ideas.repec.org/a/inm/ormksc/v26y2007i6p742-757.html"
+      ],
+      [
+        "Nicolau & Sellers (2012), the pull of a free breakfast",
+        "https://doi.org/10.1177/0047287511418370"
+      ]
+    ],
+    "plate": "p83",
+    "art": "A spring snaps shut over the cheese in a mousetrap.",
+    "spots": [
+      "s166",
+      "s167"
+    ],
+    "example": "The café offers a plain chocolate for 1¢ or a foil-wrapped truffle for 16¢. You pick the truffle. The cashier takes a penny off both. Now you want the free chocolate. Upgrading to the truffle still costs exactly 15¢."
+  },
+  "Peak–end rule": {
+    "line": "Five stars for the big drop and the fireworks. What about six hours in line?",
+    "idea": "When we rate a whole experience afterward, two moments can carry extra weight. One is the most intense part, wonderful or awful. The other is how it ended. How long it all lasted can count surprisingly little.",
+    "thought": "“Best day of the summer.”",
+    "cases": [
+      [
+        "The big drop",
+        "You spend most of Saturday at the amusement park inching along between metal rails. Then the roller coaster drops so fast you leave your stomach at the top. Fireworks light up the walk to the car. On Sunday you buy a season pass.",
+        "A firework blossoms above a roller coaster as the cars plunge downhill."
+      ],
+      [
+        "Dinner and a show",
+        "The waiter forgets your soup and the fish arrives cold. Then he rolls up a cart and sets the dessert on fire. A flame dances all the way around your plate. Asked where to eat before the theater, you heartily recommend the fish place.",
+        "Flames leap from the top of a meringue dessert."
+      ]
+    ],
+    "action": "Before buying the season pass, sketch a timeline of Saturday. Mark the best moment, the worst and the last. How would you rate the hours in between?",
+    "limit": "You might happily stand in line all afternoon for ten glorious seconds on that coaster. Just make sure you’ve budgeted for the afternoon.",
+    "note": "In one experiment, most people chose to repeat a longer cold-water ordeal that ended a little less painfully. Across many studies, the peak and ending together predicted overall ratings about as well as the average of ratings taken along the way. Duration was a much weaker guide.",
+    "sources": [
+      [
+        "Kahneman et al. (1993), choosing which cold-water trial to repeat",
+        "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.1993.tb00589.x"
+      ],
+      [
+        "Alaybek et al. (2022), a review of peaks, endings and duration",
+        "https://www.sciencedirect.com/science/article/pii/S0749597822000334"
+      ]
+    ],
+    "plate": "p84",
+    "art": "A red roller coaster climbs the rails and races down the other side.",
+    "spots": [
+      "s168",
+      "s169"
+    ],
+    "example": "You spend most of Saturday at the amusement park inching along between metal rails. Then the roller coaster drops so fast you leave your stomach at the top. Fireworks light up the walk to the car. On Sunday you buy a season pass."
+  },
+  "Rosy retrospection": {
+    "line": "The camping trip gets a little drier every time you tell the story.",
+    "idea": "We sometimes remember enjoying an experience more than we did at the time. The irritating bits can fade just in time for us to book the very same holiday.",
+    "thought": "“Remember how cozy we were in that little tent?”",
+    "cases": [
+      [
+        "Waterfront property",
+        "At two in the morning you text your sister from a leaky yellow tent. “The lake is in here with us. Never again.” Come spring you tell her how lovely it was to fall asleep to the patter of rain. She sends you the screenshot.",
+        "A yellow tent collapses in a downpour."
+      ],
+      [
+        "A bicycle built for repairs",
+        "Your diary from a two-week bicycle tour records four flat tires and a daily wish to go home by train. A year later you remember all four punctures quite clearly. You’re even convinced you enjoyed fixing them.",
+        "A nail punctures a bicycle tire and air hisses out."
+      ]
+    ],
+    "action": "On the trip, give each day a quick rating and jot down one thing you’d change. Before you book again, rate the trip from memory. Then open your notes.",
+    "limit": "A wretched night in a tent can make a terrific story. You can love telling it and still have hated every wet minute.",
+    "note": "Researchers asked people about a European trip, a Thanksgiving break and a bicycle tour before, during and afterward. On average, people looked back more fondly than their reports at the time suggested. Memory can sharpen the bad parts too. In a spring-break study, students recalled both stronger highs and stronger lows.",
+    "sources": [
+      [
+        "Mitchell et al. (1997), holidays as lived and remembered",
+        "https://pubmed.ncbi.nlm.nih.gov/9247371/"
+      ],
+      [
+        "Wirtz et al. (2003), memories of spring break and future choices",
+        "https://pubmed.ncbi.nlm.nih.gov/12930487/"
+      ]
+    ],
+    "plate": "p85",
+    "art": "A scarlet rose blooms above a stem bristling with thorns.",
+    "spots": [
+      "s170",
+      "s171"
+    ],
+    "example": "At two in the morning you text your sister from a leaky yellow tent. “The lake is in here with us. Never again.” Come spring you tell her how lovely it was to fall asleep to the patter of rain. She sends you the screenshot."
+  },
+  "Impact bias": {
+    "line": "Losing the contest may spoil your evening. You’ve already written off the whole week.",
+    "idea": "We can overestimate how intensely or how long a future event will affect our mood. When we imagine the day after the results come in, we often leave out everything else that happens that day.",
+    "thought": "“I won’t be able to enjoy a thing.”",
+    "cases": [
+      [
+        "A week in a minor key",
+        "If someone else wins the silver trophy at Sunday’s singing contest, you’re sure you’ll be miserable all week. Someone else does. By Tuesday dinner you’re laughing so hard you can hardly breathe. Then a friend mentions the contest. Ouch.",
+        "A silver trophy engraved with musical notes tips over."
+      ],
+      [
+        "First prize on wheels",
+        "You enter a raffle for a shiny red scooter. Win that beauty and you’ll be walking on air all summer. You win. Three weeks later you still grin every time you start it. You also spend most of Monday cross about a missing parcel.",
+        "A red scooter takes off with its front wheel in the air."
+      ]
+    ],
+    "action": "Picture next Tuesday in some detail. Who will you see? What needs doing? Predict your mood over the whole day, then separately for the moment someone brings up the result.",
+    "limit": "If the scooter cuts an hour off your daily commute, you have good reason to expect a lasting change in your mornings.",
+    "note": "Football fans made better predictions about how long a result would affect their happiness after thinking through other activities. The wording matters too. People may predict quite accurately how they’ll feel about an event when reminded of it. Asking later about their mood in general can make that forecast look worse than it was.",
+    "sources": [
+      [
+        "Wilson et al. (2000), football fans forecasting their happiness",
+        "https://pubmed.ncbi.nlm.nih.gov/10821192/"
+      ],
+      [
+        "Levine et al. (2012), why the wording of a forecast matters",
+        "https://pubmed.ncbi.nlm.nih.gov/22889075/"
+      ]
+    ],
+    "plate": "p86",
+    "art": "A rubber duck bobs over a towering wave and floats away unharmed.",
+    "spots": [
+      "s172",
+      "s173"
+    ],
+    "example": "If someone else wins the silver trophy at Sunday’s singing contest, you’re sure you’ll be miserable all week. Someone else does. By Tuesday dinner you’re laughing so hard you can hardly breathe. Then a friend mentions the contest. Ouch."
+  },
+  "Projection bias": {
+    "line": "Today’s empty stomach has some ambitious plans for tomorrow’s dinner.",
+    "idea": "We know our tastes will change when we’re warmer, fuller or better rested. The easy mistake is to underestimate how much. A passing feeling gets a vote in a decision we’ll live with long after it’s gone.",
+    "thought": "“I could eat one of those every day.”",
+    "cases": [
+      [
+        "The blizzard special",
+        "On the snowiest day in ten years you order a heavy fur-lined coat. You can see yourself wearing it to work all winter. By the time it arrives, the weather is back to normal. You make it halfway to the bus stop before taking it off.",
+        "Snow blows into the open folds of a fur-lined red coat."
+      ],
+      [
+        "An eye for portions",
+        "You’ve been cooking for other people since dawn and missed lunch. The pizzeria takes advance orders for tomorrow night. Even allowing for the fact you’ll have eaten lunch by then, you order the family size for yourself. It arrives with six paper plates.",
+        "A slice of pizza lifts away on long strings of melted cheese."
+      ]
+    ],
+    "action": "Save the order and check it again after a meal. For a bigger purchase, look at how often you wanted the same thing over the past month.",
+    "limit": "If you’re moving somewhere with five months of snow, you can give a bitterly cold afternoon at home a lot more say in your choice of coat.",
+    "note": "Economists call it projection bias when people expect their future tastes to resemble their present ones too closely. In catalog sales, cold-weather items ordered on colder days were more likely to come back. That pattern fits the theory, though the sales records can’t tell us what any one shopper was thinking.",
+    "sources": [
+      [
+        "Loewenstein, O’Donoghue & Rabin (2003), predicting future tastes",
+        "https://www.cmu.edu/dietrich/sds/docs/loewenstein/projectionbias.pdf#page=1"
+      ],
+      [
+        "Conlin, O’Donoghue & Vogelsang (2007), weather and catalog returns",
+        "https://www.aeaweb.org/articles?id=10.1257/aer.97.4.1217"
+      ]
+    ],
+    "plate": "p87",
+    "art": "A squirrel struggles to put away an acorn bigger than its head.",
+    "spots": [
+      "s174",
+      "s175"
+    ],
+    "example": "On the snowiest day in ten years you order a heavy fur-lined coat. You can see yourself wearing it to work all winter. By the time it arrives, the weather is back to normal. You make it halfway to the bus stop before taking it off."
+  },
+  "Denominator neglect": {
+    "line": "Seven chances to win look generous until you count the ninety-three ways to lose.",
+    "idea": "When we compare odds, the number of winners can grab more attention than the total number of entries. That total is the denominator. Lose sight of it and a worse bet can look irresistible.",
+    "thought": "“Look how many reds there are in that one!”",
+    "cases": [
+      [
+        "One blind draw",
+        "Pick a red jelly bean blindfolded and you win a dollar. The small bowl has one red bean among ten. The big bowl has seven among a hundred. You know the odds favor the little bowl. Your hand keeps drifting toward the big one.",
+        "A red jelly bean jumps between a big bowl and a small one."
+      ],
+      [
+        "The lucky drum",
+        "At the fair you can draw one ticket. The little raffle drum holds 50 tickets, including two winners. The big one holds 500, including ten winners. You reach for the drum with five times as many prizes. It has ten times as many tickets.",
+        "A raffle drum turns and drops a single red ticket."
+      ]
+    ],
+    "action": "Give both bowls the same total on paper. One red bean in ten works out to ten in a hundred. Now you’re choosing between ten winning beans and seven.",
+    "limit": "If the fair gives you every ticket in one drum, take the ten prizes. The fraction matters when you get a random draw. The count matters when you get the lot.",
+    "note": "In a jelly-bean experiment, some people went for more winning beans even when they knew the odds were worse. The pull of the bigger count varies. A later study found little evidence of it when researchers controlled the order of choices and made the rewards more prominent.",
+    "sources": [
+      [
+        "Denes-Raj & Epstein (1994), choosing between bowls of jelly beans",
+        "https://pubmed.ncbi.nlm.nih.gov/8014830/"
+      ],
+      [
+        "Lefebvre, Vieider & Villeval (2011), testing the limits of the effect",
+        "https://biblio.ugent.be/publication/8599065"
+      ]
+    ],
+    "plate": "p88",
+    "art": "A red gumball works its way through a crowd of black and white ones.",
+    "spots": [
+      "s176",
+      "s177"
+    ],
+    "example": "Pick a red jelly bean blindfolded and you win a dollar. The small bowl has one red bean among ten. The big bowl has seven among a hundred. You know the odds favor the little bowl. Your hand keeps drifting toward the big one."
+  },
+  "Simpson’s paradox": {
+    "line": "One courier wins on the hills and on the flats. The other wins overall.",
+    "idea": "A comparison can reverse when you combine groups. Each courier’s overall record depends on how well they do on each kind of route and how often they draw the easy ones.",
+    "thought": "“How can I lose a race I won on every road?”",
+    "cases": [
+      [
+        "An uphill battle",
+        "On flat routes, bike courier Jo delivers on time more often than Ray, 90% to 80%. On hills she wins again, 50% to 40%. But 40 of Jo’s 50 trips are uphill. Ray gets 40 flat runs. He delivers 36 parcels on time to Jo’s 29.",
+        "A cycle courier pedals uphill under an enormous red parcel."
+      ],
+      [
+        "A tale of two seasons",
+        "Eve beats Bo at baseball both years. Her batting average is .400 to his .300, then .200 to his .100. But Eve gets 40 of her 50 at-bats in the lean year. Bo gets 40 of his in the good year. Bo finishes with 13 hits to Eve’s 12.",
+        "A baseball drops into an open glove."
+      ]
+    ],
+    "action": "Give both riders ten flat routes and ten hills. At their usual rates, Jo would deliver 14 parcels on time and Ray 12. Compare that with their actual totals.",
+    "limit": "Want to know how many customers got their parcels on time? Use the totals. Choosing a rider for tomorrow’s hill route? Look at the hills.",
+    "note": "This reversal is a property of the arithmetic. The overall rate gives each route type a weight equal to its share of the trips. Those weights differ between riders. To explain a reversal, ask how the routes were assigned. Splitting data into groups can clarify a comparison or distort it.",
+    "sources": [
+      [
+        "Simpson (1951), interpreting comparisons in tables",
+        "https://doi.org/10.1111/j.2517-6161.1951.tb00088.x"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy, when comparisons reverse",
+        "https://plato.stanford.edu/entries/paradox-simpson/"
+      ]
+    ],
+    "plate": "p89",
+    "art": "The red end of a compass needle swings around to point the other way.",
+    "spots": [
+      "s178",
+      "s179"
+    ],
+    "example": "On flat routes, bike courier Jo delivers on time more often than Ray, 90% to 80%. On hills she wins again, 50% to 40%. But 40 of Jo’s 50 trips are uphill. Ray gets 40 flat runs. He delivers 36 parcels on time to Jo’s 29."
   }
 };

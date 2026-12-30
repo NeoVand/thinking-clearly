@@ -59,6 +59,7 @@
     const next=list[(list.indexOf(e)+1)%list.length];
     // Fit the longest words to the type area without splitting them.
     const titleSize = {
+      'rosy-retrospection':14.8, 'denominator-neglect':15.1,
       'strategic-misrepresentation':11.9, 'reconstructed-memory':14.5,
       procrastination:13.9, overconfidence:13.9, 'house-money-effect':15.7,
       'cherry-picking':14.6, 'inattentional-blindness':16.5, confirmation:16.4

@@ -133,6 +133,60 @@
   const ask = (title, question, best, other, why, alternative) =>
     ({title, question, best, other, why, alternative})
   const decisions = {
+    'change-blindness': ask(
+      'A second pair of eyes',
+      'You’ve lined up two versions of a poster on screen. Which way of switching between them makes a missing flag easier to spot?',
+      'Flip instantly from one to the other', 'Flash a blank page between them',
+      'The flag seems to blink on and off while the rest of the poster holds still. Your eye gets a tip.',
+      'Now the whole poster blinks. That hides the little flicker that would have drawn your eye to the flag.'),
+    'decoy-effect': ask(
+      'A quiet day at the marina',
+      'A sailboat costs $30 for one hour or $50 for two. Which extra offer gives the two-hour rental an easy rival to beat on time and price?',
+      'Ninety minutes for $55', 'Thirty minutes for $35',
+      'Two hours buys more sailing for less money. The $30 rental is cheaper still, but it can’t beat ninety minutes on time.',
+      'Both rentals beat thirty minutes on time. Only the one-hour rental beats it on price. That’s a boost for the short trip.'),
+    'zero-price-effect': ask(
+      'Next stop, free',
+      'Today the fast bus costs $2 and the slow bus is free. Which pair of fares would test the pull of “free” while keeping the cost of saving time the same?',
+      '$2.25 fast and 25¢ slow', '$2 fast and 25¢ slow',
+      'Both fares rise by a quarter. You’re still paying $2 extra to get there sooner.',
+      'The fast bus now costs just $1.75 extra. A switch could mean that’s a price you’re happy to pay.'),
+    'peak-end-rule': ask(
+      'A tale of two dinners',
+      'Both dinners end with the same spectacular dessert, the best part of each. One has a dull first hour, the other an excellent one. Which result suggests the finale got extra weight?',
+      'The dinners get equally glowing reviews', 'The dull hour costs the first dinner two stars',
+      'The two dinners share a high point and an ending. Matching reviews suggest the first hour counted for very little.',
+      'The first hour clearly made a dent in the score, even with that spectacular finish.'),
+    'rosy-retrospection': ask(
+      'The return trip',
+      'A year later, you remember the bicycle tour as two weeks of bliss. Which record could tell you whether you actually felt that way?',
+      'Your daily mood ratings from the ride', 'The list of repairs on your bike bill',
+      'You can compare today’s recollection with a full set of impressions from the saddle, including the rainy days.',
+      'A bill can prove you had four flat tires. Perhaps you loved the excuse to sit in the shade.'),
+    'impact-bias': ask(
+      'The winner’s diary',
+      'On winning the scooter you predict a month of unusually good moods. You’ve kept a daily mood diary for years. How would you check your forecast?',
+      'Compare the next month’s entries with a typical month', 'Rate your delight every time you ride',
+      'Your prediction covers whole days. Include the ones when the scooter stays in the garage.',
+      'You can adore every minute on the scooter and have a perfectly ordinary month. You predicted your overall mood.'),
+    'projection-bias': ask(
+      'Order for one',
+      'You order dinner a day ahead. Which pattern suggests that your appetite while ordering has too much say?',
+      'Whenever I order hungry, I can barely finish half', 'When I plan a long hike, I order more and finish it',
+      'Hunger today may have led you to overestimate tomorrow’s appetite. Check a few more orders to see if it keeps happening.',
+      'You anticipated being hungry after the hike and got the portion right. That sounds like a good forecast.'),
+    'denominator-neglect': ask(
+      'One ticket, one draw',
+      'Every winning ticket pays the same prize. You can pull one ticket at random. Which drum gives you better odds?',
+      '3 winners in 50 tickets', '12 winners in 300 tickets',
+      'That’s six winners per hundred. The bigger drum offers four per hundred.',
+      'The big drum has four times as many winners and six times as many tickets. Its win rate is 4%, against 6% in the small drum.'),
+    'simpsons-paradox': ask(
+      'Level the playing field',
+      'Eve hits 40% of the time one year and 20% the next. Bo hits 30% and then 10%. Give each batter ten turns each year. At those rates, who gets more hits?',
+      'Eve', 'Bo',
+      'Eve gets four hits plus two. Bo gets three plus one. The same number of turns each year preserves Eve’s lead.',
+      'Bo can pull ahead if he gets more of his turns in the good year. With ten turns apiece each year, he trails six hits to four.'),
     'survivorship-bias': ask(
       'The guitar in the attic',
       'Every touring guitarist you ask practiced daily at sixteen. How would you find out what share of the teens who practiced daily went on to tour?',

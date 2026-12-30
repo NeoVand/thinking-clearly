@@ -59,6 +59,10 @@ const outline = {
     [
       "Decision fatigue",
       "Am I choosing this because I’m tired of choosing?"
+    ],
+    [
+      "Change blindness",
+      "What changed between the two versions while I was looking away?"
     ]
   ],
   "Evidence": [
@@ -183,6 +187,14 @@ const outline = {
     [
       "Rare shocks",
       "Which unlikely event could wipe out all the small gains?"
+    ],
+    [
+      "Denominator neglect",
+      "More winners out of how many entries?"
+    ],
+    [
+      "Simpson’s paradox",
+      "Does the winner change when I compare like with like?"
     ]
   ],
   "Influence": [
@@ -307,6 +319,14 @@ const outline = {
     [
       "Acting and standing by",
       "What harm could I do by stepping in, and what harm could I do by waiting?"
+    ],
+    [
+      "Decoy effect",
+      "Would I still pick the large size if the medium disappeared?"
+    ],
+    [
+      "Zero-price effect",
+      "Would I switch if both prices went up by a penny?"
     ]
   ],
   "Time": [
@@ -357,6 +377,22 @@ const outline = {
     [
       "Reconstructed memory",
       "Which details can I check against a message I wrote at the time?"
+    ],
+    [
+      "Peak–end rule",
+      "How was the rest of the day, apart from the highlight and the finale?"
+    ],
+    [
+      "Rosy retrospection",
+      "Did I enjoy it this much while it was happening?"
+    ],
+    [
+      "Impact bias",
+      "How much of next week will I actually spend thinking about this?"
+    ],
+    [
+      "Projection bias",
+      "Will I want this as much tomorrow as I do right now?"
     ]
   ]
 };

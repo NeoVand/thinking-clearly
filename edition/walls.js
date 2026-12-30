@@ -88,19 +88,28 @@
     p77: 'You pay extra for a sunset view. First week, a photo every night. By August, the crossword wins.',
     p78: 'You expect the drummer to be shy, so you skip her turn. Sure enough, she never suggests a song.',
     p79: '“I knew they’d win.” Five minutes before kickoff you were asking the group chat whom to pick.',
-    p80: 'Your brother tells the red canoe story so often you can see the paint peeling. The photo shows yellow.'
+    p80: 'Your brother tells the red canoe story so often you can see the paint peeling. The photo shows yellow.',
+    p81: 'You catch the butler in three lies. Only your nine-year-old spots the red teapot turning blue between shots.',
+    p82: 'Small popcorn is $4, large $8. You pick small. Then you spot a medium for $8 and order the large.',
+    p83: 'You choose a 16¢ truffle over a 1¢ plain chocolate. Both prices drop a penny. Now you want the plain one.',
+    p84: 'Six hours in line. One glorious plunge on the roller coaster. Fireworks at the exit. You buy a season pass.',
+    p85: 'You tell your sister how cozy the tent was. She sends back your 2 a.m. text. “The lake is in here with us.”',
+    p86: '“If I lose the singing contest, I’ll be miserable all week.” You lose. By Tuesday you’re laughing over dinner.',
+    p87: 'In a blizzard you order a fur-lined coat. You’ll wear it all winter! Next week you’re sweating by the bus stop.',
+    p88: 'Draw a red jelly bean and win a dollar. You pass up 1 red in 10 for 7 in 100. Look at all that red!',
+    p89: 'Jo’s on-time delivery rate beats Ray’s on flat routes and on hills. Combine the routes and Ray wins. How?'
   };
 
   // Carry each print's background ink into the quote below it. Matching by
   // plate keeps the color with its drawing through filtering and reordering.
   const inkByPlate = {};
   for (const [ink, ids] of Object.entries({
-    marigold: '0 p6 p14 p19 p22 p24 p28 p32 p38 p40 p46 p47 p48 p52 p55 p56 p64 p70 p71 p77',
-    rose: '2 p9 p30 p42 p50 p58 p62 p66 p74',
+    marigold: '0 p6 p14 p19 p22 p24 p28 p32 p38 p40 p46 p47 p48 p52 p55 p56 p64 p70 p71 p77 p81 p84 p87',
+    rose: '2 p9 p30 p42 p50 p58 p62 p66 p74 p82',
     straw: '3 p0 p1 p2 p5 p35 p43 p51 p59 p60 p69 p72 p78 p79',
-    cyan: '1 p15 p16 p17 p23 p25 p29 p33 p39 p41 p49 p54 p57 p63 p67 p68 p73 p75',
+    cyan: '1 p15 p16 p17 p23 p25 p29 p33 p39 p41 p49 p54 p57 p63 p67 p68 p73 p75 p83 p86',
     vermilion: '5 p4 p10 p12 p20 p26 p31 p53 p61 p65',
-    marine: '4 p3 p8 p11 p13 p18 p27 p36 p37 p44 p45 p76 p80',
+    marine: '4 p3 p8 p11 p13 p18 p27 p36 p37 p44 p45 p76 p80 p85 p88 p89',
     midnight: 'p7 p21 p34'
   })) {
     for (const id of ids.split(' ')) inkByPlate[id] = ink;

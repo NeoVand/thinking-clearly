@@ -1,5 +1,6 @@
 // Render a single large reading proof from the same gallery records and fonts.
 const fs=require('node:fs'), path=require('node:path');
+const {familyNames,perFamily,ideaCount}=require('./catalogue.cjs');
 const {chromium}=require(require.resolve('playwright',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
 process.chdir(path.resolve(__dirname,'../..'));
 fs.mkdirSync('output',{recursive:true});
@@ -66,10 +67,12 @@ const stylesheet=`
       while((h.scrollWidth>h.clientWidth||h.parentNode.offsetHeight>box.clientHeight-6)&&size>15){size-=.3;h.style.fontSize=size+'px'}
       if(h.scrollWidth>h.clientWidth+1||h.parentNode.offsetHeight>box.clientHeight-4)bad.push(h.textContent)
     }
-    return {cuts:document.images.length,overflow:bad,body:document.body.scrollHeight,footer:document.querySelector('footer').getBoundingClientRect().bottom};
+    const columns=Array.from(document.querySelectorAll('main article'),el=>el.querySelectorAll('figure').length);
+    return {cuts:document.images.length,columns,overflow:bad,body:document.body.scrollHeight,footer:document.querySelector('footer').getBoundingClientRect().bottom};
   });
   console.log(counts);
-  if(counts.cuts!==87||counts.overflow.length||counts.footer>3178)throw Error('Inspect the poster before release');
+  if(counts.cuts!==ideaCount||counts.columns.length!==familyNames.length||counts.columns.some(n=>n!==perFamily)||
+     counts.overflow.length||counts.footer>3178)throw Error('Inspect the poster before release');
   await p.pdf({path:'output/Second-Look-Poster.pdf',printBackground:true,preferCSSPageSize:true,tagged:true});
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,5 +1,6 @@
 // Check the easel and an actual PNG save against the served edition.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {ideaCount,perFamily}=require('./catalogue.cjs');
 process.chdir(path.resolve(__dirname,'../..'));
 const {chromium,webkit}=require(require.resolve('playwright',{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
@@ -37,13 +38,13 @@ async function run(){
     await links.first().press(tab);
     await p.keyboard.press('Enter');
     await ready();
-    assert.equal(await buttons.count(),87);
+    assert.equal(await buttons.count(),ideaCount);
     const description=await viewer.getByRole('img').getAttribute('aria-label');
     for(const part of await p.evaluate(()=>[wall[0].name,wall[0].thought,wall[0].idea]))assert.ok(description.includes(part));
     await save(viewer,'second-look-confirmation.png',2400,3600);
     await p.keyboard.press('ArrowLeft');
     await ready();
-    assert.equal(await viewer.locator('.print-count').textContent(),'87 of 87');
+    assert.equal(await viewer.locator('.print-count').textContent(),ideaCount+' of '+ideaCount);
     assert.equal(p.url(),home+'#posters');
     await p.keyboard.press('Escape');
     await viewer.waitFor({state:'detached'});
@@ -61,12 +62,47 @@ async function run(){
       assert.ok(clear,'Poster labels and preview actions should have their own space at '+width);
     }
 
+    // Record the actual prints on the full-resolution sheet. Its accessible
+    // label can list all titles even when a drawing is missing or repeated.
+    await p.evaluate(()=>{
+      const ids=new Map(Array.from(document.querySelectorAll('.broadside'),a=>[a.querySelector('img').src,a.hash.split('/')[1]]));
+      const ctx=CanvasRenderingContext2D.prototype,draw=ctx.drawImage,painted=[];
+      ctx.drawImage=function(image,...args){
+        if(this.canvas.matches('.collection-room .print-original')&&ids.has(image.src)){
+          const [x,y,w,h]=args;
+          painted.push({id:ids.get(image.src),x,y,w,h});
+        }
+        return draw.call(this,image,...args);
+      };
+      window.readPrint=()=>{
+        ctx.drawImage=draw;
+        return {painted,expected:atlas.map(e=>e.id)};
+      };
+    });
     await p.locator('.wall-topics [data-group="evidence"]').click();
     await p.waitForFunction(()=>activeList===byGroup.evidence.articles);
     // A chapter still opens the entire poster, independent of the filter.
     const all=p.getByRole('dialog',{name:'Collection poster preview'});
     await p.locator('#collection-print').click();
     await all.locator('[aria-busy=false] canvas:visible').waitFor();
+    const {painted,expected}=await p.evaluate(()=>window.readPrint());
+    assert.equal(painted.length,ideaCount);
+    assert.deepEqual(painted.map(a=>a.id),expected,'All family illustrations should print once in reading order');
+    // Check geometry independently of the renderer. All six chapters must
+    // repeat the same square grid, with no overlaps or shortened last rows.
+    const side=Math.sqrt(perFamily),first=painted[0];
+    assert.ok(Number.isInteger(side));
+    const dx=painted[1].x-first.x,dy=painted[side].y-first.y;
+    const across=painted[perFamily].x-first.x,down=painted[3*perFamily].y-first.y;
+    assert.ok(first.w>0&&first.w===first.h&&dx>first.w&&dy>first.h);
+    assert.ok(across>dx*(side-1)+first.w&&down>dy*(side-1)+first.h);
+    for(const [i,print] of painted.entries()){
+      const chapter=Math.floor(i/perFamily),slot=i%perFamily;
+      const x=first.x+chapter%3*across+slot%side*dx;
+      const y=first.y+Math.floor(chapter/3)*down+Math.floor(slot/side)*dy;
+      assert.deepEqual([print.x,print.y,print.w,print.h],[x,y,first.w,first.h],print.id+' is off the grid');
+    }
+    assert.equal(await all.locator('.collection-title').textContent(),'All '+ideaCount+' ideas');
     assert.ok(await all.getByRole('img').evaluate(el=>atlas.every(e=>el.getAttribute('aria-label').includes(e.name))));
     const width=await all.getByRole('img').evaluate(el=>el.clientWidth);
     await all.getByRole('button',{name:'Zoom in'}).click();
@@ -88,6 +124,7 @@ async function run(){
     assert.ok(await p.locator('#collection-print').evaluate(b=>document.activeElement===b));
     await p.setViewportSize({width:320,height:568});
     const [total,href]=await p.evaluate(()=>[activeList.length,document.querySelectorAll('.broadside')[1].hash]);
+    assert.equal(total,perFamily);
     await buttons.first().click();
     await viewer.getByRole('button',{name:'Next poster'}).click();
     await ready();

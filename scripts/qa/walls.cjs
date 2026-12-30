@@ -1,6 +1,7 @@
 // Check the continuous galleries, including filters and old bookmarks.
 const fs = require('node:fs'), path = require('node:path'), {pathToFileURL}=require('node:url');
 const assert = require('node:assert/strict');
+const {ideaCount,perFamily,familyNames}=require('./catalogue.cjs');
 process.chdir(path.resolve(__dirname,'../..'));
 const { chromium,webkit } = require(require.resolve('playwright',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
 const safari=process.argv.includes('--webkit');
@@ -21,7 +22,7 @@ async function run(){
       await p.waitForFunction(route=>document.body.dataset.mode===route,route);
       const family=p.locator('.wall-topics [aria-current=true]'), cards=p.locator('.deck a');
       await family.waitFor();
-      assert.equal(await cards.count(),87);
+      assert.equal(await cards.count(),ideaCount);
       assert.equal(await p.locator('.sheet-jump,[data-shift]').count(),0);
       assert.equal(await cards.last().locator('img').getAttribute('loading'),'lazy');
       for(const [width,height] of sizes){
@@ -84,12 +85,13 @@ async function run(){
       await p.waitForFunction(()=>scrollY===0&&document.activeElement===document.querySelector('main'));
       await p.goto(home+'/page-3');
       await p.waitForFunction(i=>document.querySelectorAll('.deck a')[i]===document.activeElement,2*size);
-      assert.equal(await cards.count(),87);
+      assert.equal(await cards.count(),ideaCount);
       assert.ok(await cards.nth(2*size).evaluate(a=>{
         const r=a.getBoundingClientRect();
         return r.top>=0&&r.bottom<=innerHeight;
       }),route+' bookmark should reveal its card');
       for(const [id,count] of await p.evaluate(()=>sections.map(g=>[g.id,g.articles.length]))){
+        assert.equal(count,perFamily,id+' idea count');
         await p.locator('.wall-topics [data-group="'+id+'"]').click();
         await p.waitForFunction(id=>activeList===byGroup[id].articles,id);
         assert.equal(await cards.count(),count);
@@ -105,11 +107,11 @@ async function run(){
         assert.equal(await family.getAttribute('data-group'),id);
         await p.locator('.wall-topics [data-group=""]').click();
         await p.waitForFunction(()=>activeList===wall);
-        assert.equal(await cards.count(),87);
+        assert.equal(await cards.count(),ideaCount);
       }
     }
     if(errors.size)throw Error([...errors].join('\n'));
-    console.log(safari?'WebKit':'Chrome','passed all 87 posters, 87 examples, 12 filters, bookmarks and',sizes.length,'viewport widths.');
+    console.log(safari?'WebKit':'Chrome','passed all',ideaCount,'posters,',ideaCount,'examples,',2*familyNames.length,'filters, bookmarks and',sizes.length,'viewport widths.');
   }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

@@ -22,7 +22,15 @@ const vignette=[
  5,5,5,3, 5,3,2,5, 2,4,4,4, 4,5,2,0, 2,3,0,4, 0,3,3,5, 2,4,2,2, 0,0,0,3,
  2,2,4,4, 3,1,5,5, 2,5,3,4, 1,5
 ];
+// The original twelve case studies use slots 162–173 of the older
+// sheets. Keep that numbering intact and start a separate set at s162.
+const extraPoses=[1,1,3,4, 3,2,4,4, 0,1,1,2, 1,3,2,3, 2,2];
 function layout(id){
+ if(id.startsWith('s')&&indexOfScene(id)>=162){
+   const index=indexOfScene(id)-162;
+   if(extraPoses[index]===undefined)throw Error('No selected pose for '+id);
+   return {name:'extra'+Math.floor(index/4),start:extraPoses[index],scene:true,wide:false,index};
+ }
  const wide=id==='wide1',scene=/^s/.test(id)||Number(id)>=6;
  const index=scene?indexOfScene(id):null;
  const name=scene?'set'+Math.floor(index/4):wide||id==='2'?'social':id;
