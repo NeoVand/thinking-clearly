@@ -16,7 +16,7 @@ header nav a span{margin-left:-.22em}
 .count{font-size:clamp(16px,min(1.23cqw,2.3cqh),22px);font-weight:660;display:inline-block;color:#a32e14;margin-top:.24em}
 .legend p{font-size:clamp(16px,min(1.29cqw,2.4cqh),25px);line-height:1.29;letter-spacing:-.02em;margin-top:.5em;text-wrap:pretty;max-width:27ch}
 .legend strong{font-weight:790}
-.door:hover img,.door:focus-visible img{transform:scale(1.055)}
+
 .door:hover .count,.door:focus-visible .count{text-decoration:underline;text-underline-offset:4px}
 .door:hover h2,.door:focus-visible h2{color:#b02810}
 .hub{grid-column:2;grid-row:1/4;align-self:center;display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:2.5cqh}
@@ -30,8 +30,8 @@ header nav a span{margin-left:-.22em}
 .head,.cover>div,.siblings,.search{display:flex;align-items:center;justify-content:space-between}
 .head{margin:0 0 clamp(19px,3svh,36px);gap:24px}
 .head h1{font-size:clamp(46px,4.5vw,80px);line-height:1;font-weight:660;letter-spacing:-.055em}
-.search{flex:none;width:clamp(305px,28vw,525px);border:1.5px solid;border-radius:100px;height:52px;padding:0 15px;gap:10px}
-.search:focus-within{outline:2px solid #be3e21;outline-offset:1px}
+.search{flex:none;width:clamp(305px,28vw,525px);border-bottom:1px solid #766e5a;height:48px;padding:0 6px;gap:11px;transition:border-color .2s,box-shadow .2s}
+.search:focus-within{border-color:var(--red);box-shadow:inset 0 -1px var(--red)}
 .search input{font:inherit;letter-spacing:-.02em;min-width:0;flex:1;border:none;outline:none;color:inherit;background:transparent}
 .search input::placeholder{color:#54493e}
 .search input::-webkit-search-cancel-button{display:none}

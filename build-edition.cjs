@@ -17,7 +17,7 @@ const loader=`{
  };
 }`;
 const scripts=[loader,...['marks.js','outline.js','stories.js','ideas.js','experiments.js','board.js','motion.js'].map(name=>read(name))].join('\n');
-const css=['board.css','atlas.css','collection.css','experiments.css','marks.css'].map(name=>read(name)).join('\n').replace(/url\((fonts\/[^)]+)\)/g,(_,name)=>'url(data:font/woff2;base64,'+read(name,'base64')+')');
+const css=['board.css','atlas.css','collection.css','experiments.css','marks.css','ink.css'].map(name=>read(name)).join('\n').replace(/url\((fonts\/[^)]+)\)/g,(_,name)=>'url(data:font/woff2;base64,'+read(name,'base64')+')');
 const licenses=['dm-sans','fraunces'].map(name=>read('fonts/'+name+'-LICENSE.txt')).join('\n');
 const result=read('index.html')
  .replace('href="art/press-0.webp"','href="data:image/webp;base64,'+art['art/press-small0.webp']+'"')

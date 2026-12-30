@@ -2,14 +2,17 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const {pathToFileURL} = require('node:url');
 process.chdir(path.resolve(__dirname, '../..'));
 const { chromium, webkit } = require(require.resolve('playwright', { paths: [
   process.cwd(), path.join(process.env.HOME, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
 ]}));
 const safari = process.argv.includes('--webkit');
 const offline = process.argv.includes('--offline');
-const base = 'http://127.0.0.1:' + (process.env.EDITION_PORT || '4179') + '/' + (offline ? 'proof.html' : '');
-const report = 'reports/motion' + (safari ? '-webkit' : '') + (offline ? '-offline' : '') + '.json';
+const local = process.argv.includes('--file');
+const base = local ? pathToFileURL(path.resolve(offline ? 'output/Second-Look-Complete.html' : 'edition/index.html')).href :
+  'http://127.0.0.1:' + (process.env.EDITION_PORT || '4179') + '/' + (offline ? 'proof.html' : '');
+const report = 'reports/motion' + (safari ? '-webkit' : '') + (offline ? '-offline' : '') + (local ? '-file' : '') + '.json';
 const passed = [], errors = new Set();
 
 async function check(label, test) {
@@ -31,10 +34,10 @@ async function openMap(browser, reducedMotion) {
   });
   await p.addInitScript(() => {
     // Catch overlap even if it happens between the hover and the next assertion.
-    window.galleryPeak = 0;
+    window.motionPeak = 0;
     new MutationObserver(() => {
-      window.galleryPeak = Math.max(window.galleryPeak, document.querySelectorAll('.cut img[data-playing]').length);
-    }).observe(document, { subtree: true, attributes: true, attributeFilter: ['data-playing'] });
+      window.motionPeak = Math.max(window.motionPeak, document.querySelectorAll('img[data-playing]').length);
+    }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-playing'] });
   });
   await p.goto(base + '#map', { waitUntil: 'domcontentloaded', timeout: 30000 });
   await p.locator('.compass').waitFor();
@@ -53,19 +56,28 @@ async function visibleImages(p) {
 }
 
 async function playing(p, selector, timeout = 6000) {
-  // Capture the loaded source in the same frame as the playing flag.
-  const handle = await p.waitForFunction(({ selector, offline }) => {
-    const image = [...document.querySelectorAll(selector)].find(i =>
-      i.matches('img[data-motion][data-playing]') && i.complete && i.naturalWidth &&
-      (offline ? i.currentSrc.startsWith('blob:') : /\.gif(?:[?#]|$)/i.test(i.currentSrc)));
-    return image && image.currentSrc;
-  }, { selector, offline }, { timeout });
-  if (offline) {
-    const header = await handle.evaluate(async url => (await (await fetch(url)).blob()).slice(0, 4).text());
+  const handle = await p.waitForFunction(selector => {
+    const layer = document.querySelector('img[data-motion][data-playing]');
+    const still = layer?.previousElementSibling;
+    if (!still?.matches(selector) || !layer.complete || !layer.naturalWidth ||
+        !still.complete || !still.naturalWidth || Number(getComputedStyle(layer).opacity) < .95) return;
+    const a = layer.getBoundingClientRect(), b = still.getBoundingClientRect();
+    const shift = Math.max(...['left','top','width','height'].map(k => Math.abs(a[k]-b[k])));
+    return { url: layer.currentSrc, shift, same: layer.dataset.motion === still.dataset.motion,
+      accessible: layer.getAttribute('aria-hidden') === 'true' && !still.hasAttribute('aria-hidden') };
+  }, selector, { timeout });
+  const {url, shift, same, accessible} = await handle.jsonValue();
+  await handle.dispose();
+  assert.ok(same && accessible, selector + ' must keep the original accessible still');
+  assert.ok(shift < .5, selector + ' drifted by ' + shift.toFixed(2) + 'px');
+  if (local && !offline) assert.match(url,/\.gif\?/);
+  else {
+    assert.match(url,/^blob:/);
+    const header = await p.evaluate(async url => (await (await fetch(url)).blob()).slice(0,4).text(), url);
     assert.equal(header, 'GIF8', selector + ' did not load a GIF');
   }
-  await handle.dispose();
   await visibleImages(p);
+  return url;
 }
 
 async function staticPrints(p) {
@@ -96,17 +108,55 @@ async function normal(browser) {
     await p.locator('#motion[aria-pressed="true"]').waitFor();
     await playing(p, '.door img');
   });
+  await check('All six map illustrations play in place', async () => {
+    for(let i = 0; i < 6; i++) {
+      const door = '.door.t' + i;
+      await p.locator(door).hover();
+      await playing(p, door + ' img[data-motion="map' + i + '"]');
+    }
+    assert.equal(await p.evaluate(() => window.motionPeak), 1);
+  });
   await p.locator('header a[href="#all"]').click();
   await check('Hover transfers playback between gallery prints', async () => {
-    for (const selector of ['.cut[href="#all/survivorship-bias"]', card]) {
+    const first = '.cut[href="#all/survivorship-bias"]';
+    const before = await p.locator(first + ' img:not([data-playing])').evaluate(i => i.src);
+    const urls = [];
+    for (const selector of [first, card, first, card]) {
       await p.locator(selector).hover();
-      await playing(p, selector + ' img');
+      urls.push(await playing(p, selector + ' img'));
     }
-    assert.equal(await p.evaluate(() => window.galleryPeak), 1);
+    assert.equal(new Set(urls).size, urls.length, 'A replay reused a running GIF');
+    assert.equal(await p.locator(first + ' img:not([data-playing])').evaluate(i => i.src), before);
+    assert.equal(await p.evaluate(() => window.motionPeak), 1);
+  });
+  await check('Crossing a card does not restart or steal playback', async () => {
+    const before = await playing(p, card + ' img');
+    await p.locator(card + ' h3').hover();
+    await p.evaluate(() => {
+      const other = document.querySelector('.cut[href="#all/survivorship-bias"]');
+      for(const type of ['pointerover','pointerout']){
+        other.dispatchEvent(new PointerEvent(type, {bubbles:true, pointerType:'mouse', relatedTarget:document.body}));
+      }
+    });
+    await p.waitForTimeout(190);
+    assert.equal(await playing(p, card + ' img'), before);
+  });
+  await check('Keyboard focus transfers a print exactly once', async () => {
+    const next = '.cut[href="#all/survivorship-bias"]';
+    await p.locator(next).focus();
+    await playing(p, next + ' img');
+    assert.equal(await p.evaluate(() => window.motionPeak), 1);
   });
   await p.locator(card).click();
   await p.locator('dialog[open]').waitFor();
   await check('Article animates its main print', () => playing(p, 'dialog[open] .main-art', 5000));
+  await check('Changing system motion preferences clears the active article', async () => {
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await staticPrints(p);
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    await playing(p, 'dialog[open] .main-art');
+    assert.equal(await p.evaluate(() => window.motionPeak), 1);
+  });
   await p.keyboard.press('Escape');
   await p.locator('dialog[open]').waitFor({ state: 'detached' });
   await check('Pause restores the gallery and blocks hover', async () => {
@@ -146,6 +196,54 @@ async function reduced(browser) {
   await p.context().close();
 }
 
+// Measure the painted pixels. Canvas drawImage(animatedImage) would only
+// expose the first frame, even when the visible animation was halfway done.
+async function replay(browser) {
+  const sharp = require(require.resolve('sharp', {paths:[
+    process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
+  ]}));
+  const film = await sharp(Buffer.from([255,0,0, 0,0,255, 255,0,0]),
+    {raw:{width:1,height:3,pageHeight:1,channels:3}})
+    .gif({delay:[670,1700,270],loop:0}).toBuffer();
+  const p = await browser.newPage({viewport:{width:1280,height:900}, reducedMotion:'no-preference'});
+  p.setDefaultTimeout(6000);
+  p.on('pageerror',e=>errors.add(e.message));
+  const card = '.broadside:nth-child(2)';
+  await p.route('**/art/motion/*.gif*', route => route.fulfill({contentType:'image/gif',body:film}));
+  async function color(channel, selector = card) {
+    const layer = p.locator(selector + ' [data-playing]');
+    assert.equal(await layer.evaluate(el => getComputedStyle(el).mixBlendMode), 'normal',
+      'The still must not show through the animated ink');
+    const box = await layer.boundingBox();
+    const clip = {x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2),width:4,height:4};
+    const pixels = await sharp(await p.screenshot({clip})).removeAlpha().raw().toBuffer();
+    assert.ok(pixels[channel]>220 && pixels[2-channel]<35, 'Unexpected GIF pixel '+[...pixels.subarray(0,3)]);
+  }
+  try {
+    await p.goto(base+'#posters');
+    await p.locator(card).hover();
+    const first = await playing(p, card+' img');
+    await color(0);
+    await p.waitForTimeout(720);
+    await color(2);
+    await p.locator('.broadside').first().hover();
+    await playing(p,'.broadside:first-child img');
+    await p.locator(card).hover();
+    assert.notEqual(await playing(p,card+' img'),first);
+    await color(0);
+    await p.locator(card+' [data-playing]').waitFor({state:'detached'});
+    assert.equal(await p.locator(card+' img').count(),1,'The still should be the only remaining image');
+    await p.goto(base+'#all');
+    await p.getByRole('button', {name:'Index', exact:true}).click();
+    const cover = '.cover[href="#influence"]';
+    await p.locator(cover).hover();
+    await playing(p, cover+' img');
+    await color(0,cover);
+    await p.locator('#motion').click();
+    await staticPrints(p);
+  } finally {await p.context().close()}
+}
+
 async function touch(browser,width,height){
   const p = await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'no-preference'});
   p.setDefaultTimeout(6500);
@@ -178,6 +276,7 @@ async function run() {
   try {
     await normal(browser);
     await reduced(browser);
+    if(!offline && !local)await check('A replay paints the first frame and retires cleanly',()=>replay(browser));
     await touch(browser,390,844);
     await touch(browser,820,1180);
   } finally {

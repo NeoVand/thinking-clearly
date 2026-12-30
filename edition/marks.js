@@ -1,12 +1,19 @@
 // Carved at 24 units. The light cuts show the surface under the mark.
 ;(() => {
   const arrow = 'M1.5 10.6 16 11 10.9 5.2 12.7 3.8 23 12 12.6 20.2 10.9 18.7 16 13 1.5 13.5Z';
+  // The four navigation symbols each have one moving detail.
+  const nav = {
+    map: `<path d="M12 1A11 11 0 1 1 12 23 11 11 0 1 1 12 1ZM12 3.4A8.6 8.6 0 1 0 12 20.6 8.6 8.6 0 1 0 12 3.4Z"/>
+      <path class="needle" d="M17.8 6.2 14.1 14.2 6.1 17.8 9.8 9.8ZM10.5 12A1.5 1.5 0 1 0 13.5 12 1.5 1.5 0 1 0 10.5 12Z"/>`,
+    all: `<path d="M2.8 2.9Q7.6 2.9 11 5.7L11.2 18.6Q7.6 16.5 2.8 16.4ZM.6 6.2H1.6V17.8Q7.9 17.7 12 20.4 16 17.7 22.5 17.8V6.2H23.5V20Q16.8 19.7 12 22.5 7.3 19.8.6 20Z"/>
+      <path class="page-turn" d="M21.3 2.9Q16.6 2.8 13 5.7L12.8 18.6Q16.2 16.4 21.3 16.4Z"/>`,
+    posters: `<path d="M2.5 1.4H21.4L21.7 22.5H2.5ZM4.8 3.6V15.1L8.9 10.3 11.1 13 15.7 6.9 19.2 11.8V3.6ZM4.8 17.8H19.3V20.2H4.8Z"/>
+      <circle class="print-sun" cx="8.2" cy="7.1" r="2"/>`,
+    life: `<path d="M1 10.7C1 5.7 5.4 2 12 2S23 5.7 23 10.7C23 16.3 18.4 19.6 11.5 19.5L5 22.7 5.9 18.1C2.6 16.4 1 14 1 10.7Z"/>
+      <g fill="var(--paper)"><path class="quote" d="M10.9 6.2Q6.3 7.2 6.3 11.4A2.35 2.35 0 1 0 9 9.1Q9.6 7.9 11.2 7.4Z"/>
+      <path class="quote" d="M17.7 6.2Q13.1 7.2 13.1 11.4A2.35 2.35 0 1 0 15.8 9.1Q16.4 7.9 18 7.4Z"/></g>`
+  };
   const marks = {
-    // Compass, open pages, a landscape print, and a quoted remark.
-    map: 'M12 1A11 11 0 1 1 12 23 11 11 0 1 1 12 1ZM12 3.4A8.6 8.6 0 1 0 12 20.6 8.6 8.6 0 1 0 12 3.4ZM17.3 6.6 14.1 14.2 6.5 17.4 9.8 9.8ZM10.5 12A1.5 1.5 0 1 0 13.5 12 1.5 1.5 0 1 0 10.5 12Z',
-    all: 'M2.8 2.9Q7.6 2.9 11 5.7L11.2 18.6Q7.6 16.5 2.8 16.4ZM21.3 2.9Q16.6 2.8 13 5.7L12.8 18.6Q16.2 16.4 21.3 16.4ZM.6 6.2H1.6V17.8Q7.9 17.7 12 20.4 16 17.7 22.5 17.8V6.2H23.5V20Q16.8 19.7 12 22.5 7.3 19.8.6 20Z',
-    posters: 'M2.5 1.4H21.4L21.7 22.5H2.5ZM4.8 3.6V15.1L8.9 10.3 11.1 13 15.7 6.9 19.2 11.8V3.6ZM6.2 7.1A2 2 0 1 0 10.2 7.1 2 2 0 1 0 6.2 7.1ZM4.8 17.8H19.3V20.2H4.8Z',
-    life: 'M1 10.7C1 5.7 5.4 2 12 2S23 5.7 23 10.7C23 16.3 18.4 19.6 11.5 19.5L5 22.7 5.9 18.1C2.6 16.4 1 14 1 10.7ZM10.9 6.2Q6.3 7.2 6.3 11.4A2.35 2.35 0 1 0 9 9.1Q9.6 7.9 11.2 7.4ZM17.7 6.2Q13.1 7.2 13.1 11.4A2.35 2.35 0 1 0 15.8 9.1Q16.4 7.9 18 7.4Z',
     surprise: 'M1 4.7H4.5C10 4.7 13.7 17.1 17.4 17L17.1 13.5 23.5 18.2 17 22.6 17.3 19.5C11.4 19.5 8.5 7.2 4.1 7.2H1ZM1 17H4Q6.4 17 8.9 13.5L10.5 15.5Q7.5 19.5 4.4 19.5H1ZM12.3 8Q14.9 4.7 17.3 4.7L17 1.4 23.5 5.9 17.1 10.5 17.4 7.2Q16.2 7.2 14 10Z',
     about: 'M12 1.8A10.2 10.2 0 1 0 12 22.2 10.2 10.2 0 1 0 12 1.8ZM10.4 7.1A1.7 1.7 0 1 0 13.8 7.1 1.7 1.7 0 1 0 10.4 7.1ZM8.9 10.6 13.7 10 13.5 16.7 15.4 17V18.2H8.8V17L10.6 16.7V11.9L8.9 11.6Z',
     next: arrow,
@@ -20,48 +27,265 @@
     index: 'M1 3H4.4V6.5H1ZM7 3.3H23V6H7ZM1 10.3H4.4V13.7H1ZM7 10.6H21V13.4H7ZM1 17.7H4.4V21H1ZM7 18H23V20.7H7Z'
   };
   window.inkIcon = name => {
-    if (typeof name !== 'string' || !Object.hasOwn(marks, name)) return '';
+    if (typeof name !== 'string') return '';
+    if (Object.hasOwn(nav,name)) return `<svg class="ink-mark" viewBox="0 0 24 24" fill-rule="evenodd" aria-hidden="true" focusable="false">${nav[name].replace(/>\s+</g,'><')}</svg>`;
+    if (!Object.hasOwn(marks,name)) return '';
     const angle = name === 'back' ? 180 : name === 'up' ? -45 : 0;
     const turn = angle ? ` transform="rotate(${angle} 12 12)"` : '';
     return `<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd"${turn} d="${marks[name]}"/></svg>`;
   };
 
-  // The six family prints share a 32-unit block. Ink first, then vermilion.
+  // Each 32-unit engraving has a resting impression and a short action.
+  // The poses change only the moving paths, with no external files or SVG IDs.
+  const {sin, cos, PI} = Math;
+  const ease = x => .5 - .5*cos(PI*Math.max(0,Math.min(1,x)));
+  const rotate = (el,a,x,y) => el.setAttribute('transform',`rotate(${a} ${x} ${y})`);
+  const red = 'var(--red)', paper = 'var(--paper)';
+  const profile = `<path d="M1 28Q5 21 2 15C-2 6 5 .6 12 3Q16 4.6 16 10L19 14.6 16.2 15.5 16.2 17 14 17.4 16 18 15.3 20Q15 21 11 20L13 27.5ZM11.6 10.8 14.2 12 14.1 9.6ZM3.6 13.4Q1.3 7.2 8.7 4.2 3.6 8.3 3.6 13.4Z"/>`;
+
+  // Project a rotating cube. Side faces carry opposite values (1/6, 2/5).
+  const pips = {
+    1:[[0,0]], 2:[[-5,-5],[5,5]], 3:[[-5,-5],[0,0],[5,5]],
+    5:[[-5,-5],[5,-5],[0,0],[-5,5],[5,5]],
+    6:[[-5,-5],[5,-5],[-5,0],[5,0],[-5,5],[5,5]]
+  };
+  const face = n => {
+    const dark = n===2 || n===5;
+    const spots = pips[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${n===1?5:n===2?2.8:2.15}"/>`);
+    return `<g data-part><path fill="${dark?'var(--ink)':paper}" stroke="var(--ink)" stroke-linejoin="round" stroke-width="2.1"/>
+      <g fill="${n===1?red:dark?paper:'var(--ink)'}">${spots.join('')}</g></g>`;
+  };
   const families = {
-    // One bird under the glass.
-    Evidence: [
-      'M12 1C19 .8 24 6 24 12.4Q24 15.9 22 19L31.5 27 27 31.5 19 22Q15.7 24.2 12 24C5 24 1 18.8 1 12 1 5.9 6 1.4 12 1ZM12 4.4C7 4.7 4.7 8.2 4.7 12.6S8.2 21 13 20.7C17 20.5 21 17 20.5 11.9S16 4 12 4.4Z',
-      'M6.5 17 10.3 12.7 6.9 8.3Q11.2 8.8 14.4 11.3L17.4 9.8 19.1 10.9 16.9 11.6Q15.6 14.8 12.4 15L9.7 18.5 9.1 15.8Z'
-    ],
-    // The same opinion, echoed in profile.
-    Influence: [
-      'M1 29Q5.4 22 2.3 16C-1.7 8 4.8 1.4 12.6 3Q4.9 8 9.4 18.3 10.8 21 7 28Z M18.5 30Q22.4 22.7 19 17C14 7.6 21 2 26.2 5.7Q28.7 7.6 28.7 11.3L31.8 16.6 29 17.6 28.2 22.4Q28 23 23.9 22.4L25.8 29.7ZM24 11.2 26.7 13 26.4 10.4Z',
-      'M9.6 29Q13.6 22.1 10.8 17C7.8 10 11 2 20.1 3.3Q13.4 7 17 17.2C18.6 21 18.7 23.4 15.4 29.5Z'
-    ],
-    // A sideways glance.
-    Attention: [
-      'M.5 17.9Q15.5-1.8 31.7 16.8C22.4 31 9 30 .5 17.9ZM4.7 18.1Q15.7 30.7 27.7 17.1 16.8 4.1 4.7 18.1ZM2 7.1 4.6 5.4 7.4 10 5.9 11ZM9.8 3.4 13.1 2.7 13.4 7.1 11.3 7.6ZM19 2.5 22 3.4 20.7 7.3 18.4 6.8ZM27.7 4.8 30.3 6.6 26.3 10.5 24.8 9.4Z',
-      'M18.7 10.1C27 10.5 27.4 23.7 18 24.2 8.3 23.2 9.4 10 18.7 10.1ZM18.3 15.5A1.8 1.8 0 1 0 21.9 15.5 1.8 1.8 0 1 0 18.3 15.5Z'
-    ],
-    // A balance with a heavier right pan.
-    Value: [
-      'M13.6 28 14.8 8 9 6.9 13.4 16.1Q12 21.8 6.6 21.5 2.1 21.3.4 16.2L5.7 6 2.3 5.4 3 2.3 14.3 4.8Q16-.8 18 5.6L30.7 8.1 30 11 26.9 10.4 31.5 21.1H29L25.1 12.3 21.2 21.1H18.9L23.8 9.6 17.6 8.4 18.4 27.9 24 28.1 24.4 30.6 7.4 30.4 8 28ZM3.7 16 10.5 15.9 7.1 8.5Z',
-      'M18.3 21 31.8 20.3Q30.9 26.1 25.6 26.1 19.3 26 18.3 21Z'
-    ],
-    // Sand running out.
-    Time: [
-      'M4 1.6 28.6 1V4.6L26.4 4.7C26.3 11 24.1 12.4 19.2 16 24.1 19.4 26.3 21.1 26.4 27.2L28.6 27.3 28.3 30.8 3.9 30.5 3.8 27.2 6.2 27.2Q6.3 20.5 13.1 16 6.2 11.8 6.1 5L4.2 5ZM9 5C9.1 11.2 15.5 12.8 15.5 15.9S9 21 9 27.1H23.4C23.4 20.9 16.8 19.5 16.8 16S23.3 11 23.1 4.7Z',
-      'M10.3 8 22.1 7.3Q21 10 16.1 13.5 12.1 10.9 10.3 8ZM9.7 27.2Q12.6 24.4 16.3 21.7 19.7 24.3 22.9 27.3Z'
-    ],
-    // A die on one corner.
-    Chance: [
-      'M1.1 7.8 18.2.8 31 9.6 28.4 25.4 11.8 31.2 1.8 23.3ZM4.4 8.6 13.7 15.4 27.2 10 17.8 3.8ZM14.6 17.9 13.5 27.8 26.1 23.7 27.7 12.7ZM5.1 12.3C3 12.3 4 16.3 5.7 16.4S6.8 12.3 5.1 12.3ZM8.1 21.9C6.3 22.4 7.1 26.1 8.9 26.1S9.9 21.5 8.1 21.9ZM10 8A1.8 1.4 0 1 0 13.6 8 1.8 1.4 0 1 0 10 8ZM14.1 9.4A1.8 1.4 0 1 0 17.7 9.4 1.8 1.4 0 1 0 14.1 9.4ZM18.6 10.3A1.8 1.4 0 1 0 22.2 10.3 1.8 1.4 0 1 0 18.6 10.3Z',
-      'M23 16.6C27.1 19.2 19.9 26.8 17.4 23.1 15.1 20.2 19.4 15 23 16.6Z'
-    ]
+    Evidence: {
+      art: `<path d="M12 1C19 .7 24 6 24 12.3Q24 16 22 18.7L31.6 27 27 31.6 18.7 22Q16 24.2 12 24C5 24 1 18.8 1 12 1 6 6 1.3 12 1ZM12 4.2C7.2 4.4 4.5 8 4.5 12.5S8.2 21 13 20.7C17.2 20.5 21 16.9 20.6 11.9S16 4 12 4.2ZM21.1 21.8 27.3 29 28.3 28Z"/>
+        <g fill="${red}"><path d="M5.4 13.8 10.4 12Q12 10.6 14.4 10.5 16 8 19.6 10.6L17.6 11.3Q15 15.4 11.7 14.6L7.4 17.8 8.8 14.5Z"/>
+        <path data-part/></g>`,
+      pose([bird],t){
+        // Two wingbeats inside the lens.
+        const flap = sin(t*2*PI)**2;
+        bird.setAttribute('d',`M11 12Q9 ${10+6*flap} ${7+3*flap} ${6.5+12*flap}Q14 ${7+11*flap} 15 12Z`);
+      }
+    },
+    Influence: {
+      art: [0,1,2].map(i=>`<g transform="translate(${i*6.3} ${i*1.3})">
+        <g data-part fill="${i===1?red:'var(--ink)'}" stroke="${paper}" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke">${profile}</g></g>`).join(''),
+      pose(heads,t){
+        // A nod travels from the speaker to each listener.
+        heads.forEach((head,i)=>{
+          const nod = sin(PI*ease((t-.18*(2-i))/.64));
+          rotate(head,13*nod,7,22);
+        });
+      }
+    },
+    Attention: {
+      art: `<path d="M.3 17.4Q15.7-2 31.6 16.8C22.4 31 9 30 .3 17.4ZM4.6 17.6Q16 30.3 27.6 17.1 16.8 4.2 4.6 17.6ZM1.7 7.1 4.6 5.3 7.4 10 5.9 11ZM9.8 3.1 13.1 2.5 13.3 7.3 11.3 7.7ZM19 2.4 22.2 3.3 20.7 7.5 18.4 6.8ZM27.7 4.6 30.4 6.6 26.3 10.5 24.8 9.4ZM7 25.4Q16 30.7 25 25.4 16.1 33.7 7 25.4Z"/>
+        <g data-part><circle r="6.2" fill="${red}"/><circle r="3.35"/><circle cx="1.4" cy="-1.4" r="1.35" fill="${paper}"/></g>`,
+      pose([iris],t){
+        const x = 18.1 - 5.9*ease(t/.19) + 7.2*ease((t-.41)/.19) - 1.3*ease((t-.78)/.22);
+        iris.setAttribute('transform',`translate(${x} 17.2)`);
+      }
+    },
+    Value: {
+      art: `<path d="M14 28 14.7 7Q16 1 17.3 7L18 28 23 27.8 24 30.6 8 30.5 9 28Z"/>
+        <g data-part>
+          <path d="M2 6 30 5.7 30 9 2 8.7Z"/>
+          <g data-part><path d="M7 6 .4 19Q7 29 13.6 19ZM7 11 10.5 18.5 3.6 18.5Z"/></g>
+          <g data-part><path d="M25 6 18.4 19H21L25 11 29 19H31.6Z"/><path fill="${red}" d="M18.3 18.8 31.7 18.8Q26 29.5 18.3 18.8Z"/></g>
+        </g><circle cx="16" cy="7.3" r="2.8"/><circle cx="16" cy="7.3" r="1" fill="${paper}"/>`,
+      pose([beam,left,right],t){
+        const tilt = 14 - 34*ease(t/.34) + 38*ease((t-.34)/.39) - 4*ease((t-.73)/.27);
+        rotate(beam,tilt,16,7.3);
+        rotate(left,-tilt,7,7.3);
+        rotate(right,-tilt,25,7.3);
+      }
+    },
+    Time: {
+      art: `<g data-part>
+        <path d="M4 1H28V4.6H26Q25 13 19 16 25 19 26 27.4H28V31H4V27.4H6Q7 19 13 16 7 13 6 4.6H4ZM9.2 4.6C9.6 11 15.2 13 15.2 16S9.6 21 9.2 27.4H22.8C22.4 21 16.8 19 16.8 16S22.4 11 22.8 4.6Z"/>
+        <g fill="${red}"><path data-part d="M10 6.6 22 6.6Q20 11 16 14 12 11 10 6.6Z"/>
+        <path data-part d="M10 27.4H22Q20 23 16 20 12 23 10 27.4Z"/><path data-part d="M15.3 12H16.7V23H15.3Z"/></g>
+        </g>`,
+      pose([glass,top,base,stream],t){
+        const empty = ease(t/.58), turn = ease((t-.56)/.44);
+        glass.setAttribute('transform',`translate(16 16) rotate(${180*turn}) scale(${1-.26*sin(PI*turn)}) translate(-16 -16)`);
+        top.setAttribute('transform',`translate(16 14) scale(${1-empty}) translate(-16 -14)`);
+        base.setAttribute('transform',`translate(16 ${27.4-2*turn}) scale(${empty}) translate(-16 -27.4)`);
+        stream.setAttribute('opacity',String(ease(t/.09)-ease((t-.42)/.16)));
+      }
+    },
+    Chance: {
+      art: [1,2,6,5,3].map(face).join(''),
+      pose(sides,t){
+        const yaw = .63 + 2*PI*ease(t);
+        const lift = sin(PI*t)**2, pitch = .54 - .1*lift;
+        const s = sin(pitch), c = cos(pitch), size = .91 - .08*lift;
+        function project(face,a,b,d,e,x,y){
+          const originX = 16+x*size, originY = 16-1.6*lift+y*size;
+          const corner = (u,v)=>`${originX+size*(a*u+d*v)} ${originY+size*(b*u+e*v)}`;
+          // Draw the contour in screen space so adjoining edges share one weight.
+          face.firstElementChild.setAttribute('d',`M${corner(-10,-10)}L${corner(10,-10)} ${corner(10,10)} ${corner(-10,10)}Z`);
+          face.lastElementChild.setAttribute('transform',`matrix(${a*size} ${b*size} ${d*size} ${e*size} ${originX} ${originY})`);
+        }
+        for(let i=0;i<4;i++){
+          const angle = yaw + i*PI/2, x = cos(angle), z = sin(angle);
+          sides[i].setAttribute('display',z>0?'inline':'none');
+          project(sides[i],z,-x*s,0,c,10*x,10*z*s);
+        }
+        project(sides[4],cos(yaw),sin(yaw)*s,-sin(yaw),cos(yaw)*s,0,-10*c);
+      }
+    }
   };
-  window.familyIcon = family => {
-    if (!Object.hasOwn(families, family)) return '';
-    const [ink, red] = families[family];
-    return `<svg class="family-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${ink}"/><path fill="var(--red)" fill-rule="evenodd" d="${red}"/></svg>`;
-  };
+  const parts = mark=>mark.querySelectorAll('[data-part]');
+  for(const [family,print] of Object.entries(families)){
+    const mark = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    mark.innerHTML = print.art.replace(/>\s+</g,'><');
+    print.pose(parts(mark),0);
+    print.svg = `<svg class="family-mark" data-family="${family}" viewBox="0 0 32 32" fill-rule="evenodd" aria-hidden="true" focusable="false">${mark.innerHTML}</svg>`;
+  }
+  window.familyIcon = family=>Object.hasOwn(families,family)?families[family].svg:'';
+
+  // Draw just the active symbols. Nothing runs between gestures and blinks.
+  const active = new Map();
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const print = matchMedia('print');
+  const root = document.documentElement;
+  let enabled = false;
+  function play(mark){
+    if(!enabled || !mark || active.has(mark)) return;
+    const {pose} = families[mark.dataset.family], nodes = parts(mark);
+    const start = performance.now();
+    const stop = ()=>{
+      cancelAnimationFrame(frame);
+      pose(nodes,0);
+      active.delete(mark);
+    };
+    function draw(now){
+      const progress = Math.max(0,(now-start)/940);
+      if(progress>=1 || !mark.isConnected) return stop();
+      pose(nodes,progress);
+      frame = requestAnimationFrame(draw);
+    }
+    let frame = requestAnimationFrame(draw);
+    active.set(mark, stop);
+  }
+  function gesture(e){
+    if(e.pointerType==='touch' || !enabled) return;
+    const link = e.target.closest('a, .family-title');
+    if(!link || (e.relatedTarget instanceof Node && link.contains(e.relatedTarget))) return;
+    play(link.querySelector('.family-mark'));
+  }
+  document.addEventListener('pointerover',gesture);
+  document.addEventListener('focusin',gesture);
+
+  // A single, spaced-out pass over the six primary labels on arrival.
+  let cue;
+  function introduce(){
+    clearTimeout(cue);
+    if(!enabled) return;
+    const queue = [...document.querySelectorAll('main .family-mark')].slice(0,6);
+    function next(){
+      if(document.querySelector('dialog[open]')) return;
+      const mark = queue.shift();
+      if(!mark?.isConnected) return;
+      const {top,bottom} = mark.getBoundingClientRect();
+      if(!active.size && bottom>0 && top<innerHeight) play(mark);
+      if(queue.length) cue = setTimeout(next,1350);
+    }
+    if(queue.length) cue = setTimeout(next,880);
+  }
+  new MutationObserver(introduce).observe(document.querySelector('main'),{childList:true});
+
+  // The lid is also the pupil's clip. Blink by drawing the two lids together
+  // along a shallow curve, preserving the round pupil and its catchlight.
+  function watch(seal){
+    const [lashes,lid] = seal.querySelectorAll('path');
+    const circles = seal.querySelectorAll('circle');
+    seal.insertAdjacentHTML('beforeend',`<defs><clipPath id="brand-aperture"><path/></clipPath></defs>
+      <g clip-path="url(#brand-aperture)"><g class="gaze"></g></g>`);
+    const gaze = seal.querySelector('.gaze'), aperture = seal.querySelector('clipPath path');
+    gaze.append(...circles);
+    lid.setAttribute('stroke-linejoin','round');
+    let x=0, y=0, targetX=0, targetY=0;
+    let blinkTimer, returnTimer, blinkStart, frame, last=0;
+    function eyelids(closed){
+      const path = `M5 48Q49 ${-2+62*closed} 97 48Q51 ${98-38*closed} 5 48Z`;
+      lid.setAttribute('d',path);
+      aperture.setAttribute('d',path);
+      // The middle lash travels farther than the ones at the corners.
+      const middle = 1+closed*31, inner = 5+closed*27, outer = 15+closed*18;
+      lashes.setAttribute('d',`M51 ${middle}v13 M31 ${inner}l5 12 M13 ${outer}l9 9 M71 ${inner}l-5 12 M89 ${outer}l-9 9`);
+    }
+    function tick(now){
+      frame = null;
+      const mix = 1-Math.exp(-Math.min(now-last,32)/60);
+      last = now;
+      x += mix*(targetX-x);
+      y += mix*(targetY-y);
+      const moving = Math.hypot(targetX-x,targetY-y)>.05;
+      gaze.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+      if(blinkStart!==null){
+        const elapsed = now-blinkStart;
+        eyelids(ease(elapsed/90)-ease((elapsed-106)/138));
+        if(elapsed>=244) blinkStart = null;
+      }
+      if(moving || blinkStart!==null) frame = requestAnimationFrame(tick);
+    }
+    function aim(dx,dy){
+      targetX=dx;
+      targetY=dy;
+      if(!frame) frame = requestAnimationFrame(tick);
+    }
+    function point(e){
+      if(!enabled) return;
+      clearTimeout(returnTimer);
+      const box = seal.getBoundingClientRect();
+      const dx = e.clientX-box.left-box.width/2, dy = e.clientY-box.top-box.height*.6;
+      const distance = Math.hypot(dx,dy,box.width*1.35);
+      aim(17*dx/distance,14*dy/distance);
+      if(e.pointerType==='touch') returnTimer = setTimeout(()=>aim(0,0),900);
+    }
+    function blink(){
+      blinkTimer = setTimeout(()=>{
+        blinkStart = performance.now();
+        if(!frame) frame = requestAnimationFrame(tick);
+        blink();
+      },3600+Math.random()*3700);
+    }
+    document.addEventListener('pointermove',point,{passive:true});
+    document.addEventListener('pointerdown',point,{passive:true});
+    document.addEventListener('pointerout',e=>{
+      if(enabled && !e.relatedTarget && e.pointerType==='mouse') aim(0,0);
+    });
+    return ()=>{
+      clearTimeout(blinkTimer);
+      clearTimeout(returnTimer);
+      cancelAnimationFrame(frame);
+      frame=blinkStart=null;
+      x=y=targetX=targetY=0;
+      gaze.setAttribute('transform','translate(0 0)');
+      eyelids(0);
+      if(!enabled) return;
+      blink();
+      if(matchMedia('(pointer: coarse)').matches){
+        returnTimer = setTimeout(()=>{
+          aim(13,10);
+          returnTimer = setTimeout(()=>aim(0,0),850);
+        },620);
+      }
+    };
+  }
+  const refreshEye = watch(document.querySelector('header .seal'));
+  function sync(){
+    const on = root.dataset.motion==='on' && !reduced.matches && !print.matches && !document.hidden;
+    if(enabled===on) return;
+    enabled = on;
+    for(const stop of active.values()) stop();
+    refreshEye();
+    introduce();
+  }
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-motion']});
+  for(const media of [print,reduced]) media.addEventListener('change',sync);
+  document.addEventListener('visibilitychange',sync);
+  refreshEye();
+  sync();
 })();

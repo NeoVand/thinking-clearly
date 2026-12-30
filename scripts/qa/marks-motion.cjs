@@ -1,0 +1,96 @@
+// Exercise the vector details independently of the GIF player.
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+process.chdir(path.resolve(__dirname,'../..'));
+const {chromium,webkit} = require(require.resolve('playwright',{paths:[
+  process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
+]}));
+const url = pathToFileURL('edition/index.html').href;
+const safari = process.argv.includes('--webkit');
+
+(async()=>{
+  const browser = safari ? await webkit.launch() : await chromium.launch({channel:'chrome'});
+  try {
+    const errors = [];
+    const page = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+    page.on('pageerror',err=>errors.push(err.message));
+    await page.clock.install();
+    await page.goto(url+'#all');
+    const links = page.locator('.siblings a');
+    const marks = links.locator('.family-mark');
+    const frames = ()=>marks.evaluateAll(list=>list.map(x=>x.innerHTML));
+    const gaze = (device=page)=>device.locator('.seal .gaze').evaluate(el=>{
+      const m=el.transform.baseVal.getItem(0).matrix;
+      return [m.e,m.f];
+    });
+    const still = await frames();
+    assert.equal(still.length,6);
+    await page.evaluate(()=>{
+      window.blinks=0;
+      window.order=[];
+      for(const mark of document.querySelectorAll('.siblings .family-mark')){
+        const track = new MutationObserver(()=>{window.order.push(mark.dataset.family);track.disconnect()});
+        track.observe(mark,{subtree:true,attributes:true});
+      }
+      const lid = document.querySelector('.seal clipPath path');
+      const open = lid.getAttribute('d');
+      new MutationObserver(()=>{if(lid.getAttribute('d')!==open) window.blinks++}).observe(lid,{attributes:true});
+    });
+    await page.clock.runFor(9000);
+    assert.ok(await page.evaluate(()=>window.blinks>0),'no blink in nine seconds');
+    assert.deepEqual(await page.evaluate(()=>window.order),await links.allTextContents(),'staggered entry');
+    assert.deepEqual(await frames(),still,'intro did not settle');
+    await page.mouse.move(1320,860);
+    await page.clock.runFor(240);
+    const [x,y] = await gaze();
+    assert.ok(x>8 && y>3,'logo did not follow pointer');
+    await page.mouse.move(1,2);
+    await page.clock.runFor(240);
+    assert.ok((await gaze()).every(v=>v<0),'logo did not follow direction change');
+    for(const event of ['hover','focus']){
+      for(let i=0;i<6;i++){
+        const link=links.nth(i);
+        await link[event]();
+        await page.clock.runFor(350);
+        assert.notEqual((await frames())[i],still[i],event+' missed '+i);
+        await page.clock.runFor(670);
+        assert.deepEqual(await frames(),still,event+' did not settle');
+      }
+    }
+    for(const a of await page.locator('header nav a').all()){
+      await a.hover();
+      assert.ok(await a.evaluate(el=>el.getAnimations({subtree:true}).length>0),'header motion missing');
+    }
+    await links.first().hover();
+    await page.clock.runFor(150);
+    await page.locator('header [data-switch-motion]').click();
+    for(const policy of ['paused','reduced','print']){
+      if(policy==='reduced'){
+        await page.emulateMedia({reducedMotion:'reduce'});
+        await page.evaluate(()=>document.documentElement.dataset.motion='on');
+      }
+      if(policy==='print') await page.emulateMedia({media:'print',reducedMotion:'no-preference'});
+      await page.mouse.move(730,325);
+      await links.nth(3).dispatchEvent('pointerover',{pointerType:'mouse'});
+      await page.clock.runFor(300);
+      assert.deepEqual(await frames(),still,policy+' did not stop icon');
+      assert.deepEqual(await gaze(),[0,0],policy+' did not stop eye');
+    }
+    const phone = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+    phone.on('pageerror',err=>errors.push(err.message));
+    await phone.clock.install();
+    await phone.goto(url+'#all');
+    await phone.clock.runFor(900);
+    assert.ok((await gaze(phone))[0]>6,'no short glance on touch device');
+    await phone.locator('header').dispatchEvent('pointerdown',{pointerType:'touch',clientX:30,clientY:709});
+    await phone.clock.runFor(235);
+    assert.ok((await gaze(phone))[1]>10,'no tracking on touch');
+    await phone.clock.runFor(1250);
+    assert.ok((await gaze(phone)).every(d=>Math.abs(d)<.2),'touch glance did not settle');
+    assert.deepEqual(errors,[]);
+    console.log(safari?'WebKit':'Chrome','passed mark interaction and motion preferences.');
+  } finally {
+    await browser.close();
+  }
+})().catch(err=>{console.error(err);process.exitCode=1});

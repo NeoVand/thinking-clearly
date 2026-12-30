@@ -6,20 +6,20 @@ const indexOfScene=id=>id.startsWith('s')?Number(id.slice(1)):Number(id)+156;
 // A poster needs to carry the joke even on a motionless page. Print from the
 // strongest pose, and time the action around it. Indices are zero based.
 const poses={
- social:0,p4:8,p6:7,p10:6,p12:0,p14:7,p17:6,p20:9,p21:12,p23:15,p25:13,p27:6,
+ social:0,p4:7,p6:7,p10:6,p12:0,p14:7,p17:6,p20:9,p21:12,p23:15,p25:13,p27:6,
  p28:1,p29:2,p32:14,p33:15,p34:7,p38:3,p41:3,p42:9,p43:0,p44:1,p45:0,p46:2,
- p48:3,p51:0,p52:9,p53:5,p56:5,p58:14,p59:14,p61:15,p63:2,p66:0,p72:0,
+ p48:3,p51:0,p52:9,p53:5,p56:5,p58:14,p59:15,p61:15,p63:1,p66:0,p72:0,
  p73:7,p74:0,p76:7,p77:0,p78:14,p79:15,p80:15
 };
 // A sequence with a definite ending plays back and forth, while a cresting
 // wave, a flight cycle or a breach follows the drawings in just one direction.
-const cycles=new Set(['p4','p6','p10','p12','p80','p29','p34','p38','p43','p44','p51','p52','p53','p58','p72','p74','p76']);
+const cycles=new Set(['p4','p6','p10','p12','p80','p29','p34','p38','p43','p44','p51','p52','p53','p58','p74','p76']);
 const vignette=[
- 3,0,0,5, 4,2,5,1, 3,5,5,5, 1,4,1,4, 5,3,4,4, 1,5,0,2, 4,1,5,1, 5,5,2,1,
- 5,0,2,0, 5,5,4,5, 1,0,2,3, 0,3,0,3, 5,2,1,2, 0,4,4,1, 2,4,0,3, 5,1,2,2,
- 4,5,5,2, 2,5,0,4, 0,3,1,0, 1,1,3,4, 0,5,3,0, 5,3,3,5, 1,2,1,2, 4,0,0,2,
- 1,2,3,3, 1,5,4,5, 1,1,4,3, 2,3,5,3, 0,2,2,3, 3,5,0,5, 3,2,0,1, 3,3,4,0,
- 5,5,5,3, 5,3,5,5, 2,4,4,4, 4,5,2,0, 2,3,0,4, 0,4,5,5, 2,4,2,2, 0,0,0,3,
+ 3,0,0,5, 4,2,5,1, 3,5,5,5, 1,3,1,4, 5,3,4,2, 1,5,0,2, 4,1,5,1, 3,5,2,1,
+ 0,0,2,5, 5,5,4,5, 1,0,2,2, 0,3,0,3, 5,2,1,2, 0,4,4,1, 2,4,0,3, 5,1,2,2,
+ 4,5,5,2, 0,3,0,4, 0,3,1,0, 1,1,3,4, 0,0,3,0, 5,3,3,5, 1,2,1,2, 4,0,0,2,
+ 1,2,3,3, 1,5,4,5, 1,1,4,1, 2,3,5,3, 0,2,2,3, 3,5,0,5, 3,2,0,1, 3,3,4,0,
+ 5,5,5,3, 5,3,2,5, 2,4,4,4, 4,5,2,0, 2,3,0,4, 0,3,3,5, 2,4,2,2, 0,0,0,3,
  2,2,4,4, 3,1,5,5, 2,5,3,4, 1,5
 ];
 function layout(id){
@@ -55,11 +55,18 @@ async function film(id){
  // scene the wrench enters on the right and the first cel has a stray jaw.
  if(name==='p77')indices.splice(11);
  if(id==='8')indices.shift();
- // Play the cause before the effect. These posters show the outcome at
- // rest, then cut to the setup and build forward, once, to the same pose.
- const story=['p23','p33','p61','p78','p79'].includes(name);
- if(!cycles.has(name)&&!story)indices.push(...indices.slice(1,-1).reverse());
+ // Start the yarn inside the picture. Finish the fern, forest and
+ // tickets before the last drawing changes the scale or composition.
+ if(id==='s35')indices.shift();
+ if(['s19','s107','s134'].includes(id))indices.pop();
+ // Reuse partial peeks from the reveal as the fleece falls back down.
+ // Otherwise the entire wolf vanishes between two consecutive drawings.
+ if(name==='p10')indices.splice(13,1,4,13,3,2);
+ // Include the journey back to the setup. Rotating this continuous
+ // timeline to the poster pose preserves the artwork at both handoffs.
+ if(!cycles.has(name))indices.push(...indices.slice(1,-1).reverse());
  const pos=indices.indexOf(start);
+ if(pos<0)throw Error('Resting pose missing from timeline for '+id);
  // Hold an extreme drawing briefly so the eye can follow a change of direction.
  const sequence=indices.slice(pos).concat(indices.slice(0,pos));
  for(const n of sequence){

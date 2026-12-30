@@ -4,11 +4,11 @@
 
 [![Six animated prints from Second Look](docs/second-look.gif)](https://neovand.github.io/thinking-clearly/)
 
-An illustrated field guide to 87 ways we fool ourselves. Six questions lead to families of thinking traps. Every entry has two everyday scenes, an exception, a practical check and research notes.
+An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and its share of the 87 ideas. Every entry has two everyday scenes, an exception, a practical check and research notes.
 
 ## Explore the guide
 
-Search with **/**. Use arrow keys or swipe to turn pages. Press **Escape** to return. Each family's first article offers an interactive experiment.
+Press **/** to open and focus search. Use arrow keys or swipe to turn pages. Press **Escape** to return. Each family's first article offers an interactive experiment.
 
 Prints animate one at a time as they come into view. Hover or focus a card to replay its animation. The play/pause control remembers your preference. If your device requests reduced motion, the first visit starts with still images.
 
@@ -42,11 +42,12 @@ npm run review
 
 ## Animated artwork
 
-The edition includes 87 main prints, 174 scene drawings and six wide index banners as looping GIFs. The [animation sheets](art/edition/film) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) set each print’s resting pose and timing. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The hand-built die uses a separate 3D renderer. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
+The 273 films include 87 main prints, 174 scene drawings, six wide index banners and six separate Map illustrations. The [original sheets](art/edition/film) and [new sheets](art/edition/impressions) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) and [new sequences](scripts/motion/impressions.cjs) set each print’s resting pose and timing. The player keeps the still in place and starts each animation with its own clock, including repeat hovers. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The [Map die](scripts/motion/map-die.cjs) renders a tumbling 3D solid with fixed pips. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
 
 - Use `npm run animate` with FFmpeg on your PATH to rebuild the revised GIFs and their stills, inspect motion frames and update the README preview.
 - Use `node scripts/motion/render.cjs p4 s82` to render just the lighthouse and leaking pipe. Run `node scripts/motion/proof.cjs` for contact sheets in `reports/animation/`.
 - To check that each GIF decodes, loops and contains actual movement, use `node scripts/motion/verify.cjs`.
+- Run `node scripts/motion/continuity.cjs --proof` to identify large changes between consecutive frames and inspect them in `reports/continuity/`.
 - Compare the drawings at specific points in a cycle with `node scripts/motion/study.cjs reports/poses.jpg 220 1 0,.24,.52,.76 0 1 2 3 4`. The arguments select the output path, panel height, column count, times and print IDs.
 
 See the [review process](reports/REVIEW.md), [editorial sources](editorial), [art prompts](art/edition/prompts) and [rolling die renderer](art/atlas/die/NOTES.md). Keep private reading materials and generated proofs outside version control.

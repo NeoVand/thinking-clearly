@@ -58,7 +58,7 @@ async function run(){
   await goto('map');
   await check(label+' map');
   expect(await p.locator('.door').count()===6,label,'map incomplete');
-  if(width>=360&&height>=667)expect(await p.evaluate(()=>[...document.querySelectorAll('.legend')].every(e=>e.getBoundingClientRect().bottom<=innerHeight+5)),label,'last family below fold');
+  if(width>=320&&height>=568)expect(await p.evaluate(()=>[...document.querySelectorAll('.legend')].every(e=>e.getBoundingClientRect().bottom<=innerHeight+5)),label,'last family below fold');
   if(keep)await snap(label+'-map');
   for(let route of ['all','attention','posters','life','evidence/confirmation','chance/gambler','all/inattentional-blindness']){
     await goto(route);
@@ -66,6 +66,7 @@ async function run(){
     if(keep)await snap(label+'-'+route.replace('/','-'));
     if(route==='all'){
       expect(await p.locator('.cut').count()===87,label,'missing tiles');
+      expect(!await p.locator('input[type=search]').evaluate(el=>el.matches(':focus')),label,'search focused on arrival');
       await p.getByRole('button',{name:'Index',exact:true}).click();
       await check(label+' compact index');
       expect(await p.locator('.topic').count()===87,label,'index incomplete');

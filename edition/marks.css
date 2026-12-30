@@ -66,3 +66,36 @@ svg.family-mark,.section-title svg.family-mark{
  .legend .count{font-size:13px}
  .door:nth-of-type(n) h2{gap:.13em}
 }
+
+/* One gesture per hover or keyboard visit. Leave the labels in place. */
+@media screen and (prefers-reduced-motion:no-preference){
+  html[data-motion=on] header nav a:is(:hover,:focus-visible) .needle{
+    transform-origin:12px 12px;animation:bearings .73s ease-in-out
+  }
+  html[data-motion=on] header nav a:is(:hover,:focus-visible) .page-turn{
+    transform-origin:13px 6px;animation:leaf-through .59s ease-in-out
+  }
+  html[data-motion=on] header nav a:is(:hover,:focus-visible) .print-sun{
+    animation:sunrise .71s ease-in-out
+  }
+  html[data-motion=on] header nav a:is(:hover,:focus-visible) .quote{
+    animation:speak .43s ease-in-out var(--beat,0s)
+  }
+  header nav .quote+.quote{--beat:.12s}
+}
+@keyframes bearings{
+  35%{transform:rotate(-66deg)}
+  73%{transform:rotate(17deg)}
+}
+@keyframes leaf-through{
+  42%{transform:scaleX(.1) skewY(-32deg)}
+  78%{transform:scaleX(1.1) skewY(4deg)}
+}
+@keyframes sunrise{
+  28%{transform:translateY(5px)}
+  63%{transform:translate(3px,-.9px);fill:var(--red)}
+}
+@keyframes speak{
+  40%{transform:translateY(-2.6px)}
+  70%{transform:translateY(.8px)}
+}

@@ -3,7 +3,7 @@ const dialog = document.querySelector('dialog');
 const modes = ['map','all','posters','life'];
 const views = ['Map','All ideas','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
-const asset = window.resolvePlate || (path=>path+'?edition=3');
+const asset = window.resolvePlate || (path=>path+'?edition=4');
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');
@@ -19,20 +19,6 @@ for(const a of document.querySelectorAll('header nav a')){
 for(const name of ['surprise','about']){
   document.getElementById(name).insertAdjacentHTML('afterbegin',icon(name));
 }
-const lens = `<svg class="lens" aria-hidden="true" viewBox="0 0 200 115">
-  <defs><clipPath id="lid"><path d="M20 63Q100 -12 180 63 100 136 20 63Z"/></clipPath></defs>
-  <g fill="none" stroke="currentColor" stroke-width="2">
-    ${Array.from({length:27},(_,i)=>{
-      const a=(i-13)*.102;
-      const x=Math.sin(a),y=-Math.cos(a),extra=i%2?0:7;
-      return `<path d="M${100+88*x} ${67+48*y} l${(9+extra)*x} ${(9+extra)*y}"/>`;
-    }).join('')}
-    <path d="M19 63Q100 -13 181 63Q100 138 19 63Z" stroke-width="5"/>
-    <path d="M28 79Q100 140 172 79"/>
-  </g>
-  <g clip-path="url(#lid)"><circle fill="var(--red)" cx="100" cy="63" r="36"/>
-  <g class="pupil"><circle fill="currentColor" cx="100" cy="63" r="23"/><circle fill="var(--paper)" cx="108" cy="53" r="6"/></g></g>
-</svg>`;
 let mode='', selected=null;
 let activeList=[], lastFocus=null;
 const slug=s=>s.toLowerCase().replaceAll('’','').replace(/[^a-z0-9]+/g,'-');
@@ -58,20 +44,55 @@ const label=()=>byGroup[mode]?.family||views[modes.indexOf(mode)];
 const pathFor=e=>`#${mode}/${e.id}`;
 const searchIcon=icon('search');
 const print=(group,wide=false)=>img(wide?'wide'+group.index:group.lead.plate,group.lead.art,group.lead.id);
-const routeLines=`<svg class="branches" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-  ${[0,1,2,3,4,5].map(i=>`<path class="line line-${i}" transform="${i%2?'translate(1000 0) scale(-1 1)':''}" d="${['M383 161 C420 161 430 170 459 273','M368 474 H349','M383 836 C428 836 432 796 455 724'][Math.floor(i/2)]}"/>`).join('')}
-</svg>`;
+// The engravings share the same paper as the text. Only the iris and
+// reflected light travel, within the unprinted area between the eyelids.
+function ornament(name,cls=name){
+  return `<img class="etching ${cls}" aria-hidden="true" src="${asset('art/ornaments/'+name+'.webp')}" alt="" draggable="false">`;
+}
+function frontispiece(){
+ const hatching=Array.from({length:137},(_,i)=>{
+   const u=Math.sin(i*177.95),v=Math.cos(i*16.44);
+   const r=30+7*u+6*v, thickness=1.25+.7*v;
+   return `<path transform="rotate(${i*360/137})" opacity="${.6+.32*u}" d="M0 -${r.toFixed(2)}L-${thickness.toFixed(2)} -51L.6 -51Z"/>`;
+ }).join('');
+ return `<div class="sun-eye" aria-hidden="true">${ornament('radiant-eye')}
+   <svg class="lens" viewBox="0 0 510 340">
+    <defs><clipPath id="lid"><path d="M116 173Q254 74 394 173Q256 259 116 173Z"/></clipPath></defs>
+    <g clip-path="url(#lid)"><g transform="translate(255 170)"><g class="pupil">
+     <circle r="51" fill="#df3715" stroke="#1f1712" stroke-width="3"/>
+     <g fill="#221410">${hatching}</g><circle r="26.5" fill="var(--ink)"/>
+     <circle cx="18" cy="-19" r="8" fill="#fff7db"/>
+    </g></g></g>
+   </svg></div>`;
+}
+const mapSubjects=[
+ 'A flock is reflected in a man’s round red spectacles.',
+ 'One red goose looks out from a flock of black geese.',
+ 'An iron anchor hangs from a scarlet balloon.',
+ 'Gold coins weigh down a paper boat in the surf.',
+ 'A winding road climbs to a red summit flag.',
+ 'An ivory die tumbles across the page.'
+];
+const flourish=`<svg class="swash" viewBox="0 0 240 36" aria-hidden="true"><path d="M2 32Q31 -6 104 8C164 18 217 41 232 18Q234 6 192 7C174 8 169 10 161 12C177 1 246 -5 238 20C225 47 148 23 97 15Q35 4 2 32Z"/><path d="M8 32Q43 -1 111 12Q39 4 8 32Z"/></svg>`;
+const shortLines=[
+ 'We favor what fits.',
+ 'We follow the crowd.',
+ 'The first price sticks.',
+ 'We stay because we paid.',
+ 'We forget delays.',
+ 'A six is never due.'
+];
 function drawMap(){
   const doors=sections.map(({id,index,lead,family,articles})=>`
    <a href="#${id}" class="door t${index}">
-     <div class="print">${img(lead.plate,lead.art,lead.id)}</div>
+     <div class="print">${img('map'+index,mapSubjects[index],lead.id)}</div>
      <div class="legend"><h2>${familyLabel(family)}</h2><span class="count">${articles.length} ideas</span>
-     <p><strong>${lead.name}.</strong> ${lead.line}</p></div>
+     <p><strong>${lead.name}.</strong> <span class="full-line">${lead.line}</span><span class="brief-line">${shortLines[index]}</span></p></div>
    </a>`).join('');
   main.innerHTML=`<section class="compass" aria-label="Six families of thinking traps">
-    ${routeLines}
-    <div class="hub">${lens}<h1>How we fool<br> ourselves</h1>
-      <a href="#all" class="browse">${searchIcon} Explore all ${atlas.length} ideas</a>
+    <div class="sky" aria-hidden="true">${[0,1,2,3,2,3].map((n,i)=>ornament('cloud'+n,'mist mist'+i)).join('')}${ornament('seascape')}</div>
+    <div class="hub">${frontispiece()}<h1>How we fool<br> ourselves</h1>
+      ${flourish}<a href="#all" class="browse">${searchIcon} Explore all ${atlas.length} ideas</a>
     </div>${doors}</section>`;
 }
 // Interleave families so each new sheet starts somewhere different from the last idea.
@@ -108,7 +129,7 @@ function drawExamples(){
   const controls=`<button data-shift="-1" aria-label="Previous six">${icon('back')}</button><span class="sheet-no"></span><button data-shift="1" aria-label="Next six">${icon('next')}</button>`;
   main.innerHTML=`<section class="wall wrap">
     <div class="counter">
-      <h1>${mode==='life'?'In real life':'Poster wall'}</h1>
+      <h1>${mode==='life'?'In real life':'Poster wall'}</h1>${ornament(mode==="life"?"lighthouse":"voyage","mast-art")}
       <div class="leaf">${controls}
       <select aria-label="Go to sheet">${Array.from({length:sheets},(_,n)=>`<option value="${n}">${n*size+1}–${Math.min((n+1)*size,wall.length)} of ${wall.length}</option>`).join('')}</select></div>
     </div>
@@ -137,11 +158,11 @@ const directory=()=>`<div class="columns">${sections.map(g=>`<section class="col
   ${g.articles.map(e=>`<a class="topic" href="${pathFor(e)}">${e.name}</a>`).join('')}
 </section>`).join('')}</div>`;
 const haystack=atlas.map(e=>normalize([e.name,e.family,e.line,e.thought,e.question,e.idea,e.action,e.limit,...e.cases.flatMap(c=>c.slice(0,2))].join(' ')));
-let compact=false;
+let compact=false,searchRequested=false;
 function drawIndex(){
   main.innerHTML=`<section class="index wrap">
-    <div class="head"><h1>All ${atlas.length} ideas</h1>
-    <div class="options"><label class="search">${searchIcon}<input type="search" placeholder="Search ideas or situations" aria-label="Search ideas or situations"><button class="clear" type="button" aria-label="Clear search" hidden>${icon('close')}</button></label>
+    <div class="head"><h1>All ${atlas.length} ideas</h1>${ornament("ship","mast-art")}
+    <div class="options"><label class="search">${searchIcon}<input type="search" placeholder="Search ideas or situations" aria-label="Search ideas or situations"><button class="clear" type="button" aria-label="Clear search" hidden>${icon('close')}</button><kbd aria-hidden="true">/</kbd></label>
     <div class="layout"><button type="button">${icon("gallery")}Gallery</button><button type="button">${icon("index")}Index</button></div></div></div>
     ${siblings()}<div id="shelf"></div></section>`;
   const field=main.querySelector('input'),clear=main.querySelector('.clear'),shelf=main.querySelector('#shelf');
@@ -172,7 +193,7 @@ function drawSection(group){
  const {family,articles,prompt,index}=group;
  main.innerHTML=`<section class="chapter t${index} wrap">
   ${siblings(group)}
-  <div class="family-title"><h1>${familyLabel(family)}</h1><p>${prompt}</p></div>
+  <div class="family-title"><h1>${familyLabel(family)}</h1><p>${prompt}</p>${ornament("cloud"+(index%4),"chapter-cloud")}</div>
   <div class="cuts">${articles.map(e=>tile(e)).join('')}</div>
   <a class="another" href="#${sections[(index+1)%sections.length].id}">Next family · ${sections[(index+1)%sections.length].family} ${icon('next')}</a>
  </section>`;
@@ -200,6 +221,7 @@ function study(e){
  return top+`
     <div class="spread">
       <div class="first">
+        <a class="chapter-link" href="#${parent.id}">${familyLabel(parent.family)}</a>
         <button type="button" data-switch-motion class="article-motion" aria-label="Animated illustrations"></button>
         ${e.id==='gambler'?dieExperiment():img(e.plate,e.art,'main-art')}
         <h1 id="dialog-title" class="${e.name.split(/\s+/).some(w=>w.length>=14)?'long-word':''}">${e.name}</h1>
@@ -281,7 +303,8 @@ function render(){
     lastFocus=null;
     drawGallery();
     window.scrollTo(0,0);
-    if(location.hash==='#all'&&matchMedia('(pointer:fine)').matches)main.querySelector('input').focus({preventScroll:true});
+    if(mode==='all'&&searchRequested)main.querySelector('input').focus({preventScroll:true});
+    searchRequested=false;
   }
   else if(isWall()&&previousPage!==page){
     paintSheet();
@@ -331,7 +354,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.matches('input,select'))return;
  if(!dialog.open&&ev.key==='/'){
    ev.preventDefault();
-   if(mode!=='all')location.hash='all';
+   if(mode!=='all'){searchRequested=true;location.hash='all'}
    else main.querySelector('input').focus();
  }else if(!dialog.open&&/^[1-4]$/.test(ev.key))location.hash=modes[+ev.key-1];
  else if(!dialog.open&&isWall()&&['ArrowRight','ArrowLeft'].includes(ev.key))movePage(ev.key==='ArrowRight'?page+1:page-1);
@@ -364,7 +387,7 @@ if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').match
     const b=eye.getBoundingClientRect();
     const x=ev.clientX-b.x-b.width/2,y=ev.clientY-b.y-b.height/2;
     const d=Math.max(80,Math.hypot(x,y));
-    eye.querySelector('.pupil').setAttribute('transform',`translate(${7*x/d} ${7*y/d})`);
+    eye.querySelector('.pupil').setAttribute('transform',`translate(${44*x/d} ${11*y/d})`);
   });
 }
 let startTouch;

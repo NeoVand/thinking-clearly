@@ -18,6 +18,7 @@ async function show(name,ids,steps=[.24,.57,.84],cols=1,w=240){
  await sharp({create:{width:(w+3)*cols*steps.length,height:(h+4)*Math.ceil(ids.length/cols),channels:3,background:'#faf7eb'}}).composite(parts).jpeg({quality:93}).toFile(folder+'/'+name+'.jpg');
 }
 async function run(){
+ await show('map',require('./impressions.cjs').maps,[0,.24,.54,.74],1,216);
  await show('doors',['0','1','2','3','4','5'],[.18,.43,.77],1,216);
  await show('banners',['wide0','wide1','wide2','wide3','wide4','wide5'],[.24,.58,.82],1,320);
  if(process.argv.includes('--doors'))return;

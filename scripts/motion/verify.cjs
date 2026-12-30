@@ -5,7 +5,7 @@ const {createHash}=require('node:crypto');
 process.chdir(path.resolve(__dirname,'../..'));
 const sharp=require(require.resolve('sharp',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
 const folder='edition/art/motion';
-const names=['','p','s','wide'].flatMap((prefix,i)=>Array.from({length:[18,81,162,6][i]},(_,j)=>prefix+j));
+const names=require('./impressions.cjs').maps.concat(['','p','s','wide'].flatMap((prefix,i)=>Array.from({length:[18,81,162,6][i]},(_,j)=>prefix+j)));
 const results=[], errors=[],seen=new Set();
 async function check(id){
  const file=folder+'/'+id+'.gif';

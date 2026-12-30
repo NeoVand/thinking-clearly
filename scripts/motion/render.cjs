@@ -2,10 +2,11 @@
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
 process.chdir(path.resolve(__dirname,'../..'));
 const {kept,engraved}=require('./plates.cjs');
+const {impression,revised,maps}=require('./impressions.cjs');
 const etch=require('./etch.cjs');
 const {stage,sharp}=require('./stage.cjs');
 const output='edition/art/motion';
-const names=Array.from({length:18},(_,i)=>String(i)).concat(Array.from({length:6},(_,i)=>'wide'+i),Array.from({length:81},(_,i)=>'p'+i),Array.from({length:162},(_,i)=>'s'+i));
+const names=maps.concat(Array.from({length:18},(_,i)=>String(i)).concat(Array.from({length:6},(_,i)=>'wide'+i),Array.from({length:81},(_,i)=>'p'+i),Array.from({length:162},(_,i)=>'s'+i)));
 const args=process.argv.slice(2);
 const ids=args.filter(s=>!s.startsWith('--'));
 fs.mkdirSync(output,{recursive:true});
@@ -46,7 +47,8 @@ async function die(id){
 async function render(id){
  if(kept.has(id)&&!args.includes('--legacy'))return;
  if(!kept.has(id)){
-   const {frames,w,h,rate,delay=23}=engraved[id]?await etch(id):await require('./cells.cjs')(id);
+   const {frames,w,h,rate,delay=23}=id==='map5'?await require('./map-die.cjs')():
+     revised.has(id)?await impression(id):engraved[id]?await etch(id):await require('./cells.cjs')(id);
    const file='edition/art/'+(/^[ps]/.test(id)?'prints/'+id:'press-'+id);
    const image=sharp(frames[0],{raw:{width:w,height:h,channels:4}}).removeAlpha();
    await image.clone().webp({quality:94,effort:5}).toFile(file+'.webp');

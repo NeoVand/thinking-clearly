@@ -59,7 +59,7 @@ const stories = {
       ]
     ],
     "plate": "p1",
-    "art": "A gold frame surrounds a bright island in a stormy sea.",
+    "art": "Two faces draw apart, revealing a red goblet between them.",
     "spots": [
       "s2",
       "s3"
@@ -257,7 +257,7 @@ const stories = {
       ]
     ],
     "plate": "p7",
-    "art": "A red mitten lies in the snow beside a trail of footprints.",
+    "art": "A black kitten peers from the one red window in a vast apartment block. The shutters close.",
     "spots": [
       "s14",
       "s15"
@@ -290,7 +290,7 @@ const stories = {
       ]
     ],
     "plate": "p8",
-    "art": "A volcano erupts from an open newspaper.",
+    "art": "A small flame in a camera lens grows into a blaze that spills over the rim.",
     "spots": [
       "s16",
       "s17"
@@ -525,7 +525,7 @@ const stories = {
       ]
     ],
     "plate": "p15",
-    "art": "A full-grown tree in a tiny pot wears a graduation cap.",
+    "art": "A swan spreads its wings and sends its graduation cap flying.",
     "spots": [
       "s30",
       "s31"
@@ -558,7 +558,7 @@ const stories = {
       ]
     ],
     "plate": "p16",
-    "art": "A net holds a large fish while small red fish swim through its mesh.",
+    "art": "A red magnet lifts nails out of a pile, leaving the buttons behind.",
     "spots": [
       "s32",
       "s33"
@@ -624,7 +624,7 @@ const stories = {
       ]
     ],
     "plate": "p18",
-    "art": "A magnifying glass singles out a red cherry among black ones.",
+    "art": "A crow plucks the only red cherry from a cluster of black ones.",
     "spots": [
       "s36",
       "s37"
@@ -657,7 +657,7 @@ const stories = {
       ]
     ],
     "plate": "p19",
-    "art": "A rooster weather vane turns between sunshine and rain.",
+    "art": "A rabbit ducks into a magician’s top hat, ears last.",
     "spots": [
       "s38",
       "s39"
@@ -723,7 +723,7 @@ const stories = {
       ]
     ],
     "plate": "p21",
-    "art": "A strip of film curls into a bow with a red knot.",
+    "art": "A red line joins five stars to make a paper airplane that takes flight.",
     "spots": [
       "s42",
       "s43"
@@ -822,7 +822,7 @@ const stories = {
       ]
     ],
     "plate": "p24",
-    "art": "One eye fills an ornate oval mirror.",
+    "art": "A black cat leans closer to a mirror. Its reflection turns away.",
     "spots": [
       "s48",
       "s49"
@@ -855,7 +855,7 @@ const stories = {
       ]
     ],
     "plate": "p25",
-    "art": "A red ribbon twists into a knot as it leaves a gramophone horn.",
+    "art": "A penguin in a red bow tie conducts with its eyes closed.",
     "spots": [
       "s50",
       "s51"
@@ -892,7 +892,7 @@ const stories = {
       ]
     ],
     "plate": "p26",
-    "art": "A red velvet jewelry box opens. It’s empty.",
+    "art": "A striped snake curls into a tight circle as it swallows its own tail.",
     "spots": [
       "s52",
       "s53"
@@ -925,7 +925,7 @@ const stories = {
       ]
     ],
     "plate": "p27",
-    "art": "A chess knight leaps off the board toward a distant hilltop flag.",
+    "art": "A seal balances a striped ball on its nose. A second ball knocks it off.",
     "spots": [
       "s54",
       "s55"
@@ -958,7 +958,7 @@ const stories = {
       ]
     ],
     "plate": "p28",
-    "art": "A tower of open books topples over a tiny sailboat in rough seas.",
+    "art": "A crow carrying one more page disappears under a collapsing stack of papers.",
     "spots": [
       "s56",
       "s57"
@@ -991,7 +991,7 @@ const stories = {
       ]
     ],
     "plate": "p29",
-    "art": "One striped zebra gallops among white horses.",
+    "art": "A bee lands on the only red poppy in a field of daisies. The petals close around it.",
     "spots": [
       "s58",
       "s59"
@@ -1024,7 +1024,7 @@ const stories = {
       ]
     ],
     "plate": "p30",
-    "art": "A tiny rain cloud showers an enormous red umbrella.",
+    "art": "An elephant rears up in fright as a tiny red mouse darts past.",
     "spots": [
       "s60",
       "s61"
@@ -1057,7 +1057,7 @@ const stories = {
       ]
     ],
     "plate": "p31",
-    "art": "A red nesting doll opens to reveal a smaller copy of itself.",
+    "art": "Seeds rain into a stack of brass sieves. Just one reaches the bottom.",
     "spots": [
       "s62",
       "s63"
@@ -1156,7 +1156,7 @@ const stories = {
       ]
     ],
     "plate": "p34",
-    "art": "A black bird flies between a dense flock and a much smaller one.",
+    "art": "A red egg jumps from a tall pile of eggs into a nearly empty bowl.",
     "spots": [
       "s68",
       "s69"
@@ -1222,7 +1222,7 @@ const stories = {
       ]
     ],
     "plate": "p36",
-    "art": "A red pendulum swings through a wide arc.",
+    "art": "A red buoy rides the crest of a huge wave, then settles back into the swell.",
     "spots": [
       "s72",
       "s73"
@@ -1292,7 +1292,7 @@ const stories = {
       ]
     ],
     "plate": "p38",
-    "art": "A wave engulfs a paper boat with an enormous ship’s wheel.",
+    "art": "A wave engulfs a mouse trying to conduct the sea with a baton.",
     "spots": [
       "s76",
       "s77"
@@ -1358,7 +1358,7 @@ const stories = {
       ]
     ],
     "plate": "p40",
-    "art": "A clear jar of marbles stands beside a sealed black jar.",
+    "art": "A mouse recoils as a shadow with glowing eyes looms behind a red curtain.",
     "spots": [
       "s80",
       "s81"
@@ -1597,7 +1597,7 @@ const stories = {
       ]
     ],
     "plate": "p47",
-    "art": "A red bow wraps a black anvil like a gift.",
+    "art": "A red bow comes undone. A fishhook rises out of the gift box.",
     "spots": [
       "s94",
       "s95"
@@ -1762,7 +1762,7 @@ const stories = {
       ]
     ],
     "plate": "p52",
-    "art": "Of four red oars on a boat, only one dips into the water.",
+    "art": "Three ants haul a red leaf while a fourth lounges on top.",
     "spots": [
       "s104",
       "s105"
@@ -1832,7 +1832,7 @@ const stories = {
       ]
     ],
     "plate": "p54",
-    "art": "A red flower grows from a mound of gold coins.",
+    "art": "A puppy leaps for a dangling gold medal, misses and hangs its head.",
     "spots": [
       "s108",
       "s109"
@@ -1865,7 +1865,7 @@ const stories = {
       ]
     ],
     "plate": "p55",
-    "art": "A large cloud hides a mountain peak.",
+    "art": "A red bow slips off a smiling crocodile’s snout, revealing two rows of sharp teeth.",
     "spots": [
       "s110",
       "s111"
@@ -2116,7 +2116,7 @@ const stories = {
       ]
     ],
     "plate": "p62",
-    "art": "Gold coins spill from a crack in a trophy.",
+    "art": "A jeweled crown slips down over a frog until only its feet stick out.",
     "spots": [
       "s124",
       "s125"
@@ -2182,7 +2182,7 @@ const stories = {
       ]
     ],
     "plate": "p64",
-    "art": "Railway tracks diverge toward a hilltop town and the sea.",
+    "art": "A kingfisher dives toward two leaping fish and comes up with one.",
     "spots": [
       "s128",
       "s129"
@@ -2281,7 +2281,7 @@ const stories = {
       ]
     ],
     "plate": "p67",
-    "art": "A red-tipped lever switches the rails where a track forks.",
+    "art": "A windup duck with a red key marches until its head droops and its eyes close.",
     "spots": [
       "s134",
       "s135"
@@ -2314,7 +2314,7 @@ const stories = {
       ]
     ],
     "plate": "p68",
-    "art": "A red umbrella stands open in blazing sunshine.",
+    "art": "A squirrel clutches an acorn and looks back at the bigger one it left behind.",
     "spots": [
       "s136",
       "s137"
@@ -2347,7 +2347,7 @@ const stories = {
       ]
     ],
     "plate": "p69",
-    "art": "Black dominoes topple against one upright red domino.",
+    "art": "A cat nudges a goldfish bowl, then looks away as it tips off the table.",
     "spots": [
       "s138",
       "s139"
@@ -2380,7 +2380,7 @@ const stories = {
       ]
     ],
     "plate": "p70",
-    "art": "Lily pads spiral out across a pond as a red water lily blooms.",
+    "art": "Black rabbits with red ears multiply in a growing line.",
     "spots": [
       "s140",
       "s141"
@@ -2549,7 +2549,7 @@ const stories = {
       ]
     ],
     "plate": "p75",
-    "art": "A barometer needle swings between a rain cloud and the sun.",
+    "art": "A crystal ball predicts sunshine as rain pours down and the water rises.",
     "spots": [
       "s150",
       "s151"
@@ -2623,7 +2623,7 @@ const stories = {
       ]
     ],
     "plate": "p77",
-    "art": "A white carousel horse turns on a golden pole.",
+    "art": "A black cat yawns on a red cushion and curls up as the sun sets.",
     "spots": [
       "s154",
       "s155"
@@ -2726,7 +2726,7 @@ const stories = {
       ]
     ],
     "plate": "p80",
-    "art": "A jigsaw face comes apart and reassembles around a red puzzle piece.",
+    "art": "A butterfly turns red and flies off an instant photo, leaving it blank.",
     "spots": [
       "s160",
       "s161"

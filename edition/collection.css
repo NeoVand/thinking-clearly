@@ -60,7 +60,7 @@
 .vignette h2{font-size:clamp(25px,2.2vw,42px);font-weight:665;line-height:1.04}
 .vignette b{font-size:clamp(15px,1.15vw,20px);color:var(--accent);font-weight:735;gap:.3em;line-height:1.15;margin-top:1em}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
- .cut:hover img,.cut:focus-visible img,.broadside:hover img{transform:scale(1.033)}
+ .broadside:hover h2{text-decoration:underline;text-decoration-thickness:.04em;text-underline-offset:.09em}
 }
 @media(min-width:1540px){.cuts{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:1140px){

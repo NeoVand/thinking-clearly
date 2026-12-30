@@ -46,6 +46,8 @@ serve.listen(0,'127.0.0.1',async()=>{
      await run('scripts/qa/devices.cjs','--webkit');
      await run('scripts/qa/families.cjs');
      await run('scripts/qa/families.cjs','--webkit');
+     await run('scripts/qa/marks-motion.cjs');
+     await run('scripts/qa/marks-motion.cjs','--webkit');
      await run('scripts/qa/motion.cjs');
      await run('scripts/qa/motion.cjs','--webkit');
      if(!failed.length&&await run('build-edition.cjs')){

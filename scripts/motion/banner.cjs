@@ -19,19 +19,20 @@ async function decode(id){
  };
 }
 (async()=>{
- const index=[0,2,3,1,4,5],sources=[];
+ const index=require('./impressions.cjs').maps,sources=[];
  for(const id of index)sources.push(await decode(id));
  fs.mkdirSync('docs',{recursive:true});
  const encoder=spawn('ffmpeg',['-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',width+'x'+side,'-r','16','-i','-','-filter_complex','split[x][y];[x]palettegen=stats_mode=diff[p];[y][p]paletteuse=dither=none:diff_mode=rectangle','-loop','0','docs/second-look.gif'],{stdio:['pipe','ignore','inherit']});
  const finished=once(encoder,'close');
  for(let j=0;j<6;j++){
-   for(let i=0;i<41;i++){
+   for(let i=0;i<43;i++){
      const frame=Buffer.alloc(width*side*3,Buffer.from([250,247,234]));
      sources.forEach((source,k)=>{
        const image=source(k===j?Math.round(i*62.5):0);
        for(let row=0;row<side;row++){
          const start=row*side*3;
-         image.copy(frame,3*(row*width+k*(side+gutter)),start,start+side*3);
+         const offset=3*(row*width+k*(side+gutter));
+         for(let c=0;c<side*3;c++)frame[offset+c]=Math.round(frame[offset+c]*image[start+c]/255);
        }
      });
      if(!encoder.stdin.write(frame))await once(encoder.stdin,'drain');

@@ -36,3 +36,9 @@ The article die chooses an outcome for each roll. Its GIF on the map is a choreo
 
 - Six map stories live in [ideas.js](../edition/ideas.js). The other 81 use the three content files under [editorial](../editorial), with final line edits in [edits.json](../editorial/edits.json). The order and search questions live in [outline.js](../edition/outline.js). Rebuild [stories.js](../edition/stories.js) with `node scripts/assemble.cjs`.
 - [Plate assignments](../editorial/plates.json), the three art description files and [replacements](../editorial/repairs.json) determine what each spread shows. Render changed animations first, then refresh the proof sheets with `node scripts/prints.cjs`. The [built-in image generation prompts](../art/edition/prompts) include source references. The [rolling die](../art/atlas/die/NOTES.md) uses geometry and rendered frames.
+
+## Map and gallery proofs
+
+Run `node scripts/qa/screens.cjs` for the overview, phone and tablet screens, six family galleries, every poster and example sheet, and both the opening and expanded views of all 87 articles. The default output is `reports/screens/complete/`. An optional output folder and local index file allow comparison with an earlier edition.
+
+For [the new artwork](../art/edition/impressions), inspect the setup, point of greatest movement and return. Run `node scripts/motion/continuity.cjs --proof` to compare the resting print and the first, middle and final transitions. Large changes can be deliberate. Check the poses visually before adjusting the sequence. The browser tests exercise repeat hovers, interruption, resize, keyboard replay and motion preferences.
