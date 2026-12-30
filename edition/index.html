@@ -3,6 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffcef">
+  <script>
+    // Set the paper before the stylesheets load, including in the offline reader.
+    (()=>{
+      let theme=new URLSearchParams(location.search).get('theme');
+      try { theme ||= localStorage.getItem('second-look.theme') } catch {}
+      if(!['dark','light'].includes(theme))theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+      document.documentElement.dataset.theme=theme;
+      document.documentElement.style.colorScheme=theme;
+      if(theme==='dark')document.documentElement.style.backgroundColor='#081624';
+      if(theme==='dark')document.querySelector('meta[name="theme-color"]').content='#081624';
+    })();
+  </script>
   <title>Second Look — How we fool ourselves</title>
   <meta name="description" content="Explore 87 ideas about thinking clearly through six families of everyday mistakes.">
   <meta property="og:site_name" content="Second Look">
@@ -18,36 +32,45 @@
   <meta name="twitter:image" content="https://neovand.github.io/thinking-clearly/card.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="board.css?v=6">
-  <link rel="stylesheet" href="atlas.css?v=6">
-  <link rel="stylesheet" href="collection.css?v=6">
-  <link rel="stylesheet" href="experiments.css?v=6">
-  <link rel="stylesheet" href="marks.css?v=6">
-  <link rel="stylesheet" href="ink.css?v=6">
-  <link rel="stylesheet" href="folio.css?v=6">
-  <link rel="stylesheet" href="walls.css?v=6">
-  <link rel="stylesheet" href="spread.css?v=6">
-  <link rel="stylesheet" href="atelier.css?v=6">
-  <link rel="stylesheet" href="map.css?v=6">
-  <link rel="stylesheet" href="light.css?v=6">
-  <link rel="stylesheet" href="sharing.css?v=6">
-  <link rel="stylesheet" href="finder.css?v=6">
-  <script defer src="marks.js?v=6"></script>
-  <script defer src="outline.js?v=6"></script>
-  <script defer src="stories.js?v=6"></script>
-  <script defer src="ideas.js?v=6"></script>
-  <script defer src="experiments.js?v=6"></script>
-  <script defer src="gaze.js?v=6"></script>
-  <script defer src="walls.js?v=6"></script>
-  <script defer src="artbook.js?v=6"></script>
-  <script defer src="connections.js?v=6"></script>
-  <script defer src="spread.js?v=6"></script>
-  <script defer src="finder.js?v=6"></script>
-  <script defer src="sharing.js?v=6"></script>
-  <script defer src="weather.js?v=6"></script>
-  <script defer src="board.js?v=6"></script>
-  <script defer src="motion.js?v=6"></script>
-  <script defer src="light.js?v=6"></script>
+  <link rel="stylesheet" href="board.css?v=7">
+  <link rel="stylesheet" href="atlas.css?v=7">
+  <link rel="stylesheet" href="collection.css?v=7">
+  <link rel="stylesheet" href="experiments.css?v=7">
+  <link rel="stylesheet" href="marks.css?v=7">
+  <link rel="stylesheet" href="ink.css?v=7">
+  <link rel="stylesheet" href="folio.css?v=7">
+  <link rel="stylesheet" href="walls.css?v=7">
+  <link rel="stylesheet" href="spread.css?v=7">
+  <link rel="stylesheet" href="atelier.css?v=7">
+  <link rel="stylesheet" href="map.css?v=7">
+  <link rel="stylesheet" href="light.css?v=7">
+  <link rel="stylesheet" href="sharing.css?v=7">
+  <link rel="stylesheet" href="finder.css?v=7">
+  <link rel="stylesheet" href="night.css?v=7">
+  <link rel="stylesheet" href="night-sky.css?v=7">
+  <link rel="stylesheet" href="night-reader.css?v=7">
+  <link rel="stylesheet" href="entrance.css?v=7">
+  <link rel="stylesheet" href="turn.css?v=7">
+  <script defer src="marks.js?v=7"></script>
+  <script defer src="outline.js?v=7"></script>
+  <script defer src="stories.js?v=7"></script>
+  <script defer src="ideas.js?v=7"></script>
+  <script defer src="experiments.js?v=7"></script>
+  <script defer src="gaze.js?v=7"></script>
+  <script defer src="walls.js?v=7"></script>
+  <script defer src="artbook.js?v=7"></script>
+  <script defer src="connections.js?v=7"></script>
+  <script defer src="spread.js?v=7"></script>
+  <script defer src="finder.js?v=7"></script>
+  <script defer src="sharing.js?v=7"></script>
+  <script defer src="weather.js?v=7"></script>
+  <script defer src="theme.js?v=7"></script>
+  <script defer src="turn.js?v=7"></script>
+  <script defer src="entrance.js?v=7"></script>
+  <script defer src="board.js?v=7"></script>
+  <script defer src="motion.js?v=7"></script>
+  <script defer src="light.js?v=7"></script>
+  <script defer src="night-sky.js?v=7"></script>
 </head>
 <body data-mode="map">
   <div id="masthead"><header>
@@ -77,6 +100,13 @@
       <a href="#life">Examples</a>
     </nav>
     <div class="actions">
+      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
+        <svg viewBox="0 0 32 32" class="ink-mark" aria-hidden="true">
+         <g class="icon-moon"><path d="M21 2.6C4 4.2 7 27 24 22.1Q27.6 21 30 18C28 31 7 36 2.7 19Q.5 4.7 15.6 1.8Z"/>
+           <path fill="var(--accent)" d="m22 3.5 1.7 5 4.9 1.3-5 1.7-1.6 5-1.5-4.9-5-1.8 4.9-1.3zM15 13l1 2.8 2.9 1-3 1-1 3-1-3-2.7-1 2.8-1Z"/></g>
+         <g class="icon-sun"><circle cx="16" cy="16" r="7"/><path stroke="currentColor" stroke-width="2.45" fill="none" d="M16 1v5M16 26v5M1 16h5M26 16h5M5.5 5.5l3.5 3.5m14 14 3.5 3.5m-21 0L9 23M23 9l3.5-3.5"/></g>
+        </svg>
+      </button>
       <button id="motion" type="button" data-switch-motion aria-label="Animated illustrations"></button>
       <button id="find" type="button" aria-label="Search all ideas"></button>
       <button id="about" aria-label="About this guide"></button>

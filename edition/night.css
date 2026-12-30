@@ -1,0 +1,164 @@
+#theme{width:clamp(32px,2.34vw,48px);height:44px;font-size:clamp(16px,1.4vw,25px)}
+#theme:hover{color:var(--accent)}
+#theme .icon-sun,html[data-theme=dark] #theme .icon-moon{display:none}
+html[data-theme=dark] #theme .icon-sun{display:block;color:var(--accent)}
+@media(max-width:850px) and (min-width:696px){
+ header .actions{gap:0}
+ header .actions :is(#theme,#about,#motion,#find){width:3.64vw}
+}
+@media(max-width:695px){
+ header .actions{gap:.5vw}
+ header .actions :is(#theme,#about,#motion,#find){width:clamp(26px,7.25vw,37px);height:40px}
+}
+@media(max-width:365px){
+ header .actions{gap:0}
+ header .brand{font-size:19px}
+}
+@media screen{
+ html[data-theme=dark]{
+  --paper:#081624;--ink:#ffedcf;--accent:#ffbd62;--red:#ff876a;--lake:#83d5cd;--rule-color:#bc985773;
+  --vermilion:var(--red);--surface:#112839;--brass:#dab577;--chalk:#c6d9df;--carbon:#11151b
+ }
+ [data-theme=dark] :is(.cut>div,.link-print,.case-print,.margin-print,.example-print,.finder-picture,.cover){mix-blend-mode:normal}
+ [data-theme=dark] :is(.cut>div,.link-print,.case-print,.margin-print,.example-print,.finder-picture,.cover,.wall .impression):after{
+  filter:brightness(0) saturate(100%) invert(6%) sepia(70%) saturate(632%) hue-rotate(169deg) brightness(96%)
+ }
+ [data-theme=dark] .spot{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+ [data-theme=dark] .family-mark{fill:var(--ink);color:var(--ink)}
+}
+@keyframes eclipse{from{clip-path:var(--eclipse-start)}to{clip-path:var(--eclipse-end)}}
+html.eclipse::view-transition-old(root),html.eclipse::view-transition-new(root){mix-blend-mode:normal;animation:none}
+html.eclipse::view-transition-new(root){animation:eclipse .68s cubic-bezier(.55,.01,.2,1) both}
+@media screen{
+ [data-theme=dark] .sky,[data-theme=dark] .etching{mix-blend-mode:screen}
+ [data-theme=dark] .compass .hub h1{mix-blend-mode:screen}
+ [data-theme=dark] .sky .mist{opacity:.68}
+ [data-theme=dark] .sky .sea-stack{isolation:isolate}
+ [data-theme=dark] .sky .sea-stack .seascape{mix-blend-mode:normal}
+ [data-theme=dark] .sky:before,[data-theme=dark] .sky:after{display:none}
+ [data-theme=dark] :is(header #surprise,.hub .browse){
+   background:var(--accent);color:var(--paper);box-shadow:inset 0 0 0 2.5px var(--accent), inset 0 0 0 3.5px #4a221c
+ }
+ [data-theme=dark] :is(header #surprise,.hub .browse) svg{color:var(--paper)}
+ [data-theme=dark] :is(header #surprise,.hub .browse):hover{background:var(--ink)}
+ [data-theme=dark] header nav{border-color:var(--rule-color);box-shadow:0 0 0 2px var(--paper),0 0 0 3px #dab57733}
+ [data-theme=dark] header:after{background:var(--rule-color)}
+ [data-theme=dark] header nav .quote{fill:var(--paper)}
+ [data-theme=dark] header nav a+a:before{background:var(--brass)}
+ [data-theme=dark] .compass .print{mix-blend-mode:normal;isolation:isolate}
+ [data-theme=dark] .compass .print img{clip-path:circle(48.5%);background:#ffedcf}
+ [data-theme=dark] .compass .door .count:is(span):before,[data-theme=dark] .compass .door .count:is(span):after{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg)}
+}
+.cameo{display:block;position:relative;aspect-ratio:1}
+/* A brass bezel surrounds each animated woodcut. The resting print and film
+   share an isolated surface below the rim, so the ink never doubles up. */
+@media screen{
+ [data-theme=dark] body:after{opacity:.055;mix-blend-mode:screen}
+ [data-theme=dark] :is(a,summary,button):focus-visible{outline-color:var(--accent)}
+ [data-theme=dark] .compass .print{display:grid;place-items:center}
+ [data-theme=dark] .compass .print:before{
+  content:"";position:absolute;inset:6%;background:var(--night-compass) center / cover no-repeat;
+  border-radius:50%;box-shadow:0 0 0 2px #071726,0 0 0 3px #c1934960,0 4px 16px #02091162
+ }
+ [data-theme=dark] .compass .door h2{color:var(--ink)}
+ [data-theme=dark] .compass .door .cameo{width:69%;mix-blend-mode:multiply}
+ [data-theme=dark] .compass .door .cameo img{clip-path:circle(52.7%)}
+ [data-theme=dark] .compass .door:is(:hover,:focus-visible) h2{color:var(--accent)}
+ [data-theme=dark] .compass .door .legend p{color:var(--chalk)}
+ [data-theme=dark] .compass .door .legend strong{color:var(--ink)}
+ [data-theme=dark] .compass .door:hover .print:before{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--accent),0 0 21px #f39c3b4a}
+ [data-theme=dark] .compass .door .print:before{transition:box-shadow .24s ease}
+ [data-theme=dark] .sky :is(.mist2,.mist3){opacity:.45;width:31%}
+ [data-theme=dark] .sky :is(.mist4,.mist5){opacity:.6;top:53%;height:8.7%;width:35%}
+ [data-theme=dark] .index .search{
+   background-color:#0e2433;color:var(--ink);border-color:#dab577;
+   box-shadow:0 0 0 .33em var(--paper),0 0 0 .42em #ad8347
+ }
+ [data-theme=dark] .index .search:focus-within{border-color:var(--accent)}
+ [data-theme=dark] .search input::placeholder{color:#e3dac4}
+ [data-theme=dark] .search .ink-mark{color:var(--accent)}
+ [data-theme=dark] .search .submit{background-color:#f5b458}
+ [data-theme=dark] .search .submit:hover{background-color:var(--ink)}
+ [data-theme=dark] .search .submit svg{color:var(--paper)}
+ [data-theme=dark] .scrollwork .wave-frame{height:12.85cqw;width:75cqw;max-width:none;transform:translateY(-3%)}
+ [data-theme=dark] .finder{
+    background-color:var(--surface);border-color:var(--brass);
+    box-shadow:0 0 0 3px var(--paper),0 0 0 4px #927251,0 8px 0 1px #091629ad,0 18px 40px #02091170
+ }
+ [data-theme=dark] .finder-label:after{background:var(--rule-color)}
+ [data-theme=dark] .finder-copy>span{color:var(--chalk)}
+ [data-theme=dark] .finder [aria-selected=true],[data-theme=dark] .finder [role=option]:hover{background:#224051}
+ [data-theme=dark] .index .layout{border-color:var(--rule-color)}
+ [data-theme=dark] .layout button[aria-pressed=true]{background-color:var(--accent)}
+ [data-theme=dark] :is(.topic:hover,.cover:hover h2,.cover span,.siblings a[aria-current=page],.siblings a:hover){color:var(--accent)}
+ [data-theme=dark] :is(.cut,.vignette) p{color:var(--chalk)}
+ [data-theme=dark] .wall .wall-topics{background:transparent}
+ [data-theme=dark] .wall .wall-filter select,[data-theme=dark] .wall .leaf button{
+   background-color:var(--surface);border-color:var(--rule-color)
+ }
+ [data-theme=dark] .wall .leaf button:hover{background:var(--accent);color:var(--paper)}
+ [data-theme=dark] .wall .broadside{--ink:#171211;--paper:#fffcef}
+ [data-theme=dark] .wall .broadside .impression:after{filter:brightness(.08) sepia(.3) saturate(2) hue-rotate(174deg)}
+ [data-theme=dark] .wall .panorama-right{width:100%;height:100%;mask-image:none}
+ [data-theme=dark] .wall .panorama-left{display:none}
+ [data-theme=dark] .landscape{object-fit:contain}
+}
+@media screen and (max-width:925px),screen and (max-aspect-ratio:10/9){
+ [data-theme=dark] .compass .print:before{inset:2%}
+ [data-theme=dark] .compass .door .cameo{width:76%}
+}
+@media screen and (max-width:695px){
+ [data-theme=dark] .index .search{box-shadow:0 0 0 3px var(--paper),0 0 0 4px #b79562}
+}
+
+/* Keep the crescent, the ship's rigging and the lighthouse on their own
+   natural scales. A second impression of the left breaker spans the gutter. */
+.breaker{display:none}
+@media screen {
+ [data-theme=dark] .sea-title .horizon{
+   left:auto;right:0;width:74%;height:auto;mask-image:linear-gradient(90deg,transparent 15%,#000 36%)
+ }
+ [data-theme=dark] .sea-title .breaker{
+   display:block;position:absolute;left:0;bottom:0;width:84%;height:auto;
+   mask-image:linear-gradient(90deg,#000 21%,transparent 46%)
+ }
+ [data-theme=dark] .wall .panorama-right{height:auto}
+ [data-theme=dark] .coast{height:auto}
+}
+@media screen and (min-width:696px) and (max-width:925px){
+ [data-theme=dark] .sea-title .horizon{width:86%}
+ [data-theme=dark] .sea-title .breaker{width:97%}
+}
+@media screen and (max-width:695px){
+ [data-theme=dark] .sea-title .horizon{
+   width:101%;top:auto;bottom:33px;
+   mask-image:linear-gradient(90deg,transparent 40%,#000 55%)
+ }
+ [data-theme=dark] .sea-title .breaker{bottom:33px;width:100%}
+ [data-theme=dark] .wall .panorama-right{
+   width:161%;right:-4%;height:auto;mask-image:linear-gradient(90deg,transparent 61%,#000 79%)
+ }
+ [data-theme=dark] .wall .panorama-left{
+   display:block;width:100%;height:auto;mask-image:linear-gradient(90deg,#000,transparent 62%)
+ }
+ [data-theme=dark] .wall .panorama h1{font-size:9.6cqw}
+ [data-theme=dark] .wall .panorama p{width:51cqw}
+}
+@media screen and (max-width:365px){
+ [data-theme=dark] .sea-title .horizon{bottom:46px}
+}
+@media print{
+ html[data-theme=dark]{color-scheme:light!important;background-color:white!important}
+}
+
+.etching[data-waiting],.sea-stack:has([data-waiting]){visibility:hidden}
+@media screen{
+ [data-theme=dark] .compass .print:before{background-color:var(--ink)}
+}
+@media(min-width:926px) and (min-aspect-ratio:10/9),(min-height:655px) and (max-aspect-ratio:10/9){
+ .compass .hub h1:has(.calligraphy[data-waiting]){container-type:inline-size}
+ .compass .hub h1:has(.calligraphy[data-waiting]) span{
+   clip-path:none;display:flex;flex-direction:column;justify-content:center;
+   font:720 15cqw/1 var(--display);letter-spacing:-.06em
+ }
+}

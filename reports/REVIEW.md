@@ -16,6 +16,13 @@ The scripts use a recent Node.js, Sharp, Playwright, its WebKit browser, and ins
 4. Compare screenshots at small-phone, tablet and large-monitor widths. Exercise the family links, index, search with no results, return position, story paging, reduced motion, the five exercises and the die. Look for awkward breaks even when dimensions pass. Check the large print proof at reading size.
 5. Fix the source, rerun the command and compare against the last dated result. Keep the stronger version after checking that the fix helped in other families and at other widths.
 
+## Night and motion proofs
+
+- Check the system setting, both saved choices, direct previews and the shared control inside a story. Hold the sky or a single print off the network to catch the wrong paper color, flashes and layout shifts.
+- Compare the eye, moon and six star links across phone, tablet and landscape screens. Pause animation and verify the stationary version, including print and the offline map.
+- Enter from a gallery, poster, example, search suggestion or related story. Check the illustration in flight, turn a page in each direction, and go back to the same place. Repeat with a late or missing portrait and interrupt a turn with the pause control.
+- The full review and Pages build include `nocturne.cjs`, `night-sky.cjs`, `night-reader.cjs` and `turn.cjs` under `scripts/qa`.
+
 ## Changes from the review
 
 - Artwork review identified false gutter detections at the edges of a matchstick, tree, door and crate. The export script now limits automatic adjustments and uses measured seams on four uneven sheets. Six replacements cover a broken chain, shoe colors, an unbalanced pair of identical coins, a forecast dial, a wolf in sheep’s clothing and an endless set of doors.

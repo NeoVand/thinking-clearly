@@ -46,6 +46,10 @@ jobs:
           node scripts/qa/finder.cjs
           node scripts/qa/light.cjs
           node scripts/qa/masthead.cjs
+          node scripts/qa/nocturne.cjs
+          node scripts/qa/night-sky.cjs
+          node scripts/qa/night-reader.cjs
+          node scripts/qa/turn.cjs
           node scripts/qa/motion.cjs
       - name: Print and verify all 88 social previews
         run: |
@@ -57,7 +61,7 @@ jobs:
         run: |
           {
             echo "checksums<<END"
-            sha256sum index.html card.jpg ideas/sunk-cost/card.jpg ideas/sunk-cost/index.html map.css light.js light.css weather.js sharing.js sharing.css finder.js finder.css art/atelier/map-title.webp art/atelier/map-sunset.webp board.css ink.css folio.css walls.css spread.css atelier.css favicon.svg connections.js board.js gaze.js artbook.js spread.js walls.js outline.js ideas.js experiments.js stories.js motion.js marks.js marks.css fonts/dm-sans.woff2 fonts/newsreader.woff2 fonts/alegreya-sc.woff2 art/atelier/quill.webp art/atelier/attention.webp art/motion/1.gif art/motion/wide3.gif art/folio/0.webp art/ornaments/tide.webp art/motion/wide0.gif art/ornaments/whale.webp art/motion/map5.gif art/motion/p8.gif art/motion/p78.gif art/motion/s0.gif
+            sha256sum index.html theme.js night.css night-sky.css night-sky.js night-reader.css turn.js turn.css entrance.css entrance.js art/nocturne/{voyage,moonrise,reader-cat}.webp card.jpg ideas/sunk-cost/card.jpg ideas/sunk-cost/index.html map.css light.js light.css weather.js sharing.js sharing.css finder.js finder.css art/atelier/map-title.webp art/atelier/map-sunset.webp board.css ink.css folio.css walls.css spread.css atelier.css favicon.svg connections.js board.js gaze.js artbook.js spread.js walls.js outline.js ideas.js experiments.js stories.js motion.js marks.js marks.css fonts/dm-sans.woff2 fonts/newsreader.woff2 fonts/alegreya-sc.woff2 art/atelier/quill.webp art/atelier/attention.webp art/motion/1.gif art/motion/wide3.gif art/folio/0.webp art/ornaments/tide.webp art/motion/wide0.gif art/ornaments/whale.webp art/motion/map5.gif art/motion/p8.gif art/motion/p78.gif art/motion/s0.gif
             echo "END"
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

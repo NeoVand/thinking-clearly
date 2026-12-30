@@ -1,0 +1,65 @@
+.night-dial,.night-sclera,svg.star-atlas { display:none }
+html[data-theme=dark] .sun-eye { mix-blend-mode:normal }
+html[data-theme=dark] .sun-eye > img { visibility:hidden }
+html[data-theme=dark] .sun-eye .lens { isolation:isolate }
+html[data-theme=dark] .lens :is(.night-dial,.night-sclera) { display:inline }
+html[data-theme=dark] .lens > path[fill="#fff"] { fill:#112e35 }
+html[data-theme=dark] .lens > g[stroke] { stroke:#e7bb6f }
+html[data-theme=dark] .lens :is(.rim,.upper) { stroke:#07131f }
+html[data-theme=dark] .lens .lash { fill:url(#brass) }
+html[data-theme=dark] .lens .pupil { fill:#180f11 }
+html[data-theme=dark] .lens .pupil circle:first-child { fill:#ff5124;stroke:#130f10 }
+html[data-theme=dark] .compass svg.star-atlas {
+  position:absolute;
+  display:block;
+  inset:0;
+  width:100%;
+  height:95%;
+  stroke:none;
+  fill:none;
+  mask-image:linear-gradient(#000 80%,transparent);
+  pointer-events:none;
+}
+.compass:has(.door.t0:is(:hover,:focus-visible)) .guiding-star-0,
+.compass:has(.door.t1:is(:hover,:focus-visible)) .guiding-star-1,
+.compass:has(.door.t2:is(:hover,:focus-visible)) .guiding-star-2,
+.compass:has(.door.t3:is(:hover,:focus-visible)) .guiding-star-3,
+.compass:has(.door.t4:is(:hover,:focus-visible)) .guiding-star-4,
+.compass:has(.door.t5:is(:hover,:focus-visible)) .guiding-star-5 {
+  transform:scale(1.48);
+  --gem:#ffffe6;
+}
+.north-star .stone { fill:var(--gem,#fb8450) }
+@media screen and (prefers-reduced-motion:no-preference){
+  html[data-motion=on][data-theme=dark] .north-star { transition:transform .32s ease-out }
+  html[data-motion=on][data-theme=dark] body:not(:has(dialog[open])) .star-atlas .beacon {
+    animation:occult 9s var(--offset) ease-in-out infinite
+  }
+}
+@keyframes occult {
+  0%,14%,42%,100%{opacity:.72}
+  24%{opacity:.31}
+  33%{opacity:1}
+}
+@media(max-width:925px),(max-aspect-ratio:10/9){
+  .star-trace,.night-burin { display:none }
+}
+/* Replace only the disk above the horizon with the same print's 226 × 198
+   detail at (971,322) in the 2172 × 724 plate. All offsets are proportional,
+   so the pocket plate and full-size print use identical registration. */
+@media screen {
+  html[data-theme=dark] .sky .moon-risen .seascape {
+    clip-path:polygon(0 0,44.7% 0,44.7% 71.75%,55.3% 71.75%,55.3% 0,100% 0,100% 100%,0 100%);
+  }
+  html[data-theme=dark] .sky .moon-risen:after {
+    content:"";
+    position:absolute;
+    left:49.91%;
+    bottom:28.25%;
+    transform:translateX(-50%);
+    height:min(52%,9cqw);
+    aspect-ratio:226/198;
+    background:var(--moon-plate) no-repeat 49.897% 61.217% / 961.06% auto;
+    pointer-events:none;
+  }
+}

@@ -1,0 +1,138 @@
+// A single reader preference. A link may also preview either edition without
+// overwriting the visitor's preference until they choose it themselves.
+;(()=>{
+ const root=document.documentElement,button=document.getElementById('theme');
+ const darkOS=matchMedia('(prefers-color-scheme:dark)');
+ const quiet=matchMedia('(prefers-reduced-motion:reduce)');
+ const key='second-look.theme';
+ let preview=new URLSearchParams(location.search).get('theme'),override,current,pending;
+ if(!['light','dark'].includes(preview))preview=null;
+ try{override=localStorage.getItem(key)}catch{}
+ root.toggleAttribute('data-local-files',location.protocol==='file:'&&!window.resolvePlate);
+
+ // Choose the right printing before attaching a picture. Keep the same image
+ // element and aspect ratio when switching, even in the self-contained file.
+ const editions={
+  'ornaments/tide':['voyage',1080,2172,'100vw'],
+  'ornaments/scroll':['dragons'],'ornaments/shore':['coast'],
+  'ornaments/cloudflight':['posters'],'ornaments/headland':['examples'],
+  'atelier/map-sunset':['moonrise',1080,2172,'100vw',1120],
+  'atelier/map-title':['lettering',520,1110,'(max-width:550px) 47vw, 30vw',512],
+  'atelier/mist0':['mist'],'atelier/mist1':['cirrus'],'atelier/mist2':['mist']
+ };
+ for(const name of ['attention','evidence','time','value','chance','influence']){
+   editions['atelier/'+name]=[name];
+   editions['atelier/horizon-'+name]=['coast'];
+ }
+ function source(id,theme){
+   const [name,small,large,sizes,daySize]=editions[id]||[];
+   const night=theme==='dark'&&name;
+   const path=night?'nocturne/'+name:id;
+   const file=suffix=>asset('art/'+path+suffix+'.webp');
+   const src=file('');
+   if(!small||(!night&&!daySize))return {src};
+   return {sizes,srcset:file('-small')+' '+(night?small:daySize)+'w, '+src+' '+large+'w',src};
+ }
+ window.sceneSource=id=>'data-scene="'+id+'" '+Object.entries(source(id,root.dataset.theme)).map(([k,v])=>k+'="'+v+'"').join(' ');
+
+ // Browsers retain the previous pixels until a replacement is decoded.
+ // A daylight print has a white base, a night print a black one. Never blend
+ // old ink into the opposite paper, even if the new scene takes seconds.
+ document.addEventListener('load',event=>{
+   const el=event.target;
+   if(!el.matches?.('img[data-waiting]')||!el.complete||!el.naturalWidth)return;
+   el.removeAttribute('data-waiting');
+ },true);
+ function refresh(theme){
+  const dark=theme==='dark';
+  root.dataset.theme=theme;
+  button.setAttribute('aria-pressed',String(dark));
+  button.title=dark?'Switch to daylight':'Switch to night';
+  root.style.colorScheme=theme;
+  root.style.backgroundColor=dark?'#081624':'';
+  document.querySelector('meta[name="theme-color"]').content=dark?'#081624':'#fffcef';
+  const visible=[];
+  for(const img of document.querySelectorAll('img[data-scene]')){
+    const next=source(img.dataset.scene,theme);
+    if(img.getAttribute('src')===next.src)continue;
+    img.setAttribute('data-waiting','');
+    if(img.hasAttribute('srcset')&&!next.srcset){img.removeAttribute('srcset');img.removeAttribute('sizes')}
+    Object.assign(img,next);
+    const rect=img.getBoundingClientRect();
+    if(rect.height&&rect.bottom>0&&rect.top<innerHeight&&!document.querySelector('dialog[open]'))visible.push(img.decode());
+  }
+  return Promise.allSettled(visible);
+ }
+ refresh(root.dataset.theme);
+ function choose(){
+  const theme=(pending||root.dataset.theme)==='dark'?'light':'dark';
+  preview=null;
+  override=theme;
+  try{localStorage.setItem(key,theme)}catch{}
+  if(new URLSearchParams(location.search).has('theme')){
+    const url=new URL(location.href);url.searchParams.delete('theme');
+    history.replaceState(history.state,'',url);
+  }
+  current?.skipTransition();
+  pending=null;
+  if(!document.startViewTransition||quiet.matches||root.dataset.motion!=='on'){
+   current=null;
+   root.classList.remove('eclipse');
+   refresh(theme);
+   return;
+  }
+  const p=button.getBoundingClientRect(),x=p.left+p.width/2,y=p.top+p.height/2;
+  const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
+  const ring=size=>'circle('+size+'px at '+x+'px '+y+'px)';
+  root.style.setProperty('--eclipse-start',ring(8));
+  root.style.setProperty('--eclipse-end',ring(radius));
+  root.classList.add('eclipse');
+  // A bounded wait lets a cold cache catch up without trapping a slow reader.
+  pending=theme;
+  const transition=document.startViewTransition(()=>{
+    if(transition!==current)return;
+    pending=null;
+    return Promise.race([refresh(theme),new Promise(done=>setTimeout(done,165))]);
+  });
+  transition.ready.catch(()=>{});
+  current=transition;
+  transition.finished.finally(()=>{
+   if(transition===current){
+    current=null;
+    root.classList.remove('eclipse');
+   }
+  });
+ }
+ // If the pointer rests on the switch, fetch only the alternate scenery
+ // for this screen. Don't preload any GIFs or compete with a metered link.
+ let timer;
+ function prepare(){
+   clearTimeout(timer);
+   const network=navigator.connection;
+   if(network?.saveData||/2g/.test(network?.effectiveType)||window.resolvePlate)return;
+   timer=setTimeout(()=>{
+     if(document.querySelector('dialog[open]')||current)return;
+     const next=root.dataset.theme==='dark'?'light':'dark',seen=new Set();
+     for(const img of document.querySelectorAll('img[data-scene]')){
+       const id=img.dataset.scene;
+       if(seen.has(id)||img.getBoundingClientRect().top>=innerHeight)continue;
+       seen.add(id);
+       Object.assign(new Image(),{fetchPriority:'low'},source(id,next));
+     }
+   },120);
+ }
+ button.addEventListener('pointerenter',prepare);
+ button.addEventListener('pointerleave',()=>clearTimeout(timer));
+ button.addEventListener('click',()=>{clearTimeout(timer);choose()});
+ darkOS.addEventListener('change',e=>{if(!preview&&!override)refresh(e.matches?'dark':'light')});
+ window.addEventListener('storage',e=>{
+   if(e.key!==key||preview)return;
+   override=e.newValue;
+   refresh(override||(darkOS.matches?'dark':'light'));
+ });
+ const stop=()=>current?.skipTransition();
+ window.addEventListener('hashchange',stop);
+ quiet.addEventListener('change',stop);
+ new MutationObserver(()=>{if(root.dataset.motion==='off')stop()})
+   .observe(root,{attributes:true,attributeFilter:['data-motion']});
+})();

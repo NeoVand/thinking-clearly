@@ -13,6 +13,7 @@
     varying vec2 water;
     uniform float time;
     uniform float rows;
+    uniform float night;
 
     float light(vec2 p, float t) {
       // A ridge travels towards shore. Cross-ripples break it into short,
@@ -32,12 +33,18 @@
       // Horizontal spacing and the width of the reflection grow with depth.
       vec2 p = vec2(x * (10.-3.6*depth), rows*log(1.+1.6*depth));
       float ridge = light(p,time) + .53*light(p*vec2(-1.37,1.57)+2.34,time*1.19);
-      float reflection = 1. - smoothstep(.17, .73+.22*depth, abs(x));
-      float mask = reflection * smoothstep(0.,.08,depth);
+      // The moon's reflection is narrower. Its horizon is also a little
+      // lower in the plate (71.7%, compared with 70% in daylight).
+      float reflection = 1. - smoothstep(.17, .73+.22*depth, abs(x)*(1.+.38*night));
+      float mask = reflection * smoothstep(0.,.08,depth-.059*night);
       float flash = min(1.,1.19*ridge*mask);
-      vec3 sun = mix(vec3(1.,.56,.06),vec3(1.,.98,.77),smoothstep(.12,.86,flash));
-      float alpha = .94*flash;
-      gl_FragColor = vec4(sun*alpha,alpha);
+      float shine = smoothstep(.12,.86,flash);
+      vec3 sun = mix(vec3(1.,.56,.06),vec3(1.,.98,.77),shine);
+      // A narrow glimmer of brass at the center, silver-blue at the edges.
+      vec3 moon = mix(vec3(1.,.79,.41),vec3(.28,.66,.93),smoothstep(.03,.33,abs(x)));
+      moon = mix(moon,vec3(.88,.98,1.),shine);
+      float alpha = (.94-.26*night)*flash;
+      gl_FragColor = vec4(mix(sun,moon,night)*alpha,alpha);
     }`;
 
   function renderer(canvas){
@@ -66,7 +73,11 @@
     gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
     const time = gl.getUniformLocation(program,'time');
     const rows = gl.getUniformLocation(program,'rows');
+    const night = gl.getUniformLocation(program,'night');
+    const palette = ()=>gl.uniform1f(night,document.documentElement.dataset.theme==='dark'?1:0);
+    palette();
     return {
+      palette,
       size(width,height){
         canvas.width = Math.ceil(Math.min(width*devicePixelRatio,1024));
         canvas.height = Math.ceil(Math.min(height*devicePixelRatio,220));
@@ -152,6 +163,7 @@
   new MutationObserver(sync).observe(main,{childList:true});
   new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
+  new MutationObserver(()=>ink?.palette()).observe(document.documentElement,{attributeFilter:['data-theme']});
   for(const media of [reduce,print]) media.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
   sync();

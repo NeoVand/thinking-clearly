@@ -1,0 +1,90 @@
+/* Night impressions. Keep the original pigments in the plate. The mask only
+   lifts the white margin where the cut meets the much darker stock. */
+@media screen {
+  html[data-theme=dark] { --night-portrait:var(--night-impression) }
+  /* Unbundled file: pages cannot use external image masks. This is a 120px
+     reduction of the same mask. The published and standalone editions use
+     the full-resolution cut above. */
+  html[data-theme=dark][data-local-files] {
+    --night-portrait:url(data:image/webp;base64,UklGRjwCAABXRUJQVlA4WAoAAAAQAAAAdwAAnwAAQUxQSMgBAAARH6CgbRsWl+LdiYhAn4Bc29by5MVtittfANZC6IDICzZ2bSEloB34+5EOkhZSgqNTd5ebC4wj+s/AbSQnoQ4dZnb5g/ztIe4RSYiqNmpiPNEoIhL/gvSuR9dHNw/u7tyZu/ydaWI6Ma2Bd2Rw5uzQ7On8+Yvh8M49c3Njje+XvX3+8bDoEck+A4MXJCiyBFIERRUhCs5CIEGQdpwlHg4uqjyi+OyGJ2IgTSJroChAgu1CEYItLngO9qMOgqJN5JabDUigef6ncOrgIChuIVGH1IGzWxRQnFDTfsHtKjyxKHIJfWfqIbMit7z6dahiEecU/c7oIWgmf22v49YC6gK6mf2db3iH9IP167DFKbFfgfRTcfDZBTU5p7wLzVIv1I5zgp6G1gLxn1KHjgRS4/ZJaEYV3XjqasRs1KFSwENOeB0phHYzah3FRC6I/Yr6d+7GHTwBWQNPKxJrkJrJZjA5bXjfuPibf6t2dDP1kCDoYAyv7hsINJO42AA9KqB55l0ohNdCAZwtQf6CeESydz8n/0b81J7zb5w/33072RvSsGRmZ65Zbsbs7vzQcndmrtmMRz4O6YTqtGa0STObqqqNaR3weOTfGgRWUDggTgAAAFAHAJ0BKngAoAA/OZzKXq8rKKUgaAHgJwlpbuF1QAA7odVSbJiHVUmyYh1VJsmIdVSbJiHVUmyYh1VJsmIdVSbJhYAA/v7EAAAAAAAAAA==);
+  }
+  html[data-theme=dark][data-local-files] .die-game img.main-art {
+    mask:var(--night-portrait) center / 104% 106%;
+  }
+  html[data-theme=dark] .folio .hero-plate { mix-blend-mode:normal }
+  html[data-theme=dark] .folio .full-plate {
+    mask:var(--night-portrait) no-repeat center / contain;
+    filter:brightness(.93) saturate(.95);
+  }
+  html[data-theme=dark] .folio .spread:after {
+    background-image:var(--night-coast);
+    mix-blend-mode:screen;
+  }
+  html[data-theme=dark] .folio .bar:after { background:var(--rule-color);opacity:1 }
+  html[data-theme=dark] .detail .bar .paging a:hover { background:#eeaf4920;color:var(--accent) }
+  html[data-theme=dark] .folio .first>p:first-letter { color:var(--accent) }
+  html[data-theme=dark] .folio :is(.lessons,.lessons h2,.case,.read-on) { border-color:var(--rule-color) }
+  html[data-theme=dark] .folio .case h3 { color:var(--accent) }
+
+  /* Print the gold border behind the observations, leaving the type untouched. */
+  html[data-theme=dark] .glance {
+    background:var(--paper) var(--grain) center / 620px auto;
+    background-blend-mode:multiply;
+    mix-blend-mode:normal;
+  }
+  html[data-theme=dark] .glance:before {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:var(--frame) no-repeat center / 100% 100%;
+    filter:invert(1) sepia(1) saturate(2.7) hue-rotate(-10deg);
+    mix-blend-mode:screen;
+  }
+  html[data-theme=dark] .citations a { color:var(--lake) }
+  html[data-theme=dark] .citations a:hover { color:var(--accent) }
+  html[data-theme=dark] .related h2 .swift {
+    content:var(--night-swallow);
+    mix-blend-mode:screen;
+    filter:none;
+  }
+
+  /* Keep the animated die and its landing frames in exactly the same crop. */
+  html[data-theme=dark] .die-game img.main-art {
+    mask:linear-gradient(black,black), var(--edge2) center / 100% 100%;
+    mask-composite:exclude;
+  }
+  html[data-theme=dark] .die-game .odds b { color:var(--accent) }
+  html[data-theme=dark] .die-game #roll { color:var(--paper);background:var(--accent) }
+  html[data-theme=dark] .die-game #roll:enabled:hover { background:var(--ink) }
+  html[data-theme=dark] .folio .experiment {
+    --exp-type:var(--paper);
+    --exp-accent:var(--accent);
+  }
+  html[data-theme=dark] .experiment :is(button,input):focus-visible { outline-color:var(--lake) }
+  html[data-theme=dark] .experiment .exp-bill input { color-scheme:dark;accent-color:var(--accent) }
+  html[data-theme=dark] .experiment .exp-price s { text-decoration-color:var(--red) }
+  html[data-theme=dark] .experiment .exp-answer { color:var(--lake) }
+
+  html[data-theme=dark] :is(.share-options,dialog.about) {
+    border:1px solid var(--rule-color);
+    box-shadow:0 3px 0 -1px var(--rule-color),0 9px 32px #0008;
+  }
+  html[data-theme=dark] .share-kit .share-toggle:is(:hover,[aria-expanded=true]) {
+    color:var(--accent);
+    background:var(--surface);
+    border-color:var(--accent);
+  }
+  html[data-theme=dark] .share-options .share-preview { filter:brightness(.91) }
+  html[data-theme=dark] .share-options button[data-share=share] { color:var(--paper);background:var(--accent) }
+  html[data-theme=dark] .share-options button[data-share=share]:hover { background:var(--ink) }
+  html[data-theme=dark] dialog.about::backdrop { background:#000b16ac }
+  html[data-theme=dark] .about .reader {
+    content:var(--night-cat);
+    mix-blend-mode:screen;
+    width:175px;
+    margin-bottom:.35em;
+  }
+  html[data-theme=dark] .about .browse { border-color:var(--accent);color:var(--accent) }
+  html[data-theme=dark] .about .browse:hover { background:var(--accent);color:var(--paper) }
+}

@@ -1,0 +1,150 @@
+// Stop the main portrait in transit. The correct drawing and a working
+// article must remain available even when the large illustration never arrives.
+const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+process.chdir(path.resolve(__dirname,'../..'));
+const {chromium,webkit}=require(require.resolve('playwright',{paths:[
+  process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
+]}));
+const safari=process.argv.includes('--webkit');
+const base=process.env.EDITION_URL||pathToFileURL('edition/index.html').href;
+const folder='reports/turn/';
+fs.mkdirSync(folder,{recursive:true});
+
+(async()=>{
+  const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome'});
+  const errors=[];
+  try{
+    for(const phone of [false,true]){
+      const p=await browser.newPage({
+        viewport:phone?{width:390,height:844}:{width:1440,height:900},
+        hasTouch:phone,isMobile:phone,reducedMotion:'no-preference'
+      });
+      p.setDefaultTimeout(process.env.EDITION_URL?20000:5500);
+      p.on('pageerror',e=>errors.push(e.message));
+      await p.addInitScript(()=>{
+        // Keep a record even on runners too slow to observe individual frames.
+        window.turns=[];
+        const animate=Element.prototype.animate;
+        Element.prototype.animate=function(frames,options){
+          const layer=this.closest('.turn-layer,.turn-veil');
+          if(layer||this.closest('.folio')){
+            window.turns.push({
+              target:layer?.className||this.className||this.id,
+              inert:!layer||layer.inert&&layer.getAttribute('aria-hidden')==='true'&&getComputedStyle(layer).pointerEvents==='none',
+              start:frames[0]?.transform
+            });
+          }
+          return animate.call(this,frames,options);
+        };
+      });
+      let release;
+      const waitForPlate=new Promise(resolve=>release=resolve);
+      await p.route('**/art/folio/0.webp*',async route=>{
+        await waitForPlate;
+        await route.continue();
+      });
+      await p.route('**/art/folio/p14.webp*',route=>route.abort());
+      const page=id=>p.waitForFunction(id=>selected?.id===id&&document.querySelector('dialog[open] h1')?.textContent===lookup[id].name,id);
+      const clean=()=>p.waitForFunction(()=>!document.querySelector('.turn-layer,.turn-veil,.turn-lift,.turn-open,.ink-proof:not(.only-study)'));
+      const read=()=>p.evaluate(()=>window.turns.splice(0));
+      const snap=tag=>p.screenshot({path:folder+(safari?'webkit-':'')+(phone?'phone-':'desk-')+tag+'.jpg',quality:86});
+      const click=el=>phone?el.tap():el.click();
+      const idea=p.locator('.cut[href="#all/confirmation"]');
+      const sheet=p.locator('dialog.detail');
+      const t=base+(base.includes('?')?'&':'?')+'theme='+(phone?'dark':'light');
+      await p.goto(t+'#all',{waitUntil:'domcontentloaded'});
+      await idea.locator('img:not([data-playing])').evaluate(el=>el.decode());
+      await click(idea);
+      await page('confirmation');
+      await sheet.locator('.ink-proof.has-study').waitFor();
+      assert.equal(await sheet.evaluate(el=>el.scrollTop),0);
+      const open=await read();
+      assert.ok(open.some(t=>t.target==='turn-layer')&&open.some(t=>t.target==='dialog-title'),'drawing and headline should enter together');
+      assert.ok(open.every(t=>t.inert));
+      assert.ok(await sheet.evaluate(d=>d.querySelector('.ink-proof').style.backgroundImage.includes('press-0.webp')));
+      await p.waitForFunction(()=>!document.querySelector('.turn-layer'));
+      if(!phone){
+        await click(sheet.locator('.turn-scene'));
+        assert.equal(await sheet.locator('.turn-scene span').textContent(),'2 / 2');
+        await sheet.evaluate(d=>d.scrollTop=0);
+        await sheet.locator('.case:last-child').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
+      }
+      await p.evaluate(()=>document.fonts.ready);
+      await snap('study');
+      const box=await sheet.locator('.hero-plate').boundingBox();
+      release();
+      await clean();
+      assert.ok((await read()).some(t=>t.target.includes('ink-proof')),'a slow portrait should develop over the small drawing');
+      const ready=await sheet.locator('.hero-plate').boundingBox();
+      assert.ok(Math.abs(box.height-ready.height)<1&&Math.abs(box.y-ready.y)<1,'portrait arrival shifted the article');
+      await snap('plate');
+      await p.keyboard.press('ArrowRight');
+      await page('survivorship-bias');
+      await sheet.locator('.only-study.has-study').waitFor();
+      assert.ok(await sheet.evaluate(d=>d.querySelector('.full-plate').getAttribute('aria-label')===d.querySelector('.margin-print img').alt));
+      const forward=await read();
+      assert.ok(forward.some(t=>t.target==='full-plate'&&t.start?.startsWith('translate3d(')&&!t.start.startsWith('translate3d(-')));
+      await p.keyboard.press('ArrowLeft');
+      await page('confirmation');
+      assert.ok((await read()).some(t=>t.target==='full-plate'&&t.start?.startsWith('translate3d(-')));
+      await p.keyboard.press('Escape');
+      await sheet.waitFor({state:'hidden'});
+      const close=await read();
+      assert.ok(close.some(t=>t.target==='turn-veil')&&close.some(t=>t.target.startsWith('turn-layer'))&&close.every(t=>t.inert));
+      await clean();
+      await click(idea);
+      await page('confirmation');
+      const target=sheet.locator('.link-idea').first();
+      await target.scrollIntoViewIfNeeded();
+      await target.locator('img:not([data-playing])').evaluate(i=>i.decode());
+      const id=await target.evaluate(a=>a.hash.split('/')[1]);
+      await read();
+      await click(target);
+      await page(id);
+      assert.ok((await read()).some(t=>t.target==='turn-layer'),'link to another illustrated idea');
+      await p.goBack();
+      await page('confirmation');
+      await clean();
+      assert.ok(await target.evaluate(a=>a===document.activeElement));
+      // Interrupt the next turn at the first available moment.
+      await p.keyboard.press('ArrowRight');
+      await page('survivorship-bias');
+      await p.evaluate(()=>document.getElementById('motion').click());
+      await clean();
+      await read();
+      await p.keyboard.press('ArrowLeft');
+      await page('confirmation');
+      await p.keyboard.press('Escape');
+      await sheet.waitFor({state:'hidden'});
+      assert.deepEqual(await read(),[],'motion pause should be immediate');
+      await p.emulateMedia({reducedMotion:'no-preference'});
+      await p.evaluate(()=>localStorage.removeItem('second-look.motion'));
+      await p.goto(t+'&direct#all/anchoring');
+      await page('anchoring');
+      assert.ok((await read()).some(t=>t.target==='dialog-title'),'direct open');
+      await p.goto(t+'&choices#all');
+      await p.getByRole('combobox',{name:'Search ideas or situations'}).fill('sunny apartment');
+      const choice=p.locator('.finder a[href="#all/confirmation/case-1"]');
+      await choice.locator('img').evaluate(i=>i.decode());
+      await click(choice);
+      await page('confirmation');
+      assert.ok(await p.evaluate(()=>!!document.activeElement.closest('.case')));
+      assert.ok((await read()).some(t=>t.target==='turn-layer'),'preserve the chosen scene from search');
+      await p.route('**/art/prints/p14.webp*',route=>route.abort());
+      await p.goto(t+'&missing#all/survivorship-bias');
+      await page('survivorship-bias');
+      await sheet.locator('.margin-print>.family-mark').waitFor();
+      await sheet.locator('.only-study:not(.has-study) .family-mark').waitFor();
+      assert.equal(await sheet.locator('.full-plate').getAttribute('aria-label'),'Illustration unavailable');
+      await p.emulateMedia({reducedMotion:'reduce'});
+      await p.goto(t+'&quiet#all/inattentional-blindness');
+      await page('inattentional-blindness');
+      await clean();
+      assert.deepEqual(await read(),[],'reduced motion on a direct visit');
+      await p.close();
+    }
+    assert.deepEqual(errors,[]);
+    console.log(safari?'WebKit':'Chrome','passed reader opening, slow and missing art, paging, closing, related ideas, pause and reduced motion.');
+  }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

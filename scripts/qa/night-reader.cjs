@@ -1,0 +1,99 @@
+// Test the reader under a local HTTP origin. Browser CSS image masks follow
+// different cross-origin rules from ordinary <img> elements on file: pages.
+const assert=require('node:assert/strict'),path=require('node:path');
+const {pathToFileURL}=require('node:url');
+process.chdir(path.resolve(__dirname,'../..'));
+const pkg=name=>require(require.resolve(name,{paths:[
+  process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
+]}));
+const {chromium,webkit}=pkg('playwright'),sharp=pkg('sharp');
+const safari=process.argv.includes('--webkit');
+const home='https://reader.test/';
+const url=home+'?theme=dark#all/';
+
+(async()=>{
+  const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome'});
+  try{
+    const p=await browser.newPage({reducedMotion:'reduce'});
+    const errors=[];
+    p.setDefaultTimeout(8500);
+    p.on('pageerror',e=>errors.push(e.message));
+    await p.route(home+'**',r=>r.fulfill({path:path.join('edition',new URL(r.request().url()).pathname.slice(1)||'index.html')}));
+    const css=(selector,key,pseudo)=>p.locator(selector).first().evaluate((el,[key,pseudo])=>getComputedStyle(el,pseudo)[key],[key,pseudo]);
+    const contrast=async selector=>{
+      const luminance=rgb=>{
+        const channels=rgb.match(/\d+/g).slice(0,3).map(n=>n/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+        return .2126*channels[0]+.7152*channels[1]+.0722*channels[2];
+      };
+      const a=luminance(await css(selector,'color')),b=luminance(await css(selector,'backgroundColor'));
+      assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'low contrast '+selector);
+    };
+    const open=async id=>{
+      await p.goto(url+id);
+      await p.waitForFunction(id=>selected?.id===id&&document.querySelector('dialog[open] h1')?.textContent===lookup[id].name,id);
+      await p.evaluate(()=>document.fonts.ready);
+    };
+    const noOverflow=async()=>{
+      const overflow=await p.locator('dialog[open]').evaluateAll(ds=>ds.map(d=>d.scrollWidth-d.clientWidth));
+      assert.ok(overflow.length&&overflow.every(n=>n<=1),p.url()+' overflows '+overflow);
+    };
+    const visibleInk=async selector=>{
+      // A blocked or broken mask renders the entire plate transparent.
+      const shot=await p.locator(selector).screenshot();
+      const {data}=await sharp(shot).resize(56,64).removeAlpha().raw().toBuffer({resolveWithObject:true});
+      assert.ok(data.filter(n=>n>100).length>1200,'blank plate '+p.url());
+    };
+    await p.setViewportSize({width:1440,height:1100});
+    await open('confirmation');
+    assert.equal(await css('.hero-plate','mixBlendMode'),'normal');
+    assert.match(await css('.full-plate','maskImage'),/reader-impression/);
+    assert.match(await css('.spread','backgroundImage','::after'),/coast/);
+    assert.match(await css('.swift','content'),/reader-swallow/);
+    await visibleInk('.full-plate');
+    await p.locator('#theme').click();
+    assert.equal(await css('.full-plate','maskImage'),'none');
+    assert.equal(await css('.hero-plate','mixBlendMode'),'multiply');
+    await p.locator('#theme').click();
+    await p.locator('.share-toggle').click();
+    assert.equal(await css('.share-options','backgroundColor'),await css('dialog.detail','backgroundColor'));
+    await contrast('.share-toggle');
+    await p.keyboard.press('Escape');
+    await p.locator('#about').click();
+    assert.match(await css('.about .reader','content'),/reader-cat/);
+    await noOverflow();
+    await p.keyboard.press('Escape');
+    for(const [width,height,id] of [
+      [1440,1100,'confirmation'],[820,1100,'social-proof'],[390,844,'anchoring'],
+      [320,568,'sunk-cost'],[390,844,'planning']
+    ]){
+      await p.setViewportSize({width,height});
+      await open(id);
+      const answer=p.locator('.exp-answer');
+      const before=await answer.textContent();
+      if(id==='sunk-cost')await p.locator('.exp-bill input').press('End');
+      else await p.locator('.exp-controls button').first().click();
+      assert.notEqual(await answer.textContent(),before,id);
+      if(['confirmation','planning'].includes(id))await contrast('.experiment button[aria-pressed=true]');
+      await p.locator('.folio-notes summary').click();
+      assert.equal(await css('.citations a','color'),await css('.exp-answer','color'));
+      assert.equal(await p.locator('.related .link-idea').count(),3);
+      await noOverflow();
+    }
+    await open('inattentional-blindness');
+    await visibleInk('.full-plate');
+    await open('gambler');
+    await p.locator('#roll').click();
+    await p.locator('#roll:enabled').waitFor();
+    assert.match(await p.locator('.die-game .main-art').getAttribute('src'),/faces\/[1-6]\.webp/);
+    await visibleInk('.die-game .main-art');
+    await noOverflow();
+    // Local previews need an embedded fallback for the browser's file: policy.
+    const local=pathToFileURL('edition/index.html').href+'?theme=dark#all/';
+    await p.goto(local+'planning');
+    await visibleInk('.full-plate');
+    await p.goto(local+'gambler');
+    await visibleInk('.die-game .main-art');
+    assert.deepEqual(errors,[]);
+    console.log(safari?'WebKit':'Chrome','verified night artwork, theme switching, five experiments, rolling die, notes, sharing and About.');
+  }finally{await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

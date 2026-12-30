@@ -1,0 +1,109 @@
+// Exercise the actual preference, a cold shelf and a change of section while
+// the previous page is still developing. Images use the real HTTP server.
+const assert=require('node:assert/strict'),path=require('node:path');
+process.chdir(path.resolve(__dirname,'../..'));
+const {chromium,webkit}=require(require.resolve('playwright',{paths:[
+  process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
+]}));
+const safari=process.argv.includes('--webkit');
+const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
+(async()=>{
+  const b=safari?await webkit.launch():await chromium.launch({channel:'chrome'});
+  const errors=[];
+  try{
+    const p=await b.newPage({viewport:{width:1440,height:960},colorScheme:'dark',reducedMotion:'no-preference'});
+    p.on('pageerror',e=>errors.push(e.message));
+    p.setDefaultTimeout(11000);
+    await p.addInitScript(()=>{
+      const play=Element.prototype.animate;
+      window.ink=[];
+      Element.prototype.animate=function(...args){
+        const a=play.apply(this,args);
+        queueMicrotask(()=>{if(a.id==='second-look-ink')window.ink.push(this.className)});
+        return a;
+      };
+    });
+    async function expectTheme(theme){
+      await p.waitForFunction(t=>document.documentElement.dataset.theme===t&&
+        !document.documentElement.classList.contains('eclipse')&&
+        document.getElementById('theme')?.getAttribute('aria-pressed')===String(t==='dark'),theme);
+      assert.equal(await p.locator('#theme').count(),1);
+    }
+    const open=async route=>{
+      await p.evaluate(hash=>location.hash=hash,route);
+      await p.waitForFunction(r=>document.body.dataset.mode===r&&!document.documentElement.classList.contains('changing-scene'),route);
+    };
+    await p.goto(home+'#map');
+    await expectTheme('dark');
+    assert.match(await p.locator('.seascape').getAttribute('src'),/nocturne/);
+    let sunrise;
+    const overcast=new Promise(resolve=>{sunrise=resolve});
+    await p.route('**/atelier/map-sunset*.webp*',async r=>{await overcast;await r.continue()});
+    assert.ok(await p.evaluate(()=>ink.includes('sun-eye')));
+    await p.emulateMedia({colorScheme:'light'});await expectTheme('light');
+    const sea=p.locator('.seascape');
+    assert.equal(await sea.evaluate(i=>getComputedStyle(i).visibility),'hidden');
+    sunrise();
+    await sea.waitFor();
+    await sea.evaluate(i=>i.decode());
+    assert.match(await sea.evaluate(i=>i.currentSrc),/map-sunset/);
+    await p.locator('#theme').click();await expectTheme('dark');
+    await p.reload();await expectTheme('dark');
+    await p.goto(home+'?theme=light#map');
+    await expectTheme('light');
+    assert.equal(await p.evaluate(()=>localStorage.getItem('second-look.theme')),'dark');
+    await p.locator('#theme').click();await expectTheme('dark');
+    assert.equal(new URL(p.url()).search,'');
+    let release;
+    const gate=new Promise(resolve=>{release=resolve});
+    await p.route('**/art/press-0.webp*',async r=>{await gate;await r.continue()},{times:1});
+    await open('all');
+    const print=p.locator('.cut').first().locator('img:not([data-playing])');
+    await p.locator('.cut .at-press').first().waitFor();
+    const before=await print.boundingBox();
+    assert.ok(await p.locator('.cut h3').first().isVisible());
+    assert.equal(await print.evaluate(i=>i.complete),false);
+    release();
+    await print.evaluate(i=>i.decode());
+    await p.waitForFunction(()=>ink.includes('thumbnail'));
+    assert.deepEqual(await print.boundingBox(),before);
+    assert.equal(await print.evaluate(i=>i.parentNode.classList.contains('at-press')),false);
+    const original=await print.getAttribute('src');
+    await p.locator('#motion').click();
+    await p.locator('html[data-motion=off]').waitFor();
+    await p.locator('#theme').click();await expectTheme('light');
+    assert.equal(await print.getAttribute('src'),original);
+    await p.evaluate(()=>ink.length=0);
+    for(const route of ['posters','life','attention','map','all'])await open(route);
+    assert.equal(await p.evaluate(()=>ink.length),0);
+    await p.locator('#motion').click();
+    await p.evaluate(async()=>{
+      for(const hash of ['life','posters','map','all','evidence']){
+        location.hash=hash;
+        await new Promise(requestAnimationFrame);
+      }
+    });
+    await p.waitForFunction(()=>document.body.dataset.mode==='evidence'&&!document.documentElement.classList.contains('changing-scene'));
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.evaluate(()=>ink.length=0);
+    await p.locator('#theme').click();await expectTheme('dark');
+    for(const [width,height] of [[320,568],[390,844],[820,1180],[1024,768],[1440,960]]){
+      await p.setViewportSize({width,height});
+      for(const section of ['map','all','posters','life','attention']){
+        await open(section);
+        const problems=await p.evaluate(async()=>{
+          await Promise.all([...document.querySelectorAll('img[data-scene]')].filter(i=>!i.loading||i.loading!=='lazy').map(i=>i.decode()));
+          const issues=[];
+          if(document.documentElement.scrollWidth>innerWidth+2)issues.push('overflow');
+          const rects=[...document.querySelectorAll('header>*')].map(x=>x.getBoundingClientRect());
+          if(rects.some((a,i)=>rects.slice(i+1).some(b=>Math.min(a.right,b.right)>Math.max(a.left,b.left)+1&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top)+1)))issues.push('header');
+          return issues;
+        });
+        assert.deepEqual(problems,[],section+' at '+width);
+      }
+    }
+    assert.equal(await p.evaluate(()=>ink.length),0);
+    assert.deepEqual(errors,[]);
+    console.log(safari?'WebKit':'Chrome','verified night/day preference, a delayed print, navigation interruptions, quiet modes, five screen sizes and the masthead.');
+  }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

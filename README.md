@@ -6,6 +6,14 @@
 
 An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and its share of the 87 ideas. Every entry has two everyday scenes, an exception, a practical check and research notes.
 
+## After dark
+
+[![The moonlit map, sailing ship, breaching whale and poster wall](docs/night.webp)](https://neovand.github.io/thinking-clearly/?theme=dark#map)
+
+Open [the night map](https://neovand.github.io/thinking-clearly/?theme=dark#map) or [the daylight gallery](https://neovand.github.io/thinking-clearly/?theme=light#all). A first visit follows the device setting. Use the moon or sun beside the navigation to save a choice on this device. Preview links leave that choice alone.
+
+The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. All 87 ideas keep their original prints and animated films. The [artwork](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
+
 ## Explore the guide
 
 Browse a continuous gallery or use the text index grouped by family. Filter the poster wall and examples by family. On a wide screen, use the arrow beside **In real life** to switch between the two stories. Smaller screens show both.
@@ -14,7 +22,7 @@ Press **/** to search by idea, family or situation. Try “camera” or “secon
 
 Below Research notes, **See also** connects each article to three other stories. Follow a link and use your browser’s Back button to return to the same place. **Share** gives each idea a stable public link, such as [Sunk cost fallacy](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/), with a [large illustrated preview](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/card.jpg).
 
-Prints animate one at a time as they come into view. Hover or focus a card to replay its animation. The play/pause control remembers your preference. If your device requests reduced motion, the first visit starts with still images.
+Prints animate one at a time as they come into view. Hover or focus a card to replay its animation. Choose a print to follow it into the article. While the full portrait loads, a smaller illustration holds its place. The play/pause control remembers your preference. If your device requests reduced motion, the first visit starts with still images.
 
 ## Publishing
 

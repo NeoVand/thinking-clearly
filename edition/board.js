@@ -21,6 +21,10 @@ for(let i=0;i<9;i++){
 for(const name of ['sprig','foot']){
  document.documentElement.style.setProperty('--'+name,'url("'+etching(name)+'")');
 }
+const nightPrint=name=>asset('art/nocturne/'+name+'.webp');
+for(const [name,key] of Object.entries({impression:'reader-impression',swallow:'reader-swallow',cat:'reader-cat',coast:'coast',compass:'compass'})){
+  document.documentElement.style.setProperty('--night-'+name,'url("'+nightPrint(key)+'")');
+}
 const icon=window.inkIcon;
 const familyLabel=family=>window.familyIcon(family)+family;
 for(const a of document.querySelectorAll('header nav a')){
@@ -82,7 +86,7 @@ const print=(group,wide=false)=>img(wide?'wide'+group.index:group.lead.plate,gro
 // The engravings share the same paper as the text. Only the iris and
 // reflected light travel, within the unprinted area between the eyelids.
 function ornament(name,cls=name){
-  return `<img class="etching ${cls}" aria-hidden="true" src="${asset('art/ornaments/'+name+'.webp')}" alt="" draggable="false">`;
+  return `<img class="etching ${cls}" aria-hidden="true" ${sceneSource('ornaments/'+name)} alt="" draggable="false">`;
 }
 const mapSubjects=[
  'A flock is reflected in a man’s round red spectacles.',
@@ -103,7 +107,7 @@ const shortLines=[
 function drawMap(){
   const doors=sections.map(({id,index,lead,family,articles})=>`
    <a href="#${id}" class="door t${index}">
-     <div class="print">${img('map'+index,mapSubjects[index],lead.id)}</div>
+     <div class="print"><span class="cameo">${img('map'+index,mapSubjects[index],lead.id)}</span></div>
      <div class="legend"><h2>${familyLabel(family)}</h2><span class="count">${articles.length} ideas</span>
      <p><strong>${lead.name}.</strong> <span class="full-line">${lead.line}</span><span class="brief-line">${shortLines[index]}</span></p></div>
    </a>`).join('');
@@ -114,11 +118,11 @@ function drawMap(){
           <feColorMatrix values="1.12 0 0 0 0  0 1.1 0 0 0  0 0 1.25 0 0  0 0 -1.58 1.47 0"/>
         </filter>
       </svg>
-      ${[0,0,1,1,2,2].map((n,i)=>`<img class="etching mist mist${i}" src="${etching('mist'+n)}" alt="">`).join('')}
-      <div class="sea-stack"><img class="etching seascape" srcset="${etching('map-sunset-small')} 1120w, ${etching('map-sunset')} 2172w" sizes="100vw" src="${etching('map-sunset')}" alt=""></div>
+      ${[0,0,1,1,2,2].map((n,i)=>`<img class="etching mist mist${i}" ${sceneSource('atelier/mist'+n)} alt="">`).join('')}
+      <div class="sea-stack"><img class="etching seascape" ${sceneSource('atelier/map-sunset')} alt=""></div>
     </div>
     <div class="hub">${frontispiece()}
-      <h1><span>How we fool <i>ourselves</i></span><img class="etching calligraphy" width="1110" height="555" srcset="${etching('map-title-small')} 512w, ${etching('map-title')} 1110w" sizes="(max-width: 550px) 47vw, 30vw" src="${etching('map-title')}" alt=""></h1>
+      <h1><span>How we fool <i>ourselves</i></span><img class="etching calligraphy" data-waiting width="1110" height="555" ${sceneSource('atelier/map-title')} alt=""></h1>
       <a href="#all" class="browse">${searchIcon} Explore all ${atlas.length} ideas</a>
     </div>${doors}</section>`;
 }
@@ -200,7 +204,7 @@ let compact=false,searchRequested=false;
 function drawIndex(){
   main.innerHTML=`<section class="index wrap">
     <div class="sea-title">
-      ${ornament('tide','horizon')}
+      ${ornament('tide','horizon')}${ornament('tide','breaker')}
       <div class="intro">
         <h1>All ${atlas.length} ideas</h1>
         <p>The little tricks our minds play on us, and how to catch them.</p>
@@ -260,11 +264,11 @@ function drawSection(group){
   ${siblings(group)}
   <div class="family-title">
    <div><h1>${familyLabel(family)}</h1><p>${prompt}</p></div>
-   <img class="etching landscape" src="${etching(id)}" alt="">
+   <img class="etching landscape" ${sceneSource('atelier/'+id)} alt="">
   </div>
   <div class="cuts">${articles.map(e=>tile(e)).join('')}</div>
   <a class="another" href="#${nextGroup.id}">Next family ${familyLabel(nextGroup.family)} ${icon('next')}</a>
-  <img class="etching chapter-foot" loading="lazy" alt="" src="${etching('horizon-'+id)}">
+  <img class="etching chapter-foot" loading="lazy" alt="" ${sceneSource('atelier/horizon-'+id)}>
  </section>`;
 }
 function drawGallery(){
@@ -335,6 +339,7 @@ function render(){
   const newMode=modes.includes(route)||Object.hasOwn(byGroup,route)?route:'map';
   const last=selected;
   selected=Object.hasOwn(lookup,id)?lookup[id]:null;
+  const finishTurn=window.beginTurn?.(last,selected);
   clearTimeout(rollTimeout);
   rolls=[];
   const previousPage=page;
@@ -386,6 +391,7 @@ function render(){
     else if(last&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
     searchRequested=false;
   }
+  finishTurn?.();
 }
 // Treat a reading session as one step in browser history, including swipes.
 function pageTo(hash){
@@ -496,5 +502,5 @@ window.addEventListener('touchend',ev=>{
    if(a)pageTo(a.hash);
  }else if(!dialog.open&&isWall())movePage(dx<0?page+1:page-1);
 },{passive:true});
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>window.changeView(render));
 render();
