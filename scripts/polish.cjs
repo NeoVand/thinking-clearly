@@ -46,7 +46,7 @@ serve.listen(0,'127.0.0.1',async()=>{
      await run('scripts/qa/devices.cjs','--webkit');
      await run('scripts/qa/families.cjs');
      await run('scripts/qa/families.cjs','--webkit');
-     for(const test of ['gaze','walls','connections','finder','light','masthead','nocturne','night-sky','night-reader','turn']){
+     for(const test of ['gaze','walls','connections','finder','light','masthead','clouds','nocturne','night-sky','night-reader','turn']){
        await run('scripts/qa/'+test+'.cjs');
        await run('scripts/qa/'+test+'.cjs','--webkit');
      }

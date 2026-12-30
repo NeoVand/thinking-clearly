@@ -1,35 +1,37 @@
-/* The paper underneath stays visible for the brief lift out of the gallery. */
-dialog.detail.turn-open{background:transparent}
-dialog.detail.turn-open::backdrop{
- background:linear-gradient(var(--paper) calc(var(--bar) + 56px),transparent calc(var(--bar) + 72px));
-}
-dialog.detail.turn-open :is(header,.folio){
- background:var(--paper) var(--grain) center/620px auto;
- background-blend-mode:multiply
-}
-.turn-layer,.turn-veil{
- position:fixed;inset:0;z-index:31;pointer-events:none;overflow:hidden;user-select:none;
-}
-.turn-veil{
- top:var(--bar);opacity:0;background:var(--paper) var(--grain) center/620px auto;
+/* Leave the navigation at full density. The type clears first while the
+   pigment at the heart of the drawing carries through the entire dissolve.
+   Both impressions remain in their exact positions throughout. */
+@property --reader-density{syntax:"<number>";inherits:false;initial-value:1}
+@property --reader-pigment{syntax:"<number>";inherits:false;initial-value:1}
+html[data-reader-turn]::view-transition{pointer-events:none}
+html[data-reader-turn]::view-transition-group(root){
+ animation:none;
+ background:var(--paper) var(--grain) center / 620px auto;
  background-blend-mode:multiply;
 }
-.turn-lift>img{opacity:0!important}
-.turn-layer>*{
- position:absolute;display:block;opacity:0;
- background:center / contain no-repeat;
-}
-.turn-layer>i{opacity:1}
-html:not([data-local-files]) :is(.turn-layer:not(.portrait)>span,.turn-layer>i){
- mask:linear-gradient(black,black),var(--edge2) center / 100% 100%;
- mask-composite:exclude;
-}
-html:not([data-theme=dark]) .turn-layer.portrait.dissolve{mix-blend-mode:multiply}
-html[data-theme=dark] .turn-layer.portrait>span{
+html[data-reader-turn]::view-transition-old(root),
+html[data-reader-turn]::view-transition-new(root){
  mix-blend-mode:normal;
- mask:var(--night-portrait) no-repeat center / contain;
- filter:brightness(.93) saturate(.95);
+ mask:linear-gradient(black var(--reader-head,0px),rgb(0 0 0 / var(--reader-density)) 0),
+      radial-gradient(ellipse 66% 72%,rgb(0 0 0 / var(--reader-pigment)) 43%,transparent 77%)
+      var(--reader-art,0 0 / 0 0) no-repeat;
+ animation:reader-release 224ms cubic-bezier(.42,.04,.29,1) both;
 }
+html[data-reader-turn]::view-transition-new(root){
+ z-index:1;
+ animation-name:reader-print;
+}
+@keyframes reader-release{
+ from{--reader-density:1;--reader-pigment:1}
+ 55%{--reader-density:0}
+ to{--reader-density:0;--reader-pigment:0}
+}
+@keyframes reader-print{
+ from{--reader-density:0;--reader-pigment:0}
+ 19%{--reader-density:0}
+ to{--reader-density:1;--reader-pigment:1}
+}
+
 .detail .ink-proof{
  position:absolute;inset:0;display:grid;place-items:center;container-type:size;
  background:white center/contain no-repeat;
@@ -48,10 +50,3 @@ html[data-theme=dark] .detail .ink-proof.has-study:after{
  width:18%;height:auto;opacity:.87;
 }
 .detail .ink-proof.has-study .family-mark{display:none}
-@media screen and (prefers-reduced-motion:no-preference){
- html[data-motion=on] .detail .ink-proof:not(.has-study,.only-study) .family-mark{
-  animation:wet-ink 1.2s ease-in-out infinite alternate
- }
- @keyframes wet-ink{from{opacity:.32}to{opacity:1}}
-}
-@media print{.turn-layer,.turn-veil{display:none}}

@@ -23,18 +23,18 @@ fs.mkdirSync(folder,{recursive:true});
       p.setDefaultTimeout(process.env.EDITION_URL?20000:5500);
       p.on('pageerror',e=>errors.push(e.message));
       await p.addInitScript(()=>{
-        // Keep a record even on runners too slow to observe individual frames.
         window.turns=[];
+        const capture=document.startViewTransition;
+        if(capture)document.startViewTransition=function(...args){
+          const mode=document.documentElement.dataset.readerTurn;
+          if(mode)window.turns.push(mode);
+          return capture.apply(this,args);
+        };
+        // The only independently animated element in the spread should be
+        // a genuinely late preview. Never hide or move a line of type.
         const animate=Element.prototype.animate;
         Element.prototype.animate=function(frames,options){
-          const layer=this.closest('.turn-layer,.turn-veil');
-          if(layer||this.closest('.folio')){
-            window.turns.push({
-              target:layer?.className||this.className||this.id,
-              inert:!layer||layer.inert&&layer.getAttribute('aria-hidden')==='true'&&getComputedStyle(layer).pointerEvents==='none',
-              start:frames[0]?.transform
-            });
-          }
+          if(this.closest('.folio'))window.turns.push(this.matches('.ink-proof')?'preview':'unexpected '+this.className);
           return animate.call(this,frames,options);
         };
       });
@@ -46,8 +46,12 @@ fs.mkdirSync(folder,{recursive:true});
       });
       await p.route('**/art/folio/p14.webp*',route=>route.abort());
       const page=id=>p.waitForFunction(id=>selected?.id===id&&document.querySelector('dialog[open] h1')?.textContent===lookup[id].name,id);
-      const clean=()=>p.waitForFunction(()=>!document.querySelector('.turn-layer,.turn-veil,.turn-lift,.turn-open,.ink-proof:not(.only-study)'));
+      const clean=()=>p.waitForFunction(()=>!document.querySelector('[data-reader-turn],.ink-proof:not(.only-study)'));
       const read=()=>p.evaluate(()=>window.turns.splice(0));
+      const after=async action=>{
+        const actions=(await read()).filter(name=>name!=='preview');
+        assert.deepEqual(actions,[action]);
+      };
       const snap=tag=>p.screenshot({path:folder+(safari?'webkit-':'')+(phone?'phone-':'desk-')+tag+'.jpg',quality:86});
       const click=el=>phone?el.tap():el.click();
       const idea=p.locator('.cut[href="#all/confirmation"]');
@@ -59,11 +63,9 @@ fs.mkdirSync(folder,{recursive:true});
       await page('confirmation');
       await sheet.locator('.ink-proof.has-study').waitFor();
       assert.equal(await sheet.evaluate(el=>el.scrollTop),0);
-      const open=await read();
-      assert.ok(open.some(t=>t.target==='turn-layer')&&open.some(t=>t.target==='dialog-title'),'drawing and headline should enter together');
-      assert.ok(open.every(t=>t.inert));
+      await after('open');
       assert.ok(await sheet.evaluate(d=>d.querySelector('.ink-proof').style.backgroundImage.includes('press-0.webp')));
-      await p.waitForFunction(()=>!document.querySelector('.turn-layer'));
+      await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-reader-turn'));
       if(!phone){
         await click(sheet.locator('.turn-scene'));
         assert.equal(await sheet.locator('.turn-scene span').textContent(),'2 / 2');
@@ -75,7 +77,7 @@ fs.mkdirSync(folder,{recursive:true});
       const box=await sheet.locator('.hero-plate').boundingBox();
       release();
       await clean();
-      assert.ok((await read()).some(t=>t.target.includes('ink-proof')),'a slow portrait should develop over the small drawing');
+      assert.deepEqual(await read(),['preview'],'a slow portrait should develop over the small drawing');
       const ready=await sheet.locator('.hero-plate').boundingBox();
       assert.ok(Math.abs(box.height-ready.height)<1&&Math.abs(box.y-ready.y)<1,'portrait arrival shifted the article');
       await snap('plate');
@@ -83,15 +85,13 @@ fs.mkdirSync(folder,{recursive:true});
       await page('survivorship-bias');
       await sheet.locator('.only-study.has-study').waitFor();
       assert.ok(await sheet.evaluate(d=>d.querySelector('.full-plate').getAttribute('aria-label')===d.querySelector('.margin-print img').alt));
-      const forward=await read();
-      assert.ok(forward.some(t=>t.target==='full-plate'&&t.start?.startsWith('translate3d(')&&!t.start.startsWith('translate3d(-')));
+      await after('page');
       await p.keyboard.press('ArrowLeft');
       await page('confirmation');
-      assert.ok((await read()).some(t=>t.target==='full-plate'&&t.start?.startsWith('translate3d(-')));
+      await after('page');
       await p.keyboard.press('Escape');
       await sheet.waitFor({state:'hidden'});
-      const close=await read();
-      assert.ok(close.some(t=>t.target==='turn-veil')&&close.some(t=>t.target.startsWith('turn-layer'))&&close.every(t=>t.inert));
+      await after('close');
       await clean();
       await click(idea);
       await page('confirmation');
@@ -102,7 +102,7 @@ fs.mkdirSync(folder,{recursive:true});
       await read();
       await click(target);
       await page(id);
-      assert.ok((await read()).some(t=>t.target==='turn-layer'),'link to another illustrated idea');
+      await after('page');
       await p.goBack();
       await page('confirmation');
       await clean();
@@ -122,7 +122,20 @@ fs.mkdirSync(folder,{recursive:true});
       await p.evaluate(()=>localStorage.removeItem('second-look.motion'));
       await p.goto(t+'&direct#all/anchoring');
       await page('anchoring');
-      assert.ok((await read()).some(t=>t.target==='dialog-title'),'direct open');
+      assert.deepEqual((await read()).filter(t=>t!=='preview'),[],'a direct link should not animate from a blank page');
+      // Two keys before the browser can capture a single frame must turn
+      // exactly two pages, including on WebKit with a pending snapshot.
+      const two=await p.evaluate(()=>{
+        const wanted=activeList[(activeList.indexOf(selected)+2)%activeList.length].id;
+        for(let n=0;n<2;n++)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+        return wanted;
+      });
+      await page(two);
+      await clean();
+      assert.deepEqual((await read()).filter(t=>t!=='preview'),['page','page']);
+      await click(p.locator('#find'));
+      await p.waitForFunction(()=>document.activeElement.matches('input[type=search]'));
+      await after('close');
       await p.goto(t+'&choices#all');
       await p.getByRole('combobox',{name:'Search ideas or situations'}).fill('sunny apartment');
       const choice=p.locator('.finder a[href="#all/confirmation/case-1"]');
@@ -130,7 +143,11 @@ fs.mkdirSync(folder,{recursive:true});
       await click(choice);
       await page('confirmation');
       assert.ok(await p.evaluate(()=>!!document.activeElement.closest('.case')));
-      assert.ok((await read()).some(t=>t.target==='turn-layer'),'preserve the chosen scene from search');
+      await after('open');
+      await p.keyboard.press('/');
+      await p.waitForFunction(()=>document.activeElement.matches('input[type=search]'));
+      assert.equal(await p.getByRole('combobox').inputValue(),'sunny apartment');
+      await after('close');
       await p.route('**/art/prints/p14.webp*',route=>route.abort());
       await p.goto(t+'&missing#all/survivorship-bias');
       await page('survivorship-bias');
@@ -141,7 +158,11 @@ fs.mkdirSync(folder,{recursive:true});
       await p.goto(t+'&quiet#all/inattentional-blindness');
       await page('inattentional-blindness');
       await clean();
-      assert.deepEqual(await read(),[],'reduced motion on a direct visit');
+      await p.keyboard.press('ArrowRight');
+      await p.waitForFunction(()=>selected?.id!=='inattentional-blindness');
+      await p.keyboard.press('Escape');
+      await sheet.waitFor({state:'hidden'});
+      assert.deepEqual(await read(),[],'reduced motion on direct visit, page turn and close');
       await p.close();
     }
     assert.deepEqual(errors,[]);

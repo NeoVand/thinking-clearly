@@ -6,7 +6,7 @@ const {impression,revised,maps}=require('./impressions.cjs');
 const etch=require('./etch.cjs');
 const {stage,sharp}=require('./stage.cjs');
 const output='edition/art/motion';
-const names=maps.concat(Array.from({length:18},(_,i)=>String(i)).concat(Array.from({length:6},(_,i)=>'wide'+i),Array.from({length:81},(_,i)=>'p'+i),Array.from({length:162},(_,i)=>'s'+i)));
+const names=maps.concat(require('./twilight.cjs').reels,Array.from({length:18},(_,i)=>String(i)).concat(Array.from({length:6},(_,i)=>'wide'+i),Array.from({length:81},(_,i)=>'p'+i),Array.from({length:162},(_,i)=>'s'+i)));
 const args=process.argv.slice(2);
 const ids=args.filter(s=>!s.startsWith('--'));
 fs.mkdirSync(output,{recursive:true});
@@ -14,7 +14,7 @@ const { once }=require('node:events');
 async function encode(id,frames,w,h,rate,delay){
  const file=output+'/'+id+'.gif';
  // A single palette and a fixed background keep the ink texture stable.
- const colors=kept.has(id) ? (/^(wide)?5$/.test(id)?192:96) : 128;
+ const colors=id.startsWith('night')?248:kept.has(id) ? (/^(wide)?5$/.test(id)?192:96) : 128;
  const palette=`split[x][y];[x]palettegen=max_colors=${colors}:stats_mode=diff[p];[y][p]paletteuse=dither=none:diff_mode=rectangle`;
  const p=spawn('ffmpeg',['-loglevel','error','-y','-threads','1','-f','rawvideo','-pix_fmt','rgba','-s',w+'x'+h,'-r',String(rate),'-i','-','-filter_complex_threads','1','-filter_complex',palette,'-loop','0','-final_delay',String(delay),'-f','gif',file+'.tmp'],{stdio:['pipe','ignore','inherit']});
  const completion=once(p,'close');
@@ -47,7 +47,7 @@ async function die(id){
 async function render(id){
  if(kept.has(id)&&!args.includes('--legacy'))return;
  if(!kept.has(id)){
-   const {frames,w,h,rate,delay=23}=id==='map5'?await require('./map-die.cjs')():
+   const {frames,w,h,rate,delay=23}=id.startsWith('night')?await require('./twilight.cjs').animate(id):id==='map5'?await require('./map-die.cjs')():
      revised.has(id)?await impression(id):engraved[id]?await etch(id):await require('./cells.cjs')(id);
    const file='edition/art/'+(/^[ps]/.test(id)?'prints/'+id:'press-'+id);
    const image=sharp(frames[0],{raw:{width:w,height:h,channels:4}}).removeAlpha();

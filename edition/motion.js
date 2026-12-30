@@ -43,7 +43,9 @@
   // A cached animated image can share a clock with another element (including
   // a detached preload). Cache the bytes, but give each run a fresh decoder.
   async function source(run){
-    const path = 'art/motion/' + run.el.dataset.motion + '.gif';
+    const name=run.el.dataset.motion;
+    const reel=document.documentElement.dataset.theme==='dark'?name.replace(/^map/,'night'):name;
+    const path='art/motion/'+reel+'.gif';
     if(!window.resolvePlate && location.protocol === 'file:'){
       // Browsers generally block fetch() between local files.
       return path + '?play=' + (++serial);
@@ -272,6 +274,10 @@
     }
     restart();
   });
+  // The map has two separately engraved sets of films. Retire the previous
+  // decoder before changing inks, even in the middle of a hover.
+  new MutationObserver(()=>{if(main.querySelector('.compass'))restart()})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   document.addEventListener('visibilitychange',restart);
   window.addEventListener('beforeprint',clear);
   window.addEventListener('afterprint',restart);

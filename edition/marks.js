@@ -4,14 +4,14 @@
   // The four navigation symbols each have one moving detail.
   const nav = {
     map: `<path d="M12 1A11 11 0 1 1 12 23 11 11 0 1 1 12 1ZM12 3.4A8.6 8.6 0 1 0 12 20.6 8.6 8.6 0 1 0 12 3.4Z"/>
-      <path class="needle" d="M17.8 6.2 14.1 14.2 6.1 17.8 9.8 9.8ZM10.5 12A1.5 1.5 0 1 0 13.5 12 1.5 1.5 0 1 0 10.5 12Z"/>`,
+      <path class="needle" d="M18.3 5.7 14.9 14.9 5.7 18.3 9.1 9.1ZM10.5 12A1.5 1.5 0 1 0 13.5 12 1.5 1.5 0 1 0 10.5 12Z"/>`,
     all: `<path d="M2.8 2.9Q7.6 2.9 11 5.7L11.2 18.6Q7.6 16.5 2.8 16.4ZM.6 6.2H1.6V17.8Q7.9 17.7 12 20.4 16 17.7 22.5 17.8V6.2H23.5V20Q16.8 19.7 12 22.5 7.3 19.8.6 20Z"/>
-      <path class="page-turn" d="M21.3 2.9Q16.6 2.8 13 5.7L12.8 18.6Q16.2 16.4 21.3 16.4Z"/>`,
-    posters: `<path d="M2.5 1.4H21.4L21.7 22.5H2.5ZM4.8 3.6V15.1L8.9 10.3 11.1 13 15.7 6.9 19.2 11.8V3.6ZM4.8 17.8H19.3V20.2H4.8Z"/>
-      <circle class="print-sun" cx="8.2" cy="7.1" r="2"/>`,
-    life: `<path d="M1 10.7C1 5.7 5.4 2 12 2S23 5.7 23 10.7C23 16.3 18.4 19.6 11.5 19.5L5 22.7 5.9 18.1C2.6 16.4 1 14 1 10.7Z"/>
-      <g fill="var(--paper)"><path class="quote" d="M10.9 6.2Q6.3 7.2 6.3 11.4A2.35 2.35 0 1 0 9 9.1Q9.6 7.9 11.2 7.4Z"/>
-      <path class="quote" d="M17.7 6.2Q13.1 7.2 13.1 11.4A2.35 2.35 0 1 0 15.8 9.1Q16.4 7.9 18 7.4Z"/></g>`
+      <path class="page-turn" d="M21.3 2.9Q16.6 2.8 13 5.7L12.8 18.6Q16.2 16.4 21.3 16.4ZM14.4 7.5Q16.8 6 20 6L20 7.25Q17 7.1 14.4 8.7ZM14.4 10.8Q16.8 9.3 20 9.3L20 10.45Q17 10.4 14.4 12Z"/>`,
+    posters: `<circle class="print-sun" cx="10.3" cy="10.1" r="5.15"/>
+      <path d="M1.6 1.1H22L22.25 22.9H1.8ZM4 3.45V15.7L8.3 11.4 11.4 14.2 16.35 8.4 19.9 12.7V3.45ZM4 18.5H19.9V20.4H4Z"/>`,
+    life: `<path d="M.6 10.7C.6 5 5.3 1 12 1S23.5 5 23.5 10.7C23.5 16.3 18.5 20.6 11.5 20.6L4 23.6 5.1 18.8C2.2 17 .6 14 .6 10.7ZM3.1 10.7C3.1 15 6.9 18.15 12 18.15S21 15 21 10.7C21 6.5 17.2 3.4 12 3.4S3.1 6.5 3.1 10.7Z"/>
+      <path class="quote" d="M10.6 5.8Q5.4 7.1 5.4 12.1A2.9 2.9 0 1 0 8.8 9.35Q9.3 8 11.1 7.1Z"/>
+      <path class="quote" d="M17.9 5.8Q12.7 7.1 12.7 12.1A2.9 2.9 0 1 0 16.1 9.35Q16.6 8 18.4 7.1Z"/>`
   };
   const marks = {
     surprise: 'M1 4.7H4.5C10 4.7 13.7 17.1 17.4 17L17.1 13.5 23.5 18.2 17 22.6 17.3 19.5C11.4 19.5 8.5 7.2 4.1 7.2H1ZM1 17H4Q6.4 17 8.9 13.5L10.5 15.5Q7.5 19.5 4.4 19.5H1ZM12.3 8Q14.9 4.7 17.3 4.7L17 1.4 23.5 5.9 17.1 10.5 17.4 7.2Q16.2 7.2 14 10Z',
@@ -43,22 +43,28 @@
   const red = 'var(--red)', paper = 'var(--paper)';
   const profile = `<path d="M1 28Q5 21 2 15C-2 6 5 .6 12 3Q16 4.6 16 10L19 14.6 16.2 15.5 16.2 17 14 17.4 16 18 15.3 20Q15 21 11 20L13 27.5ZM11.6 10.8 14.2 12 14.1 9.6ZM3.6 13.4Q1.3 7.2 8.7 4.2 3.6 8.3 3.6 13.4Z"/>`;
 
-  // Project a rotating cube. Side faces carry opposite values (1/6, 2/5).
+  // Match both map engravings at rest. Five up, three left and one right.
+  // Side faces carry opposite values (1/6, 3/4).
   const pips = {
-    1:[[0,0]], 2:[[-5,-5],[5,5]], 3:[[-5,-5],[0,0],[5,5]],
+    1:[[0,0]], 3:[[-5,-5],[0,0],[5,5]], 4:[[-5,-5],[5,-5],[-5,5],[5,5]],
     5:[[-5,-5],[5,-5],[0,0],[-5,5],[5,5]],
     6:[[-5,-5],[5,-5],[-5,0],[5,0],[-5,5],[5,5]]
   };
   const face = n => {
-    const dark = n===2 || n===5;
-    const spots = pips[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${n===1?5:n===2?2.8:2.15}"/>`);
-    return `<g data-part><path fill="${dark?'var(--ink)':paper}" stroke="var(--ink)" stroke-linejoin="round" stroke-width="2.1"/>
+    const dark = n===3 || n===4;
+    const spots = pips[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${n===1?5:n===3?2.45:2.15}"/>`);
+    return `<g data-part data-side="${n}"><path fill="${dark?'var(--ink)':paper}" stroke="var(--ink)" stroke-linejoin="round" stroke-width="2.1"/>
       <g fill="${n===1?red:dark?paper:'var(--ink)'}">${spots.join('')}</g></g>`;
   };
   const families = {
     Evidence: {
       art: `<path d="M12 1C19 .7 24 6 24 12.3Q24 16 22 18.7L31.6 27 27 31.6 18.7 22Q16 24.2 12 24C5 24 1 18.8 1 12 1 6 6 1.3 12 1ZM12 4.2C7.2 4.4 4.5 8 4.5 12.5S8.2 21 13 20.7C17.2 20.5 21 16.9 20.6 11.9S16 4 12 4.2ZM21.1 21.8 27.3 29 28.3 28Z"/>
-        <g fill="${red}"><path d="M5.4 13.8 10.4 12Q12 10.6 14.4 10.5 16 8 19.6 10.6L17.6 11.3Q15 15.4 11.7 14.6L7.4 17.8 8.8 14.5Z"/>
+        <g class="chasing">
+          <circle cx="12.5" cy="12.4" r="8.5" fill="#0c4653"/>
+          <path d="M5.3 12Q6 6.6 11.3 5.3Q7.4 7 5.3 12ZM3.1 8A10.4 10.4 0 0 1 16.7 3Q8.1 1.5 3.1 8ZM19.6 20.9 21 19.3 29.2 26.9 28.6 27.5Z"/>
+          <path fill="#bd5a2b" d="M23.3 24 24.4 22.8 29.2 27.3 28 28.5Z"/>
+        </g>
+        <g class="robin" fill="${red}"><path d="M5.4 13.8 10.4 12Q12 10.6 14.4 10.5 16 8 19.6 10.6L17.6 11.3Q15 15.4 11.7 14.6L7.4 17.8 8.8 14.5Z"/>
         <path data-part/></g>`,
       pose([bird],t){
         // Two wingbeats inside the lens.
@@ -68,7 +74,9 @@
     },
     Influence: {
       art: [0,1,2].map(i=>`<g transform="translate(${i*6.3} ${i*1.3})">
-        <g data-part fill="${i===1?red:'var(--ink)'}" stroke="${paper}" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke">${profile}</g></g>`).join(''),
+        <g class="cameo-${i}" data-part fill="${i===1?red:'var(--ink)'}" stroke="${paper}" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke">${profile}
+          <path class="chasing" fill="#153a47" stroke="none" d="M5 25Q8 24 9.7 20L8.5 25ZM4.5 17Q2.8 10 11 6Q5.1 11.2 4.5 17ZM9.6 10.9 14 9.2 13.8 11.9Z"/>
+        </g></g>`).join(''),
       pose(heads,t){
         // A nod travels from the speaker to each listener.
         heads.forEach((head,i)=>{
@@ -79,7 +87,8 @@
     },
     Attention: {
       art: `<path d="M.3 17.4Q15.7-2 31.6 16.8C22.4 31 9 30 .3 17.4ZM4.6 17.6Q16 30.3 27.6 17.1 16.8 4.2 4.6 17.6ZM1.7 7.1 4.6 5.3 7.4 10 5.9 11ZM9.8 3.1 13.1 2.5 13.3 7.3 11.3 7.7ZM19 2.4 22.2 3.3 20.7 7.5 18.4 6.8ZM27.7 4.6 30.4 6.6 26.3 10.5 24.8 9.4ZM7 25.4Q16 30.7 25 25.4 16.1 33.7 7 25.4Z"/>
-        <g data-part><circle r="6.2" fill="${red}"/><circle r="3.35"/><circle cx="1.4" cy="-1.4" r="1.35" fill="${paper}"/></g>`,
+        <path class="chasing" d="M3.7 17.5Q16 3 28.5 17.1 16 31.7 3.7 17.5Z"/>
+        <g data-part><circle class="iris" r="6.2" fill="${red}"/><circle class="ink-pupil" r="3.35"/><circle cx="1.4" cy="-1.4" r="1.35" fill="#fff"/></g>`,
       pose([iris],t){
         const x = 18.1 - 5.9*ease(t/.19) + 7.2*ease((t-.41)/.19) - 1.3*ease((t-.78)/.22);
         iris.setAttribute('transform',`translate(${x} 17.2)`);
@@ -89,9 +98,12 @@
       art: `<path d="M14 28 14.7 7Q16 1 17.3 7L18 28 23 27.8 24 30.6 8 30.5 9 28Z"/>
         <g data-part>
           <path d="M2 6 30 5.7 30 9 2 8.7Z"/>
-          <g data-part><path d="M7 6 .4 19Q7 29 13.6 19ZM7 11 10.5 18.5 3.6 18.5Z"/></g>
-          <g data-part><path d="M25 6 18.4 19H21L25 11 29 19H31.6Z"/><path fill="${red}" d="M18.3 18.8 31.7 18.8Q26 29.5 18.3 18.8Z"/></g>
-        </g><circle cx="16" cy="7.3" r="2.8"/><circle cx="16" cy="7.3" r="1" fill="${paper}"/>`,
+          <g data-part><path d="M7 6 .4 19Q7 29 13.6 19ZM7 11 10.5 18.5 3.6 18.5Z"/>
+            <path class="chasing" fill="#74cdc8" d="M.4 18.5H13.6Q7 30 .4 18.5Z"/></g>
+          <g data-part><path d="M25 6 18.4 19H21L25 11 29 19H31.6Z"/><path class="pan" fill="${red}" d="M18.3 18.8 31.7 18.8Q26 29.5 18.3 18.8Z"/></g>
+        </g><circle cx="16" cy="7.3" r="2.8"/><circle cx="16" cy="7.3" r="1" fill="${paper}"/>
+        <g class="chasing"><circle cx="16" cy="7.3" r="2.15" fill="#cf452a" stroke="#ffedcf" stroke-width=".9"/>
+          <path fill="#ffedcf" d="M16 12 16.2 26.6H15ZM7 30H25V31H7Z"/></g>`,
       pose([beam,left,right],t){
         const tilt = 14 - 34*ease(t/.34) + 38*ease((t-.34)/.39) - 4*ease((t-.73)/.27);
         rotate(beam,tilt,16,7.3);
@@ -102,7 +114,12 @@
     Time: {
       art: `<g data-part>
         <path d="M4 1H28V4.6H26Q25 13 19 16 25 19 26 27.4H28V31H4V27.4H6Q7 19 13 16 7 13 6 4.6H4ZM9.2 4.6C9.6 11 15.2 13 15.2 16S9.6 21 9.2 27.4H22.8C22.4 21 16.8 19 16.8 16S22.4 11 22.8 4.6Z"/>
-        <g fill="${red}"><path data-part d="M10 6.6 22 6.6Q20 11 16 14 12 11 10 6.6Z"/>
+        <g class="chasing">
+          <path fill="#114555" d="M8.4 4.5H23.6Q23 12 16 16Q23 20 23.6 27.4H8.4Q8.7 20 16 16Q9 11 8.4 4.5Z"/>
+          <path fill="#ffedcf" d="M4 1H28V2H4ZM4 27.6H28V28.6H4ZM10 25Q10 21 14 19L11.5 24.7Z"/>
+          <path fill="#ac6233" d="M5 3.6H27V4.7H5ZM5 30H27V31H5Z"/>
+        </g>
+        <g class="sand" fill="${red}"><path data-part d="M10 6.6 22 6.6Q20 11 16 14 12 11 10 6.6Z"/>
         <path data-part d="M10 27.4H22Q20 23 16 20 12 23 10 27.4Z"/><path data-part d="M15.3 12H16.7V23H15.3Z"/></g>
         </g>`,
       pose([glass,top,base,stream],t){
@@ -114,7 +131,7 @@
       }
     },
     Chance: {
-      art: [1,2,6,5,3].map(face).join(''),
+      art: [1,3,6,4,5].map(face).join(''),
       pose(sides,t){
         const yaw = .63 + 2*PI*ease(t);
         const lift = sin(PI*t)**2, pitch = .54 - .1*lift;

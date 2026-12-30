@@ -22,7 +22,7 @@ for(const name of ['sprig','foot']){
  document.documentElement.style.setProperty('--'+name,'url("'+etching(name)+'")');
 }
 const nightPrint=name=>asset('art/nocturne/'+name+'.webp');
-for(const [name,key] of Object.entries({impression:'reader-impression',swallow:'reader-swallow',cat:'reader-cat',coast:'coast',compass:'compass'})){
+for(const [name,key] of Object.entries({impression:'reader-impression',swallow:'reader-swallow',cat:'reader-cat',coast:'coast'})){
   document.documentElement.style.setProperty('--night-'+name,'url("'+nightPrint(key)+'")');
 }
 const icon=window.inkIcon;
@@ -62,7 +62,7 @@ const findButton=document.getElementById('find');
 findButton.innerHTML=searchIcon;
 function findIdeas(){
   if(mode!=='all'){searchRequested=true;location.hash='all';return}
-  if(dialog.open)dismiss();
+  if(dialog.open){searchRequested=true;dismiss();return}
   const field=main.querySelector('input');
   field.scrollIntoView({block:'center'});
   field.focus({preventScroll:true});
@@ -96,6 +96,14 @@ const mapSubjects=[
  'A winding road climbs to a red summit flag.',
  'An ivory die tumbles across the page.'
 ];
+const nightSubjects=[
+ 'A red bird flies against the flock reflected in a man’s round spectacles.',
+ 'A single vermilion goose faces us while five dark geese look to the right.',
+ 'A gold anchor hangs from a brocade balloon.',
+ 'Gold coins fall into a red paper boat on a high wave.',
+ 'A winding gold road climbs to a red summit flag.',
+ 'A blue die with gold pips and one red dot tumbles in the dark.'
+];
 const shortLines=[
  'We go easy on evidence we like.',
  'A crowd can copy one hunch.',
@@ -107,7 +115,7 @@ const shortLines=[
 function drawMap(){
   const doors=sections.map(({id,index,lead,family,articles})=>`
    <a href="#${id}" class="door t${index}">
-     <div class="print"><span class="cameo">${img('map'+index,mapSubjects[index],lead.id)}</span></div>
+     <div class="print"><span class="cameo"><img data-motion="map${index}" class="${lead.id}" ${sceneSource('press-map'+index)} alt="${(document.documentElement.dataset.theme==='dark'?nightSubjects:mapSubjects)[index]}" draggable="false"></span></div>
      <div class="legend"><h2>${familyLabel(family)}</h2><span class="count">${articles.length} ideas</span>
      <p><strong>${lead.name}.</strong> <span class="full-line">${lead.line}</span><span class="brief-line">${shortLines[index]}</span></p></div>
    </a>`).join('');
@@ -334,7 +342,8 @@ function roll(button){
 }
 const isWall=()=>mode==='life'||mode==='posters';
 const backURL=()=>isWall()?wallURL():'#'+mode;
-function render(){
+function render(immediate=false){
+  if(!immediate&&window.turnReader?.(()=>render(true)))return;
   const [route,id]=location.hash.slice(1).split('/');
   const newMode=modes.includes(route)||Object.hasOwn(byGroup,route)?route:'map';
   const last=selected;
@@ -387,7 +396,7 @@ function render(){
   }else{
     if(header.parentElement!==masthead)masthead.append(header);
     dialog.close();
-    if(searchRequested&&mode==='all')main.querySelector('input').focus({preventScroll:true});
+    if(searchRequested&&mode==='all')findIdeas();
     else if(last&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
     searchRequested=false;
   }

@@ -20,7 +20,7 @@ const scripts=[loader,...['marks.js','outline.js','stories.js','ideas.js','exper
 const css=['board.css','atlas.css','collection.css','experiments.css','marks.css','ink.css','folio.css','walls.css','spread.css','atelier.css','map.css','light.css','sharing.css','finder.css','night.css','night-sky.css','night-reader.css','entrance.css','turn.css'].map(name=>read(name)).join('\n').replace(/url\((fonts\/[^)]+)\)/g,(_,name)=>'url(data:font/woff2;base64,'+read(name,'base64')+')');
 const licenses=['dm-sans','fraunces','newsreader','alegreya-sc'].map(name=>read('fonts/'+name+'-LICENSE.txt')).join('\n');
 const result=read('index.html')
- .replace('href="favicon.svg"','href="data:image/svg+xml;base64,'+read('favicon.svg','base64')+'"')
+ .replace(/href="favicon\.svg(?:\?v=\d+)?"/,'href="data:image/svg+xml;base64,'+read('favicon.svg','base64')+'"')
  .replace(/<link rel="stylesheet"[^>]+>/g,'').replace(/<script defer src="[^"]+"><\/script>/g,'')
  .replace('</head>',()=>'<style>'+css+'</style>\n<!--\n'+licenses.replaceAll('--','—')+'\n-->\n</head>')
  .replace('</body>',()=>'<script>'+scripts+'</script>\n</body>');

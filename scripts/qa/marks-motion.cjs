@@ -3,11 +3,49 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 process.chdir(path.resolve(__dirname,'../..'));
-const {chromium,webkit} = require(require.resolve('playwright',{paths:[
+const pkg=name=>require(require.resolve(name,{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
 ]}));
+const {chromium,webkit}=pkg('playwright'),sharp=pkg('sharp');
 const url = pathToFileURL('edition/index.html').href;
 const safari = process.argv.includes('--webkit');
+
+// The actual printed symbols should carry roughly equal amounts of red,
+// even where the foreground engraving obscures the red sunset.
+async function palette(browser) {
+  const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  const families=[];
+  for(const theme of ['light','dark']){
+    await p.goto(url+'?theme='+theme+'#map');
+    await p.evaluate(()=>document.fonts.ready);
+    const {masthead,compass,symbols}=await p.evaluate(()=>{
+      const colors=selector=>[...document.querySelector(selector).querySelectorAll('circle')].map(el=>getComputedStyle(el).fill);
+      const marks=[...document.querySelectorAll('.door svg.family-mark')];
+      return {
+        masthead:colors('header .gaze'),compass:colors('.lens .pupil'),
+        symbols:marks.map(svg=>[...svg.querySelectorAll('path,circle')].map(el=>getComputedStyle(el).fill))
+      };
+    });
+    assert.deepEqual(masthead,compass,theme+' matched irises, black pupils and pinlights');
+    assert.equal(masthead[2],'rgb(255, 255, 255)');
+    assert.equal(symbols.length,6);
+    families.push(symbols);
+    const screen=await p.screenshot(),reds=[];
+    for(const icon of await p.locator('header nav .ink-mark').all()){
+      const box=await icon.boundingBox();
+      const {data}=await sharp(screen).extract({
+        left:Math.round(box.x),top:Math.round(box.y),width:Math.round(box.width),height:Math.round(box.height)
+      }).removeAlpha().raw().toBuffer({resolveWithObject:true});
+      let red=0;
+      for(let i=0;i<data.length;i+=3)if(data[i]-data[i+1]>85&&data[i]-data[i+2]>105)red++;
+      reds.push(red);
+    }
+    assert.equal(reds.length,4);
+    assert.ok(Math.min(...reds)>24&&Math.max(...reds)<2*Math.min(...reds),theme+' red coverage '+reds);
+  }
+  for(const [i,mark] of families[0].entries())assert.notDeepEqual(mark,families[1][i],'missing night printing '+i);
+  await p.close();
+}
 
 (async()=>{
   const browser = safari ? await webkit.launch() : await chromium.launch({channel:'chrome'});
@@ -93,7 +131,7 @@ const safari = process.argv.includes('--webkit');
     const phone = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
     phone.on('pageerror',err=>errors.push(err.message));
     await phone.clock.install();
-    await phone.goto(url+'#all');
+    await phone.goto(url+'?theme=dark#all');
     await phone.clock.runFor(900);
     assert.ok((await gaze(phone))[0]>6,'no short glance on touch device');
     await phone.locator('header').dispatchEvent('pointerdown',{pointerType:'touch',clientX:30,clientY:709});
@@ -101,6 +139,7 @@ const safari = process.argv.includes('--webkit');
     assert.ok((await gaze(phone))[1]>10,'no tracking on touch');
     await phone.clock.runFor(1250);
     assert.ok((await gaze(phone)).every(d=>Math.abs(d)<.2),'touch glance did not settle');
+    await palette(browser);
     assert.deepEqual(errors,[]);
     console.log(safari?'WebKit':'Chrome','passed mark interaction and motion preferences.');
   } finally {

@@ -22,6 +22,7 @@ const timer=player.match(/const ms\s*=.*?\?\s*(\d+)\s*:\s*(\d+)/);
 const fade=Number(player.match(/const fade\s*=\s*(\d+)/)?.[1]||0);
 function title(id){
  const n=Number(id.match(/\d+/)[0]);
+ if(id.startsWith('night'))return leads[mapOrder[n]]+' (night map)';
  if(id.startsWith('wide')||id.startsWith('map'))return leads[mapOrder[n]]+(id.startsWith('wide')?' (wide)':' (map)');
  if(id.startsWith('p'))return plates[n].title;
  if(id.startsWith('s')){

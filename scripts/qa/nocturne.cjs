@@ -33,14 +33,37 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       await p.evaluate(hash=>location.hash=hash,route);
       await p.waitForFunction(r=>document.body.dataset.mode===r&&!document.documentElement.classList.contains('changing-scene'),route);
     };
+    const reels=new Set();
+    p.on('request',r=>{
+      const match=r.url().match(/motion\/((?:night|map)\d)\.gif/);
+      if(match)reels.add(match[1]);
+    });
     await p.goto(home+'#map');
     await expectTheme('dark');
     assert.match(await p.locator('.seascape').getAttribute('src'),/nocturne/);
+    const checkMap=async prefix=>{
+      const results=await p.locator('.door .cameo>img:not([data-playing])').evaluateAll(nodes=>
+        Promise.all(nodes.map(async i=>{await i.decode();return new URL(i.currentSrc).pathname.split('/').at(-1)})));
+      assert.deepEqual(results,Array.from({length:6},(_,i)=>'press-'+prefix+i+'.webp'));
+    };
+    await checkMap('night');
+    for(let i=0;i<6;i++){
+      const item=p.locator('.door.t'+i);
+      await item.hover();
+      await item.locator('img[data-playing]').waitFor();
+      assert.ok(reels.has('night'+i));
+      assert.equal(await p.locator('img[data-playing]').count(),1);
+    }
+    assert.equal(reels.size,6,'The dark view must never play a daylight film');
     let sunrise;
     const overcast=new Promise(resolve=>{sunrise=resolve});
     await p.route('**/atelier/map-sunset*.webp*',async r=>{await overcast;await r.continue()});
     assert.ok(await p.evaluate(()=>ink.includes('sun-eye')));
     await p.emulateMedia({colorScheme:'light'});await expectTheme('light');
+    await checkMap('map');
+    await p.locator('.door.t0').hover();
+    await p.locator('.door.t0 img[data-playing]').waitFor();
+    assert.ok(reels.has('map0'));
     const sea=p.locator('.seascape');
     assert.equal(await sea.evaluate(i=>getComputedStyle(i).visibility),'hidden');
     sunrise();

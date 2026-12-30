@@ -12,7 +12,9 @@ An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead 
 
 Open [the night map](https://neovand.github.io/thinking-clearly/?theme=dark#map) or [the daylight gallery](https://neovand.github.io/thinking-clearly/?theme=light#all). A first visit follows the device setting. Use the moon or sun beside the navigation to save a choice on this device. Preview links leave that choice alone.
 
-The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. All 87 ideas keep their original prints and animated films. The [artwork](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
+The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. All 87 ideas keep their original prints and animated films. The [landscapes](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
+
+The six [night map illustrations and prompts](art/edition/twilight/) use gold, vermilion and turquoise on black. The [motion renderer](scripts/motion/twilight.cjs) animates the reflected flock, changing plumage, pendulum, falling coins, climbing car and spinning die. The die uses two views of the engraving as textures on a rotating solid.
 
 ## Explore the guide
 
@@ -22,7 +24,7 @@ Press **/** to search by idea, family or situation. Try “camera” or “secon
 
 Below Research notes, **See also** connects each article to three other stories. Follow a link and use your browser’s Back button to return to the same place. **Share** gives each idea a stable public link, such as [Sunk cost fallacy](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/), with a [large illustrated preview](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/card.jpg).
 
-Prints animate one at a time as they come into view. Hover or focus a card to replay its animation. Choose a print to follow it into the article. While the full portrait loads, a smaller illustration holds its place. The play/pause control remembers your preference. If your device requests reduced motion, the first visit starts with still images.
+Prints animate one at a time as they come into view. Hover or focus a card to replay its animation. Open an article to see the print and text dissolve in place. While the full portrait loads, a smaller illustration holds its place. The play/pause control remembers your preference. If your device requests reduced motion, the first visit starts with still images.
 
 ## Publishing
 
@@ -55,13 +57,13 @@ npm run review
 
 ## Artwork
 
-The [map and reader illustrations](art/edition/atelier) include a hand-lettered title, six chapter scenes, six horizons and a set of small engravings. The clouds move at three depths. A small WebGL canvas adds reflected light to the water. The complete print remains in place when WebGL is unavailable.
+The [map and reader illustrations](art/edition/atelier) include a hand-lettered title, six chapter scenes, six horizons and a set of small engravings. Each cloud has its own wind speed, vertical drift and response to the pointer. A small WebGL canvas adds reflected light to the water. The complete print remains in place when WebGL is unavailable.
 
 The [reading edition](art/edition/folio) adds 86 portrait illustrations. Each pairs a large still image with a smaller moving print. [Gambler’s fallacy](https://neovand.github.io/thinking-clearly/#chance/gambler) keeps its interactive die. The large eye on the Map follows the pointer, glances at taps and blinks when motion is enabled.
 
 [![Six animated prints from Second Look](docs/second-look.gif)](https://neovand.github.io/thinking-clearly/)
 
-The 273 films include 87 main prints, 174 scene drawings, six wide index banners and six separate Map illustrations. The [original sheets](art/edition/film) and [new sheets](art/edition/impressions) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) and [new sequences](scripts/motion/impressions.cjs) set each print’s resting pose and timing. The player keeps the still in place and starts each animation with its own clock, including repeat hovers. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The [Map die](scripts/motion/map-die.cjs) renders a tumbling 3D solid with fixed pips. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
+The 279 films include 87 main prints, 174 scene drawings, six wide index banners and twelve Map illustrations split between daylight and night. The [original sheets](art/edition/film) and [new sheets](art/edition/impressions) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) and [new sequences](scripts/motion/impressions.cjs) set each print’s resting pose and timing. The player keeps the still in place and starts each animation with its own clock, including repeat hovers. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The [Map die](scripts/motion/map-die.cjs) renders a tumbling 3D solid with fixed pips. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
 
 - Use `npm run animate` with FFmpeg on your PATH to rebuild the revised GIFs and their stills, inspect motion frames and update the README preview.
 - Use `node scripts/motion/render.cjs p4 s82` to render just the lighthouse and leaking pipe. Run `node scripts/motion/proof.cjs` for contact sheets in `reports/animation/`.

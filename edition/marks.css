@@ -91,9 +91,47 @@ svg.family-mark,.section-title svg.family-mark{
 }
 @keyframes sunrise{
   28%{transform:translateY(5px)}
-  63%{transform:translate(3px,-.9px);fill:var(--red)}
+  63%{transform:translate(1.2px,-.9px)}
 }
 @keyframes speak{
-  40%{transform:translateY(-2.6px)}
+  40%{transform:translateY(-1.8px)}
   70%{transform:translateY(.8px)}
+}
+
+/* Red is a second ink, independent of the active link colour. */
+header nav svg.ink-mark { color:var(--ink) }
+header nav svg.ink-mark :is(.needle,.page-turn,.print-sun,.quote) { fill:var(--mark-red,#cc2f12) }
+.family-mark .chasing { display:none }
+.family-mark .ink-pupil { fill:#1c170f }
+
+@media screen {
+  html[data-theme=dark] header nav svg.ink-mark { --mark-red:#ff5d37 }
+  /* The night seal shares the compass eye's printed iris and pinlight. */
+  html[data-theme=dark] .seal .sclera { fill:#ffeac3 }
+  html[data-theme=dark] .seal .hatching { fill:#966141 }
+  html[data-theme=dark] .seal .iris { fill:#ff5124;stroke:#130f10 }
+  html[data-theme=dark] .seal .gaze { fill:#180f11 }
+  html[data-theme=dark] .seal .eyelids { stroke:#ffd483 }
+  html[data-theme=dark] .seal .lashes { stroke:#ffe5a6 }
+
+  /* Gold, coral and blue enamel. The additional cuts only appear at night.
+     The same moving parts turn and settle in both printings. */
+  html[data-theme=dark] .family-mark {
+    --gilt:#ffd180;--ivory:#ffedcf;--coral:#ff6f45;--teal:#79cdc8;
+  }
+  html[data-theme=dark] .family-mark .chasing { display:inline }
+  html[data-theme=dark] .family-mark[data-family]:not([data-family=Chance]) { fill:var(--gilt) }
+  html[data-theme=dark] .family-mark :is(.robin,.cameo-1,.pan,.sand) { fill:var(--coral) }
+  html[data-theme=dark] .family-mark .cameo-0 { fill:var(--teal) }
+  html[data-theme=dark] .family-mark .cameo-2 { fill:var(--ivory) }
+  html[data-theme=dark] .family-mark[data-family=Evidence] .chasing { fill:var(--ivory) }
+  html[data-theme=dark] .family-mark[data-family=Attention] .chasing { fill:var(--ivory) }
+  html[data-theme=dark] .family-mark .iris { fill:#ff5124;stroke:#130f10;stroke-width:.65 }
+  html[data-theme=dark] .family-mark .ink-pupil { fill:#180f11 }
+
+  html[data-theme=dark] .family-mark [data-side]>path { fill:#113449;stroke:var(--gilt) }
+  html[data-theme=dark] .family-mark [data-side="5"]>path { fill:#20485c }
+  html[data-theme=dark] .family-mark [data-side="1"]>path { fill:#116074 }
+  html[data-theme=dark] .family-mark [data-side]>g { fill:var(--gilt) }
+  html[data-theme=dark] .family-mark [data-side="1"]>g { fill:#ff4c20;stroke:#ffe6ae;stroke-width:.95 }
 }

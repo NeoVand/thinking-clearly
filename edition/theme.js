@@ -25,6 +25,10 @@
    editions['atelier/horizon-'+name]=['coast'];
  }
  function source(id,theme){
+   if(id.startsWith('press-map')){
+     const path=theme==='dark'?id.replace('press-map','press-night'):id;
+     return {src:asset('art/'+path+'.webp')};
+   }
    const [name,small,large,sizes,daySize]=editions[id]||[];
    const night=theme==='dark'&&name;
    const path=night?'nocturne/'+name:id;
@@ -45,7 +49,7 @@
  },true);
  function refresh(theme){
   const dark=theme==='dark';
-  root.dataset.theme=theme;
+  if(root.dataset.theme!==theme)root.dataset.theme=theme;
   button.setAttribute('aria-pressed',String(dark));
   button.title=dark?'Switch to daylight':'Switch to night';
   root.style.colorScheme=theme;
@@ -55,6 +59,10 @@
   for(const img of document.querySelectorAll('img[data-scene]')){
     const next=source(img.dataset.scene,theme);
     if(img.getAttribute('src')===next.src)continue;
+    if(img.matches('.cameo img')){
+      const i=img.dataset.motion.slice(3);
+      img.alt=(dark?nightSubjects:mapSubjects)[i];
+    }
     img.setAttribute('data-waiting','');
     if(img.hasAttribute('srcset')&&!next.srcset){img.removeAttribute('srcset');img.removeAttribute('sizes')}
     Object.assign(img,next);
@@ -81,11 +89,6 @@
    refresh(theme);
    return;
   }
-  const p=button.getBoundingClientRect(),x=p.left+p.width/2,y=p.top+p.height/2;
-  const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
-  const ring=size=>'circle('+size+'px at '+x+'px '+y+'px)';
-  root.style.setProperty('--eclipse-start',ring(8));
-  root.style.setProperty('--eclipse-end',ring(radius));
   root.classList.add('eclipse');
   // A bounded wait lets a cold cache catch up without trapping a slow reader.
   pending=theme;
@@ -96,12 +99,13 @@
   });
   transition.ready.catch(()=>{});
   current=transition;
-  transition.finished.finally(()=>{
+  const release=()=>{
    if(transition===current){
     current=null;
     root.classList.remove('eclipse');
    }
-  });
+  };
+  transition.finished.then(release,release);
  }
  // If the pointer rests on the switch, fetch only the alternate scenery
  // for this screen. Don't preload any GIFs or compete with a metered link.

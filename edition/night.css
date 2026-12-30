@@ -26,9 +26,10 @@ html[data-theme=dark] #theme .icon-sun{display:block;color:var(--accent)}
  [data-theme=dark] .spot{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
  [data-theme=dark] .family-mark{fill:var(--ink);color:var(--ink)}
 }
-@keyframes eclipse{from{clip-path:var(--eclipse-start)}to{clip-path:var(--eclipse-end)}}
-html.eclipse::view-transition-old(root),html.eclipse::view-transition-new(root){mix-blend-mode:normal;animation:none}
-html.eclipse::view-transition-new(root){animation:eclipse .68s cubic-bezier(.55,.01,.2,1) both}
+/* A change in ambient light, with one continuous exposure. */
+@keyframes dusk{from{opacity:1}to{opacity:0}}
+html.eclipse::view-transition-new(root){mix-blend-mode:normal;animation:none}
+html.eclipse::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:dusk .42s cubic-bezier(.4,0,.28,1) both}
 @media screen{
  [data-theme=dark] .sky,[data-theme=dark] .etching{mix-blend-mode:screen}
  [data-theme=dark] .compass .hub h1{mix-blend-mode:screen}
@@ -45,29 +46,20 @@ html.eclipse::view-transition-new(root){animation:eclipse .68s cubic-bezier(.55,
  [data-theme=dark] header:after{background:var(--rule-color)}
  [data-theme=dark] header nav .quote{fill:var(--paper)}
  [data-theme=dark] header nav a+a:before{background:var(--brass)}
- [data-theme=dark] .compass .print{mix-blend-mode:normal;isolation:isolate}
- [data-theme=dark] .compass .print img{clip-path:circle(48.5%);background:#ffedcf}
  [data-theme=dark] .compass .door .count:is(span):before,[data-theme=dark] .compass .door .count:is(span):after{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg)}
 }
 .cameo{display:block;position:relative;aspect-ratio:1}
-/* A brass bezel surrounds each animated woodcut. The resting print and film
-   share an isolated surface below the rim, so the ink never doubles up. */
+/* In the night edition the engraved highlights sit directly on the sky.
+   The still and film are composited together before the black drops out. */
 @media screen{
  [data-theme=dark] body:after{opacity:.055;mix-blend-mode:screen}
  [data-theme=dark] :is(a,summary,button):focus-visible{outline-color:var(--accent)}
- [data-theme=dark] .compass .print{display:grid;place-items:center}
- [data-theme=dark] .compass .print:before{
-  content:"";position:absolute;inset:6%;background:var(--night-compass) center / cover no-repeat;
-  border-radius:50%;box-shadow:0 0 0 2px #071726,0 0 0 3px #c1934960,0 4px 16px #02091162
- }
+ [data-theme=dark] .compass .print{display:grid;place-items:center;mix-blend-mode:screen}
+ [data-theme=dark] .compass .door .cameo{width:88%;isolation:isolate}
  [data-theme=dark] .compass .door h2{color:var(--ink)}
- [data-theme=dark] .compass .door .cameo{width:69%;mix-blend-mode:multiply}
- [data-theme=dark] .compass .door .cameo img{clip-path:circle(52.7%)}
  [data-theme=dark] .compass .door:is(:hover,:focus-visible) h2{color:var(--accent)}
  [data-theme=dark] .compass .door .legend p{color:var(--chalk)}
  [data-theme=dark] .compass .door .legend strong{color:var(--ink)}
- [data-theme=dark] .compass .door:hover .print:before{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--accent),0 0 21px #f39c3b4a}
- [data-theme=dark] .compass .door .print:before{transition:box-shadow .24s ease}
  [data-theme=dark] .sky :is(.mist2,.mist3){opacity:.45;width:31%}
  [data-theme=dark] .sky :is(.mist4,.mist5){opacity:.6;top:53%;height:8.7%;width:35%}
  [data-theme=dark] .index .search{
@@ -104,8 +96,7 @@ html.eclipse::view-transition-new(root){animation:eclipse .68s cubic-bezier(.55,
  [data-theme=dark] .landscape{object-fit:contain}
 }
 @media screen and (max-width:925px),screen and (max-aspect-ratio:10/9){
- [data-theme=dark] .compass .print:before{inset:2%}
- [data-theme=dark] .compass .door .cameo{width:76%}
+ [data-theme=dark] .compass .door .cameo{width:98%}
 }
 @media screen and (max-width:695px){
  [data-theme=dark] .index .search{box-shadow:0 0 0 3px var(--paper),0 0 0 4px #b79562}
@@ -151,9 +142,9 @@ html.eclipse::view-transition-new(root){animation:eclipse .68s cubic-bezier(.55,
  html[data-theme=dark]{color-scheme:light!important;background-color:white!important}
 }
 
-.etching[data-waiting],.sea-stack:has([data-waiting]){visibility:hidden}
+.cameo img[data-waiting],.etching[data-waiting],.sea-stack:has([data-waiting]){visibility:hidden}
 @media screen{
- [data-theme=dark] .compass .print:before{background-color:var(--ink)}
+ [data-theme=dark] .compass .at-press:before{background-color:var(--brass)}
 }
 @media(min-width:926px) and (min-aspect-ratio:10/9),(min-height:655px) and (max-aspect-ratio:10/9){
  .compass .hub h1:has(.calligraphy[data-waiting]){container-type:inline-size}

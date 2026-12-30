@@ -1,13 +1,18 @@
-/* In the instant between two sections the masthead stays in register. */
+/* Settle each spread onto the same paper. Let the old text go before
+   the new copy takes its place. The navigation remains in register. */
 @keyframes lift-ink{from{opacity:1}to{opacity:0}}
-html.changing-scene:not(.eclipse)::view-transition-new(root){
- animation:none;mix-blend-mode:normal
-}
+@keyframes set-ink{from{opacity:0}to{opacity:1}}
+html.changing-scene:not(.eclipse) #masthead{view-transition-name:running-head}
+html.changing-scene:not(.eclipse)::view-transition-group(root){background:var(--paper)}
 html.changing-scene:not(.eclipse)::view-transition-old(root){
- z-index:1;mix-blend-mode:normal;animation:lift-ink .19s ease-out both
+ mix-blend-mode:normal;animation:lift-ink .155s ease both
 }
+html.changing-scene:not(.eclipse)::view-transition-new(root){
+ mix-blend-mode:normal;animation:set-ink .225s cubic-bezier(.28,.61,.28,1) 35ms both
+}
+html.changing-scene::view-transition-old(running-head){animation:none;opacity:0}
+html.changing-scene::view-transition-new(running-head){animation:none;mix-blend-mode:normal}
 ::view-transition{pointer-events:none}
-
 /* An engraved printer's eye only becomes visible on a slow connection.
    All sizes come from the resting illustration, so no text moves. */
 .at-press,.missing-print{position:relative}

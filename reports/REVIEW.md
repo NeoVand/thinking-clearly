@@ -20,8 +20,8 @@ The scripts use a recent Node.js, Sharp, Playwright, its WebKit browser, and ins
 
 - Check the system setting, both saved choices, direct previews and the shared control inside a story. Hold the sky or a single print off the network to catch the wrong paper color, flashes and layout shifts.
 - Compare the eye, moon and six star links across phone, tablet and landscape screens. Pause animation and verify the stationary version, including print and the offline map.
-- Enter from a gallery, poster, example, search suggestion or related story. Check the illustration in flight, turn a page in each direction, and go back to the same place. Repeat with a late or missing portrait and interrupt a turn with the pause control.
-- The full review and Pages build include `nocturne.cjs`, `night-sky.cjs`, `night-reader.cjs` and `turn.cjs` under `scripts/qa`.
+- Enter from a gallery, poster, example, search suggestion or related story. Check that the artwork dissolves in place without a seam, turn a page in each direction, and go back to the same place. Repeat with a late or missing portrait and interrupt a turn with the pause control.
+- The full review and Pages build include `clouds.cjs`, `nocturne.cjs`, `night-sky.cjs`, `night-reader.cjs` and `turn.cjs` under `scripts/qa`.
 
 ## Changes from the review
 
