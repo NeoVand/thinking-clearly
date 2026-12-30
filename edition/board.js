@@ -5,7 +5,8 @@ const header=masthead.querySelector('header');
 const modes = ['map','all','posters','life'];
 const views = ['Map','All ideas','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
-const asset = window.resolvePlate || (path=>path+'?edition=6');
+// Keep each revised animation and its resting print on the same cache key.
+const asset = window.resolvePlate || (path=>path+'?edition='+(/night[013]\.(gif|webp)$/.test(path)?7:6));
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');
@@ -97,10 +98,10 @@ const mapSubjects=[
  'An ivory die tumbles across the page.'
 ];
 const nightSubjects=[
- 'A red bird flies against the flock reflected in a man’s round spectacles.',
- 'A single vermilion goose faces us while five dark geese look to the right.',
+ 'A man tips his head back to follow one red bird reflected in his round spectacles.',
+ 'One red goose turns left and honks while five black geese look right.',
  'A gold anchor hangs from a brocade balloon.',
- 'Gold coins fall into a red paper boat on a high wave.',
+ 'A red paper boat sinks under a shower of gold coins.',
  'A winding gold road climbs to a red summit flag.',
  'A blue die with gold pips and one red dot tumbles in the dark.'
 ];

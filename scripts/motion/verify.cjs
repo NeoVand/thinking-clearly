@@ -15,6 +15,12 @@ async function check(id){
  seen.add(hash);
  const image=sharp(bytes,{animated:true});
  const meta=await image.metadata();
+ if(/^night[013]$/.test(id)){
+   const day=await sharp(folder+'/'+id.replace('night','map')+'.gif',{animated:true}).metadata();
+   if(day.pages!==meta.pages||day.delay.some((delay,i)=>delay!==meta.delay[i])){
+     errors.push('Day and night frame timing differs: '+id);
+   }
+ }
  if(meta.format!=='gif'||meta.pages<12||meta.loop!==0||meta.width!==meta.pageHeight*(id.startsWith('wide')?2:1)){
     errors.push('Invalid animation '+id);return;
  }

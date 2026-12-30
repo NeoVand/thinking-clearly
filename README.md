@@ -14,7 +14,7 @@ Open [the night map](https://neovand.github.io/thinking-clearly/?theme=dark#map)
 
 The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. All 87 ideas keep their original prints and animated films. The [landscapes](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
 
-The six [night map illustrations and prompts](art/edition/twilight/) use gold, vermilion and turquoise on black. The [motion renderer](scripts/motion/twilight.cjs) animates the reflected flock, changing plumage, pendulum, falling coins, climbing car and spinning die. The die uses two views of the engraving as textures on a rotating solid.
+The six [night map illustrations and prompts](art/edition/twilight/) use gold, vermilion and turquoise on black. Evidence, Influence and Value follow the [daylight drawings](art/edition/impressions/) pose by pose, from the upward glance to the red goose’s honk and the sinking of the paper boat. The two editions share [timing and frame order](scripts/motion/impressions.cjs). The [night renderer](scripts/motion/twilight.cjs) animates the swinging anchor, climbing car and spinning die.
 
 ## Explore the guide
 

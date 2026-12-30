@@ -98,7 +98,7 @@ function rankStep(edges,step){
 }
 const maxBy=(arr,value)=>arr.reduce((best,item)=>!best||value(item)>value(best)?item:best,null);
 async function inspect(id){
- if(!/^(wide|map|s|p)?\d+$/.test(id))throw Error('Unrecognized film ID '+id);
+ if(!/^(wide|map|night|s|p)?\d+$/.test(id))throw Error('Unrecognized film ID '+id);
  const gif=sharp(gifPath(id),{animated:true}),meta=await gif.metadata();
  const h=32,w=4*Math.round(8*meta.width/meta.pageHeight),stride=w*h*3;
  const [film,rest,compact]=await Promise.all([

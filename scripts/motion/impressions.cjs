@@ -1,5 +1,5 @@
-// Full, independently illustrated frames. The white of the six map prints
-// takes on the colour of the underlying page with CSS multiply.
+// Independently illustrated frames. Daylight map prints multiply white into
+// the paper. Night prints screen black into the sky.
 const {sharp}=require('./stage.cjs');
 const ids=[15,19,18,21,24,26,25,28,27,47,52,54,55,1,16,8,7,62,67,64,68,69,70,75,77,80,31,30,29,34,38,36,40].map(i=>'p'+i);
 const maps=Array.from({length:6},(_,i)=>'map'+i);
@@ -25,8 +25,8 @@ function order({from=0,to=15,loop=false,start=from,skip=[],path}={}){
   if(i<0)throw Error('The selected cover is missing');
   return [...sequence.slice(i),...sequence.slice(0,i),start];
 }
-async function impression(id){
- const map=maps.includes(id),image=sharp(source+id+'.webp');
+async function impression(id,sheet=source+id+'.webp'){
+ const map=maps.includes(id),image=sharp(sheet);
  const {width,height}=await image.metadata();
  if(Math.abs(width/height-1)>.02)throw Error('Check frame grid on '+id);
  const strip=order(direction[id]);
@@ -41,7 +41,9 @@ async function impression(id){
  // Hold that first pose during the player's fade in, then ease off the mark.
  const frames=strip.map(n=>drawings[n]);
  frames.unshift(frames[0]);
- const rate=(frames.length-1)/2.30;
- return {frames,w,h,rate,delay:38};
+ // The published Evidence and Value films run at 13 fps with a 300 ms
+ // closing hold. Keep both editions on that same 2.68 s clock.
+ if(id==='map0'||id==='map3')return {frames,w,h,rate:13,delay:30};
+ return {frames,w,h,rate:(frames.length-1)/2.30,delay:38};
 }
 module.exports={revised,ids,maps,impression};
