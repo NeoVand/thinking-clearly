@@ -50,7 +50,7 @@
     }
     const search=!!container.querySelector('.results');
     const now=performance.now();
-    for(const img of container.querySelectorAll('img[data-motion]:not([data-playing]),.calligraphy,.horizon,.breaker,.scene,.landscape,.wave-frame,.coast')){
+    for(const img of container.querySelectorAll('img[data-motion]:not([data-playing]),.calligraphy,.scene,.landscape,.coast')){
       if(img.complete||search)continue;
       jobs.set(img,now);
       if(img.dataset.motion)img.parentElement.classList.add('at-press');

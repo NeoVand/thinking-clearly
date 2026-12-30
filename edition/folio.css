@@ -54,30 +54,11 @@ html[data-motion=off] header nav a:hover:after{animation:none}
  .actions #find,.actions #motion,.actions #about{width:29px}
  .actions #surprise{padding:8px}
 }
-/* Long scenic headpieces keep the balloon and sun in proportion. */
-.panorama{position:relative;display:flex;gap:3cqw;align-items:center;height:14.4cqw;padding:0 0 1.5cqw 11.4cqw}
-.panorama h1,.sea-title h1{font:688 6.85cqw/.99 var(--display);letter-spacing:-.055em;word-spacing:.125em;white-space:nowrap}
-.panorama p,.sea-title p{font:italic 490 1.92cqw/1.09 var(--reading);letter-spacing:-.016em}
-.panorama h1,.panorama p{position:relative}
-.panorama p{width:23cqw;font-size:1.88cqw;text-wrap:pretty}
-.panorama .scene{position:absolute;bottom:0;height:98%;object-fit:fill}
-.panorama-left{left:0;width:86%;mask-image:linear-gradient(90deg,#000 53%,transparent 69%)}
-.panorama-right{right:0;width:63%;mask-image:linear-gradient(90deg,transparent 18%,#000 35%)}
-[data-mode=life] .panorama{height:13.3cqw;gap:3.8cqw;padding-left:10cqw}
-[data-mode=life] .panorama-right{width:78%;mask-image:linear-gradient(90deg,transparent 20%,#000 37%)}
-[data-mode=life] .panorama-left{width:73%}
-[data-mode=life] .panorama p{width:23cqw}
+/* The coast is shared by the gallery, the wall and the chapters. */
 .coast{display:block;width:100%;height:9.2cqw;object-fit:fill}
 .wall .coast{margin-top:-4.4cqw}
 .wall .wall-tools{margin-top:.9cqw}
 .index.wrap{max-width:var(--limit);padding:0;container-type:inline-size}
-.sea-title{height:24cqw;position:relative}
-.sea-title .horizon{position:absolute;inset:0;width:100%;height:92%}
-.sea-title .intro{position:absolute;left:8.6%;top:11.8%;width:42%}
-.sea-title h1{font-size:7.65cqw}
-.sea-title p{margin:.46em 0 0 1.65cqw;max-width:35cqw;text-wrap:pretty}
-.scrollwork{position:absolute;left:13.5%;width:73cqw;bottom:1cqw;display:grid;place-items:center}
-.scrollwork .wave-frame{position:absolute;width:100%;height:9.4cqw;transform:translateY(-6%)}
 .index .search{display:flex;align-items:center;width:50cqw;max-width:none;height:5.24cqw;gap:1.48cqw;border:solid .2cqw var(--ink);border-radius:100px;box-shadow:0 0 0 .6cqw var(--paper),0 0 0 .76cqw #22180c;padding:.4cqw .63cqw .4cqw 1.75cqw;position:relative}
 .search input{font:italic 500 2.06cqw/1.13 var(--reading);padding:.27em 0 .08em;appearance:none}
 .search input::placeholder{color:#362d24}
@@ -113,26 +94,17 @@ html[data-motion=off] header nav a:hover:after{animation:none}
  .ribbon .layout button{padding-inline:1.4cqw}
  #shelf .cuts,.chapter .cuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:3.5cqw 1.75cqw}
  .index .search{height:max(52px,5.25cqw);width:53cqw}
- .scrollwork .wave-frame{width:79cqw;max-width:79cqw}
  .search .submit{width:max(38px,3.8cqw);font-size:19px}
  .search input{font-size:max(20px,2.1cqw)}
  .search .clear{font-size:16px}
- .sea-title p{font-size:2.1cqw}
- .panorama p{width:28cqw}
 }
 @media(max-width:925px){
  .index .ribbon{flex-direction:column-reverse;align-items:center;gap:12px;margin-top:14px;padding:7px 0 10px;position:static}
  .index .siblings,.chapter .siblings{width:100%}
  .ribbon .layout button{padding-inline:1.35em}
  #shelf .cuts,.chapter .cuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4cqw 2.1cqw}
- .sea-title{height:29cqw}
- .sea-title .intro{left:7%;top:11%}
- .sea-title h1{font-size:8.25cqw}
  .search>.ink-mark{width:24px;height:24px}
  .index .search{height:50px;gap:12px;padding-right:5px}
- .sea-title p{font-size:2.24cqw}
- .panorama p{font-size:2.1cqw}
- .scrollwork .wave-frame{height:13cqw}
  .chapter .family-title p{font-size:22px}
  .chapter.wrap{padding-top:16px}
 }
@@ -147,23 +119,11 @@ html[data-motion=off] header nav a:hover:after{animation:none}
  .cut h3{font-size:clamp(18px,5vw,25px);letter-spacing:-.041em;line-height:1.07;text-wrap:balance}
  .cut p{font-size:clamp(16px,4.33vw,21px);line-height:1.2;padding:0}
  .cut p svg.ink-mark{display:none}
- .sea-title{height:clamp(176px,44cqw,255px);overflow:hidden}
- .sea-title .intro{left:var(--margin);top:10%;width:52%}
- .sea-title .intro h1{font-size:9.25cqw}
- .sea-title .intro p{font-size:clamp(14px,3.54cqw,20px);max-width:41cqw;line-height:1.05;margin:.35em 0 0 .4vw}
- .sea-title .horizon{height:56%;top:16%;width:127%;max-width:none;left:-17%}
- .scrollwork{width:100%;left:0;bottom:8px}
- .scrollwork .wave-frame{display:none}
  .index .search{width:88%;height:48px;gap:9px;padding:3px 4px 3px 12px;border:1.6px solid;box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--ink)}
  .search>.ink-mark{width:20px;height:20px}
  .search input{font-size:clamp(16px,4.39vw,20px)}
  .search .submit{width:36px;font-size:18px}
  .search .clear{width:22px}
- .panorama,[data-mode=life] .panorama{height:clamp(99px,24.5cqw,161px);padding:0 0 2.8cqw 8cqw;flex-direction:column;justify-content:center;align-items:start;gap:1cqw;overflow:hidden}
- .panorama h1{font-size:10cqw}
- .panorama p,[data-mode=life] .panorama p{font-size:clamp(14px,3.6cqw,21px);width:54cqw;margin-left:.45cqw;line-height:1.02}
- .panorama .panorama-right,[data-mode=life] .panorama .panorama-right{width:102%;max-width:none;height:90%;mask-image:linear-gradient(90deg,transparent 56%,black 68%)}
- .panorama .panorama-left{width:82%;height:45%;mask-image:linear-gradient(90deg,black,transparent 72%)}
  .wall .wall-tools{margin-top:2cqw}
  .chapter .family-title h1{font-size:9.5cqw}
  .chapter.wrap .family-title{margin-block:21px 18px}
@@ -172,12 +132,9 @@ html[data-motion=off] header nav a:hover:after{animation:none}
 }
 @media(max-width:365px){
  .ribbon .siblings a,.chapter .siblings a{font-size:13.5px}
- .sea-title{height:178px}
- .sea-title .intro p{max-width:45cqw}
  .index .search{width:91%;gap:6px;padding-left:8px}
  .search input{font-size:15px}
  .search .submit{width:32px}
- .panorama p{font-size:13px}
  .index .cover h2{font-size:5.8vw}
  .index .cover>div{gap:3px}
  .index .cover span{font-size:14px}

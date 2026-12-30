@@ -136,7 +136,7 @@ async function run(){
       const found=new Set();
       const count=await p.locator('.sheet-jump select').first().locator('option').count();
       for(let i=0;i<count;i++){
-        const ids=await p.locator('.deck>a').evaluateAll(a=>a.map(x=>x.hash));
+        const ids=await p.locator('.deck a').evaluateAll(a=>a.map(x=>x.hash));
         ids.forEach(id=>found.add(id));
         expect(await p.evaluate(async()=>Promise.all([...document.querySelectorAll('.deck img')].map(i=>i.decode().then(()=>true,()=>false))).then(r=>r.every(Boolean))),label,path,'wall illustration missing on sheet '+i);
         await check(label+' '+path+' sheet '+(i+1));

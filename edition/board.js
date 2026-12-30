@@ -27,6 +27,15 @@ for(const [name,key] of Object.entries({impression:'reader-impression',swallow:'
   document.documentElement.style.setProperty('--night-'+name,'url("'+nightPrint(key)+'")');
 }
 const icon=window.inkIcon;
+const printCorners='<span aria-hidden="true" class="corners"><i></i><i></i><i></i><i></i></span>';
+const searchLeaf=`<svg class="crest" aria-hidden="true" viewBox="0 0 154 76">
+  <path d="M152 56Q128 79 92 55C64 36 56 21 21 29C7 32 1 29 1 29Q11 12 30 17C32 8 49 2 66 13C55 17 55 23 68 28Q79 7 93 13C80 22 85 43 107 49Q83 19 109 6C133 -6 148 21 129 27C116 30 113 14 125 16C119 9 104 23 123 40Q135 45 151 38Z"/>
+  <path d="M118 61Q89 79 69 61C49 46 36 45 30 50Q49 46 56 63Q31 56 15 62Q20 48 32 43Q46 34 73 48Q48 25 24 34Q49 18 93 51C98 56 105 61 118 61Z"/>
+  <path fill="none" d="M7 26Q40 9 75 38T131 56M35 19Q51 11 62 13M76 36Q74 25 86 18M104 45C80 8 129 -6 130 13M51 44Q70 47 84 60Q95 67 111 62M21 57Q31 49 46 55"/>
+  <path fill="#632804" stroke="none" d="M112 47Q102 36 106 23Q104 53 144 43Q127 55 112 47M122 23C134 23 134 12 123 8C142 13 134 30 122 23M81 42Q60 25 53 24Q65 25 81 42M71 30Q73 21 85 16Q78 21 71 30M53 49L63 52Q75 63 87 66Q71 65 53 49M24 61Q38 54 52 61Q45 59 24 61M11 27Q31 18 51 25Q30 22 11 27"/>
+  <path fill="none" stroke="#fff0ae" stroke-width="2" d="M32 19Q39 11 51 11M17 24Q37 14 60 28M23 54Q38 37 61 46M82 49Q96 61 118 57M100 38C85 8 119 -4 130 11M115 33Q120 43 133 43"/>
+  <path fill="none" stroke-width=".72" d="M102 49Q86 42 86 30M93 42Q83 35 84 23M81 21Q77 31 85 39M52 22Q39 18 30 20M54 19Q47 16 40 18M38 27Q54 27 74 40M45 30Q55 31 65 37M33 47Q39 43 52 47M37 52Q47 51 53 58M62 44Q80 54 86 61M70 46Q86 57 92 59M106 18Q96 29 109 44M111 15Q101 29 113 41M116 16Q105 29 117 40M135 25Q130 31 123 28M111 54Q122 57 137 50M121 54L128 52"/>
+</svg>`;
 const familyLabel=family=>window.familyIcon(family)+family;
 for(const a of document.querySelectorAll('header nav a')){
   a.insertAdjacentHTML('afterbegin',icon(a.hash.slice(1)));
@@ -155,14 +164,16 @@ function paintSheet(){
   activeList=wallEntries();
   paintWall();
 }
+// The lettering is part of each engraving. The HTML heading stays in the
+// accessibility tree and stands in for the print on a slow connection.
+function bookTitle(title){
+  return `<div class="intro">
+    <h1><span>${title}</span><img class="etching scene" fetchpriority="high" data-waiting ${sceneSource('frontispieces/'+mode)} alt=""></h1>
+  </div>`;
+}
 function drawExamples(){
   const life=mode==='life';
-  const hero=`<div class="panorama">
-    ${ornament(life?'headland':'cloudflight','scene panorama-left')}
-    ${ornament(life?'headland':'cloudflight','scene panorama-right')}
-    <h1>${life?'Examples':'Poster wall'}</h1>
-    <p>${life?'Everyday situations that bring each idea to life.':'A collection of illustrated ideas for thinking more clearly.'}</p>
-  </div>`;
+  const hero=bookTitle(life?'Examples':'Poster wall');
   main.innerHTML=`<section class="wall wrap">${wallView(life,hero)}${ornament('shore','coast')}</section>`;
   paintSheet();
 }
@@ -181,13 +192,14 @@ const matchesWords=(s,terms)=>terms.every(t=>wordStart(s,t)!==-1);
 const siblings=group=>`<nav class="siblings" aria-label="Explore families">${sections.map(g=>`<a href="#${g.id}" aria-current="${g===group?'page':'false'}">${familyLabel(g.family)}</a>`).join('')}</nav>`;
 function tile(e,showFamily=false){
  return `<a href="${pathFor(e)}" class="cut">
-   <div>${img(e.plate,e.art,'thumbnail')}</div>
+   <div>${img(e.plate,e.art,'thumbnail')}${mode==='all'?printCorners:''}</div>
    ${showFamily?`<b>${familyLabel(e.family)}</b>`:''}
    <h3>${e.name}</h3><p>${e.line} ${icon("next")}</p>
   </a>`;
 }
 const directory=()=>`<div class="columns">${sections.map(g=>`<section class="col t${g.index}">
   <a class="cover" href="#${g.id}">${print(g,true)}<div><h2>${familyLabel(g.family)}</h2><span>${g.articles.length}</span></div></a>
+  <p class="index-question">${g.prompt}</p>
   ${g.articles.map(e=>`<a class="topic" href="${pathFor(e)}">${e.name}</a>`).join('')}
 </section>`).join('')}</div>`;
 const searchEntries=atlas.map(e=>({
@@ -212,14 +224,10 @@ function searchResults(query){
 let compact=false,searchRequested=false;
 function drawIndex(){
   main.innerHTML=`<section class="index wrap">
-    <div class="sea-title">
-      ${ornament('tide','horizon')}${ornament('tide','breaker')}
-      <div class="intro">
-        <h1>All ${atlas.length} ideas</h1>
-        <p>The little tricks our minds play on us, and how to catch them.</p>
-      </div>
+    <div class="voyage">
+      ${bookTitle('All '+atlas.length+' ideas')}
       <div class="scrollwork">
-        ${ornament('scroll','wave-frame')}
+        ${searchLeaf}${searchLeaf}
         <form class="search" role="search">
           ${searchIcon}<input type="search" placeholder="Search ideas or situations…" aria-label="Search ideas or situations">
           <button class="clear" type="button" aria-label="Clear search" hidden>${icon('close')}</button>
@@ -246,10 +254,16 @@ function drawIndex(){
       shelf.innerHTML=compact?directory():`<div class="cuts collection">${atlas.map(e=>tile(e)).join('')}</div>`;
     }else{
       activeList=searchResults(query);
-      shelf.innerHTML=`<p class="results" role="status">${activeList.length} ${activeList.length===1?'result':'results'} for “${escapeText(input)}”</p>${activeList.length?`<div class="cuts ${compact?'text-only':''}">${activeList.map(e=>tile(e,true)).join('')}</div>`:'<p>Try “money”, “crowd” or “planning”.</p>'}`;
+      shelf.innerHTML=`<p class="results" role="status">${activeList.length} ${activeList.length===1?'result':'results'} for “${escapeText(input)}”</p>${activeList.length?`<div class="cuts ${compact?'text-only':''}">${activeList.map(e=>tile(e,true)).join('')}</div>`:'<div class="try-search">Try '+['money','crowd','planning'].map(word=>'<button type="button">'+word+'</button>').join(' ')+'</div>'}`;
     }
   }
   buttons.forEach((button,i)=>button.onclick=()=>{compact=Boolean(i);filter()});
+  shelf.addEventListener('click',ev=>{
+    if(!ev.target.matches('.try-search button'))return;
+    field.value=ev.target.textContent;
+    field.focus();
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   field.form.onsubmit=ev=>{
     ev.preventDefault();
     if(!field.value.trim()){

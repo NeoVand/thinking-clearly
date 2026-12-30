@@ -33,6 +33,14 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       await p.evaluate(hash=>location.hash=hash,route);
       await p.waitForFunction(r=>document.body.dataset.mode===r&&!document.documentElement.classList.contains('changing-scene'),route);
     };
+    const checkTitle=async(section,theme)=>{
+      const size=p.viewportSize().width<=695?'-small':'';
+      const file=await p.locator('.intro h1 img').evaluate(async i=>{
+        await i.decode();
+        return new URL(i.currentSrc).pathname;
+      });
+      assert.equal(file,'/art/frontispieces/'+section+size+'-'+theme+'.webp');
+    };
     const reels=new Set();
     p.on('request',r=>{
       const match=r.url().match(/motion\/((?:night|map)\d)\.gif/);
@@ -96,8 +104,12 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     await p.locator('html[data-motion=off]').waitFor();
     await p.locator('#theme').click();await expectTheme('light');
     assert.equal(await print.getAttribute('src'),original);
+    await checkTitle('all','day');
     await p.evaluate(()=>ink.length=0);
-    for(const route of ['posters','life','attention','map','all'])await open(route);
+    for(const route of ['posters','life','attention','map','all']){
+      await open(route);
+      if(['posters','life'].includes(route))await checkTitle(route,'day');
+    }
     assert.equal(await p.evaluate(()=>ink.length),0);
     await p.locator('#motion').click();
     await p.evaluate(async()=>{
@@ -114,6 +126,7 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       await p.setViewportSize({width,height});
       for(const section of ['map','all','posters','life','attention']){
         await open(section);
+        if(['all','posters','life'].includes(section))await checkTitle(section,'night');
         const problems=await p.evaluate(async()=>{
           await Promise.all([...document.querySelectorAll('img[data-scene]')].filter(i=>!i.loading||i.loading!=='lazy').map(i=>i.decode()));
           const issues=[];

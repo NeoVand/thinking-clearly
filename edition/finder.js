@@ -112,7 +112,7 @@
     box.hidden=true;
     box.setAttribute('role','listbox');
     box.setAttribute('aria-label','Search suggestions');
-    index.querySelector('.sea-title').after(box);
+    index.querySelector('.voyage').after(box);
     field.autocomplete='off';
     field.setAttribute('role','combobox');
     field.setAttribute('aria-controls',box.id);

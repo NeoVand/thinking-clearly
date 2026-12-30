@@ -33,7 +33,7 @@ async function run(){
             page=i;paintWall();
             if(i===0)await document.fonts.ready;
             document.querySelectorAll('.deck h2,.deck b,.deck p,.deck a,.quote,.leaf,.wall-tools,.wall-topics').forEach(check);
-            document.querySelectorAll('.deck>a').forEach(a=>{
+            document.querySelectorAll('.deck a').forEach(a=>{
               all.add(a.hash);
               if(a.innerHTML.includes('undefined'))bad.push(a.hash+' missing content');
               if(a.clientHeight<a.scrollHeight-1)bad.push(a.hash+' vertical overflow');
@@ -52,13 +52,13 @@ async function run(){
       for(const [id,count] of await p.evaluate(()=>sections.map(g=>[g.id,g.articles.length]))){
         await family.selectOption(id);
         await p.waitForFunction(id=>activeList===byGroup[id].articles,id);
-        assert.equal(await p.locator('.deck>a').count(),route==='life'?6:8);
+        assert.equal(await p.locator('.deck a').count(),route==='life'?6:8);
         const total=await p.locator('.counter .sheet-no').textContent();
         assert.ok(total.endsWith(' of '+count));
         await p.locator('.counter [data-shift="-1"]').click();
         const sheetHash=await p.evaluate(()=>location.hash);
         assert.match(sheetHash,new RegExp('/page-[23]/'+id+'$'));
-        await p.locator('.deck>a').last().click();
+        await p.locator('.deck a').last().click();
         await p.locator('dialog[open]').waitFor();
         assert.equal(await p.evaluate(()=>selected.family===byGroup[wallFamily()].family),true);
         await p.keyboard.press('Escape');

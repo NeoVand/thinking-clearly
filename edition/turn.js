@@ -67,7 +67,7 @@
     }else hot.fetchPriority=priority;
   }
   function intent(event){
-    const link=event.target.closest?.('.cut,.broadside,.vignette,.link-idea,.paging a,.read-on a:last-child');
+    const link=event.target.closest?.('.cut,.broadside,a.vignette,.spot-result a,.link-idea,.paging a,.read-on a:last-child');
     if(!link||event.relatedTarget instanceof Node&&link.contains(event.relatedTarget))return;
     clearTimeout(timer);
     if(event.type==='pointerout'||event.type==='focusout'||event.pointerType==='touch')return;

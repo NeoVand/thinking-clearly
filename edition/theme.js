@@ -13,9 +13,7 @@
  // Choose the right printing before attaching a picture. Keep the same image
  // element and aspect ratio when switching, even in the self-contained file.
  const editions={
-  'ornaments/tide':['voyage',1080,2172,'100vw'],
-  'ornaments/scroll':['dragons'],'ornaments/shore':['coast'],
-  'ornaments/cloudflight':['posters'],'ornaments/headland':['examples'],
+  'ornaments/shore':['coast'],
   'atelier/map-sunset':['moonrise',1080,2172,'100vw',1120],
   'atelier/map-title':['lettering',520,1110,'(max-width:550px) 47vw, 30vw',512],
   'atelier/mist0':['mist'],'atelier/mist1':['cirrus'],'atelier/mist2':['mist']
@@ -24,7 +22,12 @@
    editions['atelier/'+name]=[name];
    editions['atelier/horizon-'+name]=['coast'];
  }
+ const handset=matchMedia('(max-width: 695px)');
  function source(id,theme){
+   if(id.startsWith('frontispieces/')){
+     const format=handset.matches?'-small':'';
+     return {src:asset('art/'+id+format+(theme==='dark'?'-night':'-day')+'.webp')};
+   }
    if(id.startsWith('press-map')){
      const path=theme==='dark'?id.replace('press-map','press-night'):id;
      return {src:asset('art/'+path+'.webp')};
@@ -72,6 +75,7 @@
   return Promise.allSettled(visible);
  }
  refresh(root.dataset.theme);
+ handset.addEventListener('change',()=>refresh(root.dataset.theme));
  function choose(){
   const theme=(pending||root.dataset.theme)==='dark'?'light':'dark';
   preview=null;

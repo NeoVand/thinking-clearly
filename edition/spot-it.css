@@ -1,0 +1,104 @@
+/* A round of six, printed in the margins of the current Examples sheet. */
+.wall .spot-toggle {
+  flex:none;gap:.45em;min-height:clamp(44px,3.57cqw,72px);padding:.48em 1em;border-radius:3em;
+  font:800 clamp(16px,1.3vw,22px)/1.1 var(--caps);letter-spacing:.018em;white-space:nowrap;
+  background:var(--ink);color:var(--paper);
+  box-shadow:inset 0 0 0 2.5px var(--ink),inset 0 0 0 3.5px #cfa75899;
+}
+.wall .spot-toggle svg.spot-eye {width:1.72em;height:1.36em;overflow:visible}
+.wall .spot-toggle .spot-eye circle {fill:#c22d14}
+.wall .spot-toggle .spot-eye path:last-child {stroke:#fff7db}
+.wall .spot-toggle[aria-pressed=true] {color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.wall .spot-toggle:is(:hover,:focus-visible) {box-shadow:inset 0 0 0 2px var(--accent)}
+[data-theme=dark] .wall .spot-toggle[aria-pressed=false] {
+  background:var(--accent);box-shadow:inset 0 0 0 2.5px var(--accent),inset 0 0 0 3.5px #4a221c;
+}
+.wall .spot-tally {
+  margin:0 var(--inset) .9em;display:flex;gap:1.2em;justify-content:center;align-items:center;
+  color:var(--lake);font:650 clamp(15px,1.12vw,21px)/1.25 DM,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.wall .spot-prompt,.wall .spot-finish>span {
+  font:italic 620 1.4em/1.1 var(--reading);color:var(--ink);text-align:center
+}
+.wall .spot-tally::before,.wall .spot-tally::after {
+  content:"";height:1px;flex:1;background:var(--rule-color)
+}
+.wall .spot-dots {display:flex;align-items:center;gap:.42em}
+.wall .spot-dots span {
+  border:1px solid var(--rule-color);border-radius:50%;width:1.24em;height:1.24em;
+  display:grid;place-items:center;
+}
+.wall .spot-yes {color:var(--lake)}
+.wall .spot-no {color:var(--accent)}
+[data-theme=dark] .wall .spot-no {color:var(--red)}
+.wall .spot-dots span:has(svg) {border-color:currentColor}
+.wall .spot-dots svg.ink-mark {width:.94em;height:.94em}
+.wall .spot-dots .spot-yes svg.ink-mark {transform:translate(.1em,-.12em) scale(1.23)}
+.wall .spot-finish {margin-top:1.6em;flex-wrap:wrap}
+.wall .spot-finish button {
+  min-height:44px;gap:.55em;font:800 1.14em/1 var(--caps);color:var(--accent);letter-spacing:.015em
+}
+.wall .spot-finish button:hover {text-decoration:underline;text-underline-offset:.24em}
+.wall .spot-card.vignette {
+  display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:1fr auto;
+  align-items:center;gap:clamp(10px,1.05vw,21px) 4%;container-type:inline-size;
+  padding:clamp(15px,1.2vw,24px);
+}
+.wall .spot-card.vignette:hover h2 {color:var(--ink)}
+.wall .spot-card.vignette .incident {padding:1cqi;gap:.4em;justify-content:center}
+.wall .spot-options,.wall .spot-result {
+  --row:clamp(44px,10.2cqi,57px);
+  grid-column:1/-1;min-height:calc(3 * var(--row) + 1px);
+  align-self:end;display:grid
+}
+.wall .spot-options button {
+  justify-content:start;gap:.72em;min-height:var(--row);padding:.35em .3em;border-top:1px solid var(--rule-color);
+  text-align:left;text-wrap:pretty;overflow-wrap:anywhere;
+  font:570 clamp(17px,4.34cqi,24px)/1.13 var(--reading);letter-spacing:-.009em;
+}
+.wall .spot-options button span {
+  width:1.7em;height:1.7em;display:grid;place-items:center;flex:none;
+  font:750 .78em/1 DM,sans-serif;color:var(--accent);border:1px solid currentColor;border-radius:50%;
+}
+.wall .spot-options button:is(:hover,:focus-visible) {color:var(--accent)}
+.wall .spot-options button:is(:hover,:focus-visible) span {
+  color:var(--paper);background:var(--accent);border-color:var(--accent)
+}
+.wall .spot-result {
+  align-content:center;justify-items:start;gap:.43em;
+  border-top:1px solid var(--rule-color);padding:.65em .34em .35em;
+  font-size:clamp(15px,3.7cqi,20px)
+}
+.wall .spot-result .spot-mark {
+  display:flex;align-items:center;gap:.45em;font:690 .95em/1.2 DM,sans-serif
+}
+.wall .spot-result .spot-mark svg.ink-mark {width:1.1em;height:1.1em;flex:none}
+.wall .spot-result a {
+  display:flex;align-items:center;gap:.38em;max-width:100%;font:750 clamp(21px,5.6cqi,30px)/1.03 var(--reading);
+  text-wrap:balance;letter-spacing:-.027em;overflow-wrap:anywhere;
+}
+.wall .spot-result a:is(:hover,:focus-visible) {color:var(--accent)}
+.wall .spot-result a svg.ink-mark {color:var(--accent);width:.9em;height:.9em;vertical-align:-.09em}
+.wall .spot-result p {font-style:italic;font-size:clamp(17px,4.25cqi,24px);line-height:1.2}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-motion=on] .wall .spot-result {animation:spot-reveal 230ms ease-out}
+}
+@keyframes spot-reveal {from{opacity:.45}to{opacity:1}}
+@media(max-width:739px){
+  .wall .spot-toggle {font-size:16px;padding-inline:.9em}
+  .wall .spot-card.vignette {grid-template-columns:32% minmax(0,1fr);gap:12px 4%}
+  .wall.spot-on .deck {row-gap:18px}
+  .wall .spot-tally {flex-wrap:wrap;gap:.5em .85em}
+  .wall .spot-tally::before,.wall .spot-tally::after {display:none}
+  .wall .spot-prompt {width:100%}
+  .wall .spot-dots {gap:.28em}
+}
+@media(max-width:370px) {
+  .wall .spot-toggle {font-size:15px;padding-inline:.78em}
+  .wall .spot-tally {font-size:14px}
+}
+@media print {
+  .wall .spot-tally,.wall .spot-toggle,.wall .spot-options,.wall .spot-result {display:none}
+  .wall .spot-card .incident::after {content:attr(data-answer);font:800 1em var(--caps)}
+}

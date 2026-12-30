@@ -1,0 +1,112 @@
+/* The print action sits opposite the number, directly after its article link. */
+.print-card{
+  --colophon:clamp(44px,3.28vw,62px);
+  position:relative;display:grid;container-type:inline-size;
+}
+.print-card .view-print{
+  position:absolute;bottom:1px;right:1px;
+  height:var(--colophon);gap:.35em;padding:0 .95em 0 .45em;
+  font:800 clamp(14px,5.4cqi,23px)/1 var(--caps);
+  letter-spacing:.01em;color:var(--accent);white-space:nowrap
+}
+.print-card .view-print svg{width:1.1em;height:1.1em;stroke-width:2.35}
+.print-card .view-print:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:.19em}
+.print-card .view-print:focus-visible{outline-offset:-4px;outline-color:var(--accent)}
+@container (width < 260px){.print-card .view-print{padding-inline:.25em .66em}}
+@container (width < 168px){.print-card .view-print svg{display:none}}
+
+/* The paper and ink stay at full strength against the dimmed wall. */
+dialog.print-room{
+  --lit:#fff1d0;--gold:#ffca64;
+  --mount:min(91vw,calc((100dvh - 148px)*2/3),850px);
+  padding:0;margin:auto;background:none;box-shadow:none;outline:none;
+  color:var(--lit);width:max(292px,var(--mount));max-width:96vw;
+  overflow:visible;max-height:none;touch-action:pan-y pinch-zoom;
+  font:650 clamp(15px,min(1.2vw,(100dvh - 162px)/30),20px)/1.1 DM,sans-serif;
+}
+dialog.print-room::backdrop{background:rgba(22,18,12,.85);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+[data-theme=dark] .print-room::backdrop{background:rgba(2,11,21,.9)}
+.print-room .press-tools,.print-room .print-actions{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.45em;position:relative;
+}
+.print-room .press-tools{margin-bottom:12px}
+.print-room .press-tools button{
+  border:1px solid #fff0d5aa;border-radius:50%;
+  width:2.7em;min-width:44px;aspect-ratio:1;
+}
+.print-room .print-count{font-variant-numeric:tabular-nums;min-width:5em;text-align:center}
+.print-room .print-close{margin-left:auto}
+.print-room .print-easel{
+  position:relative;width:var(--mount);margin:auto;aspect-ratio:2/3;
+  box-shadow:0 1px 2px #0008,0 6px 14px #0004,0 30px 60px #0005;
+  background:#fff1d0 var(--grain) center/cover;
+}
+.print-room .print-easel[aria-busy=true]:not(:has(canvas:not([hidden])))::before{
+  content:"";position:absolute;inset:2%;border:3px double #93704c;
+}
+.print-room canvas:not([hidden]){
+  display:block;width:100%;height:100%;aspect-ratio:2/3;
+}
+.print-room .print-actions{margin-top:14px}
+.print-room .print-actions > *{
+  display:inline-flex;align-items:center;gap:.48em;min-height:44px;
+}
+.print-room .print-actions .print-save{
+  border-radius:30px;background:var(--lit);color:#1d180f;
+  padding:.62em 1.08em;box-shadow:inset 0 0 0 3px var(--lit),inset 0 0 0 4px #64471b7a;
+}
+.print-room .print-read{padding:0 .24em}
+.print-room .print-actions svg{width:1.12em;height:1.12em;stroke-width:2.2}
+.print-room .print-actions .ink-mark{stroke:none}
+.print-room .print-save[aria-disabled]{opacity:.68;cursor:wait}
+.print-room .print-save:not([aria-disabled]):hover,.print-room .press-tools button:hover{
+  background:var(--gold);color:#16120c;border-color:var(--gold);box-shadow:none;
+}
+.print-room .print-read:hover{color:var(--gold)}
+.print-room :is(button,a):focus-visible{outline:2px dashed var(--gold);outline-offset:4px}
+.print-room .print-status:not(.sr){
+  position:absolute;left:6%;right:6%;top:43%;text-align:center;color:#271a0e;line-height:1.35;
+  padding:1em;background:var(--lit)
+}
+@media(max-width:365px),(max-height:610px){
+  .print-room .print-actions{font-size:14px;gap:3px}
+  .print-room .print-actions .print-save{padding-inline:.8em}
+}
+@media(min-width:700px) and (min-aspect-ratio:1/1){
+  .print-room .press-tools{justify-content:center;min-height:max(44px,2.7em)}
+  .print-room .print-close{position:absolute;right:0}
+  .print-room .press-tools [data-turn]{
+    position:absolute;top:calc(var(--mount)*.75 + 30px);
+    width:3.45em;left:calc(100% + 2.5vw);
+  }
+  .print-room .press-tools [data-turn="-1"]{right:calc(100% + 2.5vw);left:auto}
+}
+@media(max-height:490px) and (min-width:510px){
+  dialog.print-room{--mount:calc((100dvh - 32px)*2/3);width:var(--mount);margin-left:calc(50vw - var(--mount)/2 - 85px)}
+  .print-room .press-tools,.print-room .print-actions{
+    position:absolute;left:calc(100% + 16px);width:154px;
+    margin:0;display:grid;justify-items:center;justify-content:center;
+    grid-template-columns:1fr 1fr;gap:4px;
+  }
+  .print-room .press-tools{top:0}
+  .print-room .press-tools .print-count{grid-column:span 2;grid-row:2;padding:4px}
+  .print-room .press-tools .print-close{grid-column:span 2;grid-row:1;margin-bottom:4px}
+  .print-room .press-tools button:is([data-turn],.print-close){position:static;width:44px}
+  .print-room .print-actions{bottom:0;display:flex;flex-direction:column}
+  .print-room .print-actions .print-save{padding-inline:.7em}
+}
+@media(prefers-reduced-motion:no-preference){
+  html[data-motion=on] .print-room[open] .print-easel[aria-busy=false] canvas{
+    animation:print-resolve .2s ease-out;
+  }
+  html[data-motion=on] .print-room[open]::backdrop{animation:print-dim .17s ease-out}
+  @keyframes print-dim{from{opacity:0}}
+  @keyframes print-resolve{from{opacity:.55}}
+}
+@media print{
+  .view-print,.print-room .press-tools,.print-room .print-actions,.print-room .print-status{display:none}
+  dialog.print-room{width:100%;margin:auto}
+  .print-room .print-easel{width:min(100vw,65vh);box-shadow:none}
+  .print-room::backdrop{background:none;backdrop-filter:none}
+}

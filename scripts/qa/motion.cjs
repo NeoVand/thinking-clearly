@@ -208,7 +208,7 @@ async function replay(browser) {
   const p = await browser.newPage({viewport:{width:1280,height:900}, reducedMotion:'no-preference'});
   p.setDefaultTimeout(6000);
   p.on('pageerror',e=>errors.add(e.message));
-  const card = '.broadside:nth-child(2)';
+  const card = '.print-card:nth-child(2) .broadside';
   await p.route('**/art/motion/*.gif*', route => route.fulfill({contentType:'image/gif',body:film}));
   async function color(channel, selector = card) {
     const layer = p.locator(selector + ' [data-playing]');
@@ -227,7 +227,7 @@ async function replay(browser) {
     await p.waitForTimeout(720);
     await color(2);
     await p.locator('.broadside').first().hover();
-    await playing(p,'.broadside:first-child img');
+    await playing(p,'.print-card:first-child .broadside img');
     await p.locator(card).hover();
     assert.notEqual(await playing(p,card+' img'),first);
     await color(0);

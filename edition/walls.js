@@ -106,6 +106,7 @@
     for (const id of ids.split(' ')) inkByPlate[id] = ink;
   }
 
+  window.posterInk = e => inkByPlate[e.plate];
   window.wallFamily = () => {
     const id = location.hash.split('/')[2];
     return Object.hasOwn(byGroup,id) ? id : '';
@@ -124,7 +125,7 @@
   }
   const filtered = id => '#' + mode + (id ? '/page-1/' + id : '');
   window.wallView = (life,hero) => {
-    const topics = `<nav class="wall-topics" aria-label="Filter examples">
+    const topics = `<nav class="wall-topics" aria-label="Filter ${life?'examples':'posters'}">
       ${sections.map(g=>`<a href="${filtered(g.id)}" data-group="${g.id}">${familyLabel(g.family)}</a>`).join('')}
     </nav>`;
     return `${hero}
@@ -135,7 +136,8 @@
             ${sections.map(g=>`<option value="${g.id}">${g.family}</option>`).join('')}
           </select>
         </label>
-        ${life ? topics : pager('counter')}
+        ${topics}
+        ${life ? window.spotIt.button() : pager('counter')}
       </div>
       <span class="sr wall-announcement" role="status"></span>
       <div class="deck"></div>
@@ -153,16 +155,19 @@
     const length = e.thought.length;
     const size = length <= 17 && e.id === 'confirmation' ? 'opening' :
       length < 16 ? 'brief' : length < 19 ? 'short' : length < 28 ? 'medium' : length < 40 ? 'long' : 'longest';
-    return `<a class="broadside" href="${pathFor(e)}" aria-describedby="desc-${e.id}">
-      <div class="impression" data-ink="${inkByPlate[e.plate]}">
+    return `<article class="print-card"><a class="broadside" href="${pathFor(e)}" aria-describedby="desc-${e.id}">
+      <div class="impression" data-ink="${posterInk(e)}">
         ${img(e.plate,e.art)}
+        ${printCorners}
         <div class="quote">
           <h2 class="${size}">${e.thought}</h2>
-          <b>${e.name}</b>${filigree}
+          ${filigree}<b>${e.name}</b>
         </div>
       </div>
+      <span class="print-mark"><i>Nº ${String(wall.indexOf(e)+1).padStart(2,'0')}</i> ${familyLabel(e.family)}</span>
       <span hidden id="desc-${e.id}">${e.line}</span>
-    </a>`;
+    </a>
+    ${printButton(e)}</article>`;
   }
 
   function example(e) {
@@ -190,7 +195,7 @@
       const active = link.dataset.group === family;
       link.setAttribute('aria-current', active ? 'true' : 'false');
       link.href = filtered(active ? '' : link.dataset.group);
-      link.title = active ? 'Show all ideas' : 'Show ' + link.textContent + ' examples';
+      link.title = active ? 'Show all ideas' : 'Show ' + link.textContent + (life?' examples':' posters');
     }
     for (const list of root.querySelectorAll('.sheet-jump select')) {
       list.innerHTML = options;
@@ -202,6 +207,7 @@
     }
     for (const number of root.querySelectorAll('.sheet-no')) number.textContent = range(page);
     root.querySelector('.deck').innerHTML = items.slice(start, start+size).map(life ? example : poster).join('');
+    if(life)window.spotIt.paint(root);
     root.querySelector('.wall-announcement').textContent =
       `${byGroup[family]?.family || 'All ideas'}, ${life ? 'examples' : 'posters'} ${range(page)}`;
   };
