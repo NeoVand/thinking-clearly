@@ -1,0 +1,188 @@
+/* One masthead, whether the reader is at the map or inside a story. */
+#masthead:empty{height:var(--bar)}
+header{--gold:#956019;gap:1vw;padding-inline:3.2vw}
+header .brand{font:italic 750 clamp(24px,2.55vw,48px)/1 var(--display);letter-spacing:-.072em;gap:.26em}
+header .brand .seal{width:1.68em}
+header nav{
+ border:1px solid #92601f99;border-radius:80px;box-shadow:0 0 0 2px var(--paper),0 0 0 3px #b6803045;
+ padding:.12em 1.37vw;gap:2.05vw;position:relative
+}
+header nav a{
+ font:800 clamp(16px,1.42vw,27px)/1 var(--caps);letter-spacing:.01em;gap:.36em;padding:0;min-height:2.08em
+}
+header nav a span{margin-left:-.17em}
+header nav svg.ink-mark{width:1.08em;height:1.08em;display:block}
+header nav :is(.needle,.page-turn,.print-sun){fill:var(--red)}
+header nav .quote{fill:#ffda7f}
+header nav a[aria-current=page]{color:var(--accent)}
+header nav a[aria-current=page] svg{color:var(--ink)}
+header nav a:after{bottom:.06em;height:.15em}
+header .actions{gap:.5vw}
+header #surprise,.hub .browse{
+ box-shadow:inset 0 0 0 2.5px var(--ink),inset 0 0 0 3.5px #e2b45db0;
+ color:#fff9e8;letter-spacing:.038em
+}
+header #surprise{font:800 clamp(16px,1.34vw,27px)/1 var(--caps);padding:.66em 1.14em}
+header #surprise:hover,.hub .browse:hover{box-shadow:inset 0 0 0 2.5px var(--accent),inset 0 0 0 3.5px #f3ce94}
+header #surprise svg,.hub .browse svg{color:#f6cb71}
+@media(min-width:1100px){
+ header nav{padding-inline:1.64vw}
+ header nav a+a:before{
+   content:"";width:4px;height:4px;transform:rotate(45deg);background:var(--gold);
+   position:absolute;left:calc(-1.025vw - 2px);pointer-events:none
+ }
+}
+@media(max-width:1240px){header #surprise{padding:.78em}}
+@media(min-width:696px) and (max-width:940px){
+ header{padding-inline:2%;gap:6px}
+ header .brand{font-size:2.8vw}
+ header nav{gap:1.5vw;padding-inline:1.2vw}
+ header nav a{font-size:clamp(15px,1.92vw,17px);letter-spacing:-.01em;gap:.25em;min-height:37px}
+ header .actions{gap:1px}
+ header #surprise{font-size:15px;padding:.65em}
+}
+@media(max-width:695px){
+ header{padding-inline:3.8%;gap:0}
+ header .brand{font-size:clamp(21px,6.5vw,33px)}
+ header nav{border-radius:100px;padding:0 3.3vw;gap:0;justify-content:space-between}
+ header nav a{font-size:clamp(14px,4.03vw,19px);gap:.25em;letter-spacing:-.01em;min-height:36px}
+ header nav a:after{bottom:1px}
+ header:after{display:none}
+ header .actions{gap:1.15vw}
+ header #surprise{padding:.63em}
+}
+@media(max-width:374px){
+ header nav{padding-inline:2.45vw}
+ header nav a{gap:.22em;min-height:33px}
+ header .actions{gap:1px}
+}
+.detail .folio .bar{height:clamp(48px,4.1vw,62px);min-height:48px}
+.folio .experiment{scroll-margin-top:clamp(52px,4.6vw,70px)}
+@media print{#masthead,dialog header{display:none}}
+
+/* Six pictures, one sky. The reflection is registered to the sea, the clouds
+   drift at three different depths and the actual links stay still. */
+.sky .sea-stack{position:absolute;width:100%;height:25.5cqh;bottom:0;left:0}
+.sky .sea-stack .seascape{inset:0;width:100%;height:100%}
+.sky .mist{
+  --face:1;--drift:1.55cqw;--rise:-.47cqh;--wind:18s;--delay:-13s;
+  transform:translate3d(var(--x,0px),var(--y,0px),0) scaleX(var(--face));
+  opacity:.87
+}
+.sky :is(.mist1,.mist3,.mist5){--face:-1;--delay:-4s}
+.sky :is(.mist0,.mist1){width:41cqw;height:12cqh;top:-2.2cqh;--wind:25s;opacity:.83}
+.sky .mist0{left:-4cqw}
+.sky .mist1{right:-4cqw}
+.sky :is(.mist2,.mist3){width:38cqw;height:7cqh;top:25.4cqh}
+.sky .mist2{left:-.8cqw}
+.sky .mist3{right:-.6cqw}
+.sky :is(.mist4,.mist5){width:41cqw;height:6.2cqh;top:54.1cqh;--wind:15s}
+.sky .mist4{left:-2cqw}
+.sky .mist5{right:-2cqw}
+@keyframes floating{
+ from{translate:calc(-1 * var(--drift)) 0}
+ 50%{translate:0 var(--rise)}
+ to{translate:var(--drift) 0}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ html[data-motion=on] body:not(:has(dialog[open])) .sky .mist{
+   animation:floating var(--wind) ease-in-out var(--delay) infinite alternate
+ }
+}
+.compass .door h2{font-style:italic;font-weight:700}
+.compass .door .legend p{text-wrap:pretty}
+@media(min-width:926px) and (aspect-ratio > 10/9){
+ .compass{padding:0;grid-template-rows:repeat(3,28.55%) 1fr}
+ .compass .door .print{width:min(17.55cqw,30cqh)}
+ .compass .door .legend{max-width:17.2cqw}
+ .compass .door h2{font-size:min(2.98cqw,5.67cqh)}
+ .compass .legend p{font-size:clamp(16px,min(1.48cqw,2.66cqh),27px)}
+ .compass .door .count{display:flex;align-items:center;gap:.28em;font-size:min(1.42cqw,2.62cqh);line-height:1.12;letter-spacing:.04em}
+ .compass .door .count:before,.compass .door .count:after{
+   content:"";background:var(--sprig) center/contain no-repeat;width:2.33em;height:.6em;mix-blend-mode:multiply
+ }
+ .compass .door .count:before{transform:scaleX(-1)}
+ .hub{padding:0 0 1cqh}
+ .sun-eye{margin:0 0 -1.3cqh;width:min(33cqw,55cqh)}
+ .compass .hub h1{width:min(29.25cqw,54cqh);position:relative;mix-blend-mode:multiply}
+ .compass .hub h1 span{position:absolute;inset:0;overflow:hidden;clip-path:inset(50%);font-size:1px}
+ .compass .hub h1 .calligraphy{display:block;width:100%;height:auto}
+ .compass .hub .browse{margin-top:1.1cqh;gap:.55em}
+ .sky:before,.sky:after{
+  content:"";position:absolute;bottom:.62cqw;width:6.5cqw;height:4.65cqw;background:var(--foot) center/contain no-repeat;z-index:1;filter:url(#gilt)
+ }
+ .sky:before{left:.6cqw}
+ .sky:after{right:.6cqw;transform:scaleX(-1)}
+}
+@media(max-width:925px),(max-aspect-ratio:10/9){
+ .compass .hub h1 .calligraphy{display:none}
+ .sky .sea-stack{height:11cqh}
+ .sky :is(.mist0,.mist1){display:block;top:2cqh;height:8cqh;width:27cqw}
+ .sky .mist0{left:-12cqw}
+ .sky .mist1{right:-12cqw}
+ .compass{padding-bottom:6svh}
+}
+@media(max-width:925px) and (max-height:760px),(max-aspect-ratio:10/9) and (max-height:880px){
+ .compass{padding-bottom:5.15svh}
+ .sky .sea-stack{height:8cqh}
+ .sky :is(.mist0,.mist1){height:6cqh;top:4cqh}
+}
+@media(max-width:375px) and (max-height:660px){
+ .compass{padding-bottom:3svh}
+ .sky .sea-stack{height:6cqh}
+}
+/* On short screens give the caption its own baseline above the next print. */
+@media(max-width:695px) and (max-height:740px){
+ .compass{min-height:476px;padding-bottom:4.25svh}
+ .compass .door .print{width:min(14.2cqh,25vw)}
+ .compass .hub{padding:.6cqh 0}
+ .compass .legend p{font-size:clamp(14px,3.8vw,16px);letter-spacing:-.02em;line-height:1.09}
+ .brief-line{display:inline}
+ .full-line{display:none}
+ .sky .sea-stack{height:7.2cqh}
+}
+@media(max-width:925px) and (max-height:650px){
+ .compass .door .print{width:min(13.1cqh,24vw)}
+ .compass .legend p{line-height:1.1}
+ .brief-line{display:inline}
+ .full-line{display:none}
+}
+@media(max-width:925px) and (max-height:560px){
+ .compass{min-height:548px;padding-bottom:34px}
+}
+@media(min-width:926px) and (max-aspect-ratio:10/9) and (max-height:950px){
+ .compass .door .print{width:14.6cqh}
+ .compass .legend p{max-width:34ch}
+}
+/* The pocket edition stacks the two title lines beside the eye, giving
+   both engravings room even on a tall narrow page. */
+@media(min-height:655px) and (max-aspect-ratio:10/9){
+ .compass .hub{padding:1.25cqh 0 .8cqh;gap:1.8cqw}
+ .compass .hub .sun-eye{width:min(29.7cqw,18cqh);margin:0}
+ .compass .hub h1{position:relative;width:min(47cqw,24cqh);mix-blend-mode:multiply}
+ .compass .hub h1 span{position:absolute;inset:0;overflow:hidden;clip-path:inset(50%);font-size:1px}
+ .compass .hub h1 .calligraphy{display:block;width:100%;height:auto}
+ .sky :is(.mist0,.mist1){top:2cqh;width:33cqw;height:10cqh}
+ .compass .door .print{width:min(14.35cqh,28vw)}
+ .compass .legend p{font-size:clamp(14px,min(4.03vw,2.27cqh),22px);text-wrap:balance}
+ .compass .door:nth-of-type(n){gap:.48cqh}
+}
+@media(min-width:550px) and (min-height:740px) and (max-aspect-ratio:10/9){
+ .compass .legend p{max-width:33ch}
+ .sky :is(.mist0,.mist1){width:41cqw;height:12cqh}
+ .compass .door .print{width:min(15cqh,26.8vw)}
+}
+@media(max-width:549px) and (min-height:655px){
+ .brief-line{display:inline}
+ .full-line{display:none}
+ .compass .door .print{width:min(14cqh,28vw)}
+ .compass .legend p{max-width:22ch;line-height:1.14}
+ .compass .hub h1{width:min(48cqw,23cqh)}
+ .sky .mist0{left:-15cqw}
+ .sky .mist1{right:-15cqw}
+}
+@media(max-width:549px) and (min-height:655px) and (max-height:759px){
+ .compass .door .print{width:min(12.7cqh,25.8vw)}
+ .compass .hub{padding:.85cqh 0 .4cqh}
+ .compass .legend p{font-size:14px}
+}

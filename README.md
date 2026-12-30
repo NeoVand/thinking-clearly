@@ -2,7 +2,7 @@
 
 [**Open Second Look**](https://neovand.github.io/thinking-clearly/) · [All 87 ideas](https://neovand.github.io/thinking-clearly/#all) · [Posters](https://neovand.github.io/thinking-clearly/#posters) · [Examples](https://neovand.github.io/thinking-clearly/#life)
 
-[![Gallery, poster wall, a reading spread and the examples browser](docs/reading-edition.webp)](https://neovand.github.io/thinking-clearly/#all/inattentional-blindness)
+[![The map, the gallery, a reading spread and three related ideas](docs/reading-edition.webp)](https://neovand.github.io/thinking-clearly/#all/inattentional-blindness)
 
 An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and its share of the 87 ideas. Every entry has two everyday scenes, an exception, a practical check and research notes.
 
@@ -10,13 +10,15 @@ An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead 
 
 Browse a continuous gallery or use the text index grouped by family. Filter the poster wall and examples by family. On a wide screen, use the arrow beside **In real life** to switch between the two stories. Smaller screens show both.
 
-Press **/** to open and focus search. Use arrow keys or swipe to turn pages. Press **Escape** to return. Each family's first article offers an interactive experiment.
+Press **/** to search by idea, family or situation. Try “camera” or “second opinion”. Pick an illustrated result with the arrow keys and Enter. Escape closes suggestions. In a story, use arrow keys or swipe to turn pages. Each family's first article offers an interactive experiment.
+
+Below Research notes, **See also** connects each article to three other stories. Follow a link and use your browser’s Back button to return to the same place. **Share** gives each idea a stable public link, such as [Sunk cost fallacy](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/), with a [large illustrated preview](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/card.jpg).
 
 Prints animate one at a time as they come into view. Hover or focus a card to replay its animation. The play/pause control remembers your preference. If your device requests reduced motion, the first visit starts with still images.
 
 ## Publishing
 
-Each push to `main` runs [Publish Second Look](https://github.com/NeoVand/thinking-clearly/actions/workflows/pages.yml). The workflow assembles the stories, checks the artwork and tests the guide in Chrome at desktop, tablet and phone sizes. When those checks pass, GitHub Pages publishes only `edition/`. The final step verifies that the public homepage and a sample of its assets match the build.
+Each push to `main` runs [Publish Second Look](https://github.com/NeoVand/thinking-clearly/actions/workflows/pages.yml). The workflow assembles the stories, checks the artwork and tests the guide in Chrome at desktop, tablet and phone sizes. The build copies `edition/` into `reports/publish/` and adds 87 article addresses and 88 unique preview images. GitHub Pages publishes that directory once the checks pass. The last step compares the public homepage, a sample article address, cards and core files with the build.
 
 To redeploy without a new commit, select **Run workflow** on the workflow page and choose `main`.
 
@@ -40,9 +42,12 @@ npm run review
 - `npm run check` assembles the stories and validates the illustrations, copy and citation structure.
 - `npm run quick` checks three representative screens in Chrome.
 - `npm run review` runs Chrome and WebKit at 17 viewport sizes, checks the standalone copy, and renders a single A1 poster. It writes tests and screenshots to `reports/` and deliverables to `output/`.
+- `npm run build:pages` assembles the public site locally with its 1200 × 630 sharing images. Run `node scripts/qa/sharing.cjs` to verify the cards and sharing menu without posting anything.
 - `npm run offline` produces `output/Second-Look-Complete.html`. Research links need a connection.
 
 ## Artwork
+
+The [map and reader illustrations](art/edition/atelier) include a hand-lettered title, six chapter scenes, six horizons and a set of small engravings. The clouds move at three depths. A small WebGL canvas adds reflected light to the water. The complete print remains in place when WebGL is unavailable.
 
 The [reading edition](art/edition/folio) adds 86 portrait illustrations. Each pairs a large still image with a smaller moving print. [Gambler’s fallacy](https://neovand.github.io/thinking-clearly/#chance/gambler) keeps its interactive die. The large eye on the Map follows the pointer, glances at taps and blinks when motion is enabled.
 
@@ -60,4 +65,4 @@ See the [review process](reports/REVIEW.md), [editorial sources](editorial), [ar
 
 ## Typography
 
-Newsreader, DM Sans and Fraunces are included under the SIL Open Font License. See the [Newsreader](edition/fonts/newsreader-LICENSE.txt), [DM Sans](edition/fonts/dm-sans-LICENSE.txt) and [Fraunces](edition/fonts/fraunces-LICENSE.txt) notices.
+Newsreader, DM Sans, Fraunces and Alegreya SC are included under the SIL Open Font License. See the [Newsreader](edition/fonts/newsreader-LICENSE.txt), [DM Sans](edition/fonts/dm-sans-LICENSE.txt) [Fraunces](edition/fonts/fraunces-LICENSE.txt) and [Alegreya SC](edition/fonts/alegreya-sc-LICENSE.txt) notices.

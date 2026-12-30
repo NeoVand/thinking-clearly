@@ -12,7 +12,7 @@ const serve=http.createServer((req,res)=>{
     const key=decodeURIComponent(new URL(req.url,'http://localhost').pathname.slice(1)||'index.html');
     const file=key==='proof.html'?path.resolve('output/Second-Look-Complete.html'):path.resolve(folder,key);
     if(key!=='proof.html'&&!file.startsWith(folder+path.sep))throw Error();
-    const type={'.js':'text/javascript','.css':'text/css','.gif':'image/gif','.woff2':'font/woff2','.webp':'image/webp','.html':'text/html'}[path.extname(file)];
+    const type={'.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css','.gif':'image/gif','.woff2':'font/woff2','.webp':'image/webp','.html':'text/html'}[path.extname(file)];
     if(!type||!fs.statSync(file).isFile())throw Error();
     res.writeHead(200,{'Content-Type':type,'Content-Length':fs.statSync(file).size});
     fs.createReadStream(file).pipe(res);
@@ -46,7 +46,7 @@ serve.listen(0,'127.0.0.1',async()=>{
      await run('scripts/qa/devices.cjs','--webkit');
      await run('scripts/qa/families.cjs');
      await run('scripts/qa/families.cjs','--webkit');
-     for(const test of ['gaze','walls']){
+     for(const test of ['gaze','walls','connections','finder','light','masthead']){
        await run('scripts/qa/'+test+'.cjs');
        await run('scripts/qa/'+test+'.cjs','--webkit');
      }
@@ -54,6 +54,10 @@ serve.listen(0,'127.0.0.1',async()=>{
      await run('scripts/qa/marks-motion.cjs','--webkit');
      await run('scripts/qa/motion.cjs');
      await run('scripts/qa/motion.cjs','--webkit');
+     if(await run('scripts/build-pages.cjs')){
+       await run('scripts/qa/sharing.cjs');
+       await run('scripts/qa/sharing.cjs','--webkit');
+     }
      if(!failed.length&&await run('build-edition.cjs')){
        await run('scripts/qa/devices.cjs','--offline');
        await run('scripts/qa/motion.cjs','--offline');

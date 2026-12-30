@@ -47,7 +47,6 @@ dialog.detail,
 .folio .paging { gap:1cqw }
 .folio .paging span { font-size:clamp(16px,1.28cqw,22px) }
 .folio-actions { margin-left:auto;gap:.65cqw }
-.folio-actions .article-motion { position:static;color:var(--ink);font-size:18px }
 .folio .paging a,.folio-actions button { border-radius:50% }
 .folio .paging a:hover,.folio-actions button:hover { color:var(--accent) }
 
@@ -55,12 +54,12 @@ dialog.detail,
    from the top rule all the way down to the engraved shore. */
 .folio .spread {
   display:grid;
-  grid-template-columns:30.8% minmax(0,1fr) 21.8%;
+  grid-template-columns:30% minmax(0,1fr) 23.5%;
   grid-template-rows:auto 1fr;
   grid-template-areas:"intro picture side" "glance picture side";
-  gap:1.45cqw 2.15cqw;
+  gap:1.65cqw 2.15cqw;
   align-items:start;
-  padding:2.46cqw var(--folio-side) 5.2cqw;
+  padding:2.46cqw var(--folio-side) 8cqw;
   position:relative;
   isolation:isolate;
 }
@@ -68,7 +67,7 @@ dialog.detail,
   content:"";
   position:absolute;
   inset:auto 0 0;
-  height:7.5cqw;
+  height:8cqw;
   background:var(--shore) no-repeat center bottom / 100% 100%;
   pointer-events:none;
   mix-blend-mode:multiply;
@@ -79,26 +78,25 @@ dialog.detail,
 .folio .spread .first { grid-area:intro;z-index:1;min-height:0 }
 .folio-chapter { display:flex;gap:3.7cqw;align-items:center;margin:0 0 3cqw }
 .folio .chapter-link {
-  font:720 clamp(15px,4.5cqw,24px)/1 var(--display);
-  text-transform:uppercase;
-  letter-spacing:.13em;
+  font:800 clamp(17px,5.1cqw,27px)/1 var(--caps);
+  font-variant:normal;
+  letter-spacing:.055em;
   margin:0;
 }
 .frontispiece .folio-chapter .family-mark { display:none }
-.frontispiece .folio-chapter { margin-top:-4cqw }
+.frontispiece .folio-chapter { margin-top:-1.8cqw }
 .folio .chapter-link .family-mark { font-size:1.2em }
 .detail .folio .first h1 {
   font-size:var(--title-size);
   font-weight:740;
-  letter-spacing:-.059em;
-  line-height:.95;
+  letter-spacing:-.048em;
+  line-height:.98;
   hyphens:manual;
   overflow-wrap:anywhere;
   text-wrap:balance;
 }
-.detail .folio .first h1.long-word { font-size:var(--title-size) }
 .folio .first>p {
-  font:italic 500 clamp(21px,6.9cqw,36px)/1.16 var(--folio-serif);
+  font:italic 500 clamp(21px,6.84cqw,36px)/1.2 var(--folio-serif);
   letter-spacing:-.018em;
   margin:.67em 0 0;
   text-wrap:pretty;
@@ -113,12 +111,6 @@ dialog.detail,
   mix-blend-mode:multiply;
 }
 .hero-plate .plate-ink { position:relative }
-.hero-plate .plate-ink:not(:has(.die-game)) {
-  /* Both the resting and moving frames go through the same deckle. */
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cfilter id='edge' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .13' numOctaves='5' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='37' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='10' y='10' width='580' height='580' rx='16' fill='white' filter='url(%23edge)'/%3E%3C/svg%3E");
-  mask-size:100% 100%;
-  mask-repeat:no-repeat;
-}
 .detail .hero-plate .main-art { width:100%;margin:0;border-radius:0 }
 .hero-plate .die-game { text-align:center }
 .hero-plate .die-game .main-art { width:84%;margin:0 auto 1.5rem }
@@ -126,7 +118,7 @@ dialog.detail,
 .frontispiece .hero-plate { position:relative }
 .full-plate {
   position:absolute;
-  inset:-2cqw -1cqw -4.5cqw -1.6cqw;
+  inset:-1.5cqw -1cqw -3cqw -1.6cqw;
   background:no-repeat center / contain;
 }
 
@@ -142,9 +134,9 @@ dialog.detail,
   mix-blend-mode:multiply;
 }
 .glance h2 {
-  font:740 clamp(15px,1.4cqw,24px)/1 var(--display);
-  letter-spacing:.09em;
-  text-transform:uppercase;
+  font:800 clamp(17px,1.58cqw,29px)/1 var(--caps);
+  letter-spacing:.045em;
+  font-variant:normal;
   color:var(--accent);
   border-bottom:1px solid #251c176b;
   padding-bottom:.72em;
@@ -165,11 +157,11 @@ dialog.detail,
 }
 .observation dd,
 .folio .second p {
-  font:475 clamp(16px,1.24cqw,24px)/1.19 var(--folio-serif);
+  font:475 clamp(16px,1.29cqw,24px)/1.23 var(--folio-serif);
   text-wrap:pretty;
   letter-spacing:-.012em;
 }
-.glance svg:is(.family-mark,.engravers-mark) {
+.glance :is(svg.family-mark,.spot) {
   position:absolute;
   left:0;
   top:50%;
@@ -189,18 +181,8 @@ dialog.detail,
 .lessons h2,.lessons { border-bottom:1px solid #34261891;padding-bottom:1.05cqw }
 .folio .second .lesson,.folio .second .exception {
   position:relative;
-  padding-left:1.78cqw;
+  padding-left:0;
   margin:1.28cqw 0 0;
-}
-.lesson:before,.folio .exception:before {
-  content:"";
-  position:absolute;
-  left:.25em;
-  top:.28em;
-  width:.52em;
-  height:.55em;
-  background:var(--accent);
-  transform:rotate(45deg) skew(4deg,4deg);
 }
 .folio .jump { font-size:clamp(15px,1.14cqw,21px);margin:5px 0;line-height:1;text-align:left }
 .folio .jump svg { flex:none }
@@ -224,34 +206,22 @@ dialog.detail,
   border:1px solid #6956417a;
   border-radius:1.3cqw;
 }
-.casebook .case img {
-  width:100%;
-  aspect-ratio:1.94;
-  float:none;
-  margin:0;
-  object-fit:contain;
-  border-radius:.85cqw;
+.case-print {
+  position:relative;
+  width:54%;
+  margin:auto;
+  mix-blend-mode:multiply;
 }
-.casebook .case>div { padding:.95cqw .65cqw 0 }
+.casebook .case img { margin:0;float:none;width:100%;max-width:none;aspect-ratio:1;object-fit:contain }
+.casebook .case-text { padding:.95cqw .65cqw 0 }
 .casebook .case h3 { font-size:clamp(21px,1.92cqw,37px) }
 @media screen and (min-width:1041px) {
   .casebook:not(.other-scene) .case:last-child,
   .casebook.other-scene .case:first-child { display:none }
 }
 
-.folio-notes {
-  display:flex;
-  align-items:flex-start;
-  gap:1.85cqw;
-  margin:0 var(--folio-side);
-  padding:1.75cqw 0;
-}
 .margin-print { width:clamp(49px,15cqw,88px);position:relative;flex:none }
-.folio .margin-print .main-art { margin:0;width:100%;border-radius:8% }
-.folio details { flex:1;min-width:0;border:none;max-width:76ch }
-.folio summary { font:685 clamp(21px,1.9cqw,36px)/1 var(--display);letter-spacing:-.04em }
-.folio details p { font:475 clamp(18px,1.35cqw,25px)/1.3 var(--folio-serif) }
-.folio details a { font-size:clamp(15px,1.12cqw,20px);overflow-wrap:anywhere }
+.folio .margin-print .main-art { margin:0;width:100%;border-radius:0 }
 .folio .read-on { padding-inline:var(--folio-side) }
 .folio .experiment { scroll-margin-top:var(--bar) }
 
@@ -270,14 +240,14 @@ dialog.detail,
   .folio .second { margin-top:1cqw }
   .lessons { display:grid;grid-template-columns:1fr 1fr;gap:4cqw;padding:3cqw 0;border-top:1px solid #34261891 }
   .lessons h2 { grid-column:1/-1;border:none;margin-bottom:-1.7cqw;padding:0 }
-  .folio .second .lesson,.folio .second .exception { margin:0;padding-left:2.5cqw }
+  .folio .second .lesson,.folio .second .exception { margin:0 }
   .observation dd,.folio .second p { font-size:clamp(17px,2cqw,20px) }
   .turn-scene { display:none }
   .case-title { margin:3cqw 0 1.75cqw }
   .scenes { display:grid;grid-template-columns:1fr 1fr;gap:3cqw }
   .casebook .case { display:flex;flex-direction:column;padding:1.6cqw 1.6cqw 2cqw;border-radius:1.8cqw }
-  .casebook .case img { aspect-ratio:1.6 }
-  .casebook .case>div { padding:1.4cqw .5cqw 0 }
+  .case-print { width:58% }
+  .casebook .case-text { padding:1.4cqw .5cqw 0 }
   .full-plate { inset:-2cqw -2cqw -2cqw -3cqw }
 }
 @media(max-width:760px) {
@@ -294,7 +264,6 @@ dialog.detail,
   }
   .frontispiece .folio-chapter { margin-top:0 }
   .detail .folio .first h1 { font-size:min(var(--title-size),72px) }
-  .detail .folio .first h1.long-word { font-size:min(var(--title-size),66px) }
   .folio .first>p { font-size:clamp(20px,5.5cqw,26px);margin-top:.65em }
   .folio .hero-plate { width:min(100%,42svh);justify-self:center }
   .frontispiece .hero-plate { width:100%;aspect-ratio:.79 }
@@ -306,13 +275,12 @@ dialog.detail,
   .folio .second h2 { font-size:clamp(29px,6cqw,38px) }
   .lessons { grid-template-columns:1fr;gap:4cqw;padding:6cqw 0 }
   .lessons h2 { margin:0 }
-  .folio .second .lesson,.folio .second .exception { padding-left:20px }
   .case-title { margin:5cqw 0 4cqw }
   .scenes { grid-template-columns:minmax(0,1fr);gap:5cqw }
   .casebook .case { display:grid;grid-template-columns:30% minmax(0,1fr);gap:4.5cqw;padding:3.2cqw;border-radius:14px }
-  .casebook .case img { aspect-ratio:1;border-radius:5px }
-  .casebook .case>div { padding:0 }
-  .folio-notes { gap:4cqw;max-width:510px;margin:auto;padding:5cqw var(--folio-side) }
+  .case-print { width:100%;margin:0 }
+  .casebook .case-text { padding:0 }
+
   .folio .experiment { scroll-margin-top:62px }
 }
 @media(max-width:475px) {

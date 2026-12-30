@@ -38,6 +38,8 @@ function checkPlate(e){
  check(bytes.subarray(8,12).toString()==='WEBP'&&bytes.length>1024,'Reading WebP '+file);
  plates.add(createHash('sha256').update(bytes).digest('hex'));
 }
+const {connections}=vm.runInNewContext(fs.readFileSync('edition/connections.js','utf8')+'\nwindow',{window:{}});
+const families=new Map();
 const summary={};
 for(const [group,topics] of Object.entries(outline)){
  const lead=sequence.find(x=>x.family===group);
@@ -49,6 +51,7 @@ for(const [group,topics] of Object.entries(outline)){
   if(!e){errors.push('Missing story '+name);continue}
   const id=e.id||name.toLowerCase().replaceAll('’','').replace(/[^a-z0-9]+/g,'-');
   unique('id',id,name);
+  families.set(id,group);
   check(question?.length>7,name+' · question');
   const fields={line:17,idea:48,thought:14,action:40,limit:48,note:75};
   for(const [key,max] of Object.entries(fields)){
@@ -76,13 +79,37 @@ for(const [group,topics] of Object.entries(outline)){
 check(titles.size===87&&Object.keys(stories).length===81&&sequence.length===6,'Full coverage');
 check(marks.size===261&&read.size===261,'All 261 images');
 check(plates.size===86&&Object.keys(folioArt).length===85&&fs.readdirSync('edition/art/folio').filter(f=>f.endsWith('.webp')).length===85,'86 distinct feature prints');
+// A reader should be able to explore the whole book by following “See also”.
+check(Object.keys(connections).length===families.size,'One set of suggestions per story');
+let suggestions=0;
+for(const [id,family] of families){
+ const edges=connections[id]||[];
+ const targets=new Set(edges.map(([other])=>other));
+ check(edges.length===3&&targets.size===3&&!targets.has(id),id+' · three different recommendations');
+ check(edges.some(([other])=>families.get(other)!==family),id+' · no links outside the family');
+ for(const [other,why] of edges){
+  suggestions++;
+  check(families.has(other),id+' · missing recommendation '+other);
+  check(why?.trim()===why&&why.length>=20&&why.split(/\s+/).length<=18,id+' · caption length');
+  unique('connection caption',why,id);
+ }
+ const visited=new Set([id]);
+ for(const key of visited)for(const [other] of connections[key]||[])visited.add(other);
+ check(visited.size===families.size,'Unreachable stories from '+id);
+}
+for(const key of Object.keys(summary)){
+ for(const prefix of ['','horizon-']){
+  const path='edition/art/atelier/'+prefix+key.toLowerCase()+'.webp';
+  check(fs.existsSync(path),'Missing chapter print '+path);
+ }
+}
 const reviewed=Object.assign({},...['cover-alts','scenes-a-alts','scenes-b-alts'].map(f=>fs.existsSync('editorial/'+f+'.json')?require('../editorial/'+f+'.json'):{}));
 check(Object.keys(reviewed).length===243,'Manual art pass');
 for(let i=1;i<=6;i++){
   check(fs.existsSync('edition/art/faces/'+i+'.webp'),'Face '+i);
   for(let j=1;j<=6;j++)check(fs.existsSync('edition/art/rolls/'+i+'-'+j+'.webp'),'Roll '+i+'-'+j);
 }
-const report={topics:titles.size,families:summary,scenes:titles.size*2,illustrations:marks.size,featurePrints:plates.size,descriptionsReviewed:Object.keys(reviewed).length,references,uniqueLinks:links.size,checksPassed:checks.length,warn,errors};
+const report={topics:titles.size,families:summary,scenes:titles.size*2,suggestions,illustrations:marks.size,featurePrints:plates.size,descriptionsReviewed:Object.keys(reviewed).length,references,uniqueLinks:links.size,checksPassed:checks.length,warn,errors};
 fs.mkdirSync('reports',{recursive:true});
 fs.writeFileSync('reports/edition.json',JSON.stringify(report,null,2)+'\n');
 console.log({...report,errors:errors.length});

@@ -5,32 +5,69 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Second Look — How we fool ourselves</title>
   <meta name="description" content="Explore 87 ideas about thinking clearly through six families of everyday mistakes.">
-  <link rel="icon" href="art/press-0.webp">
-  <link rel="stylesheet" href="board.css?v=5">
-  <link rel="stylesheet" href="atlas.css?v=5">
-  <link rel="stylesheet" href="collection.css?v=5">
-  <link rel="stylesheet" href="experiments.css">
-  <link rel="stylesheet" href="marks.css?v=5">
-  <link rel="stylesheet" href="ink.css?v=5">
-  <link rel="stylesheet" href="folio.css?v=5">
-  <link rel="stylesheet" href="walls.css?v=5">
-  <link rel="stylesheet" href="spread.css?v=5">
-  <script defer src="marks.js?v=5"></script>
-  <script defer src="outline.js?v=5"></script>
-  <script defer src="stories.js?v=5"></script>
-  <script defer src="ideas.js?v=5"></script>
-  <script defer src="experiments.js?v=5"></script>
-  <script defer src="gaze.js?v=5"></script>
-  <script defer src="walls.js?v=5"></script>
-  <script defer src="artbook.js?v=5"></script>
-  <script defer src="spread.js?v=5"></script>
-  <script defer src="board.js?v=5"></script>
-  <script defer src="motion.js?v=5"></script>
+  <meta property="og:site_name" content="Second Look">
+  <meta property="og:title" content="Second Look — How we fool ourselves">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="An illustrated field guide to 87 ways we fool ourselves.">
+  <meta property="og:url" content="https://neovand.github.io/thinking-clearly/">
+  <meta property="og:image" content="https://neovand.github.io/thinking-clearly/card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How we fool ourselves. A kitten in red spectacles reads above a lighthouse on the coast.">
+  <meta name="twitter:image" content="https://neovand.github.io/thinking-clearly/card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="board.css?v=6">
+  <link rel="stylesheet" href="atlas.css?v=6">
+  <link rel="stylesheet" href="collection.css?v=6">
+  <link rel="stylesheet" href="experiments.css?v=6">
+  <link rel="stylesheet" href="marks.css?v=6">
+  <link rel="stylesheet" href="ink.css?v=6">
+  <link rel="stylesheet" href="folio.css?v=6">
+  <link rel="stylesheet" href="walls.css?v=6">
+  <link rel="stylesheet" href="spread.css?v=6">
+  <link rel="stylesheet" href="atelier.css?v=6">
+  <link rel="stylesheet" href="map.css?v=6">
+  <link rel="stylesheet" href="light.css?v=6">
+  <link rel="stylesheet" href="sharing.css?v=6">
+  <link rel="stylesheet" href="finder.css?v=6">
+  <script defer src="marks.js?v=6"></script>
+  <script defer src="outline.js?v=6"></script>
+  <script defer src="stories.js?v=6"></script>
+  <script defer src="ideas.js?v=6"></script>
+  <script defer src="experiments.js?v=6"></script>
+  <script defer src="gaze.js?v=6"></script>
+  <script defer src="walls.js?v=6"></script>
+  <script defer src="artbook.js?v=6"></script>
+  <script defer src="connections.js?v=6"></script>
+  <script defer src="spread.js?v=6"></script>
+  <script defer src="finder.js?v=6"></script>
+  <script defer src="sharing.js?v=6"></script>
+  <script defer src="weather.js?v=6"></script>
+  <script defer src="board.js?v=6"></script>
+  <script defer src="motion.js?v=6"></script>
+  <script defer src="light.js?v=6"></script>
 </head>
 <body data-mode="map">
-  <header>
+  <div id="masthead"><header>
     <a href="#map" class="brand" aria-label="Second Look, home">
-      <svg id="second-look-seal" class="seal" viewBox="0 0 102 80" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5.5"><path d="M51 1v13M31 5l5 12M13 15l9 9M71 5l-5 12M89 15l-9 9"/><path d="M5 48Q49-2 97 48Q51 98 5 48Z"/></g><circle cx="51" cy="48" r="21" fill="currentColor"/><circle cx="58" cy="41" r="6" fill="var(--paper)"/></svg>
+      <svg id="second-look-seal" class="seal" viewBox="0 0 102 80" aria-hidden="true">
+        <defs><clipPath id="brand-aperture"><path d="M5 48Q51-2 97 48Q51 98 5 48Z"/></clipPath></defs>
+        <g clip-path="url(#brand-aperture)">
+          <g transform="translate(51 48)">
+            <g class="gaze" transform="translate(0 0)" fill="currentColor">
+              <circle r="20.8" fill="#df3715" stroke="currentColor" stroke-width="3.4"/>
+              <circle r="10.4" fill="#830f08" stroke="#351409" stroke-width="2"/>
+              <circle class="glint" cx="6.6" cy="-6.6" r="4.3" fill="#fffcef"/>
+            </g>
+          </g>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="5.7" stroke-linejoin="round">
+          <path class="lashes" d="M51 1v13M31 5l5 12M13 15l9 9M71 5l-5 12M89 15l-9 9"/>
+          <path class="lid" d="M5 48Q51-2 97 48Q51 98 5 48Z"/>
+        </g>
+      </svg>
       Second Look
     </a>
     <nav aria-label="Gallery layouts">
@@ -45,7 +82,7 @@
       <button id="about" aria-label="About this guide"></button>
       <button id="surprise" aria-label="Surprise me"><span>Surprise me</span></button>
     </div>
-  </header>
+  </header></div>
   <main id="map-view" tabindex="-1"></main>
   <dialog aria-label="About the guide or an illustrated idea"></dialog>
 </body>

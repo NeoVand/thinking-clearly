@@ -7,11 +7,10 @@ svg.ink-mark {
 header .actions{gap:clamp(6px,.8vw,14px)}
 #motion,#about{width:39px;height:44px}
 #motion{font-size:20px}
-#motion:hover,.article-motion:hover{color:var(--accent)}
+#motion:hover{color:var(--accent)}
 .layout button{gap:7px}
 .layout svg.ink-mark{width:1em;height:1em}
 .spread .first{position:relative}
-.article-motion{position:absolute;right:10px;top:12px;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;color:#594d3c;font-size:19px}
 @media(min-width:696px) and (max-width:1110px),(max-width:470px){
  #surprise span{display:none}
  #surprise{padding:11px}
@@ -20,7 +19,6 @@ header .actions{gap:clamp(6px,.8vw,14px)}
  .layout svg.ink-mark{display:none}
  .actions #motion,.actions #about{width:36px}
  header .actions{gap:5px}
- .article-motion{top:5px;right:5px}
 }
 @media(max-width:365px){
  header .actions{gap:2px}

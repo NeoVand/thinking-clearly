@@ -92,8 +92,14 @@ async function run(){
           if(image.naturalWidth<450||!plate.getAttribute('aria-label')||!plate.clientHeight)result.push('print size or description '+title);
         } else if(!sheet.querySelector('#roll'))result.push('no feature print '+title);
         const pictures=[...sheet.querySelectorAll('img')];
+        for(const picture of pictures)picture.loading='eager';
         await Promise.all(pictures.map(img=>img.decode().catch(()=>result.push('decode '+title))));
-        if(pictures.length!==3||pictures.some(p=>!p.alt||p.naturalWidth<100)||sheet.querySelectorAll('.case').length!==2||!details.querySelector('a[href^="https://"]'))result.push('assets '+title);
+        const stories=pictures.filter(p=>p.closest('.spread')&&!p.classList.contains('spot'));
+        const links=[...sheet.querySelectorAll('.folio-notes + .related a')];
+        if(links.length!==3||links.some(link=>!link.querySelector('img')?.alt||
+          !link.querySelector('p')?.textContent||link.querySelector('h3')?.textContent.trim()!==lookup[link.hash.split('/')[1]]?.name)
+          ||!sheet.querySelector('.lessons .quill')||!sheet.querySelector('.lessons .rose'))result.push('reading links or icons '+title);
+        if(stories.length!==3||stories.some(p=>!p.alt||p.naturalWidth<100)||sheet.querySelectorAll('.case').length!==2||!details.querySelector('a[href^="https://"]'))result.push('assets '+title);
         if(sheet.scrollWidth>sheet.clientWidth+2||[...sheet.querySelectorAll('h1,h2,h3,p,.bar,.experiment,.read-on')].some(e=>e.scrollWidth>e.clientWidth+2))result.push('overflow '+title);
         if(sheet.scrollTop>1)result.push('scroll reset '+title);
         const [first,second]=sheet.querySelectorAll('.case');
@@ -143,7 +149,7 @@ async function run(){
  }
  await p.setViewportSize({width:390,height:844});
  await goto('all');
- const q=p.getByRole('searchbox');
+ const q=p.getByRole('combobox',{name:'Search ideas or situations'});
  await q.fill('zzzz');
  expect(await p.locator('.results').innerText().then(x=>x.startsWith('0 ')),'zero results');
  await q.fill('camera');

@@ -53,7 +53,7 @@
       +' '+fixed(103*x+2*y)+' '+fixed(103*y-2*x)+'Z';
   });
 
-  window.frontispiece = () => `<div class="sun-eye" aria-hidden="true">${ornament('radiant-eye')}
+  window.frontispiece = () => `<div class="sun-eye" aria-hidden="true"><img src="${etching('astrolabe')}" class="meridian" alt="">${ornament('radiant-eye')}
     <svg class="lens" viewBox="0 0 1050 700" fill="${ink}">
       <defs>
         <clipPath id="map-aperture"><path d="${rest.opening}"/></clipPath>

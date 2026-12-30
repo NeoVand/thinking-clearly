@@ -24,14 +24,11 @@ header .actions{gap:clamp(3px,.45vw,10px)}
 header #motion,header #about,header #find{width:clamp(32px,2.34vw,48px);font-size:clamp(16px,1.3vw,25px)}
 @media(min-width:696px){
  :root{--bar:clamp(68px,6.12vw,108px)}
- body:not([data-mode=map]) header nav svg.ink-mark{display:none}
- body:not([data-mode=map]) header nav a:hover:after{animation:ink-swipe .4s ease-out}
- body[data-mode=map] header nav{gap:2vw}
- body[data-mode=map] header nav a{font-size:clamp(16px,1.32vw,26px)}
+ header nav a:hover:after{animation:ink-swipe .4s ease-out}
 }
 @keyframes ink-swipe{from{transform:scaleX(.05)}to{transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){body:not([data-mode=map]) header nav a:hover:after{animation:none}}
-html[data-motion=off] body:not([data-mode=map]) header nav a:hover:after{animation:none}
+@media(prefers-reduced-motion:reduce){header nav a:hover:after{animation:none}}
+html[data-motion=off] header nav a:hover:after{animation:none}
 @media(max-width:1240px){
  header{padding-inline:3vw}
  header nav{gap:2.6vw}
@@ -42,7 +39,6 @@ html[data-motion=off] body:not([data-mode=map]) header nav a:hover:after{animati
  header nav{gap:2vw}
  header nav a{font-size:16px}
  header{gap:8px}
- body[data-mode=map] header nav svg.ink-mark{display:none}
 }
 @media(max-width:695px){
  header{padding-inline:4.2vw;gap:0}

@@ -198,31 +198,33 @@
   // The lid is also the pupil's clip. Blink by drawing the two lids together
   // along a shallow curve, preserving the round pupil and its catchlight.
   function watch(seal){
-    const [lashes,lid] = seal.querySelectorAll('path');
-    const circles = seal.querySelectorAll('circle');
-    seal.insertAdjacentHTML('beforeend',`<defs><clipPath id="brand-aperture"><path/></clipPath></defs>
-      <g clip-path="url(#brand-aperture)"><g class="gaze"></g></g>`);
+    const lashes = seal.querySelector('.lashes'), lid = seal.querySelector('.lid');
+    const glint = seal.querySelector('.glint');
     const gaze = seal.querySelector('.gaze'), aperture = seal.querySelector('clipPath path');
-    gaze.append(...circles);
-    lid.setAttribute('stroke-linejoin','round');
     let x=0, y=0, targetX=0, targetY=0;
     let blinkTimer, returnTimer, blinkStart, frame, last=0;
     function eyelids(closed){
-      const path = `M5 48Q49 ${-2+62*closed} 97 48Q51 ${98-38*closed} 5 48Z`;
+      const path = `M5 48Q51 ${-2+62*closed} 97 48Q51 ${98-38*closed} 5 48Z`;
       lid.setAttribute('d',path);
       aperture.setAttribute('d',path);
       // The middle lash travels farther than the ones at the corners.
       const middle = 1+closed*31, inner = 5+closed*27, outer = 15+closed*18;
       lashes.setAttribute('d',`M51 ${middle}v13 M31 ${inner}l5 12 M13 ${outer}l9 9 M71 ${inner}l-5 12 M89 ${outer}l-9 9`);
     }
+    function look(){
+      // The highlight stays nearer the light source as the iris turns away.
+      gaze.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(1-.14*(x/17)**2).toFixed(3)} 1)`);
+      glint.setAttribute('cx',(6.6-x*.09).toFixed(2));
+      glint.setAttribute('cy',(-6.6-y*.12).toFixed(2));
+    }
     function tick(now){
       frame = null;
-      const mix = 1-Math.exp(-Math.min(now-last,32)/60);
+      const mix = 1-Math.exp(-Math.max(0,Math.min(now-last,40))/42);
       last = now;
       x += mix*(targetX-x);
       y += mix*(targetY-y);
       const moving = Math.hypot(targetX-x,targetY-y)>.05;
-      gaze.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+      look();
       if(blinkStart!==null){
         const elapsed = now-blinkStart;
         eyelids(ease(elapsed/90)-ease((elapsed-106)/138));
@@ -238,18 +240,20 @@
     function point(e){
       if(!enabled) return;
       clearTimeout(returnTimer);
+      // The same seal moves between the gallery and the reader.
       const box = seal.getBoundingClientRect();
+      if(!box.width) return;
       const dx = e.clientX-box.left-box.width/2, dy = e.clientY-box.top-box.height*.6;
-      const distance = Math.hypot(dx,dy,box.width*1.35);
-      aim(17*dx/distance,14*dy/distance);
+      const distance = Math.hypot(dx,dy,box.width*.42);
+      aim(17*dx/distance,11.75*dy/distance);
       if(e.pointerType==='touch') returnTimer = setTimeout(()=>aim(0,0),900);
     }
-    function blink(){
+    function blink(delay=3600+Math.random()*3700){
       blinkTimer = setTimeout(()=>{
         blinkStart = performance.now();
         if(!frame) frame = requestAnimationFrame(tick);
         blink();
-      },3600+Math.random()*3700);
+      },delay);
     }
     document.addEventListener('pointermove',point,{passive:true});
     document.addEventListener('pointerdown',point,{passive:true});
@@ -262,10 +266,10 @@
       cancelAnimationFrame(frame);
       frame=blinkStart=null;
       x=y=targetX=targetY=0;
-      gaze.setAttribute('transform','translate(0 0)');
+      look();
       eyelids(0);
       if(!enabled) return;
-      blink();
+      blink(2300);
       if(matchMedia('(pointer: coarse)').matches){
         returnTimer = setTimeout(()=>{
           aim(13,10);

@@ -1,0 +1,12 @@
+/* Only the reflected column of sun, from the etched horizon to the trim. */
+.sea-stack .sun-path {
+  position: absolute;
+  inset: auto 34% 0;
+  width: 32%;
+  height: 30%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .sea-stack .sun-path { display: none }
+}

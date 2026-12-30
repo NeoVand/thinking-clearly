@@ -48,7 +48,7 @@
       // Browsers generally block fetch() between local files.
       return path + '?play=' + (++serial);
     }
-    const src = window.resolvePlate ? window.resolvePlate(path) : path + '?edition=4';
+    const src = window.resolvePlate ? window.resolvePlate(path) : asset(path);
     const response = await fetch(src, {cache:'force-cache', signal:run.controller.signal});
     if(!response.ok) throw Error('Could not load ' + path);
     const bytes = await response.blob();
@@ -240,7 +240,7 @@
 
   function focusPrint(event){
     if(!available() || event.pointerType==='touch' || !(event.target instanceof Element))return;
-    const region = event.target.closest('.door, .cut, .broadside, .vignette, .cover, .case, .main-art, .reader');
+    const region = event.target.closest('.door, .cut, .broadside, .vignette, .cover, .link-idea, .case, .main-art, .reader');
     if(!region || (event.relatedTarget instanceof Node && region.contains(event.relatedTarget)))return;
     const el = region.matches(selector)?region:region.querySelector(selector);
     if(el)play(el, event.type === 'pointerover' ? region : null);

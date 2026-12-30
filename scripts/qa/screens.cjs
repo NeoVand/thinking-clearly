@@ -10,7 +10,7 @@ const url=pathToFileURL(path.resolve(process.argv[3]||'edition/index.html')).hre
 (async()=>{const b=await chromium.launch({channel:'chrome'});try{
 const page=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
 const board=async(name,files,w=460,h=288,n=3)=>{
-  const ps=[];for(const [i,f]of files.entries())ps.push({input:await sharp(folder+f+'.jpg').resize(w,h,{fit:'cover',position:'top'}).png().toBuffer(),left:(i%n)*(w+8),top:Math.floor(i/n)*(h+8)});
+  const ps=[];for(const [i,f]of files.entries())ps.push({input:await sharp(folder+f+'.jpg').resize(w,h,{fit:name==='walls'?'contain':'cover',position:'top',background:'#534b43'}).png().toBuffer(),left:(i%n)*(w+8),top:Math.floor(i/n)*(h+8)});
   await sharp({create:{width:n*(w+8)-8,height:Math.ceil(files.length/n)*(h+8)-8,channels:3,background:'#534b43'}}).composite(ps).jpeg({quality:90}).toFile(folder+name+'.jpg');
 };
 async function snap(route,tag=route.replace('/','-'),full=false){
@@ -44,7 +44,7 @@ for(const r of ['posters','life'])for(let i=1;i<=pages[r];i++)await snap(r+'/pag
 for(const id of articles){
  await snap('all/'+id,'read-'+id);
  await page.evaluate(()=>{const d=document.querySelector('dialog');d.querySelector('details').open=true;d.style.cssText='position:relative;inset:auto;max-height:none;height:auto;overflow:visible;margin:20px auto';});
- await page.locator('dialog article').screenshot({path:folder+'article-'+id+'.jpg',quality:85});await page.evaluate(()=>document.querySelector('dialog').removeAttribute('style'));
+ await page.locator('dialog').screenshot({path:folder+'article-'+id+'.jpg',quality:85});await page.evaluate(()=>document.querySelector('dialog').removeAttribute('style'));
 }
 await board('stories',articles.map(id=>'read-'+id),162,101,9);
 await board('families',groups.map(r=>'full-'+r),360,270,3);

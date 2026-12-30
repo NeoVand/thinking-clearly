@@ -123,6 +123,7 @@
       const study = studies.get(id)
       if (!study) return ''
       return `<section class="experiment" data-experiment="${id}" aria-labelledby="exp-title-${id}">
+        <img class="spot exercise-print" src="${etching(id)}" alt="">
         <div class="exp-intro">
           <h2 id="exp-title-${id}">${study.title}</h2>
           <p>${study.question}</p>

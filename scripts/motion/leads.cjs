@@ -30,6 +30,7 @@ async function flights(){
  return out;
 }
 async function setup(g,id){
+ if(id==='1'||id==='wide3')g.sink=await require('./sinking.cjs')(id);
  if(id==='0'||id==='wide0')g.wings=await (wings??=flights());
  if(id==='2'||id==='wide1')g.flock=await (flock??=loadImage('art/edition/poses/flock.png'));
 }
@@ -123,50 +124,7 @@ function lead(c,g,id,t){
  const wide=id.startsWith('wide'),n=+id.replace('wide','');
  [lens,audience,ballast,ship,ascent][wide?n:[0,3,1,2,4][n]](c,g,t,wide);
 }
-// The hull, the passenger, and the empty bucket are cut as one. Loose
-// coins move on independent parabolas, falling behind the folded prow.
-// Two rows of waves hide the increasing draught.
-function ship(c,g,t,wide){
- const n=wide?4:5;
- const sky=[wide?174:87,9];
- const hull=div(wide?'M112 129L181 146L207 105Q183 53 284 23Q310 -13 337 15L318 33Q404 5 408 77L400 118L356 126L337 121L295 96L270 116L293 163L297 180Q323 149 359 165L401 173L518 166L562 172L581 201L680 157L573 357L231 356Z':
- 'M5 166L42 177L63 135Q52 82 93 58Q117 41 143 45Q160 10 192 36L176 67L160 70Q208 16 257 80L261 116L238 153L197 158L160 127L127 111L142 212L157 217Q192 200 205 228L310 219L381 247L397 282L467 258L379 446L95 401Z',n);
- const waves=div(wide?'M0 199 Q10 229 33 197 Q76 167 98 211 Q101 250 128 240Q176 226 214 279Q284 235 316 322Q414 234 463 285Q520 264 558 353Q590 310 624 309Q644 243 706 226Q733 184 800 224V405H0Z':
- 'M0 324Q22 282 59 307L73 351Q87 365 112 333Q161 302 196 386Q226 360 273 362Q327 347 364 426Q407 374 465 341L500 355V500H0Z',n);
- const angle=hold(t,.03,.63,.70,.98);
- const lift=wave(t)*sin(tau*t*2.2);
- const x=(wide?5:3)*lift,y=(wide?28:31)*angle-4.5*lift;
- const pose={at:[wide?97:50,75],x,y,r:10*angle+6*lift};
- const [x0,y0]=wide?[93,27]:[45,26];
- g.erase([0,0,g.span,wide?83:89],sky);
- // Receding breakers behind the boat.
- const ocean=wide?'M0 59Q16 45 45 69Q97 92 154 76Q186 51 201 61V102H0Z':'M0 69Q15 60 28 77T81 80T101 77V102H0Z';
- g.erase(ocean,ink);
- g.draw(waves,{y:2*lift});
- g.pose(pose,()=>{
-   // The original woodcut hides the keel behind foam. Continue its red
-   // planes so a roll never reveals an empty gap at the waterline.
-   g.cut(wide?[[29,33],[77,85],[169,41],[142,95],[56,94]]:[[2,35],[45,72],[91,54],[71,91],[24,90]],'#c4311c',ink,1.1);
-   g.draw(hull,{key:sky,tolerance:52});
-   for(let i=0;i<4;i++){
-     const u=(t*2.65+i/4)%1;
-     const target=wide?39+i%4*2:46+i%3*2;
-     const dx=(wide?6:2)+(i%4)*5;
-     const end=Math.min(1,u/.79);
-     const Y=y0+(target-y0)*end**2-2.3*jump(u,.79,1);
-     const X=x0+dx*u;
-     const rad=(wide?5.3:4.7);
-     g.coin(X,Y,rad,.13*i+u*.62);
-   }
- });
- // Leave the foreground wave crests intact.
- g.draw(waves);
- const foam=angle*wave(t);
- if(foam>.01){
-   g.draw(waves,{y:-13*foam,alpha:Math.min(1,3*foam)});
- }
- const start=hold(t,0,.095,.89,1);if(start<1)g.draw(null,{alpha:1-start});
-}
+function ship(c,g,t){g.sink(c,t)}
 // Rope length is fixed. The basket starts the swing, while the weight
 // lags, kicks past vertical and tugs the envelope back on its second pass.
 function ballast(c,g,t,wide){

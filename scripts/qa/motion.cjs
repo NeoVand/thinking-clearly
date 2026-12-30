@@ -254,9 +254,9 @@ async function touch(browser,width,height){
       await playing(p,'.cut img');
       await p.locator('.cut[href="#all/confirmation"]').tap();
       await playing(p,'dialog[open] .main-art');
-      await p.locator('dialog .article-motion').tap();
+      await p.locator('dialog #motion').tap();
       await staticPrints(p);
-      await p.locator('dialog .article-motion').tap();
+      await p.locator('dialog #motion').tap();
       await playing(p,'dialog[open] .main-art');
       await p.locator('dialog button[data-dismiss]').tap();
       await p.locator('dialog[open]').waitFor({state:'detached'});

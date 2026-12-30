@@ -1,0 +1,280 @@
+/* A small-caps face for the guide’s labels and an italic cut of the display face. */
+@font-face{font-family:AlegreyaSC;src:url(fonts/alegreya-sc.woff2);font-weight:800;font-display:swap}
+@font-face{font-family:Print;src:url(fonts/fraunces-italic.woff2);font-weight:700;font-style:italic;font-display:swap}
+:root{--caps:AlegreyaSC,Georgia,serif;--lake:#104a50;--vermilion:#bc2a12}
+.spot{display:inline-block;object-fit:contain;mix-blend-mode:multiply;flex:none}
+/* Use the same impression for the film and its still. Keep type off the ink. */
+.cut:nth-child(9n+1),.link-idea:first-child{--cut:var(--edge0)}
+.cut:nth-child(9n+2){--cut:var(--edge1)}
+.cut:nth-child(9n+3),.link-idea:nth-child(2){--cut:var(--edge2)}
+.cut:nth-child(9n+4){--cut:var(--edge3)}
+.cut:nth-child(9n+5){--cut:var(--edge4)}
+.cut:nth-child(9n+6),.link-idea:nth-child(3){--cut:var(--edge5)}
+.cut:nth-child(9n+7){--cut:var(--edge6)}
+.cut:nth-child(9n+8){--cut:var(--edge7)}
+.cut:nth-child(9n){--cut:var(--edge8)}
+.cut>div,.link-print,.case-print,.margin-print,.example-print{
+  position:relative;isolation:isolate;mix-blend-mode:multiply;
+  clip-path:none;border-radius:0;
+}
+.cut>div:after,.link-print:after,.case-print:after,.margin-print:after,.example-print:after{
+  content:"";position:absolute;inset:-.4px;pointer-events:none;
+  background:var(--cut,var(--edge8)) center / 100% 100% no-repeat;
+}
+.cut p,.link-idea p{text-wrap:balance}
+.cut h3{letter-spacing:-.044em}
+.cut:hover h3,.link-idea:hover h3,.link-idea:focus-visible h3{color:var(--accent)}
+.compass .door .count{font-family:var(--caps);font-weight:800;letter-spacing:.02em}
+.compass .legend p{font-family:var(--reading);font-size:clamp(16px,min(1.52cqw,2.95cqh),27px);line-height:1.14;letter-spacing:-.014em}
+.compass .legend strong{font-weight:750;font-style:italic}
+.compass .door h2{letter-spacing:-.047em}
+.hub h1{font-weight:760}
+.compass .count{font-size:clamp(16px,min(1.44cqw,2.65cqh),25px);margin-top:.23em}
+@media(max-width:925px),(max-aspect-ratio:10/9){
+ .compass .door .count{font-size:clamp(13px,min(3.6vw,2.45cqh),18px);margin-top:0}
+ .compass .legend p{font-size:clamp(15px,min(4.1vw,2.4cqh),22px);line-height:1.11}
+}
+@media(max-width:365px){
+ .compass .door .count{font-size:12px}
+ .compass .legend p{font-size:14px}
+}
+
+/* The chapter opening. Each chapter has its own skyline and horizon. */
+.chapter.wrap .family-title{
+ position:relative;display:flex;align-items:center;justify-content:space-between;
+ margin:.9cqw 0 1.55cqw;gap:0;
+}
+.chapter .family-title>div{position:relative;z-index:1;padding-left:2.5cqw}
+.chapter .family-title h1{font-size:7.6cqw;letter-spacing:-.056em;line-height:1.05;gap:.24em}
+.chapter .family-title h1 .family-mark{width:.94em;height:.94em}
+.chapter .family-title p{
+ margin:.22em 0 0 9.2cqw;line-height:1.05;font-size:2.42cqw;
+ letter-spacing:-.022em;color:var(--ink)
+}
+.landscape{width:55%;height:15cqw;object-fit:fill}
+.chapter .another{margin:2.1em auto .22em;display:flex;align-items:center;gap:.45em;
+ font:italic 700 clamp(20px,2.12cqw,36px)/1.2 var(--display);letter-spacing:-.035em}
+.chapter .another .family-mark{margin-left:.32em}
+.chapter .another .ink-mark{color:var(--vermilion)}
+.chapter-foot{width:calc(100% + 2 * var(--margin));max-width:none;margin-inline:calc(-1 * var(--margin));height:9cqw}
+@media(max-width:925px){
+ .chapter.wrap .family-title{margin:2.5cqw 0 3cqw}
+ .chapter .family-title h1{font-size:8.3cqw}
+ .chapter .family-title p{font-size:3.3cqw;margin-left:0}
+ .chapter .family-title>div{padding-left:0}
+ .landscape{height:18cqw}
+}
+@media(max-width:620px){
+ .chapter.wrap .family-title{display:block;margin:6cqw 0 5cqw;text-align:center}
+ .chapter .family-title h1{font-size:12cqw;justify-content:center}
+ .chapter .family-title p{font-size:clamp(19px,5cqw,26px);margin:.48em 0 .2em}
+ .landscape{width:100%;height:auto;aspect-ratio:3.38}
+ .chapter-foot{height:15cqw}
+}
+
+/* Article typography and the small carved marginalia. */
+.folio .folio-chapter .chapter-link{gap:.36em}
+.folio .folio-chapter:after,.glance h2:after{
+ content:"";flex:1;height:4px;background:var(--rule-color);
+ clip-path:polygon(0 8%,96% 0,100% 34%,0 40%,0 78%,88% 70%,99% 96%,0 100%)
+}
+.folio .margin-print{width:clamp(44px,14cqw,75px)}
+.folio .first>p:first-letter{
+ float:left;font:700 2.44em/.84 var(--display);color:var(--vermilion);
+ margin:.06em .064em 0 -.018em
+}
+.folio .first>p{margin-top:.75em}
+.folio .first>p:after{content:"";display:block;clear:both}
+.folio .glance h2{display:flex;gap:.65em;align-items:center;border:none;margin-bottom:.72em;padding:0}
+.glance .observation:nth-child(2) dd{font-style:italic;font-weight:580}
+.observation .spot{aspect-ratio:1}
+.folio .second .lessons h3{
+ display:flex;align-items:center;gap:.38em;font:700 clamp(19px,1.64cqw,33px)/1.09 var(--display);
+ letter-spacing:-.041em;margin:0 0 .28em
+}
+.lessons h3 .spot{width:1.65em;height:1.62em;object-fit:contain}
+.folio .second .lesson,.folio .second .exception{padding-inline:0}
+.folio .lesson p,.folio .exception p{letter-spacing:-.011em}
+.folio .second .case h3{font:italic 700 clamp(21px,1.82cqw,33px)/1.08 var(--display);letter-spacing:-.04em}
+.folio .casebook .case{background:none;padding-top:.81cqw}
+.folio .jump{font-family:var(--caps);font-weight:800;font-size:clamp(16px,1.24cqw,23px);letter-spacing:.025em}
+.case-title .turn-scene{padding-inline-start:.36em}
+.turn-scene .ink-mark{width:1.65em;height:1.65em}
+@media(max-width:1040px){
+ .folio .second .lessons h3{font-size:clamp(21px,2.7cqw,28px)}
+ .folio .casebook .case{padding-top:1.6cqw}
+ .folio .second .case h3{font-size:clamp(21px,2.85cqw,30px)}
+ .folio .spread{padding-bottom:9cqw}
+}
+@media(max-width:760px){
+ .folio .casebook .case{padding-top:3.2cqw}
+ .folio .spread{padding-bottom:15cqw}
+ .folio .spread:after{height:13.5cqw}
+ .folio .lessons{gap:5.5cqw}
+ .folio .first>p:first-letter{font-size:2.19em}
+ .folio .second p,.observation dd{line-height:1.27}
+}
+
+/* A short bibliographical note, then three visual paths through the book. */
+.folio-notes{margin:0 var(--folio-side);border-bottom:1px solid var(--rule-color)}
+.folio-notes details{border:none}
+.folio-notes summary{
+  display:flex;align-items:center;gap:.45em;padding:.62em 0;
+  font:700 clamp(24px,2.1cqw,44px)/1.12 var(--display);letter-spacing:-.042em;
+  list-style:none
+}
+.folio-notes summary::-webkit-details-marker{display:none}
+.folio-notes summary .book{width:1.85em}
+.folio-notes summary:after{
+  content:"";margin-left:auto;width:1.24em;height:1.24em;border:1px solid var(--ink);border-radius:50%;
+  background:linear-gradient(currentColor 0 0) center/54% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center/2px 54% no-repeat
+}
+.folio-notes details[open] summary:after{background-size:54% 2px,0 0}
+.folio-notes summary:hover,.folio-notes summary:focus-visible{color:var(--accent)}
+.citations{
+ display:grid;grid-template-columns:1.25fr 1fr;gap:5cqw;align-items:start;
+ padding:.6em 4.8cqw 2.35cqw
+}
+.citations p{font:480 clamp(19px,1.59cqw,31px)/1.31 var(--reading);letter-spacing:-.012em}
+.citations a{margin:0 0 .68em;font:580 clamp(15px,1.16cqw,23px)/1.42 DM,sans-serif;overflow-wrap:anywhere}
+.citations a:hover{color:var(--ink)}
+.citations .ink-mark{width:1em;height:1em}
+.related{padding:2.45cqw var(--folio-side) 3.2cqw}
+.related h2{
+ display:flex;justify-content:center;align-items:center;gap:.5em;
+ font:italic 700 clamp(36px,4.1cqw,79px)/1.08 var(--display);letter-spacing:-.055em
+}
+.related .swift{width:3.25em;aspect-ratio:3}
+.related .swift:last-child{transform:scaleX(-1)}
+.suggestions{
+ margin-top:2.15cqw;display:grid;gap:3cqw;grid-template-columns:repeat(3,minmax(0,1fr));
+ align-items:start;
+}
+.link-idea{display:block;text-align:center;min-width:0}
+.link-print{width:75%;margin:0 auto 1.18cqw}
+.link-print img{width:100%;aspect-ratio:1;object-fit:contain}
+.link-family{
+ display:flex;align-items:center;justify-content:center;gap:.39em;
+ font:800 clamp(17px,1.39cqw,30px)/1 var(--caps);letter-spacing:.04em;color:var(--accent);
+}
+.link-family svg.family-mark{width:1.32em;height:1.32em}
+.link-idea h3{font:715 clamp(23px,2.18cqw,44px)/1.03 var(--display);letter-spacing:-.046em;margin:.26em 0 .29em;text-wrap:balance;overflow-wrap:anywhere}
+.link-idea h3 .ink-mark{display:inline-block;width:.73em;height:.73em;color:var(--accent);vertical-align:-.01em}
+.link-idea p{font:italic 500 clamp(18px,1.49cqw,29px)/1.22 var(--reading);letter-spacing:-.012em;margin:auto;max-width:36ch}
+.link-idea+.link-idea{position:relative}
+.link-idea+.link-idea:before{
+ content:"";position:absolute;top:1%;height:94%;left:-1.5cqw;width:3px;
+ background:var(--rule-color);clip-path:polygon(52% 0,61% 14%,48% 51%,89% 97%,76% 100%,20% 65%,7% 33%)
+}
+.folio .read-on{font-size:clamp(15px,1.24cqw,24px);padding-block:1.2cqw}
+@media(max-width:1040px){
+ .suggestions{gap:3cqw}
+ .link-print{width:91%;margin-bottom:1.7cqw}
+ .link-idea h3{font-size:2.7cqw}
+ .link-idea p{font-size:clamp(17px,2.05cqw,22px)}
+ .related{padding-block:3.8cqw}
+ .suggestions{margin-top:3.5cqw}
+}
+@media(max-width:760px){
+ .folio-notes{margin-inline:var(--folio-side)}
+ .folio-notes summary{font-size:23px;padding:.78em 0}
+ .citations{grid-template-columns:100%;gap:17px;padding:0 0 18px}
+ .related{max-width:570px;margin:auto;padding-block:28px 12px}
+ .related h2{font-size:clamp(30px,8.4cqw,44px);gap:.42em}
+ .related .swift{width:min(20cqw,2.38em)}
+ .suggestions{grid-template-columns:100%;gap:0;margin-top:6px}
+ .link-idea{display:grid;grid-template-columns:33% 1fr;gap:4.6%;align-items:center;text-align:left;padding:20px 0}
+ .link-idea+.link-idea{border-top:1px solid var(--rule-color)}
+ .link-idea+.link-idea:before{content:none}
+ .link-print{width:100%;margin:0}
+ .link-copy{min-width:0}
+ .link-family{font-size:16px;justify-content:flex-start;gap:.33em}
+ .link-idea h3{font-size:clamp(20px,5cqw,26px);text-wrap:pretty;line-height:1.05}
+ .link-idea p{text-wrap:pretty;font-size:clamp(17px,4.3cqw,22px);margin:0;max-width:none}
+ .folio .read-on{padding-block:11px}
+ .folio .read-on a:first-child .family-mark{display:none}
+}
+@media(max-width:450px){
+ .folio .read-on a{font-size:14px;min-width:0;max-width:57%;overflow-wrap:anywhere}
+ .link-idea h3 .ink-mark{display:none}
+}
+@media print{
+ .related,.citations,.link-idea{break-inside:avoid}
+ .related{page-break-before:auto}
+ .read-on{display:none}
+}
+
+/* The five experiments each get an object from the exercise. */
+.about .reader{width:154px;margin:-12px auto 0;border-radius:0;mix-blend-mode:multiply}
+.about p{font:480 20px/1.24 var(--reading);letter-spacing:-.013em}
+.about .browse{margin-top:1.5em}
+.folio .experiment{
+ padding:2.24cqw 0;margin:0 var(--folio-side);border-top:none;
+ border-bottom:1px solid var(--rule-color);background:none;
+ grid-template-columns:12% 35% 47%;column-gap:3%;scroll-margin-top:var(--bar)
+}
+.exercise-print{display:block;width:100%;max-height:13cqw;margin:auto;object-fit:contain}
+.folio .experiment>div{padding:0}
+.folio .experiment h2{font:700 clamp(25px,2.3cqw,44px)/1.1 var(--display);letter-spacing:-.044em}
+.folio .experiment p{font:500 clamp(18px,1.5cqw,30px)/1.26 var(--reading);letter-spacing:-.012em}
+.folio .experiment .exp-answer{
+ margin-top:.65em;max-width:none;min-height:2.48em;
+ font:italic 540 clamp(18px,1.38cqw,29px)/1.2 var(--reading);
+}
+.folio .experiment button{font-size:clamp(16px,1.22cqw,24px)}
+.folio .experiment .exp-picks button{font:685 clamp(18px,1.56cqw,34px)/1.2 var(--display);letter-spacing:-.04em}
+@media(max-width:1000px){
+ .folio .experiment{grid-template-columns:21% 74%;gap:22px 5%;padding-block:28px}
+ .folio .experiment .exp-controls{grid-column:1/-1}
+ .exercise-print{max-height:19cqw}
+ .folio .experiment .exp-answer{min-height:0}
+}
+@media(max-width:560px){
+ .folio .experiment{display:block;padding:21px 0 26px;scroll-margin-top:62px}
+ .exercise-print{float:left;width:25%;max-height:26cqw;margin:0 3.8cqw .5em 0}
+ .folio .experiment .exp-intro{padding-block:3px 18px}
+ .folio .experiment .exp-controls{clear:both}
+ .folio .experiment .exp-switch{font-size:15px}
+ .folio .experiment .exp-picks button{padding-inline:3px}
+ .folio .experiment h2{font-size:clamp(23px,6.3cqw,30px);text-wrap:pretty}
+}
+
+.sun-eye .meridian{
+ width:75%;height:auto;top:50%;left:50%;transform:translate(-50%,-50%);
+ mix-blend-mode:multiply;opacity:.84
+}
+.sun-eye .radiant-eye{mix-blend-mode:multiply}
+.hub h1 i{font-weight:700}
+@media(min-width:926px) and (aspect-ratio > 10/9){
+ .sun-eye{margin-bottom:1.6cqh}
+ .hub h1{font-size:min(4.84cqw,9.2cqh)}
+ .hub .browse{
+   font:800 clamp(18px,min(1.52cqw,2.65cqh),27px)/1.15 var(--caps);
+   letter-spacing:.005em;padding:.61em 1.18em
+ }
+ .hub svg.swash{width:min(16cqw,30cqh)}
+}
+.wall .example-print img{border-radius:0}
+.wall .vignette{border-radius:.2em;border-color:transparent;border-width:0 0 1px;border-bottom-color:var(--rule-color);padding-bottom:.78cqw}
+.wall .vignette:hover{border-bottom-color:var(--accent)}
+.wall .vignette b{
+ font:800 clamp(15px,4.15cqi,24px)/1.04 var(--caps);
+ text-transform:none;letter-spacing:.026em;
+}
+.wall .vignette .incident{padding-block:.52cqi 1cqi}
+.wall .broadside .quote b{
+ font:800 clamp(12px,5.48cqi,27px)/1.08 var(--caps);letter-spacing:.076em
+}
+.wall .broadside .impression:after{
+ content:"";position:absolute;inset:0;background:var(--cut,var(--edge3)) center / 100% 100%;pointer-events:none;z-index:1
+}
+.wall .deck>a:nth-child(even){--cut:var(--edge1)}
+.wall .deck>a:nth-child(3n){--cut:var(--edge5)}
+.wall .deck>a:nth-child(5n){--cut:var(--edge2)}
+@media(max-width:739px){
+ .wall .vignette{padding-bottom:4.6cqw}
+ .wall .vignette b{font-size:clamp(14px,4.7cqi,20px)}
+ .wall .broadside .quote b{font-size:clamp(10.5px,5.45cqi,20px);letter-spacing:.04em}
+ .wall .vignette:last-child{border-color:transparent}
+}

@@ -1,0 +1,157 @@
+// Exercise illustrated suggestions on the real search field, with and without a keyboard.
+const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+process.chdir(path.resolve(__dirname,'../..'));
+const {chromium,webkit}=require(require.resolve('playwright',{paths:[
+  process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
+]}));
+const safari=process.argv.includes('--webkit');
+const url=pathToFileURL('edition/index.html').href;
+const dest='reports/finder/';
+fs.mkdirSync(dest,{recursive:true});
+
+async function run(){
+ const browser=await (safari?webkit.launch():chromium.launch({channel:'chrome'}));
+ try{
+  for(const mobile of [false,true]){
+    const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:900},
+      hasTouch:mobile,isMobile:mobile,reducedMotion:'reduce'});
+    const errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    p.setDefaultTimeout(5000);
+    const q=p.getByRole('combobox',{name:'Search ideas or situations'});
+    const menu=p.getByRole('listbox'),options=menu.getByRole('option');
+    const open=async()=>{
+      await menu.waitFor();
+      assert.equal(await q.getAttribute('aria-expanded'),'true');
+      const issue=await menu.evaluate(async box=>{
+        await Promise.all([...box.querySelectorAll('img')].map(img=>img.decode()));
+        const r=box.getBoundingClientRect(),f=document.querySelector('.search').getBoundingClientRect();
+        if(r.left<0||r.right>innerWidth+1||box.scrollWidth>box.clientWidth+1)return 'too wide';
+        if(r.top<0||r.bottom>innerHeight+1||r.top<f.bottom&&r.bottom>f.top)return 'overlap';
+        if(!box.querySelector('[role=group]'))return 'missing group';
+        return '';
+      });
+      assert.equal(issue,'');
+    };
+    const closed=async()=>{
+      await p.locator('.finder').waitFor({state:'hidden'});
+      assert.equal(await q.getAttribute('aria-expanded'),'false');
+      assert.equal(await q.getAttribute('aria-activedescendant'),null);
+    };
+    const activate=el=>mobile?el.tap():el.click();
+    await p.goto(url+'#map');
+    await activate(p.locator('#find'));
+    await q.waitFor();
+    await p.evaluate(()=>document.fonts.ready);
+    await open();
+    assert.equal(await q.inputValue(),'');
+    assert.equal(await p.locator('.cut').count(),87);
+    if(!mobile){
+      // An exact title should win over the same words buried in another story.
+      const mismatches=await q.evaluate(field=>{
+        const bad=[];
+        function check(title,href){
+          field.value=title;
+          field.dispatchEvent(new Event('input',{bubbles:true}));
+          const first=document.querySelector('.finder:not([hidden]) [role=option]');
+          if(first?.hash!==href)bad.push([title,href,first?.hash]);
+        }
+        for(const e of atlas){
+          check(e.name,'#all/'+e.id);
+          e.cases.forEach(([title],i)=>check(title,'#all/'+e.id+'/case-'+(i+1)));
+        }
+        for(const g of sections)check(g.family,'#'+g.id);
+        return bad;
+      });
+      assert.deepEqual(mismatches,[]);
+    }
+    await q.fill('cafe');
+    await open();
+    assert.ok((await menu.locator('mark').allTextContents()).some(v=>v.toLowerCase()==='café'));
+    assert.ok(await p.locator('.cut').count()>0);
+    await q.fill('café');
+    await open();
+    await q.fill('zzzzyxx');await closed();
+    assert.equal(await p.locator('.cut').count(),0);
+    await q.fill('camera');
+    await open();
+    assert.equal(await options.first().getAttribute('href'),'#all/anchoring/case-1');
+    assert.ok(await p.locator('.cut').count()>0);
+    if(!safari)await p.screenshot({path:dest+(mobile?'phone':'desktop')+'.jpg',quality:92});
+    await activate(p.locator('.cut').first());
+    await p.locator('dialog[open]').waitFor();
+    await p.keyboard.press('Escape');
+    await p.locator('dialog[open]').waitFor({state:'detached'});
+    assert.equal(await q.inputValue(),'camera');
+    await closed();
+    await q.fill('second opinion');
+    await open();
+    const top=options.first();
+    assert.equal(await top.getAttribute('href'),'#all/confirmation/case-2');
+    if(mobile)await activate(top);
+    else {
+      await p.keyboard.press('ArrowDown');
+      assert.equal(await q.getAttribute('aria-activedescendant'),await top.getAttribute('id'));
+      assert.equal(await top.getAttribute('aria-selected'),'true');
+      await p.keyboard.press('ArrowUp');
+      assert.equal(await options.last().getAttribute('aria-selected'),'true');
+      await p.keyboard.press('ArrowDown');
+      await p.keyboard.press('Enter');
+    }
+    await p.waitForFunction(()=>document.activeElement?.textContent==='A second opinion');
+    assert.ok(await p.locator('.case:last-child').isVisible());
+    assert.equal(await p.evaluate(()=>location.hash),'#all/confirmation/case-2');
+    await p.reload();
+    await p.waitForFunction(()=>document.activeElement?.textContent==='A second opinion');
+    await p.keyboard.press('Escape');
+    await p.locator('dialog[open]').waitFor({state:'detached'});
+    await q.fill('gambler’s');
+    await open();
+    assert.equal(await options.first().getAttribute('href'),'#all/gambler');
+    await q.press('Escape');
+    await closed();
+    assert.equal(await q.inputValue(),'gambler’s');
+    await q.press('Escape');
+    assert.equal(await q.inputValue(),'');
+    await q.fill('bike');
+    await open();
+    await q.press('Tab');
+    await closed();
+    await activate(p.locator('.clear'));
+    await closed();
+    assert.equal(await p.locator('.cut').count(),87);
+    await q.fill('planning');await open();
+    await activate(p.locator('.intro h1'));
+    await closed();
+    await q.fill('noise');
+    await open();
+    await activate(menu.locator('.finder-all'));
+    await closed();
+    assert.ok(await p.evaluate(()=>document.activeElement.matches('#shelf .cut')));
+    await q.fill('evidence');
+    await open();
+    assert.equal(await options.first().getAttribute('href'),'#evidence');
+    await activate(options.first());
+    await p.locator('.chapter').waitFor();
+    assert.equal(await p.evaluate(()=>location.hash),'#evidence');
+    await activate(p.locator('#find'));
+    await q.waitFor();
+    await q.fill('con');
+    await open();
+    for(const [width,height] of (mobile?[[390,420],[320,568],[844,390]]:[[820,1024],[1280,720],[1440,900]])){
+      await p.setViewportSize({width,height});
+      await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+      await open();
+    }
+    await q.fill('anchoring');
+    await q.press('Enter');
+    await p.locator('dialog[open]').waitFor();
+    assert.equal(await p.locator('#dialog-title').textContent(),'Anchoring');
+    assert.deepEqual(errors,[]);
+    await p.close();
+  }
+  console.log(safari?'WebKit':'Chrome','passed all 267 suggestion titles, accents, keyboard, touch, case links, filtering and reset.');
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

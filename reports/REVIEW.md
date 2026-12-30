@@ -46,3 +46,10 @@ Keep the advice intelligible when read before either scene. Compare each short e
 Run `node scripts/qa/screens.cjs` for the overview, phone and tablet screens, six family galleries, every poster and example sheet, and both the opening and expanded views of all 87 articles. The default output is `reports/screens/complete/`. An optional output folder and local index file allow comparison with an earlier edition.
 
 For [the new artwork](../art/edition/impressions), inspect the setup, point of greatest movement and return. Run `node scripts/motion/continuity.cjs --proof` to compare the resting print and the first, middle and final transitions. Large changes can be deliberate. Check the poses visually before adjusting the sequence. The browser tests exercise repeat hovers, interruption, resize, keyboard replay and motion preferences.
+
+## Connections, motion and sharing
+
+- Read each [related caption](../edition/connections.js) alongside both ideas. The graph check requires three distinct destinations per article, a route out of the family and a path to every story from every starting point. The browser pass follows recommendations from filtered walls and checks the return position, scene and open research notes.
+- The search check looks up 87 idea titles, 174 scene titles and six family names. Also try a short prefix, accented words, a hyphenated phrase and a search that should find nothing. Check the mobile keyboard, arrow selection and closing the menu before clearing the field.
+- Inspect the map with motion on, paused and reduced. The reflection should stay inside the water under the sun, the clouds should move behind the prints, and both eyes should track and blink. For the sinking boat, watch the near edge of the sea as the coins fall. The hull should settle behind the crest.
+- Use `npm run build:pages` and `node scripts/qa/sharing.cjs` to inspect the metadata, pictures and share controls. The test supplies local responses for the public addresses and simulates the clipboard and share sheet. It sends nothing. On the published site check the actual HTML and image before relying on a platform's cached preview.

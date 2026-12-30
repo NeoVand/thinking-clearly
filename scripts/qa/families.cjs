@@ -66,7 +66,7 @@ async function run(){
       for (const name of names) {
         if (await nav.getByRole('link',{name,exact:true}).count()!==1) errors.push(width+' link '+name);
       }
-      const search = page.getByRole('searchbox');
+      const search = page.getByRole('combobox',{name:'Search ideas or situations'});
       await search.fill('planning');
       const matches = page.locator('.cut b');
       if (!await matches.count() || await matches.count()!==await matches.locator('.family-mark').count()) {

@@ -168,7 +168,7 @@
   function example(e) {
     const [title,story,alt] = e.cases[0];
     return `<a class="vignette" href="${pathFor(e)}">
-      ${img(e.spots[0],alt)}
+      <div class="example-print">${img(e.spots[0],alt)}</div>
       <div class="incident"><h2>${title}</h2>
         <p>${scenes[e.plate] || story}</p>
         <b>${e.name} ${icon('next')}</b>

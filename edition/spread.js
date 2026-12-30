@@ -1,91 +1,132 @@
-// Article spreads share the guide's controls, scenes and research notes.
-// A featured spread pairs a full-page engraving with a small moving study.
+// The reading plate and the moving study have different compositions.
+// Use a path in the local edition and the same drawing as a blob offline.
 ;(() => {
-  const sun = '<path fill="currentColor" d="' + Array.from({length:18}, (_,i)=>{
-    const t=Math.PI*i/9, r=i%2?15:20;
-    const point=(a,d)=>[20+Math.cos(a)*d,20+Math.sin(a)*d].map(v=>v.toFixed(2)).join(' ');
-    return 'M'+point(t-.12,8)+'L'+point(t,r)+' '+point(t+.12,8)+'Z';
-  }).join('')+'"/><circle cx="20" cy="20" r="6.9" fill="currentColor"/>';
-  const spiral = '<path fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" d="M19 20c2-3 6 0 4 3-3 5-11 1-10-5 1-8 14-10 17 0 4 12-13 19-22 9S10 2 21 3c16 1 22 21 9 31-7 5-17 3-21 0"/>';
-  const stamp = path => '<svg class="engravers-mark" viewBox="0 0 40 40" aria-hidden="true">'+path+'</svg>';
+  const printURL = file => "url('"+asset('art/'+file+'.webp')+"')";
+  const spot = name=>`<img class="spot ${name}" src="${etching(name)}" alt="" aria-hidden="true">`;
   const row = (symbol,title,text)=>`<div class="observation"><dt>${symbol}${title}</dt><dd>${escapeText(text)}</dd></div>`;
-  const ornamentURL = name => "url('"+asset('art/ornaments/'+name+'.webp')+"')";
 
-  window.printSpread = function (e, originalMarkup) {
-    const template = document.createElement('template');
-    template.innerHTML = originalMarkup;
-    const book = template.content.querySelector('article');
-    const pick = selector => book.querySelector(selector)?.outerHTML || '';
+  function also(e) {
+    const prints = window.connections[e.id].map(([id,why])=>{
+      const target=lookup[id];
+      // A linked idea may be outside the current chapter or filtered wall.
+      const href=mode==='all'||activeList.includes(target)?pathFor(target):'#'+slug(target.family)+'/'+id;
+      return `<a class="link-idea" href="${href}">
+        <div class="link-print">${img(target.plate,target.art,'thumbnail')}</div>
+        <div class="link-copy">
+          <span class="link-family">${familyLabel(target.family)}</span>
+          <h3>${escapeText(target.name)} ${icon('next')}</h3>
+          <p>${escapeText(why)}</p>
+        </div>
+      </a>`;
+    }).join('');
+    return `<section class="related" aria-labelledby="related-title">
+      <h2 id="related-title">${spot('swift')}See also${spot('swift')}</h2>
+      <div class="suggestions">${prints}</div>
+    </section>`;
+  }
+
+  function notes(e) {
+    return `<div class="folio-notes">
+      <details>
+        <summary>${spot('book')}Research notes</summary>
+        <div class="citations">
+          <p>${escapeText(e.note)}</p>
+          <div>${e.sources.map(([name,source])=>`<a href="${source}" target="_blank" rel="noreferrer">${escapeText(name)} ${icon('up')}</a>`).join('')}</div>
+        </div>
+      </details>
+    </div>`;
+  }
+
+  function scenes(e) {
+    return `<section class="casebook">
+      <div class="case-title">
+        <h2>In real life</h2>
+        <button type="button" class="turn-scene" aria-label="Show second example">
+          <span>1 / 2</span>${icon('next')}
+        </button>
+      </div>
+      <div class="scenes" aria-live="polite" aria-atomic="true">
+        ${e.cases.map(([title,story,alt],j)=>`<section class="case">
+          <div class="case-print">${img(e.spots[j],alt)}</div>
+          <div class="case-text"><h3>${escapeText(title)}</h3><p>${escapeText(story)}</p></div>
+        </section>`).join('')}
+      </div>
+    </section>`;
+  }
+
+  window.printSpread = function (e,list) {
+    const parent=byGroup[slug(e.family)];
+    const i=list.indexOf(e),prev=list.at(i-1),next=list[(i+1)%list.length];
     // Fit the longest words to the type area without splitting them.
     const titleSize = {
       'strategic-misrepresentation':11.9, 'reconstructed-memory':15.2,
       procrastination:13.9, overconfidence:13.9, 'house-money-effect':15.7,
-      'cherry-picking':14.6, 'inattentional-blindness':17.3, confirmation:16.4
+      'cherry-picking':14.6, 'inattentional-blindness':16.5, confirmation:16.4
     }[e.id] || (e.name.length>22 ? 15.5 : 17.35);
     const whale = e.id==='inattentional-blindness';
-    const feature = whale || (e.id!=='gambler' && Object.hasOwn(window.folioArt||{},e.plate));
-    const hero = pick('.die-game') || pick('.main-art');
-    const current = pick('.paging') || '<span></span>';
-    const examples = Array.from(book.querySelectorAll('.case'), scene=>scene.outerHTML).join('');
-    const background = `--frame:${ornamentURL('cartouche')};--shore:${ornamentURL('shore')};`;
-    const art = feature && (whale ? ornamentURL('whale') : "url('"+asset('art/folio/'+e.plate+'.webp')+"')");
-    const alt = whale ? 'An enormous whale rises out of the surf beside a tiny lighthouse.' : window.folioArt?.[e.plate];
-    const featureArt = feature && `<div class="full-plate" role="img" aria-label="${escapeText(alt)}" style="background-image:${art}"></div>`;
-
-    return `<article class="${book.className} folio${feature?' frontispiece':''}" style="${background}--title-size:${titleSize}cqw">
+    const feature = e.id!=='gambler';
+    const art = whale ? printURL('ornaments/whale') : feature && printURL('folio/'+e.plate);
+    const alt = whale ? 'An enormous whale rises out of the surf beside a tiny lighthouse.' : window.folioArt[e.plate];
+    const background = `--frame:${printURL('ornaments/cartouche')};--shore:${printURL('atelier/horizon-'+parent.id)};`;
+    const experiment = window.experiments.markup(e.id);
+    return `<article class="t${parent.index} folio${feature?' frontispiece':''}" style="${background}--title-size:${titleSize}cqw">
       <div class="bar">
         <div class="folio-start">
-          <a class="brand" href="#map" aria-label="Second Look, home">
-            <svg class="seal" viewBox="0 0 102 80" aria-hidden="true"><use href="#second-look-seal"/></svg>
-            Second Look
-          </a>
-          ${pick('.return')}
+          <a class="return" data-dismiss href="${backURL()}">${icon('back')}${label()}</a>
         </div>
-        ${current}
-        <div class="folio-actions">${pick('.article-motion')}${pick('button[data-dismiss]')}</div>
+        ${list.length===1?'<span></span>':`<div class="paging">
+          <a href="${pathFor(prev)}" aria-label="Previous idea, ${prev.name}">${icon('back')}</a>
+          <span>${i+1} / ${list.length}</span>
+          <a href="${pathFor(next)}" aria-label="Next idea, ${next.name}">${icon('next')}</a>
+        </div>`}
+        <div class="folio-actions">
+          ${window.shareButton?.(e)||''}
+          <button data-dismiss aria-label="Close article">${icon('close')}</button>
+        </div>
       </div>
       <div class="spread">
         <div class="first">
           <div class="folio-chapter">
-            ${feature ? `<div class="margin-print">${hero}</div>` : ''}
-            ${pick('.chapter-link')}
+            ${feature ? `<div class="margin-print">${img(e.plate,e.art,'main-art')}</div>` : ''}
+            <a class="chapter-link" href="#${parent.id}">${familyLabel(parent.family)}</a>
           </div>
-          ${pick('h1')}${pick('.first>p')}
+          <h1 id="dialog-title">${escapeText(e.name)}</h1>
+          <p>${escapeText(e.idea)}</p>
         </div>
         <figure class="hero-plate">
-          ${feature ? featureArt : `<div class="plate-ink">${hero}</div>`}
+          ${feature ? `<div class="full-plate" role="img" aria-label="${escapeText(alt)}" style="background-image:${art}"></div>` : `<div class="plate-ink">${dieExperiment()}</div>`}
         </figure>
         <section class="glance">
           <h2>At a glance</h2>
           <dl>
             ${row(window.familyIcon('Attention'),'The idea',e.line)}
-            ${row(stamp(sun),'What it sounds like',e.thought)}
-            ${row(stamp(spiral),'Ask yourself',e.question)}
+            ${row(spot('quotes'),'What it sounds like',e.thought)}
+            ${row(spot('scope'),'Ask yourself',e.question)}
           </dl>
         </section>
         <aside class="second">
           <section class="lessons">
             <h2>Key takeaways</h2>
             <div class="lesson">
-              <h3>Try this</h3><p>${escapeText(e.action)}</p>
-              ${pick('.jump')}
+              <h3>${spot('quill')}Try this</h3>
+              <p>${escapeText(e.action)}</p>
+              ${experiment?`<button class="jump">Try the experiment ${icon('next')}</button>`:''}
             </div>
-            ${pick('.exception')}
+            <section class="exception">
+              <h3>${spot('rose')}When it makes sense</h3>
+              <p>${escapeText(e.limit)}</p>
+            </section>
           </section>
-          <section class="casebook">
-            <div class="case-title">
-              <h2>In real life</h2>
-              <button type="button" class="turn-scene" aria-label="Show second example">
-                <span>1 / 2</span>${icon('next')}
-              </button>
-            </div>
-            <div class="scenes" aria-live="polite" aria-atomic="true">${examples}</div>
-          </section>
+          ${scenes(e)}
         </aside>
       </div>
-      ${pick('.experiment')}
-      <div class="folio-notes">${pick('details')}</div>
-      ${pick('.read-on')}
+      ${experiment}
+      ${notes(e)}
+      ${also(e)}
+      <footer class="read-on">
+        <a href="#${parent.id}">${familyLabel(e.family)} · ${parent.articles.length} ideas</a>
+        ${list.length>1?`<a href="${pathFor(next)}">Next · ${next.name} ${icon('next')}</a>`:''}
+      </footer>
     </article>`;
   };
 

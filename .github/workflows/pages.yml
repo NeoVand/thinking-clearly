@@ -42,19 +42,27 @@ jobs:
           node scripts/qa/marks-motion.cjs
           node scripts/qa/gaze.cjs
           node scripts/qa/walls.cjs
+          node scripts/qa/connections.cjs
+          node scripts/qa/finder.cjs
+          node scripts/qa/light.cjs
+          node scripts/qa/masthead.cjs
           node scripts/qa/motion.cjs
+      - name: Print and verify all 88 social previews
+        run: |
+          npm run build:pages
+          node scripts/qa/sharing.cjs
       - name: Record checksums for the live site
         id: verify
-        working-directory: edition
+        working-directory: reports/publish
         run: |
           {
             echo "checksums<<END"
-            sha256sum index.html board.css ink.css folio.css walls.css spread.css board.js gaze.js artbook.js spread.js walls.js outline.js ideas.js experiments.js stories.js motion.js marks.js marks.css fonts/dm-sans.woff2 fonts/newsreader.woff2 art/folio/0.webp art/ornaments/tide.webp art/motion/wide0.gif art/ornaments/whale.webp art/motion/map5.gif art/motion/p8.gif art/motion/p78.gif art/motion/s0.gif
+            sha256sum index.html card.jpg ideas/sunk-cost/card.jpg ideas/sunk-cost/index.html map.css light.js light.css weather.js sharing.js sharing.css finder.js finder.css art/atelier/map-title.webp art/atelier/map-sunset.webp board.css ink.css folio.css walls.css spread.css atelier.css favicon.svg connections.js board.js gaze.js artbook.js spread.js walls.js outline.js ideas.js experiments.js stories.js motion.js marks.js marks.css fonts/dm-sans.woff2 fonts/newsreader.woff2 fonts/alegreya-sc.woff2 art/atelier/quill.webp art/atelier/attention.webp art/motion/1.gif art/motion/wide3.gif art/folio/0.webp art/ornaments/tide.webp art/motion/wide0.gif art/ornaments/whale.webp art/motion/map5.gif art/motion/p8.gif art/motion/p78.gif art/motion/s0.gif
             echo "END"
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: edition
+          path: reports/publish
 
   deploy:
     needs: build

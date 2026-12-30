@@ -1,9 +1,11 @@
 const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
+const masthead=document.getElementById('masthead');
+const header=masthead.querySelector('header');
 const modes = ['map','all','posters','life'];
 const views = ['Map','All ideas','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
-const asset = window.resolvePlate || (path=>path+'?edition=5');
+const asset = window.resolvePlate || (path=>path+'?edition=6');
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');
@@ -12,6 +14,13 @@ function img(file,alt='',cls='') {
   return `<img data-motion="${file}" class="${cls}" ${cls==="thumbnail"?'loading="lazy" decoding="async"':""} ${choices} src="${url}" alt="${escapeText(alt)}" draggable="false">`;
 }
 document.documentElement.style.setProperty('--grain','url("'+asset('art/ornaments/paper.webp')+'")');
+const etching=name=>asset('art/atelier/'+name+'.webp');
+for(let i=0;i<9;i++){
+ document.documentElement.style.setProperty('--edge'+i,'url("'+etching('edge'+i)+'")');
+}
+for(const name of ['sprig','foot']){
+ document.documentElement.style.setProperty('--'+name,'url("'+etching(name)+'")');
+}
 const icon=window.inkIcon;
 const familyLabel=family=>window.familyIcon(family)+family;
 for(const a of document.querySelectorAll('header nav a')){
@@ -48,10 +57,27 @@ const searchIcon=icon('search');
 const findButton=document.getElementById('find');
 findButton.innerHTML=searchIcon;
 function findIdeas(){
-  if(mode!=='all'){searchRequested=true;location.hash='all'}
-  else main.querySelector('input').focus();
+  if(mode!=='all'){searchRequested=true;location.hash='all';return}
+  if(dialog.open)dismiss();
+  const field=main.querySelector('input');
+  field.scrollIntoView({block:'center'});
+  field.focus({preventScroll:true});
+  if(field.value){
+    field.select();
+    if(field.getAttribute('aria-expanded')==='false')field.click();
+  }
 }
 findButton.onclick=findIdeas;
+header.querySelector('a[href="#all"]').addEventListener('click',ev=>{
+ if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||mode!=='all')return;
+ const field=main.querySelector('input');
+ if(field.value){
+   field.value='';
+   field.dispatchEvent(new Event('input'));
+ }
+ lastFocus=null;
+ window.scrollTo(0,0);
+});
 const print=(group,wide=false)=>img(wide?'wide'+group.index:group.lead.plate,group.lead.art,group.lead.id);
 // The engravings share the same paper as the text. Only the iris and
 // reflected light travel, within the unprinted area between the eyelids.
@@ -66,14 +92,13 @@ const mapSubjects=[
  'A winding road climbs to a red summit flag.',
  'An ivory die tumbles across the page.'
 ];
-const flourish=`<svg class="swash" viewBox="0 0 240 36" aria-hidden="true"><path d="M2 32Q31 -6 104 8C164 18 217 41 232 18Q234 6 192 7C174 8 169 10 161 12C177 1 246 -5 238 20C225 47 148 23 97 15Q35 4 2 32Z"/><path d="M8 32Q43 -1 111 12Q39 4 8 32Z"/></svg>`;
 const shortLines=[
- 'We favor what fits.',
- 'We follow the crowd.',
+ 'We go easy on evidence we like.',
+ 'A crowd can copy one hunch.',
  'The first price sticks.',
  'We stay because we paid.',
- 'We forget delays.',
- 'A six is never due.'
+ 'Our calendar forgets delays.',
+ 'The dice don’t remember.'
 ];
 function drawMap(){
   const doors=sections.map(({id,index,lead,family,articles})=>`
@@ -83,9 +108,18 @@ function drawMap(){
      <p><strong>${lead.name}.</strong> <span class="full-line">${lead.line}</span><span class="brief-line">${shortLines[index]}</span></p></div>
    </a>`).join('');
   main.innerHTML=`<section class="compass" aria-label="Six families of thinking traps">
-    <div class="sky" aria-hidden="true">${[0,1,2,3,2,3].map((n,i)=>ornament('cloud'+n,'mist mist'+i)).join('')}${ornament('seascape')}</div>
-    <div class="hub">${frontispiece()}<h1>How we fool<br> ourselves</h1>
-      ${flourish}<a href="#all" class="browse">${searchIcon} Explore all ${atlas.length} ideas</a>
+    <div class="sky" aria-hidden="true">
+      <svg width="0" height="0" style="position:absolute">
+        <filter id="gilt" color-interpolation-filters="sRGB">
+          <feColorMatrix values="1.12 0 0 0 0  0 1.1 0 0 0  0 0 1.25 0 0  0 0 -1.58 1.47 0"/>
+        </filter>
+      </svg>
+      ${[0,0,1,1,2,2].map((n,i)=>`<img class="etching mist mist${i}" src="${etching('mist'+n)}" alt="">`).join('')}
+      <div class="sea-stack"><img class="etching seascape" srcset="${etching('map-sunset-small')} 1120w, ${etching('map-sunset')} 2172w" sizes="100vw" src="${etching('map-sunset')}" alt=""></div>
+    </div>
+    <div class="hub">${frontispiece()}
+      <h1><span>How we fool <i>ourselves</i></span><img class="etching calligraphy" width="1110" height="555" srcset="${etching('map-title-small')} 512w, ${etching('map-title')} 1110w" sizes="(max-width: 550px) 47vw, 30vw" src="${etching('map-title')}" alt=""></h1>
+      <a href="#all" class="browse">${searchIcon} Explore all ${atlas.length} ideas</a>
     </div>${doors}</section>`;
 }
 // Interleave families so each new sheet starts somewhere different from the last idea.
@@ -120,7 +154,17 @@ function drawExamples(){
   paintSheet();
 }
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const normalize=s=>s.toLowerCase().replace(/[’'\-]/g,'');
+const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’']/g,'').replace(/[-‐‑–—]/g,' ');
+// Match word starts while typing. A search for “time” should not pull in
+// every page that happens to say “sometimes”. Keep the offset for highlighting.
+function wordStart(text,term,from=0){
+  if(!term)return -1;
+  for(let i=text.indexOf(term,from);i!==-1;i=text.indexOf(term,i+1)){
+    if(!i||!/[\p{L}\p{N}]/u.test(text[i-1]))return i;
+  }
+  return -1;
+}
+const matchesWords=(s,terms)=>terms.every(t=>wordStart(s,t)!==-1);
 const siblings=group=>`<nav class="siblings" aria-label="Explore families">${sections.map(g=>`<a href="#${g.id}" aria-current="${g===group?'page':'false'}">${familyLabel(g.family)}</a>`).join('')}</nav>`;
 function tile(e,showFamily=false){
  return `<a href="${pathFor(e)}" class="cut">
@@ -133,7 +177,25 @@ const directory=()=>`<div class="columns">${sections.map(g=>`<section class="col
   <a class="cover" href="#${g.id}">${print(g,true)}<div><h2>${familyLabel(g.family)}</h2><span>${g.articles.length}</span></div></a>
   ${g.articles.map(e=>`<a class="topic" href="${pathFor(e)}">${e.name}</a>`).join('')}
 </section>`).join('')}</div>`;
-const haystack=atlas.map(e=>normalize([e.name,e.family,e.line,e.thought,e.question,e.idea,e.action,e.limit,...e.cases.flatMap(c=>c.slice(0,2))].join(' ')));
+const searchEntries=atlas.map(e=>({
+  e,name:normalize(e.name),family:normalize(e.family),
+  cases:e.cases.map(c=>normalize(c[0])),
+  text:normalize([e.name,e.family,e.line,e.thought,e.question,e.idea,e.action,e.limit,...e.cases.flatMap(c=>c.slice(0,2))].join(' '))
+}));
+function searchResults(query){
+  const terms=query.split(/\s+/);
+  function relevance({name,family,cases}){
+    if(name===query||cases.includes(query))return 6;
+    if(family===query)return 5;
+    if(matchesWords(name,terms))return 4;
+    if(cases.some(title=>matchesWords(title,terms)))return 3;
+    if(family.startsWith(query))return 2;
+    return 1;
+  }
+  return searchEntries.filter(row=>matchesWords(row.text,terms))
+    .map(row=>({e:row.e,score:relevance(row)}))
+    .sort((a,b)=>b.score-a.score).map(hit=>hit.e);
+}
 let compact=false,searchRequested=false;
 function drawIndex(){
   main.innerHTML=`<section class="index wrap">
@@ -162,7 +224,7 @@ function drawIndex(){
   const field=main.querySelector('input'),clear=main.querySelector('.clear'),shelf=main.querySelector('#shelf');
   const buttons=main.querySelectorAll('.layout button');
   function filter(){
-    const input=field.value.trim(),query=normalize(input);
+    const input=field.value.trim(),query=normalize(input).trim();
     clear.hidden=!input;
     field.form.querySelector('.submit').setAttribute('aria-label',input?'Open first result':'Browse the collection');
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(compact))));
@@ -170,8 +232,7 @@ function drawIndex(){
       activeList=atlas;
       shelf.innerHTML=compact?directory():`<div class="cuts collection">${atlas.map(e=>tile(e)).join('')}</div>`;
     }else{
-      const terms=query.split(/\s+/);
-      activeList=atlas.filter((_,i)=>terms.every(k=>haystack[i].includes(k)));
+      activeList=searchResults(query);
       shelf.innerHTML=`<p class="results" role="status">${activeList.length} ${activeList.length===1?'result':'results'} for “${escapeText(input)}”</p>${activeList.length?`<div class="cuts ${compact?'text-only':''}">${activeList.map(e=>tile(e,true)).join('')}</div>`:'<p>Try “money”, “crowd” or “planning”.</p>'}`;
     }
   }
@@ -190,14 +251,20 @@ function drawIndex(){
   };
   clear.onclick=()=>{field.value='';filter();field.focus()};
   filter();
+  window.mountFinder?.(field);
 }
 function drawSection(group){
- const {family,articles,prompt,index}=group;
+ const {family,articles,prompt,index,id}=group;
+ const nextGroup=sections[(index+1)%sections.length];
  main.innerHTML=`<section class="chapter t${index} wrap">
   ${siblings(group)}
-  <div class="family-title"><h1>${familyLabel(family)}</h1><p>${prompt}</p>${ornament("cloud"+(index%4),"chapter-cloud")}</div>
+  <div class="family-title">
+   <div><h1>${familyLabel(family)}</h1><p>${prompt}</p></div>
+   <img class="etching landscape" src="${etching(id)}" alt="">
+  </div>
   <div class="cuts">${articles.map(e=>tile(e)).join('')}</div>
-  <a class="another" href="#${sections[(index+1)%sections.length].id}">Next family · ${sections[(index+1)%sections.length].family} ${icon('next')}</a>
+  <a class="another" href="#${nextGroup.id}">Next family ${familyLabel(nextGroup.family)} ${icon('next')}</a>
+  <img class="etching chapter-foot" loading="lazy" alt="" src="${etching('horizon-'+id)}">
  </section>`;
 }
 function drawGallery(){
@@ -212,41 +279,13 @@ function drawGallery(){
 }
 function study(e){
  const list=activeList.includes(e)?activeList:byGroup[slug(e.family)].articles;
- const i=list.indexOf(e),prev=list.at(i-1),next=list[(i+1)%list.length];
- const parent=byGroup[slug(e.family)];
- const top=`<article class="t${parent.index}">
-  <div class="bar">
-   <a class="return" data-dismiss href="${backURL()}">${icon('back')}${label()}</a>
-   ${list.length===1?'':`<div class="paging"><a href="${pathFor(prev)}" aria-label="Previous idea, ${prev.name}">${icon('back')}</a><span>${i+1} / ${list.length}</span><a href="${pathFor(next)}" aria-label="Next idea, ${next.name}">${icon('next')}</a></div>`}
-   <button data-dismiss aria-label="Close article">${icon('close')}</button>
-  </div>`;
- const markup=top+`
-    <div class="spread">
-      <div class="first">
-        <a class="chapter-link" href="#${parent.id}">${familyLabel(parent.family)}</a>
-        <button type="button" data-switch-motion class="article-motion" aria-label="Animated illustrations"></button>
-        ${e.id==='gambler'?dieExperiment():img(e.plate,e.art,'main-art')}
-        <h1 id="dialog-title" class="${e.name.split(/\s+/).some(w=>w.length>=14)?'long-word':''}">${e.name}</h1>
-        <p>${e.idea}</p>
-        <div class="try"><strong>Try this</strong> ${e.action}</div>
-        ${entries.some(x=>x.id===e.id)&&e.id!=="gambler"?`<button class="jump">Try the experiment ${icon("next")}</button>`:""}
-      </div>
-      <div class="second">
-        <h2>${e.thought}</h2>
-        ${e.cases.map((example,j)=>`<section class="case">${img(e.spots[j],example[2])}<div><h3>${example[0]}</h3><p>${example[1]}</p></div></section>`).join('')}
-        <section class="exception"><h3>When it makes sense</h3><p>${e.limit}</p></section>
-        <details><summary>Research notes</summary><p>${e.note}</p>${e.sources.map(([title,href])=>`<a href="${href}" target="_blank" rel="noreferrer">${title} ${icon('up')}</a>`).join('')}</details>
-      </div>
-    </div>
-    ${window.experiments?.markup(e.id)||''}
-    <footer class="read-on"><a href="#${parent.id}">${parent.family} · ${parent.articles.length} ideas</a>
-    ${list.length>1?`<a href="${pathFor(next)}">Next · ${next.name} ${icon('next')}</a>`:''}</footer>
-  </article>`;
- return printSpread(e,markup);
+ return printSpread(e,list);
 }
 function openSheet(markup,isAbout=false) {
   dialog.className=isAbout?'about':'detail';
+  if(isAbout)masthead.append(header);
   dialog.innerHTML=markup;
+  if(!isAbout)dialog.prepend(header);
   dialog.setAttribute('aria-labelledby','dialog-title');
   if(!dialog.open)dialog.showModal();
   const heading=dialog.querySelector('#dialog-title');
@@ -309,8 +348,6 @@ function render(){
     lastFocus=null;
     drawGallery();
     window.scrollTo(0,0);
-    if(mode==='all'&&searchRequested)main.querySelector('input').focus({preventScroll:true});
-    searchRequested=false;
   }
   else if(isWall()&&(previousPage!==page||activeList!==wallEntries())){
     paintSheet();
@@ -321,9 +358,33 @@ function render(){
    if(!dialog.open)lastFocus=document.activeElement;
    openSheet(study(selected));
    window.experiments?.mount(dialog,selected.id);
+   // Back from an illustrated recommendation returns to that link, including
+   // the open research notes and the scene the reader was comparing.
+   const bookmark=history.state?.reader;
+   const example=mode==='all'&&location.hash.split('/')[2];
+   if(!bookmark && /^case-[12]$/.test(example)){
+     const index=Number(example.slice(-1))-1;
+     if(index && innerWidth>1040)dialog.querySelector('.turn-scene').click();
+     const scene=dialog.querySelectorAll('.case')[index];
+     const name=scene.querySelector('h3');
+     name.tabIndex=-1;
+     name.focus({preventScroll:true});
+     scene.scrollIntoView({block:'center',behavior:'instant'});
+   }
+   if(bookmark?.id===selected.id){
+     dialog.querySelector('details').open=bookmark.notes;
+     if(bookmark.second)dialog.querySelector('.turn-scene').click();
+     const link=dialog.querySelectorAll('.link-idea')[bookmark.index];
+     link?.focus({preventScroll:true});
+     if(bookmark.width===innerWidth)dialog.scrollTop=bookmark.scroll;
+     else link?.scrollIntoView({block:'center'});
+   }
   }else{
+    if(header.parentElement!==masthead)masthead.append(header);
     dialog.close();
-    if(last&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
+    if(searchRequested&&mode==='all')main.querySelector('input').focus({preventScroll:true});
+    else if(last&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
+    searchRequested=false;
   }
 }
 // Treat a reading session as one step in browser history, including swipes.
@@ -345,20 +406,43 @@ dialog.addEventListener('click',ev=>{
  }
 });
 document.getElementById('surprise').addEventListener('click',()=>{
-  const pool=(mode==='map'||(mode==='all'&&!activeList.length))?atlas:activeList;
+  const pool=(mode==='map'||(mode==='all'&&activeList.length<2)?atlas:activeList).filter(e=>e!==selected);
   location.hash=pathFor(pool[Math.floor(Math.random()*pool.length)]);
 });
-document.getElementById('about').addEventListener('click',()=>openSheet(`
+document.getElementById('about').addEventListener('click',()=>{
+ const markup=`
   <div class="bar"><button data-dismiss aria-label="Close about">${icon('close')}</button></div>
-  ${img(0,'','reader')}
+  <img class="reader" alt="A cat in red spectacles studies an open book." src="${etching('reader')}">
   <h1 id="dialog-title">Second Look</h1>
   <p>Why does a long queue make ice cream taste better before you’ve tried it? Why does a bargain feel so expensive the next morning? Start with any of the six families on the Map.</p>
   <p>Each of the 87 prints opens two everyday scenes, a check you can try and an exception. The scenes are invented. Research notes link to the evidence behind each idea.</p>
   <p>Use the arrow keys to turn pages, Escape to close a story and / to search. On a touchscreen, swipe across a story to turn the page.</p>
-  <a href="#all" data-dismiss class="browse">Browse the collection</a>`,true));
+  <a href="#all" data-dismiss class="browse">Browse the collection</a>`;
+ if(!dialog.open)return openSheet(markup,true);
+ // Keep the reader's place, including any experiment in progress.
+ const guide=document.createElement('dialog');
+ guide.className='about';
+ guide.setAttribute('aria-label','About Second Look');
+ guide.innerHTML=markup.replace('id="dialog-title"','');
+ document.body.appendChild(guide);
+ guide.addEventListener('click',e=>{
+   if(e.target.closest('[data-dismiss]'))guide.close();
+   else if(e.target===guide){
+     const r=guide.getBoundingClientRect();
+     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)guide.close();
+   }
+ });
+ const leave=()=>guide.close();
+ guide.addEventListener('close',()=>{
+   window.removeEventListener('hashchange',leave);
+   guide.remove();
+ },{once:true});
+ window.addEventListener('hashchange',leave,{once:true});
+ guide.showModal();
+});
 window.addEventListener('keydown',ev=>{
- if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.matches('input,select'))return;
- if(!dialog.open&&ev.key==='/'){
+ if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.matches('input,select')||ev.target.closest('dialog.about'))return;
+ if(ev.key==='/'&&(!dialog.open||selected)){
    ev.preventDefault();
    findIdeas();
  }else if(!dialog.open&&/^[1-4]$/.test(ev.key))location.hash=modes[+ev.key-1];
@@ -370,6 +454,18 @@ window.addEventListener('keydown',ev=>{
 });
 dialog.addEventListener('cancel',ev=>{ev.preventDefault();dismiss()});
 dialog.addEventListener('click',ev=>{
+  const link=ev.target.closest('.link-idea');
+  if(link&&selected&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){
+    ev.preventDefault();
+    const reader={id:selected.id,width:innerWidth,scroll:dialog.scrollTop,
+      index:[...dialog.querySelectorAll('.link-idea')].indexOf(link),
+      notes:dialog.querySelector('details').open,
+      second:!!dialog.querySelector('.other-scene')};
+    history.replaceState({reader},'',location.href);
+    history.pushState(null,'',link.hash);
+    render();
+    return;
+  }
   const turn=ev.target.closest('.paging a, .read-on a:last-child');
   if(turn?.hash.startsWith('#'+mode+'/')&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey){
     ev.preventDefault();
@@ -388,7 +484,7 @@ dialog.addEventListener('click',ev=>{
 let startTouch;
 window.addEventListener('touchstart',ev=>{
  const touch=ev.touches[0];
- startTouch=ev.touches.length===1&&!ev.target.closest('input,select,button,summary')&&touch.clientX>24&&touch.clientX<innerWidth-24?touch:null;
+ startTouch=ev.touches.length===1&&!ev.target.closest('input,select,button,summary,dialog.about,.share-options,.finder')&&touch.clientX>24&&touch.clientX<innerWidth-24?touch:null;
 },{passive:true});
 window.addEventListener('touchend',ev=>{
  if(!startTouch)return;

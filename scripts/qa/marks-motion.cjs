@@ -26,6 +26,8 @@ const safari = process.argv.includes('--webkit');
     });
     const still = await frames();
     assert.equal(still.length,6);
+    const iris = page.locator('header .gaze circle').first();
+    assert.equal(await iris.evaluate(el=>getComputedStyle(el).fill),'rgb(223, 55, 21)','masthead vermilion');
     await page.evaluate(()=>{
       window.blinks=0;
       window.order=[];
@@ -62,6 +64,17 @@ const safari = process.argv.includes('--webkit');
       await a.hover();
       assert.ok(await a.evaluate(el=>el.getAnimations({subtree:true}).length>0),'header motion missing');
     }
+    // With the gallery scrolled down, the visible eye belongs to the article.
+    await page.locator('#shelf .cut').last().click();
+    const eye = page.locator('dialog[open] .brand .seal');
+    await eye.waitFor();
+    const rect = await eye.boundingBox();
+    await page.mouse.move(rect.x+rect.width/2,rect.y);
+    await page.clock.runFor(250);
+    assert.ok((await gaze())[1]<-6,'article eye tracked the hidden masthead');
+    await page.keyboard.press('Escape');
+    await page.locator('dialog[open]').waitFor({state:'hidden'});
+    await page.evaluate(()=>window.scrollTo(0,0));
     await links.first().hover();
     await page.clock.runFor(150);
     await page.locator('header [data-switch-motion]').click();
