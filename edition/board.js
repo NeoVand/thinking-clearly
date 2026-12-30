@@ -2,11 +2,11 @@ const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
 const masthead=document.getElementById('masthead');
 const header=masthead.querySelector('header');
-const modes = ['map','all','posters','life'];
-const views = ['Map','All ideas','Posters','Examples'];
+const modes = ['map','posters','life'];
+const views = ['Map','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
 // Keep each revised animation and its resting print on the same cache key.
-const asset = window.resolvePlate || (path=>path+'?edition='+(path.startsWith('art/frontispieces/')?12:/night[013]\.(gif|webp)$/.test(path)?7:6));
+const asset = window.resolvePlate || (path=>path+'?edition='+(path.startsWith('art/frontispieces/')?14:/night[013]\.(gif|webp)$/.test(path)?7:6));
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');
@@ -65,13 +65,13 @@ const byGroup=Object.fromEntries(sections.map(group=>[group.id,group]));
 const atlas=sections.flatMap(group=>group.articles);
 const lookup=Object.fromEntries(atlas.map(e=>[e.id,e]));
 const label=()=>byGroup[mode]?.family||views[modes.indexOf(mode)];
-const wallSuffix=()=>isWall() && wallFamily() ? `/${wallFamily()}` : "";
+const wallSuffix=()=>mode==='life' && wallFamily() ? `/${wallFamily()}` : "";
 const pathFor=e=>`#${mode}/${e.id}${wallSuffix()}`;
 const searchIcon=icon('search');
 const findButton=document.getElementById('find');
 findButton.innerHTML=searchIcon;
 function findIdeas(){
-  if(mode!=='all'){searchRequested=true;location.hash='all';return}
+  if(mode!=='posters'){searchRequested=true;location.hash='posters';return}
   if(dialog.open){searchRequested=true;dismiss();return}
   const field=main.querySelector('input');
   field.scrollIntoView({block:'center'});
@@ -82,8 +82,9 @@ function findIdeas(){
   }
 }
 findButton.onclick=findIdeas;
-header.querySelector('a[href="#all"]').addEventListener('click',ev=>{
- if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||mode!=='all')return;
+document.addEventListener('click',ev=>{
+ if(!ev.target.closest('header a[href="#posters"],.wall-topics a[href="#posters"]'))return;
+ if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||mode!=='posters')return;
  const field=main.querySelector('input');
  if(field.value){
    field.value='';
@@ -136,12 +137,12 @@ function drawMap(){
           <feColorMatrix values="1.12 0 0 0 0  0 1.1 0 0 0  0 0 1.25 0 0  0 0 -1.58 1.47 0"/>
         </filter>
       </svg>
-      ${[0,0,1,1,2,2].map((n,i)=>`<img class="etching mist mist${i}" ${sceneSource('atelier/mist'+n)} alt="">`).join('')}
+      <div class="drift">${[0,0,1,1,2,2].map((n,i)=>`<img class="etching mist mist${i}" ${sceneSource('atelier/mist'+n)} alt="">`).join('')}</div>
       <div class="sea-stack"><img class="etching seascape" ${sceneSource('atelier/map-sunset')} alt=""></div>
     </div>
     <div class="hub">${frontispiece()}
       <h1><span>How we fool <i>ourselves</i></span><img class="etching calligraphy" data-waiting width="1110" height="555" ${sceneSource('atelier/map-title')} alt=""></h1>
-      <a href="#all" class="browse">${searchIcon} Explore all ${atlas.length} ideas</a>
+      <a href="#posters" class="browse">${searchIcon} Explore the posters</a>
     </div>${doors}</section>`;
 }
 // Interleave the six families so neighboring prints come from different chapters.
@@ -156,9 +157,10 @@ function bookTitle(title){
   </div>`;
 }
 function drawExamples(){
-  const life=mode==='life';
-  const hero=bookTitle(life?'Examples':'Poster wall');
-  main.innerHTML=`<section class="wall wrap">${wallView(life,hero)}${ornament('shore','coast')}</section>`;
+  main.innerHTML=`<section class="wall wrap">${bookTitle('Examples')}
+    <div class="wall-tools">${familyRail(true)}${window.spotIt.button()}</div>
+    <span class="sr wall-announcement" role="status"></span>
+    <div class="deck"></div>${toTop()}${ornament('shore','coast')}</section>`;
   paintWall();
 }
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -173,12 +175,11 @@ function wordStart(text,term,from=0){
   return -1;
 }
 const matchesWords=(s,terms)=>terms.every(t=>wordStart(s,t)!==-1);
-const siblings=group=>`<nav class="siblings" aria-label="Explore families">${sections.map(g=>`<a href="#${g.id}" aria-current="${g===group?'page':'false'}">${familyLabel(g.family)}</a>`).join('')}</nav>`;
 function tile(e,showFamily=false){
  return `<a href="${pathFor(e)}" class="cut">
    <div>${img(e.plate,e.art,'thumbnail')}${printCorners}</div>
    ${showFamily?`<b>${familyLabel(e.family)}</b>`:''}
-   <h3>${e.name}</h3><p>${e.line} ${icon("next")}</p>
+   <h3>${e.name}</h3><p>${e.line}</p>
   </a>`;
 }
 const directory=()=>`<div class="columns">${sections.map(g=>`<section class="col t${g.index}">
@@ -205,36 +206,41 @@ function searchResults(query){
     .map(row=>({e:row.e,score:relevance(row)}))
     .sort((a,b)=>b.score-a.score).map(hit=>hit.e);
 }
-// Each chapter is a smaller edition of the gallery. Keep its view setting
-// when turning to the next chapter, independently of the full directory.
+// The same catalogue has two formats, an illustrated wall and a compact index.
 let compact=false,chapterCompact=false,searchRequested=false;
 function galleryRibbon(group){
-  return `<div class="ribbon">
-    ${siblings(group)}
-    <div class="layout" role="group" aria-label="Display ideas">
-      <button type="button">${icon('gallery')}Gallery</button>
-      <button type="button">${icon('index')}Index</button>
-    </div>
+  return `<div class="wall-tools">
+    ${familyRail(false,group?.id)}
+    <button type="button" class="index-toggle"></button>
+    <button type="button" id="collection-print" title="Preview, save or print the entire collection on one sheet">
+      <svg viewBox="0 0 30 34" fill="none" aria-hidden="true">
+        <path d="M2 1H28V33H2Z" stroke="currentColor" stroke-width="2" />
+        <path stroke="currentColor" stroke-width="2" d="M6 6H24M6 10H24M6 25H11M13 25H17M19 25H24M6 29H11M13 29H17M19 29H24"/>
+        <path fill="#ffcc61" d="M6 13h5v8H6zM13 13h4v8h-4zM19 13h5v8h-5z"/>
+      </svg>All in one poster
+    </button>
   </div>`;
 }
 function galleryLayout(group,paint){
-  const buttons=main.querySelectorAll('.layout button');
+  const toggle=main.querySelector('.index-toggle');
   const update=()=>{
     const list=group?chapterCompact:compact;
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(list))));
+    toggle.innerHTML=list?icon('gallery')+'Gallery':icon('index')+'Index';
+    toggle.title=list?'Show illustrated posters':'Browse by name';
     paint(list);
   };
-  buttons.forEach((button,i)=>button.onclick=()=>{
-    if(group)chapterCompact=Boolean(i);
-    else compact=Boolean(i);
+  toggle.onclick=()=>{
+    if(group)chapterCompact=!chapterCompact;
+    else compact=!compact;
     update();
-  });
+  };
+  main.querySelector('#collection-print').onclick=ev=>openCollectionPrint(ev.currentTarget);
   update();
 }
 function drawIndex(){
-  main.innerHTML=`<section class="index wrap">
+  main.innerHTML=`<section class="wall index wrap">
     <div class="voyage">
-      ${bookTitle('All '+atlas.length+' ideas')}
+      ${bookTitle('Posters')}
       <div class="scrollwork">
         ${searchLeaf}${searchLeaf}
         <form class="search" role="search">
@@ -245,20 +251,24 @@ function drawIndex(){
       </div>
     </div>
     ${galleryRibbon()}
-    <div id="shelf"></div>
+    <div id="shelf"></div>${toTop()}
     ${ornament('shore','coast')}
   </section>`;
   const field=main.querySelector('input'),clear=main.querySelector('.clear'),shelf=main.querySelector('#shelf');
   function filter(){
     const input=field.value.trim(),query=normalize(input).trim();
     clear.hidden=!input;
+    main.querySelector('.wall-topics [data-group=""]').setAttribute('aria-current',String(!query));
     field.form.querySelector('.submit').setAttribute('aria-label',input?'Open first result':'Browse the collection');
     if(!query){
-      activeList=atlas;
-      shelf.innerHTML=compact?directory():`<div class="cuts collection">${atlas.map(e=>tile(e)).join('')}</div>`;
+      activeList=wall;
+      shelf.innerHTML=compact?directory():posterDeck(activeList);
     }else{
       activeList=searchResults(query);
-      shelf.innerHTML=`<p class="results" role="status">${activeList.length} ${activeList.length===1?'result':'results'} for “${escapeText(input)}”</p>${activeList.length?`<div class="cuts ${compact?'text-only':''}">${activeList.map(e=>tile(e,true)).join('')}</div>`:'<div class="try-search">Try '+['money','crowd','planning'].map(word=>'<button type="button">'+word+'</button>').join(' ')+'</div>'}`;
+      const status=`<p class="results" role="status">${activeList.length} ${activeList.length===1?'result':'results'} for “${escapeText(input)}”</p>`;
+      const empty='<div class="try-search">Try '+['money','crowd','planning'].map(word=>'<button type="button">'+word+'</button>').join(' ')+'</div>';
+      const results=compact?`<div class="cuts text-only">${activeList.map(e=>tile(e,true)).join('')}</div>`:posterDeck(activeList);
+      shelf.innerHTML=status+(activeList.length?results:empty);
     }
   }
   shelf.addEventListener('click',ev=>{
@@ -287,38 +297,43 @@ function drawSection(group){
  const {family,articles,prompt,index,id}=group;
  const previous=sections[(index+sections.length-1)%sections.length];
  const nextGroup=sections[(index+1)%sections.length];
- main.innerHTML=`<section class="chapter index wrap t${index}">
+ main.innerHTML=`<section class="wall chapter index wrap t${index}">
   ${bookTitle(family)}
   <p class="family-title">${familyIcon(family)}${prompt} <span>${articles.length} ideas</span></p>
   ${galleryRibbon(group)}
-  <div id="shelf"><div class="cuts collection">${articles.map(e=>tile(e)).join('')}</div></div>
+  <div id="shelf"></div>
   <nav class="chapter-turn" aria-label="Continue exploring">
     <a href="#${previous.id}" rel="prev">${icon('back')}${familyLabel(previous.family)}</a>
     <div>
-      <a href="#posters/page-1/${id}">${icon('posters')}${family} posters</a>
+      <a href="#posters">${icon('posters')}All posters</a>
       <a href="#life/page-1/${id}">${icon('life')}${family} examples</a>
     </div>
     <a href="#${nextGroup.id}" rel="next">${familyLabel(nextGroup.family)} ${icon('next')}</a>
   </nav>
   <img class="etching chapter-foot coast" loading="lazy" alt="" ${sceneSource('atelier/horizon-'+id)}>
  </section>`;
- const cards=main.querySelector('.cuts');
- cards.style.setProperty('--offset',atlas.indexOf(articles[0]));
- galleryLayout(group,list=>cards.classList.toggle('register',list));
+ const shelf=main.querySelector('#shelf');
+ galleryLayout(group,list=>{
+   shelf.innerHTML=list?`<div class="cuts register" style="--offset:${atlas.indexOf(articles[0])}">${articles.map(e=>tile(e)).join('')}</div>`:posterDeck(articles);
+ });
 }
 function drawGallery(){
  document.body.dataset.mode=mode;
  const group=byGroup[mode];
- activeList=group?group.articles:mode==='all'?atlas:wall;
- document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+(group?'all':mode)?'page':'false'));
+ activeList=group?group.articles:wall;
+ document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+(group?'posters':mode)?'page':'false'));
  if(group)drawSection(group);
  else if(mode==='map')drawMap();
- else if(mode==='all')drawIndex();
+ else if(mode==='posters')drawIndex();
  else drawExamples();
 }
+const readingOrder=e=>activeList.includes(e)?activeList:byGroup[slug(e.family)].articles;
 function study(e){
- const list=activeList.includes(e)?activeList:byGroup[slug(e.family)].articles;
- return printSpread(e,list);
+ return printSpread(e,readingOrder(e));
+}
+function turnBy(step){
+ const list=readingOrder(selected);
+ if(list.length>1)pageTo(pathFor(list[(list.indexOf(selected)+step+list.length)%list.length]));
 }
 function openSheet(markup,isAbout=false) {
   dialog.className=isAbout?'about':'detail';
@@ -367,11 +382,19 @@ function roll(button){
    art.src=uri;
  }
 }
-const isWall=()=>mode==='life'||mode==='posters';
-const backURL=()=>isWall()?wallURL():'#'+mode;
+const backURL=()=>mode==='life'?wallURL():'#'+mode;
 function render(immediate=false){
   if(!immediate&&window.turnReader?.(()=>render(true)))return;
-  const [route,id]=location.hash.slice(1).split('/');
+  // Preserve older shared stories, case links and saved positions on a wall.
+  let [route,id,filter]=location.hash.slice(1).split('/');
+  if(route==='all'){
+    route='posters';
+    history.replaceState(history.state,'',location.hash.replace(/^#all/,'#posters'));
+  }
+  if(route==='posters'&&Object.hasOwn(byGroup,filter)){
+    route=filter;
+    history.replaceState(history.state,'','#'+route+(id&&!/^page-1$/.test(id)?'/'+id:''));
+  }
   const newMode=modes.includes(route)||Object.hasOwn(byGroup,route)?route:'map';
   const last=selected;
   selected=Object.hasOwn(lookup,id)?lookup[id]:null;
@@ -384,11 +407,12 @@ function render(immediate=false){
     drawGallery();
     window.scrollTo(0,0);
   }
-  else if(isWall()&&activeList!==wallEntries()){
+  else if(mode==='life'&&activeList!==wallEntries()){
     paintWall();
     window.scrollTo(0,0);
   }
   document.title=selected?selected.name+' — Second Look':(mode==='map'?'Second Look — How we fool ourselves':label()+' — Second Look');
+  window.syncShare(selected);
   if(selected){
    if(!dialog.open)lastFocus=document.activeElement;
    openSheet(study(selected));
@@ -396,7 +420,7 @@ function render(immediate=false){
    // Back from an illustrated recommendation returns to that link, including
    // the open research notes and the scene the reader was comparing.
    const bookmark=history.state?.reader;
-   const example=mode==='all'&&location.hash.split('/')[2];
+   const example=mode==='posters'&&location.hash.split('/')[2];
    if(!bookmark && /^case-[12]$/.test(example)){
      const index=Number(example.slice(-1))-1;
      if(index && innerWidth>1040)dialog.querySelector('.turn-scene').click();
@@ -417,9 +441,9 @@ function render(immediate=false){
   }else{
     if(header.parentElement!==masthead)masthead.append(header);
     dialog.close();
-    if(searchRequested&&mode==='all')findIdeas();
+    if(searchRequested&&mode==='posters')findIdeas();
     else if(last&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
-    else if(isWall()&&!last)restoreWall(id);
+    else if(!last&&mode!=='map')restoreWall(id);
     searchRequested=false;
   }
   finishTurn?.();
@@ -443,7 +467,7 @@ dialog.addEventListener('click',ev=>{
  }
 });
 document.getElementById('surprise').addEventListener('click',()=>{
-  const pool=(mode==='map'||(mode==='all'&&activeList.length<2)?atlas:activeList).filter(e=>e!==selected);
+  const pool=(mode==='map'||(mode==='posters'&&activeList.length<2)?atlas:activeList).filter(e=>e!==selected);
   location.hash=pathFor(pool[Math.floor(Math.random()*pool.length)]);
 });
 document.getElementById('about').addEventListener('click',()=>{
@@ -452,9 +476,9 @@ document.getElementById('about').addEventListener('click',()=>{
   <img class="reader" alt="A cat in red spectacles studies an open book." src="${etching('reader')}">
   <h1 id="dialog-title">Second Look</h1>
   <p>Why does a long queue make ice cream taste better before you’ve tried it? Why does a bargain feel so expensive the next morning? Start with any of the six families on the Map.</p>
-  <p>Each of the 87 prints opens two everyday scenes, a check you can try and an exception. The scenes are invented. Research notes link to the evidence behind each idea.</p>
+  <p>Each of the ${atlas.length} prints opens two everyday scenes, a check you can try and an exception. The scenes are invented. Research notes link to the evidence behind each idea.</p>
   <p>Use the arrow keys to turn pages, Escape to close a story and / to search. On a touchscreen, swipe across a story to turn the page.</p>
-  <a href="#all" data-dismiss class="browse">Browse the collection</a>`;
+  <a href="#posters" data-dismiss class="browse">Browse the collection</a>`;
  if(!dialog.open)return openSheet(markup,true);
  // Keep the reader's place, including any experiment in progress.
  const guide=document.createElement('dialog');
@@ -482,10 +506,9 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='/'&&(!dialog.open||selected)){
    ev.preventDefault();
    findIdeas();
- }else if(!dialog.open&&/^[1-4]$/.test(ev.key))location.hash=modes[+ev.key-1];
+ }else if(!dialog.open&&/^[1-3]$/.test(ev.key))location.hash=modes[+ev.key-1];
  else if(selected&&['ArrowRight','ArrowLeft'].includes(ev.key)){
-   const link=dialog.querySelectorAll('.paging a')[Number(ev.key==='ArrowRight')];
-   if(link)pageTo(link.hash);
+   turnBy(ev.key==='ArrowRight'?1:-1);
  }
 });
 dialog.addEventListener('cancel',ev=>{ev.preventDefault();dismiss()});
@@ -502,7 +525,7 @@ dialog.addEventListener('click',ev=>{
     render();
     return;
   }
-  const turn=ev.target.closest('.paging a, .read-on a:last-child');
+  const turn=ev.target.closest('.read-on a:last-child');
   if(turn?.hash.startsWith('#'+mode+'/')&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey){
     ev.preventDefault();
     pageTo(turn.hash);
@@ -527,10 +550,7 @@ window.addEventListener('touchend',ev=>{
  const point=ev.changedTouches[0],dx=point.clientX-startTouch.clientX,dy=point.clientY-startTouch.clientY;
  startTouch=null;
  if(Math.abs(dx)<Math.max(62,2*Math.abs(dy)))return;
- if(selected){
-   const a=dialog.querySelectorAll('.paging a')[Number(dx<0)];
-   if(a)pageTo(a.hash);
- }
+ if(selected)turnBy(dx<0?1:-1);
 },{passive:true});
 window.addEventListener('hashchange',()=>window.changeView(render));
 render();

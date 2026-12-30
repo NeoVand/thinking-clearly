@@ -55,20 +55,21 @@ async function run(){
       };
       await page.locator('header nav [href="#map"]').click();
       await check('map','.door');
-      await page.locator('header [href="#all"]').click();
-      await page.getByRole('button',{name:'Gallery',exact:true}).click();
-      await check('gallery','.siblings a');
-      const gallery = await page.locator('#shelf .cut').evaluateAll(cards=>cards.length===87 && cards.every((card,i)=>
-        card.hash==='#all/'+atlas[i].id && card.querySelector('img')?.alt &&
-        card.scrollWidth<=card.clientWidth+2 && card.querySelector('h3').textContent===atlas[i].name));
+      await page.locator('header [href="#posters"]').click();
+      const toggle=page.locator('.index-toggle');
+      if((await toggle.textContent()).trim()==='Gallery')await toggle.click();
+      await check('gallery','.wall-topics a:not([data-group=""])');
+      const gallery = await page.locator('#shelf .broadside').evaluateAll(cards=>cards.length===87 && cards.every((card,i)=>
+        card.hash==='#posters/'+wall[i].id && card.querySelector('img')?.alt &&
+        card.scrollWidth<=card.clientWidth+2 && card.querySelector('.quote b').textContent===wall[i].name && card.querySelector('.caption').textContent===wall[i].idea && card.querySelector('.concise').textContent===wall[i].line));
       if (!gallery) errors.push(width+' gallery order, artwork or layout');
-      const nav = page.getByRole('navigation',{name:'Explore families'});
+      const nav = page.getByRole('navigation',{name:'Filter posters'});
       for (const name of names) {
         if (await nav.getByRole('link',{name,exact:true}).count()!==1) errors.push(width+' link '+name);
       }
       const search = page.getByRole('combobox',{name:'Search ideas or situations'});
       await search.fill('planning');
-      const matches = page.locator('.cut b');
+      const matches = page.locator('.print-mark');
       if (!await matches.count() || await matches.count()!==await matches.locator('.family-mark').count()) {
         errors.push(width+' search labels');
       }
@@ -77,7 +78,7 @@ async function run(){
       await check('directory','.cover');
       await page.getByRole('link',{name:'Attention',exact:true}).click();
       await page.locator('.family-title .family-mark').waitFor();
-      await check('chapter','.siblings a');
+      await check('chapter','.wall-topics a:not([data-group=""])');
     }
     // Walk the same path as a reader, including all four illustrations of each
     // family. The layouts must share their link targets and their saved place.
@@ -90,7 +91,7 @@ async function run(){
         }
         for(const name of names){
           const id=name.toLowerCase();
-          await page.locator('.siblings a[href="#'+id+'"]').click();
+          await page.locator('.wall-topics a[href="#'+id+'"]').click();
           await page.locator('body[data-mode="'+id+'"] .chapter h1 img:not([data-waiting])').waitFor({timeout:6000});
           const failures=await page.evaluate(async id=>{
             const bad=[], group=byGroup[id];
@@ -99,20 +100,21 @@ async function run(){
             const plate=id+(innerWidth<=695?'-small':'')+(document.documentElement.dataset.theme==='dark'?'-night':'-day');
             if(!new URL(img.currentSrc).pathname.endsWith('/frontispieces/'+plate+'.webp'))bad.push('wrong plate');
             if(img.parentElement.textContent!==group.family)bad.push('missing accessible name');
-            if(!document.querySelector('header nav a[href="#all"][aria-current=page]'))bad.push('wrong section');
-            if(document.querySelector('.siblings [aria-current=page]')?.hash!=='#'+id)bad.push('wrong family');
+            if(!document.querySelector('header nav a[href="#posters"][aria-current=page]'))bad.push('wrong section');
+            if(document.querySelector('.wall-topics [aria-current=true]')?.hash!=='#'+id)bad.push('wrong family');
             if(!document.querySelector('.family-title').textContent.includes(group.prompt))bad.push('missing question');
-            const cards=[...document.querySelectorAll('#shelf .cut')];
-            const correct=()=>cards.length===group.articles.length && cards.every((a,i)=>
+            const correct=()=>{const cards=[...document.querySelectorAll('#shelf .broadside,#shelf .register .cut')];
+            return cards.length===group.articles.length && cards.every((a,i)=>
               a.hash==='#'+id+'/'+group.articles[i].id && a.querySelector('.corners') &&
-              a.querySelector('img')?.alt && a.scrollWidth<=a.clientWidth+2);
+              a.querySelector('img')?.alt && a.scrollWidth<=a.clientWidth+2)};
             if(!correct())bad.push('wrong gallery contents');
-            const [gallery,list]=document.querySelectorAll('.layout button');
+            const list=document.querySelector('.index-toggle');
             list.click();
-            if(!correct()||list.getAttribute('aria-pressed')!=='true'||!document.querySelector('.register'))bad.push('wrong index');
+            if(!correct()||list.textContent.trim()!=='Gallery'||!document.querySelector('.register'))bad.push('wrong index');
             if(document.documentElement.scrollWidth>innerWidth+1)bad.push('overflow');
-            gallery.click();
-            for(const wall of ['posters','life']){
+            list.click();
+            if(!document.querySelector('.chapter-turn a[href="#posters"]'))bad.push('missing posters link');
+            for(const wall of ['life']){
               if(!document.querySelector('.chapter-turn a[href="#'+wall+'/page-1/'+id+'"]'))bad.push(wall+' missing');
             }
             return bad;
@@ -121,7 +123,7 @@ async function run(){
         }
       }
     }
-    await page.locator('.layout button').last().click();
+    await page.locator('.index-toggle').click();
     await page.locator('.chapter-turn [rel=next]').click();
     const card=page.locator('.register a[href="#evidence/confirmation"]');
     await card.press('Enter');
@@ -130,8 +132,8 @@ async function run(){
     await page.locator('dialog.detail[open]').waitFor({state:'detached'});
     if(!await card.evaluate(a=>document.activeElement===a))errors.push('lost focus on return');
     await page.locator('.chapter-turn a[href="#life/page-1/evidence"]').click();
-    await page.locator('.wall-filter select').waitFor();
-    if(await page.locator('.wall-filter select').inputValue()!=='evidence')errors.push('lost examples filter');
+    await page.locator('.wall-topics [data-group=evidence][aria-current=true]').waitFor();
+    if(await page.locator('.wall-topics [aria-current=true]').getAttribute('data-group')!=='evidence')errors.push('lost examples filter');
   } finally {
     await browser.close();
   }

@@ -1,191 +1,248 @@
-/* A short, playable footnote using the same two columns as the reading spread. */
-.experiment {
+/* Your turn. Keep the paper visible under the answers. Only the little
+   letterpress seals carry a solid color in the two-way decisions. */
+.folio .experiment {
   --exp-accent: var(--shade, #ffcd32);
   --exp-type: var(--type, var(--ink));
-  display: grid;
-  grid-template-columns: 44% 56%;
-  align-items: center;
-  row-gap: 18px;
-  border-top: 2px solid var(--ink);
-  padding-block: clamp(22px, 2.25vw, 32px);
-  text-align: left;
-  color: var(--ink);
-  background: var(--paper);
+  --answer-ink:var(--lake);
+  display:grid;
+  grid-template-columns:13% 36% minmax(0,1fr);
+  column-gap:3.5%;
+  align-items:center;
+  color:var(--ink);
+  padding:clamp(26px,2.65cqw,50px) 0;
+  margin:0 var(--folio-side);
+  border-bottom:1px solid var(--rule-color);
 }
-.experiment > div {
-  min-width: 0;
-  padding-inline: clamp(26px, 3.5vw, 46px);
+.exercise-print,.exp-medallion{
+  width:100%;
+  aspect-ratio:1;
+  margin:auto;
+  object-fit:contain;
+}
+.exp-medallion {
+  position:relative;
+  border-radius:50%;
+  border:1px solid var(--ink);
+  padding:4%;
+}
+.exp-medallion::before,.exp-medallion::after{
+  content:"";
+  position:absolute;
+  border:1px solid var(--rule-color);
+  border-radius:50%;
+  inset:1.8%;
+  pointer-events:none;
+}
+.exp-medallion::after{border-color:var(--ink);inset:4%}
+.exp-medallion img {width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.exp-intro,.exp-controls {min-width:0}
+.exp-label {
+  display:flex;gap:.48em;align-items:center;margin-bottom:.42em;
+  color:var(--accent);
+  font:800 clamp(16px,1.35cqw,24px)/1 var(--caps);
+  letter-spacing:.04em;
+}
+.exp-label::after {
+  content:""; width:4em; height:6px; background:currentColor;
+  clip-path:polygon(0 37%,27% 37%,31% 0,35% 37%,100% 49%,35% 62%,31% 100%,27% 62%,0 62%);
 }
 .experiment h2 {
-  font: 660 clamp(27px, 2.4vw, 36px)/1.06 var(--display);
-  letter-spacing: -.047em;
-  margin: 0 0 .32em;
-  text-wrap: balance;
+  font:710 clamp(25px,2.36cqw,44px)/1.04 var(--display);
+  letter-spacing:-.044em;
+  margin:0 0 .25em;
+  text-wrap:balance;
 }
 .experiment p {
-  font: 470 17px/1.35 DM, Arial, sans-serif;
-  margin: 0;
-  max-width: 55ch;
-}
-.experiment .exp-answer {
-  font-size: 16px;
-  margin-top: 13px;
-  min-height: 2.7em;
+  font:490 clamp(18px,1.49cqw,29px)/1.24 var(--reading);
+  letter-spacing:-.012em;
+  text-wrap:pretty;
 }
 .experiment button {
-  min-height: 46px;
-  min-width: 0;
-  max-width: 100%;
-  border: 1.5px solid currentColor;
-  color: var(--ink);
-  font-size: 16px;
-  line-height: 1.15;
-  font-weight: 680;
-  padding: 9px 14px;
-  text-align: center;
+  min-height:46px;
+  min-width:0;
+  max-width:100%;
+  padding:9px 14px;
+  font:680 clamp(16px,1.22cqw,24px)/1.15 DM,sans-serif;
+  text-align:center;
 }
-.experiment .exp-switch {
-  background: var(--ink);
-  border-radius: 36px;
-  border-color: var(--ink);
-  color: var(--paper);
-  padding-inline: 18px;
+.experiment button:focus-visible {
+  outline:2px solid var(--lake);
+  outline-offset:3px;
+  border-radius:4em;
 }
-.experiment button[aria-pressed="true"] {
-  color: var(--exp-type);
-  background-color: var(--exp-accent);
-  border-color: var(--ink);
-  box-shadow: inset 0 -3px var(--ink);
+.experiment input:focus-visible {border-radius:2em;outline:2px solid var(--lake);outline-offset:-2px}
+.experiment .exp-choices {
+  display:grid;
+  gap:.38em;
 }
-.experiment :is(button,input):focus-visible {
-  outline: 3px solid #2261c2;
-  outline-offset: 3px;
+.exp-choices button {
+  --color:var(--accent);
+  gap:.72em;justify-content:start;text-align:left;
+  padding:.3em .32em .3em 0;
+  font:620 clamp(19px,1.54cqw,29px)/1.1 var(--reading);
+  text-wrap:pretty;
 }
-@media(hover:hover) {
-  .experiment button:hover { text-decoration: underline; text-underline-offset: 3px }
-  .experiment .exp-switch:hover {
-    background: var(--exp-accent);
-    color: var(--exp-type);
-  }
+.exp-choices .exp-letter {
+  display:grid;place-items:center;flex:none;
+  width:2em;height:2em;
+  border-radius:50%;border:1px solid;
+  font:720 .88em/1 var(--display);color:var(--color);
 }
-.experiment :is(.exp-picks,.exp-steps) {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
-  gap: 9px;
+.exp-choices button:is(:hover,:focus-visible,[aria-pressed=true]) {color:var(--color)}
+.exp-choices button:is(:hover,:focus-visible,[aria-pressed=true]) .exp-letter {
+  background:var(--color);color:var(--paper);border-color:var(--color);
+  box-shadow:inset 0 0 0 2px var(--color),inset 0 0 0 3px var(--paper);
 }
-.experiment .exp-picks button {
-  font: 640 clamp(19px, 1.85vw, 26px)/1.15 var(--display);
-  font-variant-numeric: lining-nums;
-  padding-inline: 0;
+.experiment[data-result=no] {--answer-ink:var(--accent)}
+.exp-choices button[aria-pressed=true] {--color:var(--answer-ink)}
+.exp-choices button[aria-pressed=true] span+span {
+  text-decoration:underline;
+  text-underline-offset:.21em;
+  text-decoration-thickness:1px;
 }
-.experiment .exp-steps button {
-  display: block;
-  font-size: 15px;
-  font-weight: 510;
-  padding-inline: 3px;
+.experiment .exp-choices button:focus-visible {outline:none}
+.exp-choices button:focus-visible .exp-letter {outline:2px solid var(--color);outline-offset:3px}
+.experiment .exp-answer {
+  color:var(--lake);
+  font:italic 540 clamp(18px,1.4cqw,27px)/1.22 var(--reading);
 }
-.experiment .exp-steps b {
-  display: block;
-  font-size: 17px;
-  margin-bottom: 3px;
+.exp-answer:not(:empty) {
+  position:relative;
+  padding-top:.74em;
+  margin-top:.54em;
 }
-.experiment .exp-steps b::before { content: "+ "; }
-.experiment .exp-steps [aria-pressed="true"] b::before { content: "✓ "; }
-.experiment .exp-pair {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px 22px;
+.exp-answer:not(:empty)::before {
+  content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:var(--rule-color);
+  clip-path:polygon(0 12%,44% 18%,78% 10%,100% 40%,80% 66%,34% 56%,0 72%);
 }
-.experiment .exp-quotes {
-  display: flex;
-  gap: 3px;
-  font: 890 36px/1 var(--display);
-}
-.experiment .exp-quotes i {
-  display: block;
-  width: .9em;
-  height: .9em;
-  line-height: 1.35;
-  border-radius: 50%;
-  background: var(--exp-accent);
-  color: var(--exp-type);
-  text-align: center;
-  font-style: normal;
-  transform-origin: center;
-}
-.experiment.exp-traced .exp-quotes i:not(:first-child) {
-  transform: scale(.18);
-  background: var(--ink);
-  color: var(--ink);
+.experiment[data-result] .exp-answer > span {display:block;color:var(--ink)}
+.exp-answer strong {color:var(--answer-ink);font-weight:765}
+/* Keep choices still as the answer unfolds. */
+@media(min-width:1001px) {
+  .experiment:has(.exp-choices) {align-items:start}
+  .exp-medallion {margin-block:0}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .experiment .exp-quotes i { transition: transform .24s ease, background-color .24s ease }
+  html[data-motion=on] .exp-answer > span {animation:answer-appears .24s ease-out}
+  html[data-motion=on] .exp-choices .exp-letter {transition:color .15s,background-color .15s}
+  html[data-motion=on] .experiment .exp-quotes i {transition:transform .24s ease,background-color .24s ease}
 }
-.experiment .exp-price {
-  display: inline-flex;
-  align-items: baseline;
-  gap: .25em;
-  font: 620 32px/1 var(--display);
-  letter-spacing: -.045em;
-  font-variant-numeric: lining-nums;
+@keyframes answer-appears {
+  from{opacity:.1;transform:translateY(.12em)}
+  to{opacity:1;transform:translateY(0)}
 }
-.experiment .exp-price s {
-  min-width: 2.3em;
-  text-decoration-thickness: .09em;
-  text-decoration-color: #ad2916;
+
+/* The five practical exercises each use the object in their question. */
+.experiment .exp-switch {
+  background:var(--ink);border-radius:36px;color:var(--paper);
+  padding-inline:18px;
 }
-.experiment .exp-price b {
-  font-size: 1.46em;
-  font-weight: 750;
-  background: var(--exp-accent);
-  color: var(--exp-type);
-  padding: .04em .14em .09em .1em;
+.experiment :is(.exp-picks,.exp-steps) {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
 }
-.experiment .exp-bill {
-  display: grid;
-  align-items: center;
-  grid-template-columns: auto minmax(0,1fr) auto;
-  gap: 12px;
-  font-weight: 670;
+.experiment :is(.exp-picks,.exp-steps) button {
+  border-radius:50em;
+  padding-inline:.15em;
+  color:var(--ink);
+  border:1px solid var(--rule-color);
 }
-.experiment .exp-bill b {
-  min-width: 3.2em;
-  text-align: right;
-  font: 670 30px/1 var(--display);
-  font-variant-numeric: lining-nums;
+.experiment .exp-picks button {
+  font:685 clamp(18px,1.56cqw,34px)/1.15 var(--display);
+  letter-spacing:-.035em;
+  font-variant-numeric:lining-nums;
 }
-.experiment .exp-bill input {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-  height: 44px;
-  accent-color: #8e270f;
-  cursor: ew-resize;
+.experiment .exp-steps button {
+  display:block;
+  font:500 clamp(16px,1.22cqw,24px)/1 var(--reading);
 }
-@media(max-width:900px) {
-  .experiment {
-    grid-template-columns: minmax(0,1fr);
-    padding-block: 26px 36px;
-  }
-  .experiment > div { padding-inline: max(6vw,20px) }
-  .experiment h2 { font-size: clamp(28px,6vw,35px) }
+.experiment .exp-steps b {
+  display:block;
+  font-size:1.08em;
+  margin-bottom:3px;
 }
-@media(max-width:500px) {
-  .experiment :is(.exp-pair,.exp-picks) + .exp-answer { min-height: 4.05em }
-  .experiment .exp-pair { gap: 10px; justify-content: space-between }
-  .experiment .exp-switch { font-size: 15px; padding-inline: 12px }
-  .experiment .exp-quotes { font-size: 28px; gap: 1px }
-  .experiment .exp-price { font-size: 25px }
-  .experiment .exp-bill { grid-template-columns: 1fr auto; gap: 0 }
-  .experiment .exp-bill input { grid-area: 2 / 1 / auto / -1 }
+.exp-steps b::before {content:"+ "}
+.exp-steps [aria-pressed=true] b::before {content:"✓ "}
+.experiment :is(.exp-picks,.exp-steps) button[aria-pressed=true] {
+  color:var(--exp-type);background-color:var(--exp-accent);border-color:currentColor;
 }
-@media(max-width:370px) {
-  .experiment .exp-steps b { font-size: 16px }
-  .experiment :is(.exp-picks,.exp-steps) { gap: 6px }
-  .experiment .exp-switch { width: 100% }
-  .experiment .exp-pair { justify-content: center }
+@media(hover:hover) {
+  .experiment :is(.exp-picks,.exp-steps) button:hover {border-color:currentColor}
+  .experiment .exp-switch:hover {background:var(--exp-accent);color:var(--exp-type)}
 }
-@media(forced-colors:active) {
-  .experiment button[aria-pressed=true] { border-style: double; border-width: 4px }
+.exp-pair {display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.exp-quotes {
+  display:flex;gap:3px;font:890 36px/1 var(--display);
+}
+.exp-quotes i {
+  display:block;
+  width:.9em;height:.9em;line-height:1.35;
+  border-radius:50%;
+  background:var(--exp-accent);color:var(--exp-type);
+  text-align:center;font-style:normal;
+  transform-origin:center;
+}
+.exp-traced .exp-quotes i:not(:first-child) {
+  transform:scale(.18);
+  background:var(--ink);color:var(--ink);
+}
+.exp-price {
+  display:inline-flex;
+  align-items:baseline;
+  gap:.37em;
+  font:620 32px/1 var(--display);
+  letter-spacing:-.045em;
+  font-variant-numeric:lining-nums;
+}
+.exp-price s {min-width:2.3em;text-decoration-thickness:.09em;text-decoration-color:var(--accent)}
+.exp-price b {
+  font-size:1.46em;font-weight:750;color:var(--accent);
+  text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.08em;
+}
+.exp-bill {
+  display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;
+  gap:12px;font-weight:670;
+}
+.exp-bill b {
+  min-width:3.2em;text-align:right;
+  font:670 30px/1 var(--display);
+  font-variant-numeric:lining-nums;
+}
+.exp-bill input {
+  width:100%;min-width:0;margin:0;height:44px;
+  accent-color:#8e270f;cursor:ew-resize;
+}
+@media(max-width:1000px){
+  .folio .experiment{grid-template-columns:21% 74%;gap:22px 5%}
+  .exp-controls{grid-column:1/-1}
+  .exp-choices{grid-template-columns:1fr 1fr;align-items:start}
+  .exp-choices button{align-items:center}
+}
+@media(max-width:600px){
+  .folio .experiment{display:block;padding:24px 0 26px}
+  .exercise-print,.exp-medallion{float:left;width:25%;margin:0 3.8cqw .5em 0}
+  .exp-medallion{padding:1%}
+  .exp-intro{padding-block:3px 12px}
+  .exp-controls{clear:both}
+  .experiment h2{font-size:clamp(23px,6.3cqw,30px);text-wrap:pretty}
+  .exp-choices{grid-template-columns:1fr}
+  .experiment .exp-choices{gap:.18em}
+  .experiment .exp-switch{font-size:15px;padding-inline:12px}
+  .exp-pair{gap:10px;justify-content:space-between}
+  .exp-quotes{font-size:28px;gap:1px}
+  .exp-price{font-size:25px}
+  .exp-bill{grid-template-columns:1fr auto;gap:0}
+  .exp-bill input{grid-area:2 / 1 / auto / -1}
+}
+@media(max-width:370px){
+  .experiment :is(.exp-picks,.exp-steps){gap:6px}
+  .experiment .exp-switch{width:100%}
+  .exp-pair{justify-content:center}
+}
+@media(forced-colors:active){
+  .experiment button[aria-pressed=true]{border-style:double;border-width:4px}
+}
+@media print{
+  .experiment{break-inside:avoid}
+  .experiment .exp-switch{display:none}
 }

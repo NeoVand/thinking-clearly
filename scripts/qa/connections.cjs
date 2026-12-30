@@ -43,7 +43,7 @@ const base=process.env.EDITION_URL||pathToFileURL('edition/index.html').href;
         if(width>1040)assert.equal(await sheet.locator('.turn-scene span').textContent(),'2 / 2');
         await p.keyboard.press('Escape');
         await sheet.waitFor({state:'hidden'});
-        if(start==='life'||start==='posters')assert.equal(await p.locator('.wall-filter select').inputValue(),'value');
+        if(start==='life'||start==='posters')assert.equal(await p.locator('.wall-topics [aria-current=true]').getAttribute('data-group'),'value');
       }
     }
     assert.deepEqual(errors,[]);

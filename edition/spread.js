@@ -9,7 +9,7 @@
     const prints = window.connections[e.id].map(([id,why])=>{
       const target=lookup[id];
       // A linked idea may be outside the current chapter or filtered wall.
-      const href=mode==='all'||activeList.includes(target)?pathFor(target):'#'+slug(target.family)+'/'+id;
+      const href=mode==='posters'||activeList.includes(target)?pathFor(target):'#'+slug(target.family)+'/'+id;
       return `<a class="link-idea" href="${href}">
         <div class="link-print">${img(target.plate,target.art,'thumbnail')}</div>
         <div class="link-copy">
@@ -56,7 +56,7 @@
 
   window.printSpread = function (e,list) {
     const parent=byGroup[slug(e.family)];
-    const i=list.indexOf(e),prev=list.at(i-1),next=list[(i+1)%list.length];
+    const next=list[(list.indexOf(e)+1)%list.length];
     // Fit the longest words to the type area without splitting them.
     const titleSize = {
       'strategic-misrepresentation':11.9, 'reconstructed-memory':14.5,
@@ -70,23 +70,10 @@
     const background = `--frame:${printURL('ornaments/cartouche')};--shore:${printURL('atelier/horizon-'+parent.id)};`;
     const experiment = window.experiments.markup(e.id);
     return `<article class="t${parent.index} folio${feature?' frontispiece':''}" style="${background}--title-size:${titleSize}cqw">
-      <div class="bar">
-        <div class="folio-start">
-          <a class="return" data-dismiss href="${backURL()}">${icon('back')}${label()}</a>
-        </div>
-        ${list.length===1?'<span></span>':`<div class="paging">
-          <a href="${pathFor(prev)}" aria-label="Previous idea, ${prev.name}">${icon('back')}</a>
-          <span>${i+1} / ${list.length}</span>
-          <a href="${pathFor(next)}" aria-label="Next idea, ${next.name}">${icon('next')}</a>
-        </div>`}
-        <div class="folio-actions">
-          ${window.shareButton?.(e)||''}
-          <button data-dismiss aria-label="Close article">${icon('close')}</button>
-        </div>
-      </div>
       <div class="spread">
         <div class="first">
           <div class="folio-chapter">
+            <button type="button" class="return" data-dismiss aria-label="Back to ${label()}" title="Back to ${label()} (Esc)">${icon('back')} Back</button>
             ${feature ? `<div class="margin-print">${img(e.plate,e.art,'main-art')}</div>` : ''}
             <a class="chapter-link" href="#${parent.id}">${familyLabel(parent.family)}</a>
           </div>
@@ -110,7 +97,7 @@
             <div class="lesson">
               <h3>${spot('quill')}Try this</h3>
               <p>${escapeText(e.action)}</p>
-              ${experiment?`<button class="jump">Try the experiment ${icon('next')}</button>`:''}
+              ${experiment?`<button class="jump">Test yourself ${icon('next')}</button>`:''}
             </div>
             <section class="exception">
               <h3>${spot('rose')}When it makes sense</h3>

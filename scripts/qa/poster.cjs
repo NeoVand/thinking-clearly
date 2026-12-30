@@ -37,12 +37,12 @@ const stylesheet=`
  const b=await chromium.launch({channel:'chrome',headless:true});
  try{
   const p=await b.newPage({viewport:{width:2245,height:3179},reducedMotion:'reduce'});
-  await p.goto('http://127.0.0.1:'+(process.env.EDITION_PORT||'4179')+'/#all');
+  await p.goto('http://127.0.0.1:'+(process.env.EDITION_PORT||'4179')+'/#posters');
   await p.evaluate(async css=>{
    const medallion=document.querySelector('.brand').innerHTML;
    const fonts=Array.from(document.styleSheets[0].cssRules).filter(r=>r.type===5).map(r=>r.cssText).join('\n');
    const prompts=['Which fact would change my mind?','How many independent opinions are here?','What would I think if I saw this first?','What else could I do with the money?','How long did it take last time?','How many chances did it have to happen?'];
-   const html=`<header><div class="wordmark">${medallion}</div><h1>How we fool ourselves</h1><aside><b>87</b> traps in everyday thinking</aside></header>
+   const html=`<header><div class="wordmark">${medallion}</div><h1>How we fool ourselves</h1><aside><b>${atlas.length}</b> traps in everyday thinking</aside></header>
    <section>${sections.map(g=>`<main><div class="heading"><h2>${g.family}</h2><p>${g.prompt}</p></div>
    <article>${g.articles.map(e=>`<figure>${img(e.plate,e.art)}<figcaption><h3>${e.name}</h3><p>${e.line}</p></figcaption></figure>`).join('')}</article></main>`).join('')}</section>
    <footer>${prompts.map((text,i)=>`<p><b>${sections[i].family.toUpperCase()}</b>${text}</p>`).join('')}</footer>`;

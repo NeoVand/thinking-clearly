@@ -67,7 +67,7 @@
     }else hot.fetchPriority=priority;
   }
   function intent(event){
-    const link=event.target.closest?.('.cut,.broadside,a.vignette,.spot-result a,.link-idea,.paging a,.read-on a:last-child,.door,.siblings a,.cover,.chapter-link,.chapter-turn>a');
+    const link=event.target.closest?.('.cut,.broadside,a.vignette,.spot-result a,.link-idea,.read-on a:last-child,.door,.wall-topics a,.cover,.chapter-link,.chapter-turn>a');
     if(!link||event.relatedTarget instanceof Node&&link.contains(event.relatedTarget))return;
     clearTimeout(timer);
     if(event.type==='pointerout'||event.type==='focusout'||event.pointerType==='touch')return;
@@ -96,8 +96,7 @@
     const stable=header.getBoundingClientRect().top===0&&
       (next?!history.state?.reader&&!location.hash.includes('/case-'):scrollY===0);
     if(stable){
-      const rule=next&&selected?sheet.querySelector('.bar'):header;
-      root.style.setProperty('--reader-head',Math.ceil(rule.getBoundingClientRect().bottom)+'px');
+      root.style.setProperty('--reader-head',Math.ceil(header.getBoundingClientRect().bottom)+'px');
     }
     if(!next)registerInk();
     const job=current={render,pending:true};

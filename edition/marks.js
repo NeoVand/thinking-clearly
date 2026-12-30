@@ -1,12 +1,10 @@
 // Carved at 24 units. The light cuts show the surface under the mark.
 ;(() => {
   const arrow = 'M1.5 10.6 16 11 10.9 5.2 12.7 3.8 23 12 12.6 20.2 10.9 18.7 16 13 1.5 13.5Z';
-  // The four navigation symbols each have one moving detail.
+  // The navigation symbols each have one moving detail.
   const nav = {
     map: `<path d="M12 1A11 11 0 1 1 12 23 11 11 0 1 1 12 1ZM12 3.4A8.6 8.6 0 1 0 12 20.6 8.6 8.6 0 1 0 12 3.4Z"/>
       <path class="needle" d="M18.3 5.7 14.9 14.9 5.7 18.3 9.1 9.1ZM10.5 12A1.5 1.5 0 1 0 13.5 12 1.5 1.5 0 1 0 10.5 12Z"/>`,
-    all: `<path d="M2.8 2.9Q7.6 2.9 11 5.7L11.2 18.6Q7.6 16.5 2.8 16.4ZM.6 6.2H1.6V17.8Q7.9 17.7 12 20.4 16 17.7 22.5 17.8V6.2H23.5V20Q16.8 19.7 12 22.5 7.3 19.8.6 20Z"/>
-      <path class="page-turn" d="M21.3 2.9Q16.6 2.8 13 5.7L12.8 18.6Q16.2 16.4 21.3 16.4ZM14.4 7.5Q16.8 6 20 6L20 7.25Q17 7.1 14.4 8.7ZM14.4 10.8Q16.8 9.3 20 9.3L20 10.45Q17 10.4 14.4 12Z"/>`,
     posters: `<circle class="print-sun" cx="10.3" cy="10.1" r="5.15"/>
       <path d="M1.6 1.1H22L22.25 22.9H1.8ZM4 3.45V15.7L8.3 11.4 11.4 14.2 16.35 8.4 19.9 12.7V3.45ZM4 18.5H19.9V20.4H4Z"/>`,
     life: `<path d="M.6 10.7C.6 5 5.3 1 12 1S23.5 5 23.5 10.7C23.5 16.3 18.5 20.6 11.5 20.6L4 23.6 5.1 18.8C2.2 17 .6 14 .6 10.7ZM3.1 10.7C3.1 15 6.9 18.15 12 18.15S21 15 21 10.7C21 6.5 17.2 3.4 12 3.4S3.1 6.5 3.1 10.7Z"/>
@@ -21,8 +19,6 @@
     up: arrow,
     close: 'M3.1 5.2 5.4 3.1 12 10.2 19.1 3 21 5.3 14 12 21.1 19 18.7 21 12 13.9 5 21 3 18.9 10 12Z',
     search: 'M10.1 1.5A8.5 8.5 0 1 0 14.8 17L20.6 23 23 20.5 17 14.9A8.5 8.5 0 0 0 10.1 1.5ZM10 4A6.1 6.1 0 1 0 10.1 16.2 6.1 6.1 0 1 0 10 4ZM5.6 10.8Q5.2 6.7 9.8 5.6L10 7.2Q7.4 7.7 6.6 10.8Z',
-    motion: 'M5 3.6 10 3.1 9.8 20.5H5ZM14 3.4H19L18.8 20.4 14 20.8Z',
-    still: 'M5.8 2.6 21.8 12 6 21.5Z',
     gallery: 'M2 2H10.8V10.7H2ZM13.3 2H22V10.7H13.3ZM2 13.2H10.8V22H2ZM13.3 13.2H22V22H13.3Z',
     index: 'M1 3H4.4V6.5H1ZM7 3.3H23V6H7ZM1 10.3H4.4V13.7H1ZM7 10.6H21V13.4H7ZM1 17.7H4.4V21H1ZM7 18H23V20.7H7Z'
   };
@@ -199,7 +195,7 @@
   function introduce(){
     clearTimeout(cue);
     if(!enabled) return;
-    const queue = [...document.querySelectorAll('main .family-title .family-mark, main .siblings .family-mark')];
+    const queue = [...document.querySelectorAll('main .wall-topics .family-mark')];
     if(!queue.length)queue.push(...[...document.querySelectorAll('main .family-mark')].slice(0,6));
     function next(){
       if(document.querySelector('dialog[open]')) return;

@@ -47,7 +47,7 @@ async function checkPages(page){
       };
       for(const [key,value] of Object.entries(values))if(meta(doc,key)!==value)failures.push(e.id+' '+key);
       if(doc.title!==title||!meta(doc,'og:image:alt')?.includes(e.name)||doc.querySelector('link[rel=canonical]')?.href!==url)failures.push(e.id+' metadata');
-      if(doc.querySelector('a')?.getAttribute('href')!=='../../#all/'+e.id||doc.querySelector('h1')?.textContent!==e.name)failures.push(e.id+' fallback');
+      if(doc.querySelector('a')?.getAttribute('href')!=='../../#posters/'+e.id||doc.querySelector('h1')?.textContent!==e.name)failures.push(e.id+' fallback');
     }
     return failures;
   },{pages,home});
@@ -80,9 +80,11 @@ async function checkPages(page){
     });
     const id='sunk-cost',url=home+'ideas/'+id+'/';
     await page.goto(url);
-    await page.waitForURL(home+'#all/'+id);
+    await page.waitForURL(home+'#posters/'+id);
     await page.locator('dialog[open] #dialog-title').waitFor();
     await checkPages(page);
+    assert.equal(await page.locator('dialog[open] header #share').count(),1);
+    assert.equal(await page.locator('dialog[open] .bar,dialog[open] .paging').count(),0);
     const share=page.getByRole('button',{name:'Share this idea',exact:true});
     const panel=page.locator('.share-options');
     const copy=panel.getByRole('button',{name:'Copy link'});
@@ -107,7 +109,7 @@ async function checkPages(page){
       await page.keyboard.press('Escape');
       await panel.waitFor({state:'detached'});
       assert.ok(await share.evaluate(el=>el===document.activeElement));
-      assert.equal(page.url(),home+'#all/'+id);
+      assert.equal(page.url(),home+'#posters/'+id);
     }
     assert.equal(await page.evaluate(()=>window.sent.length),0);
     await page.setViewportSize({width:390,height:844});
@@ -115,7 +117,7 @@ async function checkPages(page){
     await page.keyboard.press('Enter');
     assert.ok(await copy.evaluate(el=>el===document.activeElement));
     await page.keyboard.press('ArrowRight');
-    assert.equal(page.url(),home+'#all/'+id);
+    assert.equal(page.url(),home+'#posters/'+id);
     await panel.locator('[data-share=share]').click();
     assert.equal(await page.evaluate(()=>window.sent[0].url),url);
     await panel.waitFor({state:'detached'});
@@ -126,11 +128,39 @@ async function checkPages(page){
     assert.equal(await panel.locator('input').inputValue(),url);
     await page.mouse.click(4,260);
     await panel.waitFor({state:'detached'});
+    const next=await page.locator('.read-on a:last-child').evaluate(a=>a.hash);
     await page.keyboard.press('ArrowRight');
-    await page.waitForURL(home+'#all/effort-justification');
+    await page.waitForURL(home+next);
     await share.click();
     await copy.click();
-    assert.equal(await panel.locator('input').inputValue(),home+'ideas/effort-justification/');
+    assert.equal(await panel.locator('input').inputValue(),home+'ideas/'+next.split('/')[1]+'/');
+    await page.keyboard.press('Escape');
+    await page.locator('.folio button[data-dismiss]').click();
+    const sharePage=page.getByRole('button',{name:'Share this page',exact:true});
+    await sharePage.click();
+    assert.equal(await panel.locator('input').inputValue(),home+'#posters');
+    await page.keyboard.press('Escape');
+    await page.evaluate(()=>window.blockCopy=false);
+    for(const destination of ['map','life/page-1/evidence','evidence','life','posters']){
+      await page.goto(home+'#'+destination);
+      await page.waitForFunction(route=>document.body.dataset.mode===route,destination.split('/')[0]);
+      await sharePage.click();
+      assert.equal(await page.locator('.share-notice').textContent(),'Link copied');
+      assert.ok(await page.locator('.share-notice').evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return r.left>=0&&r.right<=innerWidth&&r.top>=el.closest('header').getBoundingClientRect().bottom;
+      }),'copy notice should leave the mobile navigation visible');
+      assert.equal(await page.evaluate(()=>window.copied.at(-1)),home+'#'+destination);
+    }
+    await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async data=>window.sent.push(data)}));
+    await page.goto(home+'#chance');
+    await page.waitForFunction(()=>document.body.dataset.mode==='chance');
+    await sharePage.click();
+    assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{title:await page.title(),url:home+'#chance'});
+    await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async()=>{throw new DOMException('Cancelled','AbortError')}}));
+    await sharePage.click();
+    assert.equal(await page.locator('.share-notice').textContent(),'');
+    assert.equal(await page.evaluate(()=>window.copied.at(-1)),home+'#posters');
 
     // A standalone or file-based edition always shares the public address.
     const local=await browser.newPage({reducedMotion:'reduce'});
@@ -141,6 +171,6 @@ async function checkPages(page){
     assert.equal(await local.locator('.share-options input').inputValue(),home+'ideas/gambler/');
     assert.equal(await local.locator('.share-preview').count(),0);
     assert.deepEqual(errors,[]);
-    console.log(safari?'WebKit':'Chrome','verified 88 distinct cards, 87 share pages, redirect, device sharing, clipboard and local fallback.');
+    console.log(safari?'WebKit':'Chrome','verified 88 cards, 87 idea pages, gallery sharing, device sharing, cancellation, clipboard and local fallback.');
   }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

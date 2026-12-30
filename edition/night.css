@@ -4,11 +4,11 @@
 html[data-theme=dark] #theme .icon-sun{display:block;color:var(--accent)}
 @media(max-width:850px) and (min-width:696px){
  header .actions{gap:0}
- header .actions :is(#theme,#about,#motion,#find){width:3.64vw}
+ header .actions :is(#theme,#about,#share,#find){width:3.64vw}
 }
 @media(max-width:695px){
  header .actions{gap:.5vw}
- header .actions :is(#theme,#about,#motion,#find){width:clamp(26px,7.25vw,37px);height:40px}
+ header .actions :is(#theme,#about,#share,#find){width:clamp(26px,7.25vw,37px);height:40px}
 }
 @media(max-width:365px){
  header .actions{gap:0}
@@ -41,10 +41,8 @@ html.eclipse::view-transition-old(root){z-index:1;mix-blend-mode:normal;animatio
  }
  [data-theme=dark] :is(header #surprise,.hub .browse) svg{color:var(--paper)}
  [data-theme=dark] :is(header #surprise,.hub .browse):hover{background:var(--ink)}
- [data-theme=dark] header nav{border-color:var(--rule-color);box-shadow:0 0 0 2px var(--paper),0 0 0 3px #dab57733}
- [data-theme=dark] header:after{background:var(--rule-color)}
+ [data-theme=dark] header nav{border-color:var(--rule-color)}
  [data-theme=dark] header nav .quote{fill:var(--paper)}
- [data-theme=dark] header nav a+a:before{background:var(--brass)}
  [data-theme=dark] .compass .door .count:is(span):before,[data-theme=dark] .compass .door .count:is(span):after{mix-blend-mode:screen;filter:invert(1) hue-rotate(180deg)}
 }
 .cameo{display:block;position:relative;aspect-ratio:1}
@@ -83,9 +81,6 @@ html.eclipse::view-transition-old(root){z-index:1;mix-blend-mode:normal;animatio
  [data-theme=dark] :is(.topic:hover,.cover:hover h2,.cover span,.siblings a[aria-current=page],.siblings a:hover){color:var(--accent)}
  [data-theme=dark] :is(.cut,.vignette) p{color:var(--chalk)}
  [data-theme=dark] .wall .wall-topics{background:transparent}
- [data-theme=dark] .wall .wall-filter select{
-   background-color:var(--surface);border-color:var(--rule-color)
- }
  [data-theme=dark] .wall .broadside{--ink:#171211;--paper:#fffcef}
  [data-theme=dark] .wall .broadside .impression:after{filter:brightness(.08) sepia(.3) saturate(2) hue-rotate(174deg)}
  [data-theme=dark] .coast{height:auto}
@@ -118,7 +113,7 @@ html.eclipse::view-transition-old(root){z-index:1;mix-blend-mode:normal;animatio
    to reveal the same fine variation on indigo paper, even inside the reader. */
 @media screen{
   html[data-theme=dark] :is(body,.compass,.wall .wall-tools,.index .ribbon,
-       .index .search,dialog.about,dialog.detail,.folio .spread,.detail .folio .bar,.folio .glance){
+       .index .search,dialog.about,dialog.detail,.folio .spread,.folio .glance){
     background-image:var(--grain),linear-gradient(#eedcc8,#eedcc8);
     background-blend-mode:difference,normal;
     background-size:560px auto,auto;

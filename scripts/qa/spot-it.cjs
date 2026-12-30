@@ -14,19 +14,19 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     p.on('pageerror',e=>errors.push(e.message));
     p.setDefaultTimeout(6000);
     await p.goto(home+'#life');
-    const toggle=p.locator('.spot-toggle'), filter=p.locator('.wall-filter select');
+    const toggle=p.locator('.spot-toggle'), filter=id=>p.locator('.wall-topics [data-group="'+id+'"]').click();
     assert.equal(await p.locator('.deck>a.vignette').count(),87);
     // A long collection should keep the same story in view when switching
     // between reading and quiz layouts, even if the rows above have grown.
     await p.locator('.deck>a.vignette').nth(41).scrollIntoViewIfNeeded();
     const firstVisible=()=>p.evaluate(()=>{
-      const edge=document.querySelector('.wall-tools').getBoundingClientRect().bottom;
+      const edge=0;
       const heading=[...document.querySelectorAll('.deck h2')].find(h=>h.getBoundingClientRect().top>=edge);
       return [heading.textContent,heading.getBoundingClientRect().top];
     });
     const [title,y]=await firstVisible();
     for(let i=0;i<2;i++){
-      await toggle.click();
+      await toggle.evaluate(b=>b.click());
       const [now,top]=await firstVisible();
       assert.equal(now,title);
       assert.ok(Math.abs(top-y)<3,'moved the visible story');
@@ -41,13 +41,13 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     assert.equal(await p.locator('dialog[open] h1').textContent(),'Confirmation bias');
     await p.keyboard.press('Escape');
     await p.locator('dialog[open]').waitFor({state:'hidden'});
-    await filter.selectOption('evidence');
+    await filter('evidence');
     await p.waitForFunction(()=>activeList===byGroup.evidence.articles);
     const count=await p.locator('.spot-card').count();
     assert.equal(await p.locator('.spot-score').textContent(),'1 of '+count+' answered');
     assert.deepEqual(await p.locator('.spot-progress').evaluate(el=>[el.value,el.max]),[1,count]);
     assert.equal(await p.locator('.spot-card .spot-yes').count(),1);
-    await filter.selectOption('');
+    await filter('');
     await p.waitForFunction(()=>activeList===wall);
     await p.locator('#theme').click();
     await p.waitForFunction(()=>document.documentElement.dataset.theme==='dark');

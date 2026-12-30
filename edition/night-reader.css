@@ -20,8 +20,6 @@
     background-image:var(--night-coast);
     mix-blend-mode:screen;
   }
-  html[data-theme=dark] .folio .bar:after { background:var(--rule-color);opacity:1 }
-  html[data-theme=dark] .detail .bar .paging a:hover { background:#eeaf4920;color:var(--accent) }
   html[data-theme=dark] .folio .first>p:first-letter { color:var(--accent) }
   html[data-theme=dark] .folio :is(.lessons,.lessons h2,.case,.read-on) { border-color:var(--rule-color) }
   html[data-theme=dark] .folio .case h3 { color:var(--accent) }
@@ -51,7 +49,6 @@
     filter:none;
   }
   /* Hold the space while the companion engravings load. */
-  html[data-theme=dark] .exercise-print { aspect-ratio:1 }
   html[data-theme=dark] .folio-notes summary .book { aspect-ratio:9/7 }
   html[data-theme=dark] .related h2 .swift {
     content:var(--night-swallow);
@@ -69,25 +66,13 @@
     --exp-type:var(--paper);
     --exp-accent:var(--accent);
   }
-  html[data-theme=dark] .experiment button[aria-pressed] { border-color:var(--brass) }
-  html[data-theme=dark] .experiment button[aria-pressed=true] {
-    box-shadow:none;
-    border-color:var(--accent);
-  }
-  html[data-theme=dark] .experiment :is(button,input):focus-visible { outline-color:var(--lake) }
   html[data-theme=dark] .experiment .exp-bill input { color-scheme:dark;accent-color:var(--accent) }
-  html[data-theme=dark] .experiment .exp-bill input:focus-visible { outline-offset:-2px }
   html[data-theme=dark] .experiment .exp-price s { text-decoration-color:var(--red) }
   html[data-theme=dark] .experiment .exp-answer { color:var(--lake) }
 
   html[data-theme=dark] :is(.share-options,dialog.about) {
     border:1px solid var(--rule-color);
     box-shadow:0 3px 0 -1px var(--rule-color),0 9px 32px #0008;
-  }
-  html[data-theme=dark] .share-kit .share-toggle:is(:hover,[aria-expanded=true]) {
-    color:var(--accent);
-    background:var(--surface);
-    border-color:var(--accent);
   }
   html[data-theme=dark] .share-options .share-preview { filter:brightness(.91) }
   html[data-theme=dark] .share-options button[data-share=share] { color:var(--paper);background:var(--accent) }

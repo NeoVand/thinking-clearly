@@ -62,27 +62,39 @@
   font:570 clamp(17px,4.34cqi,24px)/1.13 var(--reading);letter-spacing:-.009em;
 }
 .wall .spot-options button span {
-  width:1.7em;height:1.7em;display:grid;place-items:center;flex:none;
-  font:750 .78em/1 DM,sans-serif;color:var(--accent);border:1px solid currentColor;border-radius:50%;
+  width:1.65em;height:1.65em;display:grid;place-items:center;flex:none;
+  font:720 .88em/1 var(--display);color:var(--accent);border:1px solid currentColor;border-radius:50%;
 }
-.wall .spot-options button:is(:hover,:focus-visible) {color:var(--accent)}
+.wall .spot-options button:is(:hover,:focus-visible) {color:var(--accent);outline:none}
 .wall .spot-options button:is(:hover,:focus-visible) span {
-  color:var(--paper);background:var(--accent);border-color:var(--accent)
+  color:var(--paper);background:var(--accent);border-color:var(--accent);
+  box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 3px var(--paper);
 }
+.wall .spot-options button:focus-visible span{outline:2px solid var(--accent);outline-offset:2px}
 .wall .spot-result {
   align-content:center;justify-items:start;gap:.43em;
   border-top:1px solid var(--rule-color);padding:.65em .34em .35em;
   font-size:clamp(15px,3.7cqi,20px)
 }
 .wall .spot-result .spot-mark {
-  display:flex;align-items:center;gap:.45em;font:690 .95em/1.2 DM,sans-serif
+  display:flex;align-items:center;gap:.44em;font:750 1.12em/1.12 var(--caps);
+  letter-spacing:.014em;
 }
-.wall .spot-result .spot-mark svg.ink-mark {width:1.1em;height:1.1em;flex:none}
+.wall .spot-result .spot-mark svg.ink-mark {
+  width:1.37em;height:1.37em;flex:none;padding:.19em;border-radius:50%;
+  border:1.4px solid currentColor;transform:rotate(-6deg)
+}
 .wall .spot-result a {
   display:flex;align-items:center;gap:.38em;max-width:100%;font:750 clamp(21px,5.6cqi,30px)/1.03 var(--reading);
   text-wrap:balance;letter-spacing:-.027em;overflow-wrap:anywhere;
 }
-.wall .spot-result a:is(:hover,:focus-visible) {color:var(--accent)}
+.wall .spot-result a:is(:hover,:focus-visible) {
+  color:var(--accent);outline:none;
+  text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:.07em
+}
+.wall .spot-result a:focus-visible svg.ink-mark {
+  border-radius:50%;outline:1.5px solid;outline-offset:3px
+}
 .wall .spot-result a svg.ink-mark {color:var(--accent);width:.9em;height:.9em;vertical-align:-.09em}
 .wall .spot-result p {font-style:italic;font-size:clamp(17px,4.25cqi,24px);line-height:1.2}
 @media (prefers-reduced-motion:no-preference) {

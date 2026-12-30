@@ -19,7 +19,7 @@ async function run(){
       const home=url+'#'+route;
       await p.goto(home);
       await p.waitForFunction(route=>document.body.dataset.mode===route,route);
-      const family=p.locator('.wall-filter select'), cards=p.locator('.deck a');
+      const family=p.locator('.wall-topics [aria-current=true]'), cards=p.locator('.deck a');
       await family.waitFor();
       assert.equal(await cards.count(),87);
       assert.equal(await p.locator('.sheet-jump,[data-shift]').count(),0);
@@ -39,9 +39,9 @@ async function run(){
             if(el.scrollWidth > el.clientWidth+1) bad.push([el.tagName,el.className,el.textContent.trim().slice(0,35),'overflow',el.scrollWidth-el.clientWidth].join(' '));
           };
           document.querySelectorAll('.deck h2,.deck b,.deck p,.deck a,.quote,.wall-tools,.wall-tools>*,.wall-topics a').forEach(check);
-          const controls=[...document.querySelectorAll('.wall-filter,.wall-topics a,.spot-toggle,.wall-count')]
+          const controls=[...document.querySelectorAll('.wall-topics a,.spot-toggle,.index-toggle,#collection-print')]
             .map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height);
-          if(Math.max(...controls.map(r=>r.top))>=Math.min(...controls.map(r=>r.bottom)))
+          if(innerWidth>800&&Math.max(...controls.map(r=>r.top))>=Math.min(...controls.map(r=>r.bottom)))
             bad.push('wall controls split across rows');
           document.querySelectorAll('.deck a').forEach((a,i)=>{
             all.add(a.hash);
@@ -49,9 +49,9 @@ async function run(){
             if(!a.querySelector('img')?.alt||a.innerHTML.includes('undefined'))bad.push(a.hash+' missing content');
             if(a.clientHeight<a.scrollHeight-1)bad.push(a.hash+' vertical overflow');
             const quote=a.querySelector('.quote');
-            if(quote&&quote.clientHeight>quote.clientWidth*.85)bad.push(a.hash+' long quote');
+            if(quote&&(!quote.querySelector('.caption')?.textContent.trim()||!quote.querySelector('b')?.textContent.trim()))bad.push(a.hash+' missing explanation');
           });
-          for(const label of document.querySelectorAll('.wall-count,.spot-toggle span')){
+          for(const label of document.querySelectorAll('.spot-toggle span,#collection-print')){
             const text=document.createRange();
             text.selectNodeContents(label);
             if(text.getBoundingClientRect().height>parseFloat(getComputedStyle(label).fontSize)*1.6)
@@ -90,20 +90,20 @@ async function run(){
         return r.top>=0&&r.bottom<=innerHeight;
       }),route+' bookmark should reveal its card');
       for(const [id,count] of await p.evaluate(()=>sections.map(g=>[g.id,g.articles.length]))){
-        await family.selectOption(id);
+        await p.locator('.wall-topics [data-group="'+id+'"]').click();
         await p.waitForFunction(id=>activeList===byGroup[id].articles,id);
         assert.equal(await cards.count(),count);
-        if(route==='posters')assert.equal(await p.locator('.wall-count').textContent(),count+' posters');
-        const filtered=home+'/page-1/'+id;
+        if(route==='posters')assert.equal(await p.locator('.family-title span').last().textContent(),count+' ideas');
+        const filtered=route==='life'?home+'/page-1/'+id:url+'#'+id;
         assert.equal(p.url(),filtered);
         await cards.last().click();
         await p.locator('dialog[open]').waitFor();
-        assert.equal(await p.evaluate(()=>selected.family===byGroup[wallFamily()].family),true);
+        assert.equal(await p.evaluate(()=>selected.family===byGroup[wallFamily()||mode].family),true);
         await p.keyboard.press('Escape');
         assert.equal(p.url(),filtered);
         await p.reload();
-        assert.equal(await family.inputValue(),id);
-        await p.locator('.wall-topics [aria-current="true"]').click();
+        assert.equal(await family.getAttribute('data-group'),id);
+        await p.locator('.wall-topics [data-group=""]').click();
         await p.waitForFunction(()=>activeList===wall);
         assert.equal(await cards.count(),87);
       }

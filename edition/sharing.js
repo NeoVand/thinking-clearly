@@ -4,7 +4,6 @@
   const home='https://neovand.github.io/thinking-clearly/';
   const encode=encodeURIComponent;
   const marks={
-    share:'M11 1.1Q12 .2 13 1.1L19.4 7.5 17.1 9.6 13.5 5.5 13.3 15 10.5 15 10.7 5.5 6.7 9.6 4.6 7.6Z M2.1 10.6 5.1 10.4 4.9 19.6 19.2 19.5 19 10.6 21.9 10.5 22.1 20.8Q22 22 20.5 22.2L3.6 22.4Q2 22.3 2 20.6Z',
     copy:'M8 8.2 11.8 4.4Q17.3-1.4 21.3 3.2Q25.3 7.4 20 12.2L16.1 16.1 14.1 14.1 18.3 10Q21.6 6.9 19.2 5.1Q17.1 2.9 13.8 6.4L10 10.3Z M16 15.8 12.1 19.6Q6.9 25.2 2.7 21Q-1.6 16.7 4.1 11.6L8 7.8 10 9.9 5.6 14Q2.6 17 4.8 19Q7 21 10.2 17.6L14.1 13.7Z M6.9 15 15.1 6.9 17.1 9 9 17.1Z',
     email:'M1 4 23 4.2 22.7 20 1.4 20.2Z M4.8 6.4 12 12.5 19.6 6.4Z M3.6 9 3.7 17.5 20.3 17.4 20.4 8.9 12 15.8Z',
     x:'M2 2H8.5L13 8.5 18.8 2H21.6L14.3 10.3 22 22H15.5L10.3 14.4 3.7 22H.9L9 12.6ZM5.8 4 16.7 20H18.2L7.4 4Z',
@@ -16,9 +15,24 @@
   const mark=name=>`<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${marks[name]}"/></svg>`;
   const publicURL=e=>home+'ideas/'+encode(e.id)+'/';
 
-  window.shareButton=e=>`<div class="share-kit">
-    <button type="button" class="share-toggle" data-idea="${e.id}" aria-label="Share this idea" aria-expanded="false" title="Share this idea">${mark('share')}<span>Share</span></button>
-  </div>`;
+  const trigger=document.getElementById('share');
+  const kit=trigger.closest('.share-kit'), notice=kit.querySelector('.share-notice');
+  trigger.innerHTML=`<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path class="send-arrow" d="M11 1.1Q12 .2 13 1.1L19.4 7.5 17.1 9.6 13.5 5.5 13.3 15 10.5 15 10.7 5.5 6.7 9.6 4.6 7.6Z"/>
+    <path d="M2.1 10.6 5.1 10.4 4.9 19.6 19.2 19.5 19 10.6 21.9 10.5 22.1 20.8Q22 22 20.5 22.2L3.6 22.4Q2 22.3 2 20.6Z"/>
+  </svg>`;
+  let entry,noticeTimer,revision=0;
+
+  // One masthead travels between the gallery and the article dialog. A
+  // clipboard request or device share can finish after the reader moves on.
+  window.syncShare=idea=>{
+    close();
+    entry=idea;
+    trigger.title=idea?'Share this idea':'Share this page';
+    trigger.setAttribute('aria-label',trigger.title);
+    if(idea)trigger.setAttribute('aria-expanded','false');
+    else trigger.removeAttribute('aria-expanded');
+  };
 
   function panel(e){
     const url=publicURL(e),title=e.name+' — Second Look',message=e.name+'\n'+e.line;
@@ -45,92 +59,119 @@
     </section>`;
   }
 
-  const openKit=()=>document.querySelector('dialog[open] .share-toggle[aria-expanded="true"]')?.parentElement;
-  function close(kit,restore=false){
-    const trigger=kit.querySelector('.share-toggle');
-    trigger.setAttribute('aria-expanded','false');
+  function close(restore=false){
+    revision++;
+    clearTimeout(noticeTimer);
+    notice.textContent='';
+    if(entry)trigger.setAttribute('aria-expanded','false');
+    else trigger.removeAttribute('aria-expanded');
     trigger.removeAttribute('aria-controls');
     kit.querySelector('.share-options')?.remove();
     if(restore)trigger.focus({preventScroll:true});
   }
-
-  async function send(kit,action,e){
+  function show(html){
+    kit.insertAdjacentHTML('beforeend',html);
+    trigger.setAttribute('aria-controls','share-options');
+    trigger.setAttribute('aria-expanded','true');
+  }
+  function manualCopy(url){
+    if(!entry)show(`<section class="share-options" id="share-options" aria-labelledby="share-title">
+      <div class="share-heading">
+        <h2 id="share-title">Copy this link</h2>
+        <button type="button" data-share="close" aria-label="Close sharing">${mark('close')}</button>
+      </div>
+    </section>`);
     const options=kit.querySelector('.share-options');
     const status=options.querySelector('.share-status');
-    const url=publicURL(e);
-    if(action==='copy'){
+    if(status)status.textContent='Copy the selected link';
+    let field=options.querySelector('input');
+    if(!field){
+      field=document.createElement('input');
+      field.type='url';
+      field.value=url;
+      field.readOnly=true;
+      field.setAttribute('aria-label',entry?'Link to this idea':'Link to this page');
+      options.append(field);
+    }
+    field.focus();
+    field.select();
+  }
+
+  async function send(action){
+    const stamp=++revision;
+    const url=entry?publicURL(entry):home+backURL();
+    const options=kit.querySelector('.share-options');
+    if(action==='share'&&typeof navigator.share==='function'){
+      const payload=entry?{title:entry.name+' — Second Look',text:entry.line,url}:{title:document.title,url};
       try{
-        await navigator.clipboard.writeText(url);
-        options.querySelector('input')?.remove();
-        status.textContent='Link copied';
-        options.scrollTop=options.scrollHeight;
-      }catch{
-        // Local files and privacy settings can block clipboard writes.
-        let field=options.querySelector('input');
-        if(!field){
-          field=document.createElement('input');
-          field.type='url';
-          field.value=url;
-          field.readOnly=true;
-          field.setAttribute('aria-label','Link to this idea');
-          options.append(field);
-        }
-        status.textContent='Copy the selected link';
-        field.focus();
-        field.select();
-      }
-    }else{
-      try{
-        await navigator.share({title:e.name+' — Second Look',text:e.line,url});
-        if(options.isConnected)close(kit,true);
+        await navigator.share(payload);
+        if(stamp===revision)close(true);
+        return;
       }catch(error){
-        if(error.name!=='AbortError')status.textContent='Device sharing is unavailable. Try Copy link.';
+        if(stamp!==revision||error.name==='AbortError')return;
+        if(options){
+          options.querySelector('.share-status').textContent='Device sharing is unavailable. Try Copy link.';
+          return;
+        }
       }
+    }
+    try{
+      await navigator.clipboard.writeText(url);
+    }catch{
+      if(stamp===revision)manualCopy(url);
+      return;
+    }
+    if(stamp!==revision)return;
+    if(options){
+      options.querySelector('input')?.remove();
+      options.querySelector('.share-status').textContent='Link copied';
+      options.scrollTop=options.scrollHeight;
+    }else{
+      notice.textContent='Link copied';
+      clearTimeout(noticeTimer);
+      noticeTimer=setTimeout(()=>{notice.textContent=''},2400);
     }
   }
 
+  const expanded=()=>trigger.getAttribute('aria-expanded')==='true';
   document.addEventListener('click',event=>{
-    const kit=event.target.closest('.share-kit');
-    const active=openKit();
-    if(active&&active!==kit)close(active);
+    if(!kit.contains(event.target)){
+      if(expanded()||notice.textContent)close();
+      return;
+    }
     const button=event.target.closest('button');
-    if(!kit||!button)return;
-    const trigger=kit.querySelector('.share-toggle');
-    const e=lookup[trigger.dataset.idea];
+    if(!button)return;
     if(button===trigger){
-      if(active===kit)return close(kit,true);
-      kit.insertAdjacentHTML('beforeend',panel(e));
-      trigger.setAttribute('aria-controls','share-options');
-      trigger.setAttribute('aria-expanded','true');
+      if(expanded())return close(true);
+      if(!entry)return send('share');
+      show(panel(entry));
       // Request a preview only on the published origin and only on demand.
       if(location.href.startsWith(home)&&matchMedia('(min-height:680px)').matches){
         const label=kit.querySelector('.share-name');
         label.classList.add('preview-slot');
         const image=new Image(1200,630);
-        image.alt=e.name+' — '+e.line;
+        image.alt=entry.name+' — '+entry.line;
         image.className='share-preview';
         image.onload=()=>label.replaceWith(image);
         image.onerror=()=>label.classList.remove('preview-slot');
-        image.src=publicURL(e)+'card.jpg';
+        image.src=publicURL(entry)+'card.jpg';
       }
       if(event.detail===0)kit.querySelector('[data-share="copy"]').focus({preventScroll:true});
-    }else if(button.dataset.share==='close')close(kit,true);
-    else if(button.dataset.share)send(kit,button.dataset.share,e);
+    }else if(button.dataset.share==='close')close(true);
+    else if(button.dataset.share)send(button.dataset.share);
   });
   document.addEventListener('focusin',event=>{
-    const kit=openKit();
     // Safari can refocus the enclosing dialog on pointer-down on a button.
     // Wait for the actual click before deciding whether it landed outside.
-    if(kit&&!kit.contains(event.target)&&event.target!==kit.closest('dialog'))close(kit);
+    if(expanded()&&!kit.contains(event.target)&&event.target!==kit.closest('dialog'))close();
   });
   document.addEventListener('keydown',event=>{
-    const kit=openKit();
-    if(!kit)return;
+    if(!expanded())return;
     if(event.key==='ArrowLeft'||event.key==='ArrowRight')event.stopPropagation();
     if(event.key==='Escape'){
       event.preventDefault();
       event.stopPropagation();
-      close(kit,true);
+      close(true);
     }
   },true);
 })();

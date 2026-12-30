@@ -42,7 +42,7 @@ async function run(){
       const a=[...els].map(el=>el.getBoundingClientRect()).filter(b=>b.width);
       return a.every((r,i)=>a.slice(i+1).every(s=>r.right<=s.left+1||s.right<=r.left+1||r.bottom<=s.top+1||s.bottom<=r.top+1));
     };
-    for(let s of ['header>*','header nav a','.legend','.bar>*','.head .layout,.head h1','.wall-tools>*','.wall-topics a']){
+    for(let s of ['header>*','header nav a','.legend','.folio-chapter>*','.head .layout,.head h1','.wall-tools>*','.wall-topics a']){
       if(!noOverlap(root.querySelectorAll(s)))bad.push('overlap '+s);
     }
     return bad;
@@ -60,7 +60,7 @@ async function run(){
   expect(await p.locator('.door').count()===6,label,'map incomplete');
   if(width>=320&&height>=568)expect(await p.evaluate(()=>[...document.querySelectorAll('.legend')].every(e=>e.getBoundingClientRect().bottom<=innerHeight+5)),label,'last family below fold');
   if(keep)await snap(label+'-map');
-  for(let route of ['all','attention','posters','life','evidence/confirmation','chance/gambler','all/inattentional-blindness']){
+  for(let route of ['attention','posters','life','evidence/confirmation','chance/gambler','posters/inattentional-blindness']){
     await goto(route);
     await check(label+' '+route);
     if(keep)await snap(label+'-'+route.replace('/','-'));
@@ -68,8 +68,8 @@ async function run(){
       const ids=await p.locator('.deck a').evaluateAll(a=>a.map(x=>x.hash));
       expect(ids.length===87&&new Set(ids).size===87,label,route,'incomplete collection');
     }
-    if(route==='all'){
-      expect(await p.locator('.cut').count()===87,label,'missing tiles');
+    if(route==='posters'){
+      expect(await p.locator('.broadside').count()===87,label,'missing posters');
       expect(!await p.locator('input[type=search]').evaluate(el=>el.matches(':focus')),label,'search focused on arrival');
       await p.getByRole('button',{name:'Index',exact:true}).click();
       await check(label+' compact index');
@@ -79,7 +79,7 @@ async function run(){
   }
   if(quick)continue;
   if([1440,768,390,320].includes(width)||offline){
-    await goto('all/confirmation');
+    await goto('posters/confirmation');
     const issues=await p.evaluate(async isWebKit=>{
       const result=[],names=new Set();
       const sheet=document.querySelector('dialog');
@@ -115,7 +115,7 @@ async function run(){
           if(first.clientHeight||flip.textContent.trim()!=='2 / 2')result.push('turn second case '+title);
         }
         if(!second.clientHeight||second.scrollWidth>second.clientWidth+2)result.push('second case '+title);
-        const next=sheet.querySelector('.paging a:last-child');
+        const next=sheet.querySelector('.read-on a:last-child');
         // WebKit rate limits repeated navigation. Use the rendered article template
         // to inspect all 87 layouts there and exercise real paging separately.
         if(isWebKit){
@@ -142,6 +142,12 @@ async function run(){
       for(const i of [43,86]){
         const card=p.locator('.deck a').nth(i);
         await card.scrollIntoViewIfNeeded();
+        // WebKit can reject decode() while switching a newly visible image
+        // from its deferred placeholder to the real request.
+        await p.waitForFunction(i=>{
+          const img=document.querySelectorAll('.deck a')[i]?.querySelector('img');
+          return img?.complete && img.naturalWidth>0;
+        },i);
         await card.locator('img').evaluate(img=>img.decode());
         await snap(label+'-'+path+'-'+i);
       }
@@ -159,7 +165,7 @@ async function run(){
  // At the first three-column width the definition has the least room.
  // A split inside a word still fits the box, so an overflow check misses it.
  await p.setViewportSize({width:1041,height:860});
- await goto('all/reconstructed-memory');
+ await goto('posters/reconstructed-memory');
  const split=await p.locator('#dialog-title').evaluate(title=>{
    const range=document.createRange();
    for(const m of title.textContent.matchAll(/[A-Za-z]+/g)){
@@ -170,20 +176,20 @@ async function run(){
  });
  expect(!split,'1041px split title word',split);
  await p.setViewportSize({width:390,height:844});
- await goto('all');
+ await goto('posters');
  const q=p.getByRole('combobox',{name:'Search ideas or situations'});
  await q.fill('zzzz');
  expect(await p.locator('.results').innerText().then(x=>x.startsWith('0 ')),'zero results');
  await q.fill('camera');
- await p.locator('.cut').first().click();
+ await p.locator('.broadside').first().click();
  await p.waitForSelector('dialog[open]');
  await p.keyboard.press('Escape');
  await p.waitForSelector('dialog:not([open])',{state:'attached'});
  expect(await q.inputValue()==='camera','lost search');
  await p.locator('.clear').click();
- expect(await p.locator('.cut').count()===87,'search reset');
+ expect(await p.locator('.broadside').count()===87,'search reset');
  for(const id of ['confirmation','social-proof','sunk-cost','anchoring','planning']){
-   await goto('all/'+id);
+   await goto('posters/'+id);
    const activity=p.locator('.experiment');
    await p.locator('.jump').click();
    expect(await activity.evaluate(el=>el.contains(document.activeElement)),id,'jump focus');
@@ -195,13 +201,13 @@ async function run(){
    await check(id+' active');
    await snap(id+'-active');
  }
- await goto('all/confirmation');
+ await goto('posters/confirmation');
  await p.evaluate(()=>{
    const surface=document.querySelector('.spread');
    surface.dispatchEvent(Object.assign(new Event('touchstart',{bubbles:true}),{touches:[{clientX:286,clientY:420}]}));
    surface.dispatchEvent(Object.assign(new Event('touchend',{bubbles:true}),{changedTouches:[{clientX:61,clientY:410}]}));
  });
- expect(await p.locator('#dialog-title').innerText()==='Survivorship bias','swipe forward');
+ expect(await p.locator('#dialog-title').innerText()==='Social proof','swipe forward');
  await p.keyboard.press('ArrowLeft');
  expect(await p.locator('#dialog-title').innerText()==='Confirmation bias','arrow return');
  await goto('chance/gambler');

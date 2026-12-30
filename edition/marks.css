@@ -5,9 +5,9 @@ svg.ink-mark {
   pointer-events: none;
 }
 header .actions{gap:clamp(6px,.8vw,14px)}
-#motion,#about{width:39px;height:44px}
-#motion{font-size:20px}
-#motion:hover{color:var(--accent)}
+#share,#about{width:39px;height:44px}
+#share{font-size:20px}
+#share:hover{color:var(--accent)}
 .layout button{gap:7px}
 .layout svg.ink-mark{width:1em;height:1em}
 .spread .first{position:relative}
@@ -17,18 +17,17 @@ header .actions{gap:clamp(6px,.8vw,14px)}
 }
 @media(max-width:695px){
  .layout svg.ink-mark{display:none}
- .actions #motion,.actions #about{width:36px}
+ .actions #share,.actions #about{width:36px}
  header .actions{gap:5px}
 }
 @media(max-width:365px){
  header .actions{gap:2px}
- .actions #motion,.actions #about{width:32px}
+ .actions #share,.actions #about{width:32px}
  #surprise{padding:10px}
  .brand{font-size:20px}
 }
 html[data-motion=off] *{transition:none!important}
 html[data-motion=off] .cut:hover img,html[data-motion=off] .door:hover img,html[data-motion=off] .broadside:hover img,html[data-motion=off] #surprise:hover svg{transform:none}
-@media print{[data-switch-motion]{display:none!important}}
 @media(min-width:365px) and (max-width:695px){
  header nav svg.ink-mark{display:block;width:1.08em;height:1.08em}
  header nav a{gap:.3em}
@@ -70,9 +69,6 @@ svg.family-mark,.section-title svg.family-mark{
   html[data-motion=on] header nav a:is(:hover,:focus-visible) .needle{
     transform-origin:12px 12px;animation:bearings .73s ease-in-out
   }
-  html[data-motion=on] header nav a:is(:hover,:focus-visible) .page-turn{
-    transform-origin:13px 6px;animation:leaf-through .59s ease-in-out
-  }
   html[data-motion=on] header nav a:is(:hover,:focus-visible) .print-sun{
     animation:sunrise .71s ease-in-out
   }
@@ -85,10 +81,6 @@ svg.family-mark,.section-title svg.family-mark{
   35%{transform:rotate(-66deg)}
   73%{transform:rotate(17deg)}
 }
-@keyframes leaf-through{
-  42%{transform:scaleX(.1) skewY(-32deg)}
-  78%{transform:scaleX(1.1) skewY(4deg)}
-}
 @keyframes sunrise{
   28%{transform:translateY(5px)}
   63%{transform:translate(1.2px,-.9px)}
@@ -100,7 +92,7 @@ svg.family-mark,.section-title svg.family-mark{
 
 /* Red is a second ink, independent of the active link colour. */
 header nav svg.ink-mark { color:var(--ink) }
-header nav svg.ink-mark :is(.needle,.page-turn,.print-sun,.quote) { fill:var(--mark-red,#cc2f12) }
+header nav svg.ink-mark :is(.needle,.print-sun,.quote) { fill:var(--mark-red,#cc2f12) }
 .family-mark .chasing { display:none }
 .family-mark .ink-pupil { fill:#1c170f }
 

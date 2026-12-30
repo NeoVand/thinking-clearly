@@ -9,8 +9,6 @@ body,.compass,.index .ribbon,.wall .wall-tools,.search,.about{
 }
 body:after{opacity:.04}
 header{max-width:2060px;margin:auto;padding-inline:clamp(22px,4.5vw,88px)}
-header:after{content:"";position:absolute;bottom:0;left:4%;right:4%;height:5px;background:#43321b69;clip-path:polygon(0 5%,46% 17%,70% 6%,100% 12%,99% 34%,75% 38%,35% 31%,1% 44%,0 90%,36% 64%,91% 71%,100% 58%,98% 95%,55% 86%,23% 93%,1% 100%)}
-body[data-mode=map] header:after{display:none}
 header .brand{font-size:clamp(26px,2.72vw,50px);letter-spacing:-.055em;word-spacing:.034em;gap:.35em}
 header .brand .seal{width:1.56em;flex-shrink:0}
 header nav a{font:730 clamp(17px,1.51vw,28px)/1.1 var(--reading);letter-spacing:-.026em;gap:.33em;min-height:2.2em;padding:4px 0 0}
@@ -21,7 +19,7 @@ header nav svg.ink-mark{width:1em;height:1em}
 #find:hover{color:var(--accent)}
 #surprise{padding: .75em 1.3em}
 header .actions{gap:clamp(3px,.45vw,10px)}
-header #motion,header #about,header #find{width:clamp(32px,2.34vw,48px);font-size:clamp(16px,1.3vw,25px)}
+header #share,header #about,header #find{width:clamp(32px,2.34vw,48px);font-size:clamp(16px,1.3vw,25px)}
 @media(min-width:696px){
  :root{--bar:clamp(68px,6.12vw,108px)}
  header nav a:hover:after{animation:ink-swipe .4s ease-out}
@@ -45,13 +43,13 @@ html[data-motion=off] header nav a:hover:after{animation:none}
  header .brand{font-size:clamp(22px,5.6vw,32px);gap:.22em}
  header nav{gap:1vw}
  header nav a{font-size:clamp(15px,3.75vw,20px)}
- .actions #find,.actions #motion,.actions #about{width:32px;height:39px}
+ .actions #find,.actions #share,.actions #about{width:32px;height:39px}
  .actions #surprise{padding:9px}
 }
 @media(max-width:374px){
  header .brand{font-size:20px}
  header .actions{gap:1px}
- .actions #find,.actions #motion,.actions #about{width:29px}
+ .actions #find,.actions #share,.actions #about{width:29px}
  .actions #surprise{padding:8px}
 }
 /* The coast is shared by the gallery, the wall and the chapters. */

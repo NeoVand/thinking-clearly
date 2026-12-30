@@ -81,7 +81,7 @@ async function playing(p, selector, timeout = 6000) {
 }
 
 async function staticPrints(p) {
-  await p.locator('#motion[aria-pressed="false"]').waitFor({ state: 'attached' });
+  await p.locator('html[data-motion="off"]').waitFor({ state: 'attached' });
   await visibleImages(p);
   const invalid = await p.evaluate(async offline => {
     const root = document.querySelector('dialog[open]') || document.querySelector('main');
@@ -103,9 +103,10 @@ async function staticPrints(p) {
 
 async function normal(browser) {
   const p = await openMap(browser, 'no-preference');
-  const card = '.cut[href="#all/confirmation"]';
+  const card = '.broadside[href="#posters/confirmation"]';
   await check('Map starts a print', async () => {
-    await p.locator('#motion[aria-pressed="true"]').waitFor();
+    await p.locator('html[data-motion="on"]').waitFor();
+    assert.equal(await p.locator('[data-switch-motion], #motion').count(),0);
     await playing(p, '.door img');
   });
   await check('All six map illustrations play in place', async () => {
@@ -116,9 +117,9 @@ async function normal(browser) {
     }
     assert.equal(await p.evaluate(() => window.motionPeak), 1);
   });
-  await p.locator('header a[href="#all"]').click();
+  await p.locator('header a[href="#posters"]').click();
   await check('Hover transfers playback between gallery prints', async () => {
-    const first = '.cut[href="#all/survivorship-bias"]';
+    const first = '.broadside[href="#posters/social-proof"]';
     const before = await p.locator(first + ' img:not([data-playing])').evaluate(i => i.src);
     const urls = [];
     for (const selector of [first, card, first, card]) {
@@ -131,9 +132,9 @@ async function normal(browser) {
   });
   await check('Crossing a card does not restart or steal playback', async () => {
     const before = await playing(p, card + ' img');
-    await p.locator(card + ' h3').hover();
+    await p.locator(card + ' h2').hover();
     await p.evaluate(() => {
-      const other = document.querySelector('.cut[href="#all/survivorship-bias"]');
+      const other = document.querySelector('.broadside[href="#posters/social-proof"]');
       for(const type of ['pointerover','pointerout']){
         other.dispatchEvent(new PointerEvent(type, {bubbles:true, pointerType:'mouse', relatedTarget:document.body}));
       }
@@ -142,7 +143,7 @@ async function normal(browser) {
     assert.equal(await playing(p, card + ' img'), before);
   });
   await check('Keyboard focus transfers a print exactly once', async () => {
-    const next = '.cut[href="#all/survivorship-bias"]';
+    const next = '.broadside[href="#posters/social-proof"]';
     await p.locator(next).focus();
     await playing(p, next + ' img');
     assert.equal(await p.evaluate(() => window.motionPeak), 1);
@@ -159,12 +160,12 @@ async function normal(browser) {
   });
   await p.keyboard.press('Escape');
   await p.locator('dialog[open]').waitFor({ state: 'detached' });
-  await check('Pause restores the gallery and blocks hover', async () => {
-    await p.locator('#motion').click();
+  await check('Reduced motion restores the gallery and blocks hover', async () => {
+    await p.emulateMedia({reducedMotion:'reduce'});
     await p.locator(card).hover();
     await staticPrints(p);
   });
-  await check('Pause survives navigation and reload', async () => {
+  await check('Reduced motion survives navigation and reload', async () => {
     await p.locator('header nav a[href="#map"]').click();
     await p.locator('.compass').waitFor();
     await p.reload({ waitUntil: 'domcontentloaded', timeout: 30000 });
@@ -233,13 +234,12 @@ async function replay(browser) {
     await color(0);
     await p.locator(card+' [data-playing]').waitFor({state:'detached'});
     assert.equal(await p.locator(card+' img').count(),1,'The still should be the only remaining image');
-    await p.goto(base+'#all');
     await p.getByRole('button', {name:'Index', exact:true}).click();
     const cover = '.cover[href="#influence"]';
     await p.locator(cover).hover();
     await playing(p, cover+' img');
     await color(0,cover);
-    await p.locator('#motion').click();
+    await p.emulateMedia({reducedMotion:'reduce'});
     await staticPrints(p);
   } finally {await p.context().close()}
 }
@@ -249,18 +249,18 @@ async function touch(browser,width,height){
   p.setDefaultTimeout(6500);
   p.on('pageerror',e=>errors.add(e.message));
   try{
-    await p.goto(base+'#all',{waitUntil:'domcontentloaded',timeout:30000});
+    await p.goto(base+'#posters',{waitUntil:'domcontentloaded',timeout:30000});
     await check(width+'px · touch gallery and article playback',async()=>{
-      await playing(p,'.cut img');
-      await p.locator('.cut[href="#all/confirmation"]').tap();
+      await playing(p,'.broadside img');
+      await p.locator('.broadside[href="#posters/confirmation"]').tap();
       await playing(p,'dialog[open] .main-art');
-      await p.locator('dialog #motion').tap();
+      await p.emulateMedia({reducedMotion:'reduce'});
       await staticPrints(p);
-      await p.locator('dialog #motion').tap();
+      await p.emulateMedia({reducedMotion:'no-preference'});
       await playing(p,'dialog[open] .main-art');
       await p.locator('dialog button[data-dismiss]').tap();
       await p.locator('dialog[open]').waitFor({state:'detached'});
-      await playing(p,'.cut img');
+      await playing(p,'.broadside img');
     });
     await check(width+'px · animate an example after scrolling',async()=>{
       await p.locator('header a[href="#life"]').tap();

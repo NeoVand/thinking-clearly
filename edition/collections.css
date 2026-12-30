@@ -70,70 +70,85 @@
   .voyage .search input{font-size:15px}
 }
 
-/* Each gallery has the same six hand-cut symbols, with the local controls
-   set at the ends of the rule. On a small screen the wall uses the select. */
-.index .ribbon,.wall .wall-tools{
-  margin:0 var(--margin);padding:clamp(13px,1.13cqw,25px) 0;
-  gap:clamp(14px,1.7cqw,34px)
-}
-.index .ribbon{z-index:2}
-.index .ribbon .siblings,.wall .wall-topics{
-  border:1px solid var(--hairline);border-radius:5em;gap:0;
-  padding-inline:.38em;justify-content:space-around;
-}
-.index .ribbon .siblings a,.wall .wall-topics a{
-  flex:1 1 auto;position:relative;justify-content:center;letter-spacing:.014em;
-  font:800 clamp(16px,1.4cqw,26px)/1 var(--caps);
-  padding:.4em .38em;gap:.38em;
-  min-height:clamp(44px,3.57cqw,72px);text-decoration:none;
-}
-.wall .wall-topics a{font-size:clamp(15.5px,1.27cqw,25px)}
-:is(.index .ribbon .siblings,.wall .wall-topics) a+a:before{
-  content:'';pointer-events:none;position:absolute;left:0;top:23%;bottom:23%;width:1px;
-  background:linear-gradient(transparent,var(--binding) 28% 72%,transparent);
-}
-.index .ribbon .siblings .family-mark,.wall .wall-topics .family-mark{
-  width:1.55em;height:1.55em
-}
-.wall .wall-topics a[aria-current=true]{color:var(--accent);text-decoration:underline;text-underline-offset:.27em}
-.index .ribbon .layout{padding:3px;border:1px solid var(--ink)}
-.index .ribbon .layout button{
-  font:800 clamp(16px,1.37cqw,26px)/1 var(--caps);letter-spacing:.018em;
-  min-height:clamp(38px,3.17cqw,65px);padding:0 1em
-}
-.wall .wall-filter select{
-  font:800 clamp(16px,1.34cqw,26px)/1 var(--caps);letter-spacing:.01em;
-  min-height:clamp(44px,3.57cqw,72px);padding:.45em 2.65em .45em 1em
-}
-
-/* Keep a single filter rail in reach all the way down either collection. */
+/* A single visible filter for every family. All is a link like its neighbors. */
 .wall .wall-tools{
-  position:sticky;top:0;z-index:2;flex-wrap:nowrap;
-  gap:clamp(12px,1.4cqw,28px);padding-block:clamp(10px,1.05cqw,20px);
+  position:relative;margin:0 var(--margin);padding:clamp(13px,1.24cqw,25px) 0;
+  gap:clamp(10px,1.1cqw,24px);white-space:nowrap;
 }
-.wall .wall-tools,.wall .wall-tools a{white-space:nowrap}
-.wall .wall-count{
-  flex:none;font:italic 620 clamp(19px,1.68cqw,32px)/1 var(--reading);
-  letter-spacing:-.022em;display:flex;align-items:center;gap:.48em;
+.wall .wall-topics{
+  border:0;background:none;justify-content:space-between;padding:0;
+  gap:0;margin-inline:-.35em 0
 }
-.wall .wall-count:before{
-  content:'';width:.34em;height:.34em;background:var(--accent);transform:rotate(45deg)
+.wall .wall-topics a,.wall .index-toggle,.wall #collection-print{
+  font:800 clamp(16px,1.32cqw,26px)/1 var(--caps);letter-spacing:.01em;
+  display:flex;position:relative;align-items:center;justify-content:center;
+  min-height:clamp(44px,3.5cqw,70px);padding:.4em .48em;gap:.33em;
 }
-.wall .deck,.wall .deck>*,.wall .deck :is(.spot-options,.spot-result,a,button){
-  scroll-margin-top:clamp(74px,6.5cqw,132px)
+.wall .wall-topics .family-mark{width:1.57em;height:1.57em}
+.wall .wall-topics a[aria-current=true]{
+  color:var(--accent);text-decoration:none
 }
+.wall .wall-topics a[aria-current=true]:after{
+  content:'';position:absolute;bottom:2px;left:.45em;right:.45em;height:3px;
+  background:currentColor;clip-path:polygon(0 34%,69% 0,100% 25%,98% 75%,5% 100%)
+}
+.wall .index-toggle:before{
+  content:'';position:absolute;left:-.5em;top:24%;bottom:24%;width:1px;background:var(--hairline)
+}
+.wall .index-toggle:hover{color:var(--accent)}
+.wall #collection-print{
+  background:var(--accent);color:#fff9e7;border-radius:3em;
+  padding-inline:.95em 1.1em;gap:.54em
+}
+.wall #collection-print svg{width:1.08em;height:1.32em;stroke:none}
+.wall #collection-print:is(:hover,:focus-visible){background:#79190a}
+[data-theme=dark] .wall #collection-print{background:#a42e17;box-shadow:inset 0 0 0 1px #ffbc6c}
+[data-theme=dark] .wall #collection-print:hover{background:#c13c23}
 .wall .wall-top{
   display:flex;position:relative;z-index:1;gap:.55em;margin:clamp(22px,2.2cqw,45px) auto 0;
   min-height:44px;font:780 clamp(17px,1.45cqw,28px)/1 var(--caps);
 }
 .wall .wall-top svg.ink-mark{transform:rotate(-90deg);color:var(--accent);width:1em;height:1em}
 .wall .wall-top:is(:hover,:focus-visible){color:var(--accent)}
-.wall .wall-top:before,.wall .wall-top:after{
-  content:'';width:11cqw;height:3px;border-block:1px solid var(--hairline);
-  mask-image:linear-gradient(90deg,transparent,#000 75%);
-}
-.wall .wall-top:after{transform:rotate(180deg)}
 .wall .coast{margin-top:-3.6cqw}
+.wall.index #shelf .deck{margin:0}
+.wall.index #shelf{scroll-margin-top:12px}
+@media(max-width:1130px){
+  .wall .wall-topics a{padding:.28em;gap:.23em}
+  .wall .wall-topics{margin:0}
+  .wall .wall-tools{gap:8px}
+  .wall .index-toggle:before{left:-4px}
+}
+@media(max-width:1040px){
+  .wall .wall-topics a{flex-direction:column;gap:4px;font-size:15px;min-width:44px;padding:.37em .12em}
+  .wall .wall-topics a:first-child{font-size:18px;align-self:stretch}
+  .wall .wall-topics a[aria-current=true]:after{bottom:0;left:10%;right:10%}
+  .wall .index-toggle:before{display:none}
+  .wall #collection-print{padding-inline:.77em}
+}
+@media(max-width:800px){
+  .wall .wall-tools{flex-wrap:wrap;justify-content:center;padding-block:8px 15px;gap:9px 24px}
+  .wall .wall-topics{flex:1 0 100%;max-width:645px}
+  .wall .wall-topics a{flex-direction:row;font-size:clamp(14px,2.25vw,17px)}
+  .wall .wall-topics a:first-child{min-width:34px}
+  .wall .wall-topics a[aria-current=true]:after{bottom:2px}
+  .wall #collection-print{padding-inline:1em}
+}
+@media(max-width:640px){
+  .wall .wall-topics{display:grid;grid-template-columns:auto 1fr 1fr 1fr;row-gap:1px}
+  .wall .wall-topics a{justify-content:flex-start;min-height:37px;gap:.24em;font-size:clamp(14px,3.7vw,18px);width:fit-content;justify-self:center}
+  .wall .wall-topics a:first-child{grid-row:span 2;border-right:1px solid var(--hairline);padding-right:.55em;margin-right:.16em;font-size:clamp(16px,4.8vw,22px)}
+  .wall .wall-topics a:first-child:after{bottom:calc(50% - .8em);right:28%;left:0}
+  .wall .wall-topics .family-mark{width:1.33em;height:1.33em}
+  .wall .coast{margin-top:0}
+}
+@media(max-width:370px){
+  .wall .wall-topics a{font-size:13px;gap:3px}
+  .wall .wall-topics .family-mark{width:1.28em;height:1.28em}
+  .wall .wall-tools{column-gap:10px}
+  .wall .wall-tools .index-toggle,.wall .wall-tools #collection-print{font-size:15px}
+  .wall .wall-topics a:first-child{padding-right:.28em;margin:0}
+}
 @media screen and (min-width:696px) and (orientation:portrait){
   .wall.wrap{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar))}
   .wall .intro{width:100%}
@@ -143,10 +158,8 @@
   [data-mode=life] .wall a.vignette .incident{padding-block:.45em}
   [data-mode=life] .wall a.vignette p{font-size:clamp(17px,4.52cqi,24px)}
 }
-/* All nine headings use the same page width, without rectangular frames. */
+/* All gallery headings use the same page width, without rectangular frames. */
 @media screen and (min-width:1151px) and (min-aspect-ratio:29/20){
-  .index .ribbon{padding-block:.99cqw}
-  .index #shelf .cut h3{font-size:1.85cqw}
   .wall .deck .broadside .impression .quote{min-height:44cqi}
 }
 @media screen and (min-width:1981px){
@@ -155,56 +168,10 @@
     mask-image:var(--sides);
   }
 }
-@media(min-width:926px) and (max-width:1100px){
-  .index .ribbon .layout button{padding:0 .65em}
-  .index .ribbon .siblings a{padding-inline:.2em;gap:.18em}
-}
-@media(min-width:1000px) and (max-width:1170px){
-  .wall .wall-tools{gap:10px}
-  .wall .wall-topics a{font-size:15px;gap:.18em;padding-inline:.16em}
-  .wall .wall-topics{padding-inline:0}
-}
-@media(max-width:999px){
-  .wall .wall-topics a>span{
-    position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;
-  }
-  .wall .wall-topics a{gap:0;min-width:43px;padding:0}
-  .wall .wall-topics a[aria-current=true]:after{
-    content:'';position:absolute;bottom:3px;height:2px;width:1.35em;background:currentColor
-  }
-}
-@media(max-width:650px){
-  .wall .wall-topics{display:none}
-}
-@media(max-width:925px){
-  .index .ribbon{gap:10px;padding-block:13px}
-  .wall .wall-topics,.index .ribbon .siblings{padding-inline:0}
-  .index .ribbon .siblings a,.wall .wall-topics a{font-size:16px}
-}
-@media(max-width:695px){
-  .index .ribbon .siblings{
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    border-radius:0;border-inline:none;padding-block:3px
-  }
-  .index .ribbon .siblings a{min-height:37px;gap:.3em;font-size:clamp(14px,3.82cqw,19px)}
-  .index .ribbon .siblings a:nth-child(4):before{display:none}
-  .index .ribbon .layout button{min-height:32px;font-size:15px}
-  .index .ribbon .layout svg.ink-mark{display:block}
-  .wall .wall-tools{justify-content:space-between;gap:6px}
-  [data-mode=life] .wall .wall-tools{justify-content:space-between}
-  .wall .wall-filter select{font-size:16px;min-height:41px;padding:7px 2em 7px .9em}
-  .wall .coast{margin-top:0}
-}
-@media(max-width:375px){
-  .wall .wall-filter select{font-size:15px;padding-left:.72em}
-  .index .ribbon .siblings a{font-size:13.5px;gap:.23em}
-}
-
 /* The ornamental corners use one small engraving, reflected around the four edges.
    They sit outside the animation layer, so the frame stays steady on hover. */
 :root{
  --corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffefca' stroke='%23513213' stroke-width='1.75' d='M.8 62V1H62C37 4 27 9 23 19L19 23Q6 28 .8 62Z'/%3E%3Cpath fill='%238d541d' d='M4 4Q21 5 21 12Q19 17 15 12Q17 10 19 12Q16 8 8 7Q12 9 17 17Q9 12 7 8Q8 16 12 19Q10 17 12 15Q17 19 12 21Q5 21 4 4M23 6Q26 9 22 13Q24 9 20 7ZM6 23Q9 26 13 22Q9 24 7 20ZM6 25L9 26L4 33ZM25 6L26 9L33 4Z'/%3E%3C/svg%3E");
- --tail:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 158 14'%3E%3Cg fill='black'%3E%3Cpath d='M0 7L38 6 60 7 38 8ZM158 7L120 6 98 7 120 8ZM79 0Q79 5 85 7 79 9 79 14 79 8 73 7 79 5 79 0'/%3E%3Cpath d='M75 6Q68 -1 64 4Q62 8 66 7Q67 5 65 5Q67 3 75 6M75 8Q68 15 64 10Q62 6 66 7Q67 9 65 9Q67 11 75 8M83 6Q90 -1 94 4Q96 8 92 7Q91 5 93 5Q91 3 83 6M83 8Q90 15 94 10Q96 6 92 7Q91 9 93 9Q91 11 83 8'/%3E%3C/g%3E%3C/svg%3E");
 }
 .index #shelf .cuts{
   column-gap:var(--gutter);row-gap:clamp(22px,2.24cqw,45px)
@@ -236,11 +203,6 @@
   letter-spacing:-.037em;margin-top:.54em;
 }
 .index .cut p{line-height:1.2;margin-top:.34em;font-size:clamp(17px,1.38cqw,26px);padding-inline:.16em}
-.index .cuts:not(.text-only) .cut:after{
-  content:'';display:block;background:var(--binding);width:60%;
-  aspect-ratio:158/14;mask:var(--tail) center/contain no-repeat;
-  margin:auto auto 0;transform:translateY(.56em);
-}
 .index .cut:is(:hover,:focus-visible)>div{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .index .cut:is(:hover,:focus-visible) p .ink-mark{transform:translateX(.15em)}
 .index .cut:is(:hover,:focus-visible):after{background-color:var(--accent)}
@@ -270,7 +232,7 @@
 }
 
 /* A print can be read as an article or opened on the easel. */
-[data-mode=posters] .wall .deck{gap:clamp(14px,1.56cqw,32px)}
+.wall.index .deck{gap:clamp(14px,1.56cqw,32px)}
 .wall .broadside{
  flex-direction:column;border:1px solid var(--binding);
  background-color:var(--edge-paper);padding:clamp(4px,.46vw,10px) clamp(4px,.46vw,10px) 0;
@@ -283,12 +245,26 @@
 .wall .broadside .impression .corners{inset:0;box-shadow:none}
 .wall .impression .corners i{width:17%}
 .wall .broadside .impression .quote{
- min-height:47cqi;padding:2.3cqi 3.2cqi 3.1cqi;
- border-top:1px solid #3e2a1966;
+  justify-content:start;gap:2.9cqi;min-height:0;padding:3.5cqi 5.1cqi 5cqi;
+  border-top:0
 }
-.wall .broadside .quote h2{margin-block:auto;line-height:.98}
-.wall .broadside .quote svg.rule-mark{margin:1.3cqi auto 1.8cqi;width:55%}
-.wall .broadside .quote b{margin:0 1.62cqi;font-size:clamp(11px,5.02cqi,24px);letter-spacing:.06em}
+.wall .broadside .quote h2{
+  margin:0 auto;line-height:.98;min-height:24cqi;display:grid;place-content:center
+}
+.wall .broadside .quote b{
+  margin:0;font-size:clamp(12px,4.63cqi,23px);letter-spacing:.066em;
+}
+.wall .broadside .caption{
+  margin:0;text-wrap:pretty;font:510 clamp(16px,5.58cqi,27px)/1.19 var(--reading);
+  letter-spacing:-.013em;position:relative;
+}
+.wall .broadside .concise{display:none}
+@container (width < 232px){
+  .wall .broadside .caption:not(.concise){display:none}
+  .wall .broadside .concise{display:block;font-size:clamp(14px,7.8cqi,16px);line-height:1.14;text-wrap:balance}
+  .wall .broadside .impression .quote{gap:4.5cqi;padding:4.5cqi 4cqi 7cqi}
+  .wall .broadside .quote b{font-size:clamp(10px,6.45cqi,13px)}
+}
 .wall .print-mark{
  display:flex;align-items:center;gap:.33em;min-height:var(--colophon);
  padding:2px .18em 0;line-height:1;white-space:nowrap;
@@ -301,7 +277,7 @@
  .print-mark i{font-size:15px;padding-inline:3px}
 }
 @media(max-width:695px){
- [data-mode=posters] .wall .deck{gap:13px 3.1vw}
+ .wall.index .deck{gap:13px 3.1vw}
  .wall .broadside .impression .quote{min-height:55cqi;padding-inline:2.8cqi}
  .wall .broadside .quote b{letter-spacing:.025em}
 }
@@ -346,7 +322,7 @@
  [data-mode=life] .wall a.vignette{grid-template-columns:30% 1fr}
 }
 
-/* Each family shares All's engraved cards, ribbon and sheet width. The title,
+/* Each family shares the engraved cards, ribbon and sheet width. The title,
    reading question and count stay in the same place from chapter to chapter. */
 .chapter .family-title{
   margin:clamp(8px,.58cqw,14px) var(--margin) 0;
@@ -368,14 +344,6 @@
   mask-image:linear-gradient(90deg,transparent,black 70%);
 }
 .chapter .family-title:after{transform:rotate(180deg)}
-.index .ribbon .siblings a[aria-current=page]{
-  color:var(--accent);
-  background:radial-gradient(ellipse closest-side,#dda64b35,transparent 100%);
-}
-.index .ribbon .siblings a[aria-current=page]:after{
-  content:'';position:absolute;bottom:.18em;left:22%;right:22%;height:.13em;
-  background:currentColor;clip-path:polygon(0 37%,25% 8%,86% 0,100% 26%,98% 65%,5% 100%,0 76%)
-}
 .chapter-turn{
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.8em;
   margin:clamp(26px,3.8cqw,80px) var(--margin) 0;padding:1em .2em 0;
@@ -394,15 +362,6 @@
 .chapter .chapter-foot{
   margin-top:1.1cqw;height:auto;aspect-ratio:2172/237;object-fit:contain;object-position:bottom
 }
-/* In a short chapter a partial last line is common. Centre it while keeping
-   the widths, margins and gutters identical to the complete gallery. */
-.chapter #shelf .collection:not(.register){
-  display:flex;flex-wrap:wrap;justify-content:center
-}
-.chapter .collection:not(.register) .cut{
-  min-width:0;flex:0 0 calc((100% + var(--gutter)) / var(--across) - var(--gutter));
-}
-
 /* The compact view uses the same links and animations, in directory order.
    Keep the original number of each idea when reading a single family. */
 .chapter #shelf .register{
@@ -447,19 +406,20 @@
   .chapter-turn div svg{flex:none}
 }
 @media print{
-  .chapter-turn,.chapter .ribbon{display:none}
+  .chapter-turn{display:none}
 }
 
-/* Let the existing All engraving keep its original sky, octopus and ship.
+/* Let the Posters engraving keep its original sky, octopus and ship.
    Carve the bottom of its unbroken sea into individual ripples. */
 .voyage .intro .scene{
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V280C1167 275 1154 306 1102 285C1036 257 1025 303 967 288S903 278 867 287S796 300 746 282S649 294 611 291S531 273 491 286S417 297 373 284S308 278 277 289S211 293 169 285S139 272 71 289Q36 300 0 284Z'/%3E%3Cpath d='M0 287Q31 306 82 288Q38 309 0 289ZM86 287Q122 273 153 285Q121 277 86 287ZM146 285Q206 308 249 296Q206 304 146 285ZM252 296C304 286 321 267 374 289C326 274 304 289 252 296ZM256 298L282 292L272 296ZM374 287Q428 306 475 294Q421 302 374 287ZM463 295C505 282 531 274 575 290C536 279 505 286 463 295ZM551 287Q628 309 663 288Q625 300 551 287ZM675 287Q716 272 751 287Q714 276 675 287ZM753 288Q795 307 854 294Q789 303 753 288ZM811 297C875 297 895 270 946 289C897 276 879 300 811 297ZM924 285Q995 309 1035 289Q990 300 924 285ZM1005 296C1027 293 1063 266 1102 290Q1073 272 1017 296ZM1099 287Q1139 309 1190 285Q1136 302 1099 287Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat,var(--sides,linear-gradient(black,black));
  mask-composite:intersect;
 }
+/* The original café plate is a wider panorama than the chapter engravings. */
 @media(min-width:696px){
- /* Keep the contours of the café tables below the cups. */
- [data-mode=life] .intro .scene{
-   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 225' preserveAspectRatio='none'%3E%3Cpath d='M0 0H900V225H850C814 211 742 240 633 219L626 225H260L254 220Q179 230 51 220L40 225H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat,var(--sides,linear-gradient(black,black));
-   mask-composite:intersect;
- }
+ [data-mode=life] .intro h1{aspect-ratio:5}
+}
+[data-mode=life] .intro .scene{
+ mask-image:linear-gradient(transparent,#000 5% 90%,transparent),var(--sides,linear-gradient(#000,#000));
+ mask-composite:intersect;
 }

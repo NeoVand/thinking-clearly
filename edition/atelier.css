@@ -41,7 +41,7 @@
 
 /* Article typography and the small carved marginalia. */
 .folio .folio-chapter .chapter-link{gap:.36em}
-.folio .folio-chapter:after,.glance h2:after{
+.glance h2:after{
  content:"";flex:1;height:4px;background:var(--rule-color);
  clip-path:polygon(0 8%,96% 0,100% 34%,0 40%,0 78%,88% 70%,99% 96%,0 100%)
 }
@@ -176,37 +176,6 @@
 .about .reader{width:154px;margin:-12px auto 0;border-radius:0;mix-blend-mode:multiply}
 .about p{font:480 20px/1.24 var(--reading);letter-spacing:-.013em}
 .about .browse{margin-top:1.5em}
-.folio .experiment{
- padding:2.24cqw 0;margin:0 var(--folio-side);border-top:none;
- border-bottom:1px solid var(--rule-color);background:none;
- grid-template-columns:12% 35% 47%;column-gap:3%;scroll-margin-top:var(--bar)
-}
-.exercise-print{display:block;width:100%;max-height:13cqw;margin:auto;object-fit:contain}
-.folio .experiment>div{padding:0}
-.folio .experiment h2{font:700 clamp(25px,2.3cqw,44px)/1.1 var(--display);letter-spacing:-.044em}
-.folio .experiment p{font:500 clamp(18px,1.5cqw,30px)/1.26 var(--reading);letter-spacing:-.012em}
-.folio .experiment .exp-answer{
- margin-top:.65em;max-width:none;min-height:2.48em;
- font:italic 540 clamp(18px,1.38cqw,29px)/1.2 var(--reading);
-}
-.folio .experiment button{font-size:clamp(16px,1.22cqw,24px)}
-.folio .experiment .exp-picks button{font:685 clamp(18px,1.56cqw,34px)/1.2 var(--display);letter-spacing:-.04em}
-@media(max-width:1000px){
- .folio .experiment{grid-template-columns:21% 74%;gap:22px 5%;padding-block:28px}
- .folio .experiment .exp-controls{grid-column:1/-1}
- .exercise-print{max-height:19cqw}
- .folio .experiment .exp-answer{min-height:0}
-}
-@media(max-width:560px){
- .folio .experiment{display:block;padding:21px 0 26px;scroll-margin-top:62px}
- .exercise-print{float:left;width:25%;max-height:26cqw;margin:0 3.8cqw .5em 0}
- .folio .experiment .exp-intro{padding-block:3px 18px}
- .folio .experiment .exp-controls{clear:both}
- .folio .experiment .exp-switch{font-size:15px}
- .folio .experiment .exp-picks button{padding-inline:3px}
- .folio .experiment h2{font-size:clamp(23px,6.3cqw,30px);text-wrap:pretty}
-}
-
 .sun-eye .meridian{
  width:75%;height:auto;top:50%;left:50%;transform:translate(-50%,-50%);
  mix-blend-mode:multiply;opacity:.84

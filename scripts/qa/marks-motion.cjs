@@ -40,7 +40,7 @@ async function palette(browser) {
       for(let i=0;i<data.length;i+=3)if(data[i]-data[i+1]>85&&data[i]-data[i+2]>105)red++;
       reds.push(red);
     }
-    assert.equal(reds.length,4);
+    assert.equal(reds.length,3);
     assert.ok(Math.min(...reds)>24&&Math.max(...reds)<2*Math.min(...reds),theme+' red coverage '+reds);
   }
   for(const [i,mark] of families[0].entries())assert.notDeepEqual(mark,families[1][i],'missing night printing '+i);
@@ -54,8 +54,8 @@ async function palette(browser) {
     const page = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
     page.on('pageerror',err=>errors.push(err.message));
     await page.clock.install();
-    await page.goto(url+'#all');
-    const links = page.locator('.siblings a');
+    await page.goto(url+'#posters');
+    const links = page.locator('.wall-topics a:has(.family-mark)');
     const marks = links.locator('.family-mark');
     const frames = ()=>marks.evaluateAll(list=>list.map(x=>x.innerHTML));
     const gaze = (device=page)=>device.locator('.seal .gaze').evaluate(el=>{
@@ -69,7 +69,7 @@ async function palette(browser) {
     await page.evaluate(()=>{
       window.blinks=0;
       window.order=[];
-      for(const mark of document.querySelectorAll('.siblings .family-mark')){
+      for(const mark of document.querySelectorAll('.wall-topics .family-mark')){
         const track = new MutationObserver(()=>{window.order.push(mark.dataset.family);track.disconnect()});
         track.observe(mark,{subtree:true,attributes:true});
       }
@@ -103,7 +103,7 @@ async function palette(browser) {
       assert.ok(await a.evaluate(el=>el.getAnimations({subtree:true}).length>0),'header motion missing');
     }
     // With the gallery scrolled down, the visible eye belongs to the article.
-    await page.locator('#shelf .cut').last().click();
+    await page.locator('.deck .broadside').last().click();
     const eye = page.locator('dialog[open] .brand .seal');
     await eye.waitFor();
     const rect = await eye.boundingBox();
@@ -115,12 +115,8 @@ async function palette(browser) {
     await page.evaluate(()=>window.scrollTo(0,0));
     await links.first().hover();
     await page.clock.runFor(150);
-    await page.locator('header [data-switch-motion]').click();
-    for(const policy of ['paused','reduced','print']){
-      if(policy==='reduced'){
-        await page.emulateMedia({reducedMotion:'reduce'});
-        await page.evaluate(()=>document.documentElement.dataset.motion='on');
-      }
+    for(const policy of ['reduced','print']){
+      if(policy==='reduced')await page.emulateMedia({reducedMotion:'reduce'});
       if(policy==='print') await page.emulateMedia({media:'print',reducedMotion:'no-preference'});
       await page.mouse.move(730,325);
       await links.nth(3).dispatchEvent('pointerover',{pointerType:'mouse'});
@@ -131,7 +127,7 @@ async function palette(browser) {
     const phone = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
     phone.on('pageerror',err=>errors.push(err.message));
     await phone.clock.install();
-    await phone.goto(url+'?theme=dark#all');
+    await phone.goto(url+'?theme=dark#posters');
     await phone.clock.runFor(900);
     assert.ok((await gaze(phone))[0]>6,'no short glance on touch device');
     await phone.locator('header').dispatchEvent('pointerdown',{pointerType:'touch',clientX:30,clientY:709});

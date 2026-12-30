@@ -9,7 +9,7 @@ const pkg=name=>require(require.resolve(name,{paths:[
 const {chromium,webkit}=pkg('playwright'),sharp=pkg('sharp');
 const safari=process.argv.includes('--webkit');
 const home='https://reader.test/';
-const url=home+'?theme=dark#all/';
+const url=home+'?theme=dark#posters/';
 
 (async()=>{
   const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome'});
@@ -20,12 +20,12 @@ const url=home+'?theme=dark#all/';
     p.on('pageerror',e=>errors.push(e.message));
     await p.route(home+'**',r=>r.fulfill({path:path.join('edition',new URL(r.request().url()).pathname.slice(1)||'index.html')}));
     const css=(selector,key,pseudo)=>p.locator(selector).first().evaluate((el,[key,pseudo])=>getComputedStyle(el,pseudo)[key],[key,pseudo]);
-    const contrast=async selector=>{
+    const contrast=async (selector,background=selector)=>{
       const luminance=rgb=>{
         const channels=rgb.match(/\d+/g).slice(0,3).map(n=>n/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
         return .2126*channels[0]+.7152*channels[1]+.0722*channels[2];
       };
-      const a=luminance(await css(selector,'color')),b=luminance(await css(selector,'backgroundColor'));
+      const a=luminance(await css(selector,'color')),b=luminance(await css(background,'backgroundColor'));
       assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'low contrast '+selector);
     };
     const open=async id=>{
@@ -62,7 +62,7 @@ const url=home+'?theme=dark#all/';
     await p.locator('#theme').click();
     await p.locator('.share-toggle').click();
     assert.equal(await css('.share-options','backgroundColor'),await css('dialog.detail','backgroundColor'));
-    await contrast('.share-toggle');
+    await contrast('.share-toggle','dialog.detail');
     await p.keyboard.press('Escape');
     await p.locator('#about').click();
     assert.match(await css('.about .reader','content'),/reader-cat/);
@@ -89,6 +89,42 @@ const url=home+'?theme=dark#all/';
     }
     await open('inattentional-blindness');
     await visibleInk('.full-plate');
+    await p.locator('.jump').click();
+    await p.keyboard.press('Enter');
+    await p.locator('.exp-answer strong').waitFor();
+    // Try both choices in every field test. The controls should stay put
+    // while the explanation appears, even at the narrowest phone width.
+    for(const width of [320,1440]){
+      await p.setViewportSize({width,height:900});
+      const count=await p.evaluate(()=>{
+        const sheet=document.querySelector('dialog.detail');
+        let tests=0;
+        for(const {id} of atlas){
+          const html=window.experiments.markup(id);
+          if(!html)throw Error('No exercise for '+id);
+          sheet.querySelector('.experiment').outerHTML=html;
+          window.experiments.mount(sheet,id);
+          const exp=sheet.querySelector('.experiment');
+          if(!exp.querySelector('.exp-choices')) continue;
+          const replies=new Set(),results=new Set();
+          const buttons=[...exp.querySelectorAll('button')];
+          if(buttons.length!==2||!exp.querySelector('.exp-medallion img'))throw Error('Choices or artwork missing for '+id);
+          for(const button of buttons){
+            const y=button.offsetTop;
+            button.click();
+            if(!button.matches('[aria-pressed=true]')||Math.abs(button.offsetTop-y)>1)throw Error('Moved choice for '+id);
+            if([exp,button,exp.querySelector('.exp-answer')].some(el=>el.scrollWidth>el.clientWidth+2))throw Error('Exercise overflow for '+id);
+            replies.add(exp.querySelector('.exp-answer').textContent.trim());
+            results.add(exp.dataset.result);
+          }
+          if(replies.size!==2||replies.has('')||!results.has('yes')||!results.has('no'))throw Error('Missing feedback for '+id);
+          tests++;
+        }
+        return tests;
+      });
+      assert.equal(count,82);
+    }
+    await p.setViewportSize({width:390,height:844});
     await open('gambler');
     await p.locator('#roll').click();
     await p.locator('#roll:enabled').waitFor();
@@ -96,12 +132,12 @@ const url=home+'?theme=dark#all/';
     await visibleInk('.die-game .main-art');
     await noOverflow();
     // Local previews need an embedded fallback for the browser's file: policy.
-    const local=pathToFileURL('edition/index.html').href+'?theme=dark#all/';
+    const local=pathToFileURL('edition/index.html').href+'?theme=dark#posters/';
     await p.goto(local+'planning');
     await visibleInk('.full-plate');
     await p.goto(local+'gambler');
     await visibleInk('.die-game .main-art');
     assert.deepEqual(errors,[]);
-    console.log(safari?'WebKit':'Chrome','verified night artwork, theme switching, five experiments, rolling die, notes, sharing and About.');
+    console.log(safari?'WebKit':'Chrome','verified night artwork, theme switching, all 87 exercises, rolling die, notes, sharing and About.');
   }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

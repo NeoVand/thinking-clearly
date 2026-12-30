@@ -4,9 +4,8 @@
   const root=document.documentElement,main=document.querySelector('main');
   const quiet=matchMedia('(prefers-reduced-motion: reduce)'),paper=matchMedia('print');
   const developing=new Set(),jobs=new WeakMap();
-  let initial='on',transition,sequence=0;
-  try{initial=localStorage.getItem('second-look.motion')||'on'}catch{}
-  const canMove=()=>(root.dataset.motion||initial)==='on'&&!quiet.matches&&!paper.matches&&!document.hidden&&!!Element.prototype.animate;
+  let transition,sequence=0;
+  const canMove=()=>!quiet.matches&&!paper.matches&&!document.hidden&&!!Element.prototype.animate;
   const covered=()=>document.querySelector('dialog[open]');
   function settle(){
     for(const a of developing)a.cancel();

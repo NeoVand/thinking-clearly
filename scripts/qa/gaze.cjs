@@ -60,13 +60,8 @@ fs.mkdirSync(out,{recursive:true});
     await proof('closed');
     await p.clock.runFor(300);
     assert.ok(Math.abs(await opening(p)-open)<1,'lids failed to reopen');
-    const stop=p.locator('header [data-switch-motion]');
-    await stop.evaluate(el=>el.click());
-    for(const state of ['paused','reduced','printing']){
-      if(state==='reduced'){
-        await p.emulateMedia({reducedMotion:'reduce'});
-        await stop.evaluate(el=>el.click());
-      }
+    for(const state of ['reduced','printing']){
+      if(state==='reduced')await p.emulateMedia({reducedMotion:'reduce'});
       if(state==='printing')await p.emulateMedia({reducedMotion:'no-preference',media:'print'});
       await aim(80,50);
       await p.clock.runFor(1500);
@@ -84,6 +79,6 @@ fs.mkdirSync(out,{recursive:true});
       await phone.close();
     }
     assert.deepEqual(errors,[]);
-    console.log(engine,'passed map gaze, blink, touch, pause, reduced motion and print.');
+    console.log(engine,'passed map gaze, blink, touch, reduced motion and print.');
   } finally {await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

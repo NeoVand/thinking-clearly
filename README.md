@@ -1,16 +1,16 @@
 # Second Look
 
-[**Open Second Look**](https://neovand.github.io/thinking-clearly/) · [All 87 ideas](https://neovand.github.io/thinking-clearly/#all) · [Posters](https://neovand.github.io/thinking-clearly/#posters) · [Examples](https://neovand.github.io/thinking-clearly/#life)
+[**Open Second Look**](https://neovand.github.io/thinking-clearly/) · [Posters](https://neovand.github.io/thinking-clearly/#posters) · [Examples](https://neovand.github.io/thinking-clearly/#life)
 
-[![The map, the octopus gallery, a reading spread and the harborside Examples page](docs/reading-edition.webp)](https://neovand.github.io/thinking-clearly/#all)
+[![The map, the octopus gallery, a reading spread and the harborside Examples page](docs/reading-edition.webp)](https://neovand.github.io/thinking-clearly/#posters)
 
 An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and its share of the 87 ideas. Each entry opens with a plain-language definition, followed by two everyday scenes, an exception, a practical check and research notes.
 
 ## After dark
 
-[![The moonlit map, sailing ship, breaching whale and poster wall](docs/night.webp)](https://neovand.github.io/thinking-clearly/?theme=dark#posters)
+[![The moonlit map, poster wall, reading spread and harbor](docs/night.webp)](https://neovand.github.io/thinking-clearly/?theme=dark#posters)
 
-Open [the night map](https://neovand.github.io/thinking-clearly/?theme=dark#map) or [the daylight gallery](https://neovand.github.io/thinking-clearly/?theme=light#all). A first visit follows the device setting. Use the moon or sun beside the navigation to save a choice on this device. Preview links leave that choice alone.
+Open [the night map](https://neovand.github.io/thinking-clearly/?theme=dark#map) or [the daylight gallery](https://neovand.github.io/thinking-clearly/?theme=light#posters). A first visit follows the device setting. Use the moon or sun beside the navigation to save a choice on this device. Preview links leave that choice alone.
 
 The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. All 87 ideas keep their original prints and animated films. The [landscapes](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
 
@@ -18,19 +18,19 @@ The six [night map illustrations and prompts](art/edition/twilight/) use gold, v
 
 ## Explore the guide
 
-- [**All 87 ideas**](https://neovand.github.io/thinking-clearly/#all) opens a gallery of illustrated ideas. Switch to **Index** to browse by question and family.
-- [**Posters**](https://neovand.github.io/thinking-clearly/#posters) shows all 87 prints in one scroll. Each pairs an idea with a line you might catch yourself saying. The poster opens its article. **View print** opens a full-size preview. Swipe or use the arrow keys to browse the whole set or a single family. **Download PNG** saves the current design at 1800 × 2700 pixels, using the existing illustration and freshly typeset lettering. Opening the source HTML directly from disk offers printing instead.
+- [**Posters**](https://neovand.github.io/thinking-clearly/#posters) pairs each print with a thought, a name and a plain-language explanation. Filter by family or switch to **Index**. Open an illustration to read the article, or choose **View print** to zoom, print or save an individual poster at 2400 × 3600 pixels.
+- **All in one poster** gathers the complete collection on a single sheet, even when browsing one family. Download the PNG at 4800 × 6000 pixels on desktop or 3200 × 4000 on touch and low-memory devices. Opening the source HTML directly from disk supports printing. Use the live or standalone edition for PNG downloads.
 - [**Examples**](https://neovand.github.io/thinking-clearly/#life) shows all 87 situations on a single page. Try **Guess the bias** for three choices per scene, a short explanation and a running score. Your answers and reading position survive switches between the quiz and the examples. Use **Next unanswered** at the end to pick up a skipped question.
 
 [![Evidence, Influence, Attention, Value, Time and Chance in daylight and at night](docs/chapters.webp)](https://neovand.github.io/thinking-clearly/#evidence)
 
 Follow any family from the map, search or gallery. On either wall, focus a card and use the left and right arrow keys to move between neighbors. Each chapter opens with a question, an illustrated title and the number of ideas in that family. Switch between **Gallery** and **Index** to see full prints or a compact illustrated list. The numbers in each chapter match the full index. The links at the bottom take you to adjacent chapters or to posters and examples from that family.
 
-Press **/** to search by idea, family or situation. Try “camera” or “second opinion”. Pick an illustrated result with the arrow keys and Enter. Escape closes suggestions. In a story, use arrow keys or swipe to turn pages. On a wide screen, use the arrow beside **In real life** to switch between the two stories. Smaller screens show both. Each family's first article offers an interactive experiment.
+Press **/** to search by idea, family or situation. Try “camera” or “second opinion”. Pick an illustrated result with the arrow keys and Enter. Escape closes suggestions. In a story, use arrow keys or swipe to turn pages. On a wide screen, use the arrow beside **In real life** to switch between the two stories. Smaller screens show both. Every article has a **Test yourself** link to a hands-on experiment or a short decision with feedback.
 
 Below Research notes, **See also** connects each article to three other stories. Follow a link and use your browser’s Back button to return to the same place. **Share** gives each idea a stable public link, such as [Sunk cost fallacy](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/), with a [large illustrated preview](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/card.jpg).
 
-Prints animate one at a time as they come into view. Hover or focus a card to replay its animation. Open an article to see the print and text dissolve in place. While the full portrait loads, a smaller illustration holds its place. The play/pause control remembers your preference. If your device requests reduced motion, the first visit starts with still images.
+Prints animate one at a time as they come into view. Hover or focus a card to replay its animation. Open an article to see the print and text dissolve in place. While the full portrait loads, a smaller illustration holds its place. Playback cycles automatically while the page is visible and respects the device’s reduced-motion setting.
 
 ## Publishing
 
@@ -63,7 +63,7 @@ npm run review
 
 ## Artwork
 
-The six chapters, gallery, Poster Wall and Examples share [36 illustrated headings](edition/art/frontispieces/). Each has a wide and a compact composition in daylight and at night. The [three design studies and image generation prompts](art/edition/frontispieces/) trace the route from screenshots of the earlier site to the original lettering and scenery. The [second set of illustration prompts](art/edition/bestiary/) covers the eight new pairs of characters in both formats.
+The six chapters, Posters and Examples use [32 illustrated headings](edition/art/frontispieces/). Each has a wide and a compact composition in daylight and at night. The [three design studies and image generation prompts](art/edition/frontispieces/) trace the route from screenshots of the earlier site to the original lettering and scenery. The [second set of illustration prompts](art/edition/bestiary/) covers the illustrated characters. The [Posters lettering](art/edition/press/) keeps the octopus and ship from the original gallery.
 
 The [map and reader illustrations](art/edition/atelier) include a hand-lettered title, six chapter scenes, six horizons and a set of small engravings. Each cloud has its own wind speed, vertical drift and response to the pointer. A small WebGL canvas adds reflected light to the water. The complete print remains in place when WebGL is unavailable.
 

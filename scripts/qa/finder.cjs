@@ -46,7 +46,7 @@ async function run(){
     await p.evaluate(()=>document.fonts.ready);
     await open();
     assert.equal(await q.inputValue(),'');
-    assert.equal(await p.locator('.cut').count(),87);
+    assert.equal(await p.locator('.broadside').count(),87);
     if(!mobile){
       // An exact title should win over the same words buried in another story.
       const mismatches=await q.evaluate(field=>{
@@ -58,8 +58,8 @@ async function run(){
           if(first?.hash!==href)bad.push([title,href,first?.hash]);
         }
         for(const e of atlas){
-          check(e.name,'#all/'+e.id);
-          e.cases.forEach(([title],i)=>check(title,'#all/'+e.id+'/case-'+(i+1)));
+          check(e.name,'#posters/'+e.id);
+          e.cases.forEach(([title],i)=>check(title,'#posters/'+e.id+'/case-'+(i+1)));
         }
         for(const g of sections)check(g.family,'#'+g.id);
         return bad;
@@ -69,17 +69,17 @@ async function run(){
     await q.fill('cafe');
     await open();
     assert.ok((await menu.locator('mark').allTextContents()).some(v=>v.toLowerCase()==='café'));
-    assert.ok(await p.locator('.cut').count()>0);
+    assert.ok(await p.locator('.broadside').count()>0);
     await q.fill('café');
     await open();
     await q.fill('zzzzyxx');await closed();
-    assert.equal(await p.locator('.cut').count(),0);
+    assert.equal(await p.locator('.broadside').count(),0);
     await q.fill('camera');
     await open();
-    assert.equal(await options.first().getAttribute('href'),'#all/anchoring/case-1');
-    assert.ok(await p.locator('.cut').count()>0);
+    assert.equal(await options.first().getAttribute('href'),'#posters/anchoring/case-1');
+    assert.ok(await p.locator('.broadside').count()>0);
     if(!safari)await p.screenshot({path:dest+(mobile?'phone':'desktop')+'.jpg',quality:92});
-    await activate(p.locator('.cut').first());
+    await activate(p.locator('.broadside').first());
     await p.locator('dialog[open]').waitFor();
     await p.keyboard.press('Escape');
     await p.locator('dialog[open]').waitFor({state:'detached'});
@@ -88,7 +88,7 @@ async function run(){
     await q.fill('second opinion');
     await open();
     const top=options.first();
-    assert.equal(await top.getAttribute('href'),'#all/confirmation/case-2');
+    assert.equal(await top.getAttribute('href'),'#posters/confirmation/case-2');
     if(mobile)await activate(top);
     else {
       await p.keyboard.press('ArrowDown');
@@ -101,14 +101,14 @@ async function run(){
     }
     await p.waitForFunction(()=>document.activeElement?.textContent==='A second opinion');
     assert.ok(await p.locator('.case:last-child').isVisible());
-    assert.equal(await p.evaluate(()=>location.hash),'#all/confirmation/case-2');
+    assert.equal(await p.evaluate(()=>location.hash),'#posters/confirmation/case-2');
     await p.reload();
     await p.waitForFunction(()=>document.activeElement?.textContent==='A second opinion');
     await p.keyboard.press('Escape');
     await p.locator('dialog[open]').waitFor({state:'detached'});
     await q.fill('gambler’s');
     await open();
-    assert.equal(await options.first().getAttribute('href'),'#all/gambler');
+    assert.equal(await options.first().getAttribute('href'),'#posters/gambler');
     await q.press('Escape');
     await closed();
     assert.equal(await q.inputValue(),'gambler’s');
@@ -120,7 +120,7 @@ async function run(){
     await closed();
     await activate(p.locator('.clear'));
     await closed();
-    assert.equal(await p.locator('.cut').count(),87);
+    assert.equal(await p.locator('.broadside').count(),87);
     await q.fill('planning');await open();
     await activate(p.locator('.intro h1'));
     await closed();
@@ -128,7 +128,7 @@ async function run(){
     await open();
     await activate(menu.locator('.finder-all'));
     await closed();
-    assert.ok(await p.evaluate(()=>document.activeElement.matches('#shelf .cut')));
+    assert.ok(await p.evaluate(()=>document.activeElement.matches('#shelf .broadside')));
     await q.fill('evidence');
     await open();
     assert.equal(await options.first().getAttribute('href'),'#evidence');

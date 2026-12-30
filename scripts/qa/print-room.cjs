@@ -11,11 +11,21 @@ async function run(){
   const browser=await(safari?webkit.launch():chromium.launch({channel:'chrome'}));
   try{
     const errors=[],p=await browser.newPage({viewport:{width:1280,height:800},reducedMotion:'reduce'});
+    p.setDefaultTimeout(15000);
     p.on('pageerror',e=>errors.push(e.message));
     await p.goto(home+'#posters');
     const buttons=p.locator('.print-card .view-print');
     const viewer=p.getByRole('dialog',{name:'Poster preview'});
     const ready=()=>viewer.locator('[aria-busy=false] canvas:visible').waitFor();
+    const save=async(dialog,name,width,height)=>{
+      const [download]=await Promise.all([
+        p.waitForEvent('download'),dialog.getByRole('button',{name:'Download PNG'}).click()
+      ]);
+      assert.equal(download.suggestedFilename(),name);
+      const file=fs.readFileSync(await download.path());
+      assert.equal(file.toString('hex',0,8),'89504e470d0a1a0a');
+      assert.deepEqual([file.readUInt32BE(16),file.readUInt32BE(20)],[width,height]);
+    };
     // Exercise tab order before the browser takes focus for a file save.
     // macOS WebKit uses Option-Tab to include links and buttons.
     const tab=safari && process.platform==='darwin'?'Alt+Tab':'Tab';
@@ -28,14 +38,9 @@ async function run(){
     await p.keyboard.press('Enter');
     await ready();
     assert.equal(await buttons.count(),87);
-    assert.match(await viewer.getByRole('img').getAttribute('aria-label'),/Confirmation bias/);
-    const [download]=await Promise.all([
-      p.waitForEvent('download'),viewer.getByRole('button',{name:'Download PNG'}).click()
-    ]);
-    assert.equal(download.suggestedFilename(),'second-look-confirmation.png');
-    const file=fs.readFileSync(await download.path());
-    assert.equal(file.toString('hex',0,8),'89504e470d0a1a0a');
-    assert.deepEqual([file.readUInt32BE(16),file.readUInt32BE(20)],[1800,2700]);
+    const description=await viewer.getByRole('img').getAttribute('aria-label');
+    for(const part of await p.evaluate(()=>[wall[0].name,wall[0].thought,wall[0].idea]))assert.ok(description.includes(part));
+    await save(viewer,'second-look-confirmation.png',2400,3600);
     await p.keyboard.press('ArrowLeft');
     await ready();
     assert.equal(await viewer.locator('.print-count').textContent(),'87 of 87');
@@ -56,9 +61,32 @@ async function run(){
       assert.ok(clear,'Poster labels and preview actions should have their own space at '+width);
     }
 
-    await p.setViewportSize({width:320,height:568});
-    await p.selectOption('.wall-filter select','evidence');
+    await p.locator('.wall-topics [data-group="evidence"]').click();
     await p.waitForFunction(()=>activeList===byGroup.evidence.articles);
+    // A chapter still opens the entire poster, independent of the filter.
+    const all=p.getByRole('dialog',{name:'Collection poster preview'});
+    await p.locator('#collection-print').click();
+    await all.locator('[aria-busy=false] canvas:visible').waitFor();
+    assert.ok(await all.getByRole('img').evaluate(el=>atlas.every(e=>el.getAttribute('aria-label').includes(e.name))));
+    const width=await all.getByRole('img').evaluate(el=>el.clientWidth);
+    await all.getByRole('button',{name:'Zoom in'}).click();
+    assert.ok(await all.getByRole('img').evaluate(el=>el.clientWidth)>width);
+    await p.keyboard.press('0');
+    assert.equal(await all.getByRole('img').evaluate(el=>el.clientWidth),width);
+    await all.getByRole('img').click();
+    assert.ok(await all.locator('.print-easel').evaluate(el=>el.scrollWidth>el.clientWidth));
+    // Neither the viewport crop nor the low-resolution screen proof may
+    // affect the full PNG or the physical sheet.
+    await save(all,'Second-Look.png',4800,6000);
+    if(!safari&&!process.argv.includes('--offline')){
+      const pdf=await p.pdf({format:'A4',printBackground:true});
+      assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length,1);
+      assert.ok(pdf.includes('/Width 4800')&&pdf.includes('/Height 6000'));
+    }
+    await p.keyboard.press('Escape');
+    await all.waitFor({state:'detached'});
+    assert.ok(await p.locator('#collection-print').evaluate(b=>document.activeElement===b));
+    await p.setViewportSize({width:320,height:568});
     const [total,href]=await p.evaluate(()=>[activeList.length,document.querySelectorAll('.broadside')[1].hash]);
     await buttons.first().click();
     await viewer.getByRole('button',{name:'Next poster'}).click();
@@ -72,7 +100,7 @@ async function run(){
     await p.locator('dialog.detail[open]').waitFor();
     assert.equal(p.url(),home+href);
     assert.deepEqual(errors,[]);
-    console.log(safari?'WebKit':'Chrome','passed poster preview, keyboard navigation, PNG export and filtered mobile reading.');
+    console.log(safari?'WebKit':'Chrome','passed single and collection previews, zoom, PNG export and filtered mobile reading.');
   }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

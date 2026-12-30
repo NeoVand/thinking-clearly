@@ -46,7 +46,7 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       if(!titleBounds.has(viewport))titleBounds.set(viewport,{x,width});
       const first=titleBounds.get(viewport);
       assert.ok(width>0&&Math.abs(x-first.x)<=1&&Math.abs(width-first.width)<=1,
-        section+' banner edges differ from All at '+viewport);
+        section+' banner edges differ from Posters at '+viewport);
     };
     const reels=new Set();
     p.on('request',r=>{
@@ -95,11 +95,12 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     let release;
     const gate=new Promise(resolve=>{release=resolve});
     await p.route('**/art/press-0.webp*',async r=>{await gate;await r.continue()},{times:1});
-    await open('all');
-    const print=p.locator('.cut').first().locator('img:not([data-playing])');
-    await p.locator('.cut .at-press').first().waitFor();
+    await open('posters');
+    const first=p.locator('.broadside[href="#posters/confirmation"]');
+    const print=first.locator('img:not([data-playing])');
+    await first.locator('.at-press').waitFor();
     const before=await print.boundingBox();
-    assert.ok(await p.locator('.cut h3').first().isVisible());
+    assert.ok(await first.locator('h2').isVisible());
     assert.equal(await print.evaluate(i=>i.complete),false);
     release();
     await print.evaluate(i=>i.decode());
@@ -107,20 +108,21 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     assert.deepEqual(await print.boundingBox(),before);
     assert.equal(await print.evaluate(i=>i.parentNode.classList.contains('at-press')),false);
     const original=await print.getAttribute('src');
-    await p.locator('#motion').click();
+    await p.emulateMedia({reducedMotion:'reduce'});
     await p.locator('html[data-motion=off]').waitFor();
     await p.locator('#theme').click();await expectTheme('light');
     assert.equal(await print.getAttribute('src'),original);
-    await checkTitle('all','day');
+    await checkTitle('posters','day');
     await p.evaluate(()=>ink.length=0);
-    for(const route of ['posters','life','attention','map','all']){
+    for(const route of ['life','attention','map','posters']){
       await open(route);
       if(route!=='map')await checkTitle(route,'day');
     }
     assert.equal(await p.evaluate(()=>ink.length),0);
-    await p.locator('#motion').click();
+    await p.emulateMedia({reducedMotion:'no-preference'});
+    await p.locator('html[data-motion=on]').waitFor();
     await p.evaluate(async()=>{
-      for(const hash of ['life','posters','map','all','evidence']){
+      for(const hash of ['life','posters','map','chance','evidence']){
         location.hash=hash;
         await new Promise(requestAnimationFrame);
       }
@@ -132,7 +134,7 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     const chapters=await p.evaluate(()=>sections.map(g=>g.id));
     for(const [width,height] of [[320,568],[390,844],[820,1180],[1024,768],[1440,960]]){
       await p.setViewportSize({width,height});
-      for(const section of ['map','all','posters','life',...chapters]){
+      for(const section of ['map','posters','life',...chapters]){
         await open(section);
         if(section!=='map')await checkTitle(section,'night');
         const problems=await p.evaluate(async()=>{

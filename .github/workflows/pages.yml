@@ -31,7 +31,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Assemble stories and verify artwork
         run: npm run check
-      - name: Check desktop, tablet, phone and animation controls in Chrome
+      - name: Check desktop, tablet, phone and automatic playback in Chrome
         run: |
           python3 -m http.server 4179 --bind 127.0.0.1 --directory edition > "$RUNNER_TEMP/preview.log" 2>&1 &
           server=$!

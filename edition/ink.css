@@ -143,8 +143,6 @@ body[data-mode=map] main{overflow:clip}
 .spread .first{padding-top:20px;background:#f3ecd9}
 .spread .second{padding-top:32px}
 .spread .second h2{font-weight:700}
-.detail .bar{border-bottom:1px solid #7e623639}
-.detail .bar .paging a:hover{background:#efe7d2;border-radius:50%}
 .try{line-height:1.38}
 @media(max-width:1120px){
  .head .search{width:237px}

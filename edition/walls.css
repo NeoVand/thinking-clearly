@@ -10,21 +10,6 @@
   position:relative;display:flex;align-items:center;justify-content:space-between;
   gap:clamp(15px,3.5vw,65px);margin-block:.68cqw clamp(16px,1.48vw,30px)
 }
-.wall .wall-filter{display:inline-grid;position:relative;max-width:100%;flex:none}
-.wall .wall-filter select{
-  border:1px solid;border-radius:99px;min-height:max(3.45cqw,42px);appearance:none;
-  font:615 clamp(16px,1.26vw,23px)/1.25 DM,sans-serif;letter-spacing:-.018em;
-  padding:.46em 3.3em .46em 1.36em;color:var(--ink);cursor:pointer;
-  background:#fff7e560
-}
-.wall-filter::after{
-  content:"";position:absolute;right:1.1em;top:50%;width:.81em;height:.51em;background:var(--ink);
-  clip-path:polygon(0 0,100% 4%,48% 100%);transform:translateY(-35%);pointer-events:none
-}
-.wall select:focus-visible{
-  outline:2px dashed var(--accent);outline-offset:3px
-}
-.wall .wall-filter:hover select{border-color:var(--accent);color:var(--accent)}
 .wall .wall-topics{
   flex:1;display:flex;align-items:center;justify-content:space-evenly;
   gap:.32rem;padding-inline:.5em;border:1px solid var(--rule-color);border-radius:99px;
@@ -40,7 +25,7 @@
 .wall-topics a[aria-current=true]{
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em
 }
-[data-mode=posters] .wall .deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--wall-gap)}
+.wall.index .deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--wall-gap)}
 .wall .broadside{
   display:flex;position:relative;background:none;box-shadow:none;border:0;
   overflow:visible;isolation:isolate;container-type:inline-size
@@ -85,12 +70,7 @@
   max-width:100%;font:810 clamp(11px,4.72cqi,23px)/1.15 DM,sans-serif;
   text-transform:uppercase;letter-spacing:.114em;text-wrap:balance;overflow-wrap:normal
 }
-.wall .quote svg.rule-mark{
-  position:relative;display:block;stroke:none;fill:currentColor;width:63%;
-  height:auto;margin:.74cqi auto 0;transition:width .2s ease-out
-}
 .wall .broadside:hover h2,.wall .broadside:hover b{text-decoration:none}
-.wall .broadside:is(:hover,:focus-visible) .rule-mark{width:83%}
 
 [data-mode=life] .wall .deck{
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -128,10 +108,10 @@
   .wall .wall-tools{gap:2vw}
 }
 @media(max-width:970px){
-  [data-mode=posters] .wall .deck{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wall.index .deck{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:680px){
-  [data-mode=posters] .wall .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wall.index .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:940px){
   .wall .wall-topics{padding-inline:0;gap:0}
@@ -145,8 +125,6 @@
   [data-mode=life] .wall .deck{grid-template-columns:minmax(0,1fr);padding:0}
   .wall .vignette{grid-template-columns:36% minmax(0,1fr)}
   .wall .vignette .incident{padding:3.25cqi 4cqi 3.25cqi 0}
-  .wall .wall-filter select{font-size:15px;padding:.52em 2.2em .52em 1.1em}
-  .wall .wall-filter::after{right:1em}
 }
 @media(max-width:590px){
   .wall.wrap{--wall-gap:clamp(9px,2.7vw,14px)}
@@ -156,20 +134,18 @@
   .wall .vignette b{letter-spacing:.055em}
 }
 @media(max-width:380px){
-  .wall .wall-filter select{padding-left:.85em;padding-right:1.8em;font-size:14px}
-  .wall .wall-filter::after{right:.64em}
   .wall .vignette{grid-template-columns:31% minmax(0,1fr)}
   .wall .vignette h2{font-size:20px}
   .wall .vignette b{font-size:11.5px}
 }
-@media(max-width:345px){
-  [data-mode=posters] .wall .deck{grid-template-columns:minmax(0,1fr)}
+@media(max-width:349px){
+  .wall.index .deck{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){
-  .wall .vignette b .ink-mark,.wall .quote svg.rule-mark{transition:none}
+  .wall .vignette b .ink-mark{transition:none}
 }
 @media print{
   .wall .wall-tools,.wall .wall-top{display:none}
-  [data-mode=posters] .wall .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wall.index .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wall .broadside,.wall .vignette{break-inside:avoid}
 }

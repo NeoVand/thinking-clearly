@@ -135,19 +135,16 @@
     }
   }
 
-  // Answers make every row taller. While the toolbar is pinned, keep the
+  // Answers make every row taller. Keep the
   // first unobscured story heading in place as all the rows above it change.
   function bookmark(deck) {
-    const tools = deck.parentElement.querySelector('.wall-tools');
-    const edge = tools.getBoundingClientRect().bottom;
+    const edge = 0;
     if(deck.getBoundingClientRect().top >= edge){
       const y = scrollY;
       return () => window.scrollTo(0,y);
     }
     const titles = deck.querySelectorAll('h2');
     const index = [...titles].findIndex(el=>el.getBoundingClientRect().top >= edge);
-    // WebKit can temporarily release a sticky toolbar while replacing
-    // the cards. Measure both layouts against the viewport itself.
     const position = () => index<0 ? deck.getBoundingClientRect().bottom :
       deck.children[index].querySelector('h2').getBoundingClientRect().top;
     const before = position();

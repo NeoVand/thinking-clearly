@@ -21,6 +21,19 @@
     y=Math.max(-1,Math.min(1,b));
     if(!frame)frame=requestAnimationFrame(paint);
   }
+  // Knock each medallion out of the cloud layer once per layout. This also
+  // keeps a still frame and its moving, transparent overlay on the same paper.
+  function clearPrints(){
+    const drift=document.querySelector('.sky .drift');
+    if(!drift)return;
+    const sky=drift.getBoundingClientRect();
+    drift.style.maskImage=Array.from(document.querySelectorAll('.door .cameo'),el=>{
+      const r=el.getBoundingClientRect();
+      const x=r.x-sky.x+r.width/2,y=r.y-sky.y+r.height/2;
+      return `radial-gradient(circle ${r.width*.56}px at ${x}px ${y}px,transparent 86%,#000)`;
+    }).join(',');
+  }
+  const layout=new ResizeObserver(clearPrints);
   function sync(){
     cancelAnimationFrame(frame);
     frame=0;
@@ -30,7 +43,11 @@
     }
     layers=[];
     const sky=document.querySelector('.compass .sky');
+    layout.disconnect();
     if(!sky)return;
+    layout.observe(sky);
+    document.querySelectorAll('.compass .door,.cameo').forEach(el=>layout.observe(el));
+    clearPrints();
     const still=dialog.open||document.hidden||reduced.matches||document.documentElement.dataset.motion!=='on';
     sky.toggleAttribute('data-still',still);
     if(still)return;

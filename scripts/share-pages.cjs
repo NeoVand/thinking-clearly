@@ -14,7 +14,7 @@ function landing(e){
   const url=home+'ideas/'+e.id+'/',card=url+'card.jpg';
   const title=escape(e.name+' — Second Look'),line=escape(e.line);
   const alt=escape(e.name+'. '+e.alt);
-  const route='../../#all/'+e.id;
+  const route='../../#posters/'+e.id;
   // The canonical address is different for every story. A JS redirect lets
   // preview crawlers read this page without following an HTTP redirect.
   return `<!doctype html>

@@ -100,7 +100,7 @@ const url = pathToFileURL(offline?'output/Second-Look-Complete.html':'edition/in
       });
       assert.ok(registered,'distorted or missing moon at '+width);
     }
-    await page.goto(url.replace('#map','#all'));
+    await page.goto(url.replace('#map','#posters'));
     await page.goto(url);
     await dial.waitFor();
     assert.equal(await sky.count(),1);

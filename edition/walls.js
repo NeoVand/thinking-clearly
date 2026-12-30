@@ -121,7 +121,8 @@
     const last = Math.ceil(activeList.length/size);
     const sheet = Math.min(Number(id.slice(5)),last);
     if(sheet < 2)return;
-    const card = main.querySelector('.deck').children[(sheet-1)*size];
+    const card = main.querySelector('.deck')?.children[(sheet-1)*size];
+    if(!card)return;
     const hash = location.hash;
     document.fonts.ready.then(()=>{
       if(!card.isConnected || hash!==location.hash)return;
@@ -130,33 +131,22 @@
     });
   };
 
-  window.wallView = (life,hero) => {
-    const topics = `<nav class="wall-topics" aria-label="Filter ${life?'examples':'posters'}">
-      ${sections.map(g=>`<a href="${wallURL(g.id)}" data-group="${g.id}">${familyIcon(g.family)}<span>${g.family}</span></a>`).join('')}
+  window.familyRail = (life,family=wallFamily()) => {
+    const href=id=>life ? wallURL(id) : '#'+(id||'posters');
+    return `<nav class="wall-topics" aria-label="Filter ${life?'examples':'posters'}">
+      <a data-group="" href="${href('')}" aria-current="${!family}" aria-label="Show all ${life?'examples':'posters'}">All</a>
+      ${sections.map(g=>`<a href="${href(g.id)}" data-group="${g.id}" aria-current="${family===g.id}">${familyIcon(g.family)}<span>${g.family}</span></a>`).join('')}
     </nav>`;
-    return `${hero}
-      <div class="wall-tools">
-        <label class="wall-filter">
-          <select aria-label="Filter by family">
-            <option value="">All ideas</option>
-            ${sections.map(g=>`<option value="${g.id}">${g.family}</option>`).join('')}
-          </select>
-        </label>
-        ${topics}
-        ${life ? window.spotIt.button() : '<span class="wall-count"></span>'}
-      </div>
-      <span class="sr wall-announcement" role="status"></span>
-      <div class="deck"></div>
-      <button type="button" class="wall-top">${icon('next')} Back to top</button>`;
   };
+  window.toTop = () => `<button type="button" class="wall-top">${icon('next')} Back to top</button>`;
+  document.addEventListener('click',ev=>{
+    if(ev.target.closest('.wall-top')){
+      main.focus({preventScroll:true});
+      window.scrollTo(0,0);
+    }
+  });
+  window.posterDeck = entries => `<div class="deck">${entries.map(poster).join('')}</div>`;
 
-  const filigree = `<svg class="rule-mark" aria-hidden="true" viewBox="0 0 180 12">
-    <path d="M0 6L70 5.1L80 6L70 6.9Z M180 6L110 5L100 6L110 7Z
-             M75 6C79 6 82 3 86 5L83 6L86 7C82 9 79 6 75 6
-             M105 6C101 6 98 3 94 5L97 6L94 7C98 9 101 6 105 6
-             M90 0Q90 4 97 6Q90 8 90 12Q90 8 83 6Q90 4 90 0Z
-             M90 3.8L92 6L90 8.2L88 6Z" fill-rule="evenodd"/>
-  </svg>`;
   function poster(e) {
     const length = e.thought.length;
     const size = length <= 17 && e.id === 'confirmation' ? 'opening' :
@@ -167,11 +157,12 @@
         ${printCorners}
         <div class="quote">
           <h2 class="${size}">${e.thought}</h2>
-          ${filigree}<b>${e.name}</b>
+          <b>${e.name}</b>
+          <p class="caption" id="desc-${e.id}">${escapeText(e.idea)}</p>
+          <p class="caption concise">${escapeText(e.line)}</p>
         </div>
       </div>
       <span class="print-mark"><i>Nº ${String(wall.indexOf(e)+1).padStart(2,'0')}</i> ${familyLabel(e.family)}</span>
-      <span hidden id="desc-${e.id}">${e.line}</span>
     </a>
     ${printButton(e)}</article>`;
   }
@@ -202,36 +193,23 @@
     (next.clientHeight > innerHeight ? target : next).scrollIntoView({block:'nearest'});
   }
 
+  document.addEventListener('keydown',step);
+
   window.paintWall = () => {
     const root = main.querySelector('.wall');
-    const family = wallFamily(), life = mode === 'life';
+    const family = wallFamily();
     activeList = wallEntries();
-    const count = activeList.length + (life ? ' examples' : ' posters');
-    const filter = root.querySelector('.wall-filter select');
-    filter.value = family;
-    filter.onchange = () => { location.hash = wallURL(filter.value) };
+    const count = activeList.length + ' examples';
     for (const link of root.querySelectorAll('.wall-topics a')) {
-      const active = link.dataset.group === family;
-      const name = byGroup[link.dataset.group].family;
-      const type = life ? 'examples' : 'posters';
-      link.setAttribute('aria-current', active ? 'true' : 'false');
-      link.href = wallURL(active ? '' : link.dataset.group);
-      link.title = active ? `${name} selected. Show all ${type}` : `Show ${name} ${type}`;
-      link.setAttribute('aria-label',link.title);
+      link.setAttribute('aria-current', String(link.dataset.group === family));
     }
-    if(!life)root.querySelector('.wall-count').textContent = count;
-    root.querySelector('.wall-top').onclick = () => {
-      main.focus({preventScroll:true});
-      window.scrollTo(0,0);
-    };
     const deck = root.querySelector('.deck');
     // Prepare the entire quiz offscreen, then give the entrance and motion
     // observers one update. Native lazy loading keeps distant art off the wire.
     const template = document.createElement('template');
-    template.innerHTML = activeList.map(life ? example : poster).join('');
-    if(life)window.spotIt.paint(root,template.content);
+    template.innerHTML = activeList.map(example).join('');
+    window.spotIt.paint(root,template.content);
     deck.replaceChildren(template.content);
-    deck.onkeydown = step;
     root.querySelector('.wall-announcement').textContent =
       (byGroup[family]?.family || 'All ideas') + ', ' + count;
   };

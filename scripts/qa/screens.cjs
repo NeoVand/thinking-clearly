@@ -16,7 +16,10 @@ const board=async(name,files,w=460,h=288,n=3)=>{
 async function snap(route,tag=route.replace('/','-'),full=false){
  if(route==='map'&&tag!=='about')await page.goto('about:blank');
  await page.goto(url+'#'+route);await page.waitForFunction(r=>document.body.dataset.mode===r.split('/')[0]&&Boolean(document.querySelector('dialog[open]'))===(r.includes('/')&&!r.includes('/page-')),route);
- if(route==='all')await page.getByRole('button',{name:tag==='directory'?'Index':'Gallery',exact:true}).click();
+ if(route==='posters'){
+   const toggle=page.getByRole('button',{name:tag==='directory'?'Index':'Gallery',exact:true});
+   if(await toggle.count())await toggle.click();
+ }
  if(tag==='about')await page.click('#about');
  await page.evaluate(async()=>{await document.fonts.ready;
    const plate=document.querySelector('dialog[open] .full-plate');
@@ -30,17 +33,17 @@ async function snap(route,tag=route.replace('/','-'),full=false){
  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
  await page.screenshot({path:folder+tag+'.jpg',quality:89,fullPage:full,animations:'disabled'});
 }
-const views=['map','all','posters','life','attention','all/inattentional-blindness'];
+const views=['map','posters','life','attention','posters/inattentional-blindness'];
 for(const r of views)await snap(r);
-await snap('all','directory');await snap('all/confirmation');await snap('map','about');await page.keyboard.press('Escape');
-await board('survey',['map','all','directory','posters','life','attention','all-inattentional-blindness','all-confirmation','about']);
+await snap('evidence');await snap('posters','directory');await snap('posters/confirmation');await snap('map','about');await page.keyboard.press('Escape');
+await board('survey',['map','evidence','directory','posters','life','attention','posters-inattentional-blindness','posters-confirmation','about']);
 console.log('Screens ready');
 for(const [width,height]of [[390,844],[820,1180]]){await page.setViewportSize({width,height});for(const r of views)await snap(r,width+'-'+r.replace('/','-'))}
 await page.setViewportSize({width:1440,height:900});
 const groups=await page.evaluate(()=>sections.map(g=>g.id)),articles=await page.evaluate(()=>atlas.map(e=>e.id));
-for(const r of ['all',...groups,'posters','life'])await snap(r,'full-'+r,true);
+for(const r of [...groups,'posters','life'])await snap(r,'full-'+r,true);
 for(const id of articles){
- await snap('all/'+id,'read-'+id);
+ await snap('posters/'+id,'read-'+id);
  await page.evaluate(()=>{const d=document.querySelector('dialog');d.querySelector('details').open=true;d.style.cssText='position:relative;inset:auto;max-height:none;height:auto;overflow:visible;margin:20px auto';});
  await page.locator('dialog').screenshot({path:folder+'article-'+id+'.jpg',quality:85});await page.evaluate(()=>document.querySelector('dialog').removeAttribute('style'));
 }

@@ -189,7 +189,7 @@
       // WebKit may deliver the hash change for the search shortcut after the
       // new input receives focus. Only dismiss when leaving the gallery.
       window.addEventListener('hashchange',()=>{
-        if(!field.isConnected||location.hash!=='#all')close();
+        if(!field.isConnected||location.hash!=='#posters')close();
       },settings);
       window.addEventListener('scroll',()=>place(),settings);
       window.addEventListener('resize',()=>place(true),settings);
