@@ -1,7 +1,7 @@
 {
   "Effort justification": {
     "line": "Eight hours of folding butter can do wonders for your opinion of a croissant.",
-    "idea": "Say the result was ordinary and you have to explain where Sunday went. It can feel easier to upgrade your verdict on the pastry than to admit how little all that folding did for it.",
+    "idea": "We can rate a result more highly simply because we worked hard for it. It’s tough to give a whole Sunday’s worth of pastry two stars.",
     "thought": "“The bakery could learn a thing or two.”",
     "cases": [
       [
@@ -31,7 +31,7 @@
   },
   "Cognitive dissonance": {
     "line": "The neighborhood gets a glowing review the minute your lease becomes binding.",
-    "idea": "When your actions clash with something you believe, it can be uncomfortable to sit with both. One way to get comfortable again is to rewrite the belief to suit what you’ve already done.",
+    "idea": "Acting against your beliefs can feel uncomfortable. To ease that feeling, you may quietly revise what you believe to fit what you’ve done.",
     "thought": "“I sleep better with a bass line.”",
     "cases": [
       [
@@ -61,7 +61,7 @@
   },
   "Endowment effect": {
     "line": "A free ticket becomes precious in the short trip from your friend’s hand to yours.",
-    "idea": "Ask what you’d pay to get something, then put it in your pocket and ask what you’d accept to give it up. The second price can be quite a bit higher, even a minute later.",
+    "idea": "Simply owning something can raise the value you put on it. You might ask more to sell it than you’d have paid for it five minutes ago.",
     "thought": "“Forty dollars? For my ticket?”",
     "cases": [
       [
@@ -87,7 +87,7 @@
   },
   "Loss aversion": {
     "line": "An extra ten minutes would be nice. Take ten away and we’ll call a meeting.",
-    "idea": "The point you start from matters. A small improvement may barely get your attention, while the prospect of losing the very same amount can get you out of the house on a rainy night.",
+    "idea": "Losing something can hurt more than gaining the same thing would please you. Finding $20 is nice. Losing it can spoil lunch.",
     "thought": "“Those were my ten minutes.”",
     "cases": [
       [
@@ -121,7 +121,7 @@
   },
   "Scarcity": {
     "line": "The sleeves are still too short. Suddenly it’s the last jacket in your size.",
-    "idea": "A nearly empty shelf can make us want something we were quite happy to walk past. We learn how many are left and quietly revise our opinion of how good they are.",
+    "idea": "Learning that something is hard to get can make you want it more. A jacket can gain a lot of appeal without gaining an inch of sleeve.",
     "thought": "“Funny. I like green now.”",
     "cases": [
       [
@@ -147,7 +147,7 @@
   },
   "Winner’s curse": {
     "line": "Sometimes winning tells you exactly whose estimate was the most optimistic.",
-    "idea": "When everyone is guessing the same hidden value, even sensible guesses will spread out. The highest one usually wins the auction. If you pay every penny of that estimate, an ordinary error can wipe out your profit.",
+    "idea": "When everyone is guessing what the same thing is worth, an overestimate can help you win the auction and leave you paying too much.",
     "thought": "“Nobody else thought it was worth that much.”",
     "cases": [
       [
@@ -177,7 +177,7 @@
   },
   "House-money effect": {
     "line": "Last night’s winnings can feel a lot cheaper to risk than this morning’s pay.",
-    "idea": "We sometimes give a windfall its own little pocket. Lose everything in that pocket and it feels as though we broke even. We forget that a minute ago we could have taken the whole lot home.",
+    "idea": "We sometimes feel freer to gamble with a recent win than with money we earned. Losing it all can feel like breaking even.",
     "thought": "“It’s only the money I just won.”",
     "cases": [
       [
@@ -203,7 +203,7 @@
   },
   "Opportunity cost": {
     "line": "A free bookcase can cost you the one afternoon your sister has left in town.",
-    "idea": "A price tag leaves out something important. Every time you commit money or time, you give up the best other thing you could have done with it. That alternative deserves a place in the comparison.",
+    "idea": "Whenever you commit time or money to one choice, you give up the value of the best alternative. Even a free bookcase can cost you an afternoon.",
     "thought": "“It’s free. All it costs is Saturday.”",
     "cases": [
       [
@@ -229,7 +229,7 @@
   },
   "Keeping options open": {
     "line": "When a door is about to close, even an empty room can seem worth renting.",
-    "idea": "There’s a little pang in giving up a possibility for good. Sometimes we pay to put that moment off, even when we’ve made up our minds and another week is unlikely to change anything.",
+    "idea": "We sometimes pay to keep an option available long after we’ve decided against it. Giving up the chance to change our minds can hurt.",
     "thought": "“We’ve narrowed it down to both.”",
     "cases": [
       [
@@ -255,7 +255,7 @@
   },
   "Choice overload": {
     "line": "Forty shades of white and the wall is still the same old yellow.",
-    "idea": "Choice gets harder when you have lots of options, no easy way to compare them and only a hazy sense of what you want. You might give up or keep wondering about the ones you left behind.",
+    "idea": "A wider selection can make us put off choosing altogether, especially when the options are hard to compare or we’re unsure what we want.",
     "thought": "“One more sample. Then I’ll know.”",
     "cases": [
       [
@@ -281,7 +281,7 @@
   },
   "Default effect": {
     "line": "Whoever fills in the form first gets a surprising say in what we choose.",
-    "idea": "Leaving a box checked takes no work at all. It can also feel as though someone has saved you the trouble of working out what’s best, even if that person knows nothing about you.",
+    "idea": "We’re more likely to stick with the option someone has already selected for us. A checked box can look remarkably like a recommendation.",
     "thought": "“Someone must have ticked that for a reason.”",
     "cases": [
       [
@@ -307,7 +307,7 @@
   },
   "Anticipated regret": {
     "line": "Sometimes the thing we’re buying is a way to avoid saying “if only.”",
-    "idea": "Picture tomorrow’s version of you learning what you missed. The more vividly you can imagine that sinking feeling, the more you may be willing to spend today to spare yourself the comparison.",
+    "idea": "We try to spare ourselves the pain of wishing we’d chosen differently. Sometimes we pay to keep a second option open just in case.",
     "thought": "“I’ll kick myself when I see the photos.”",
     "cases": [
       [
@@ -333,7 +333,7 @@
   },
   "Acting and standing by": {
     "line": "We’re often gentler on the person who watched it happen. Especially when that person is us.",
-    "idea": "When something goes wrong, doing nothing can seem easier to defend than taking action. We may let harm happen simply because we’d feel more responsible for the same harm if we’d stepped in.",
+    "idea": "We often blame someone less for letting harm happen than for causing the same harm by acting. Staying out of it can feel safer.",
     "thought": "“At least nobody can say I touched it.”",
     "cases": [
       [
@@ -359,7 +359,7 @@
   },
   "Exponential growth": {
     "line": "If the lily pads double each week, half a pond means one week left.",
-    "idea": "When something grows by the same percentage each time, that percentage applies to a bigger total at every step. Adding the same amount again and again can leave you badly behind.",
+    "idea": "When something grows by the same percentage each time, each increase is bigger than the last. A pond of lily pads that doubles daily goes from half full to full overnight.",
     "thought": "“Plenty of room. It’s only half full.”",
     "cases": [
       [
@@ -385,7 +385,7 @@
   },
   "Present bias": {
     "line": "We’re very good at waiting for a reward until we could have it right now.",
-    "idea": "When both rewards are some way off, waiting a little longer for the bigger one can seem easy. Bring the smaller one within reach and we sometimes reverse our choice, even if the gap between them stays the same.",
+    "idea": "A reward gets an extra pull when we can have it right now. We might wait a day to double next month’s payment but turn down the same deal today.",
     "thought": "“Yesterday I was willing to wait.”",
     "cases": [
       [
@@ -411,7 +411,7 @@
   },
   "Procrastination": {
     "line": "Closing the email brings instant relief. The apology you owe gets longer every day.",
-    "idea": "One reason we put off an unpleasant job is that putting it off works beautifully for a few minutes. The discomfort goes away. That small reward can keep us delaying while the job gets harder.",
+    "idea": "We put off a task even though we expect the delay to make things worse. A few minutes of relief can be reason enough.",
     "thought": "“I feel better already. I’ll start tomorrow.”",
     "cases": [
       [
@@ -437,7 +437,7 @@
   },
   "Unfinished tasks": {
     "line": "Nine guests, eight chairs. Good luck following the rest of the film.",
-    "idea": "An unfinished job can keep interrupting whatever you’re trying to do next. Sometimes all it takes to quiet the interruptions is deciding exactly when and how you’ll pick the job up again.",
+    "idea": "A job you still need to finish can keep interrupting whatever you do next. A specific plan for returning to it can help you concentrate.",
     "thought": "“Lovely film. Where will Aunt Rose sit?”",
     "cases": [
       [
@@ -467,7 +467,7 @@
   },
   "Overconfidence": {
     "line": "A careful-sounding range can leave surprisingly little room for being wrong.",
-    "idea": "Putting a low and a high number around a guess feels reassuringly cautious. The real test is how often the answer lands between them. Even a good guess can come with a much too narrow range.",
+    "idea": "We can give our best guesses too little room for error. Even ranges we’re 90% confident in may miss the answer more than once in ten.",
     "thought": "“I’m allowing a whole box either way.”",
     "cases": [
       [
@@ -493,7 +493,7 @@
   },
   "Forecast quality": {
     "line": "An impressive forecast deserves a race against a very boring opponent.",
-    "idea": "A prediction can sound wonderfully accurate until you compare it with a simple rule. Give the rule and the expert the same information, then see whose mistakes are smaller over a run of fresh forecasts.",
+    "idea": "One lucky prediction tells you little about a method. Compare its errors over many new cases with a simple guess like “same as last Tuesday.”",
     "thought": "“Our software almost beat last Tuesday.”",
     "cases": [
       [
@@ -519,7 +519,7 @@
   },
   "Limits of induction": {
     "line": "A ferry can run half empty for years. Then the bridge closes.",
-    "idea": "A long run of similar mornings gives you good reason to expect another. It can also hide the condition that made every one of those mornings alike. What happens if that condition changes?",
+    "idea": "What happened every time in the past can guide a prediction, but it can’t guarantee the next result. The conditions may change.",
     "thought": "“There’s always a seat at eight.”",
     "cases": [
       [
@@ -549,7 +549,7 @@
   },
   "Hedonic adaptation": {
     "line": "The view can stay spectacular long after you stop looking up.",
-    "idea": "A welcome change may eventually feel like the ordinary way things are. When you’re deciding whether an upgrade is worth paying for, it’s easy to imagine years of the delight you’ll feel that first week.",
+    "idea": "As we get used to a pleasant change, the extra happiness it brings can fade. The extra rent for that sunset view proves remarkably persistent.",
     "thought": "“Was there always a sunset out there?”",
     "cases": [
       [
@@ -579,7 +579,7 @@
   },
   "Expectations": {
     "line": "We can be excellent at predicting behavior we’ve helped bring about.",
-    "idea": "A hunch about someone can change how we treat them. They respond to the invitation we offer, the time we allow or the chance we withhold. Their response can look like proof of our original hunch.",
+    "idea": "What you expect from someone can shape how you treat them. Their response to that treatment may then seem to prove you right.",
     "thought": "“She never speaks up. Shall we skip her?”",
     "cases": [
       [
@@ -605,7 +605,7 @@
   },
   "Hindsight bias": {
     "line": "Once we know the score, it takes real effort to remember our doubts before kickoff.",
-    "idea": "Knowing the ending makes certain clues stand out. The clues that pointed the other way get harder to recall, and the whole thing can start to feel a lot more predictable than it was.",
+    "idea": "Once you know the result, it can seem easier to predict than it was. You may even remember being sure when you were still undecided.",
     "thought": "“I called it. Right after the whistle.”",
     "cases": [
       [
@@ -631,7 +631,7 @@
   },
   "Reconstructed memory": {
     "line": "Sometimes the most vivid detail you remember came from someone else’s story.",
-    "idea": "Remembering an event can bring together what you saw and what you heard about it later. Once the pieces fit together, even the detail somebody else supplied can feel like something you saw with your own eyes.",
+    "idea": "When you recall an event, details you learned later can slip into your memory and feel just as vivid as things you saw yourself.",
     "thought": "“I see it perfectly. In the wrong color.”",
     "cases": [
       [

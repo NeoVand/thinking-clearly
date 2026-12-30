@@ -96,7 +96,7 @@ dialog.detail,
   text-wrap:balance;
 }
 .folio .first>p {
-  font:italic 500 clamp(21px,6.84cqw,36px)/1.2 var(--folio-serif);
+  font:490 clamp(21px,6.52cqw,34px)/1.24 var(--folio-serif);
   letter-spacing:-.018em;
   margin:.67em 0 0;
   text-wrap:pretty;
@@ -232,7 +232,7 @@ dialog.detail,
     gap:2.4cqw 4cqw;
     padding:3.5cqw var(--folio-side) 7cqw;
   }
-  .folio .first>p { font-size:clamp(21px,7.3cqw,29px) }
+  .folio .first>p { font-size:clamp(21px,6.7cqw,29px) }
   .folio .chapter-link { margin-bottom:0 }
   .glance { margin-left:-1.6cqw;padding:3.2cqw 3.5cqw }
   .glance dl { gap:1.6cqw }
@@ -298,4 +298,29 @@ dialog.detail,
   .full-plate { inset:0 }
   .detail .folio .first h1,.detail .folio .first h1.long-word { font-size:36pt }
   .glance,.lessons,.casebook { break-inside:avoid }
+}
+
+/* Start the picture alongside the definition. The taller of the two text
+   columns sets the bottom of the spread, never the top of the drawing. */
+@media screen and (min-width:761px){
+ .folio .hero-plate{align-items:start}
+ .frontispiece .full-plate{background-position:center top}
+ html[data-theme=dark] .folio.frontispiece .hero-plate .full-plate{mask-position:center top}
+ .hero-plate .die-game .main-art{width:96%}
+ .hero-plate .plate-ink{margin-top:1cqw}
+ .folio .glance{align-self:start}
+}
+@media screen and (min-width:1041px){
+ .folio .spread{
+   grid-template-columns:30% minmax(0,1fr) 26%;
+   column-gap:2.1cqw;
+   min-height:60cqw;
+ }
+ .folio .casebook .case{
+   display:flow-root;padding:.9cqw .93cqw 1cqw;border-radius:.36cqw;
+ }
+ .casebook .case-print{width:39%;float:left;margin:0 .84cqw .34cqw 0}
+ .casebook .case-text{padding:0}
+ .folio .casebook .case h3{text-wrap:pretty;font-size:clamp(20px,1.65cqw,32px)}
+ .folio .casebook .case p{text-wrap:pretty}
 }

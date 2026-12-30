@@ -10,7 +10,7 @@ const url=pathToFileURL(path.resolve(process.argv[3]||'edition/index.html')).hre
 (async()=>{const b=await chromium.launch({channel:'chrome'});try{
 const page=await b.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
 const board=async(name,files,w=460,h=288,n=3)=>{
-  const ps=[];for(const [i,f]of files.entries())ps.push({input:await sharp(folder+f+'.jpg').resize(w,h,{fit:name==='walls'?'contain':'cover',position:'top',background:'#534b43'}).png().toBuffer(),left:(i%n)*(w+8),top:Math.floor(i/n)*(h+8)});
+  const ps=[];for(const [i,f]of files.entries())ps.push({input:await sharp(folder+f+'.jpg').resize(w,h,{position:'top'}).png().toBuffer(),left:(i%n)*(w+8),top:Math.floor(i/n)*(h+8)});
   await sharp({create:{width:n*(w+8)-8,height:Math.ceil(files.length/n)*(h+8)-8,channels:3,background:'#534b43'}}).composite(ps).jpeg({quality:90}).toFile(folder+name+'.jpg');
 };
 async function snap(route,tag=route.replace('/','-'),full=false){
@@ -38,9 +38,7 @@ console.log('Screens ready');
 for(const [width,height]of [[390,844],[820,1180]]){await page.setViewportSize({width,height});for(const r of views)await snap(r,width+'-'+r.replace('/','-'))}
 await page.setViewportSize({width:1440,height:900});
 const groups=await page.evaluate(()=>sections.map(g=>g.id)),articles=await page.evaluate(()=>atlas.map(e=>e.id));
-for(const r of ['all',...groups])await snap(r,'full-'+r,true);
-const pages=await page.evaluate(()=>Object.fromEntries(['posters','life'].map(s=>[s,Math.ceil(atlas.length/(window.wallSize?.(s==='life')||6))])));
-for(const r of ['posters','life'])for(let i=1;i<=pages[r];i++)await snap(r+'/page-'+i,'full-'+r+'-'+i,true);
+for(const r of ['all',...groups,'posters','life'])await snap(r,'full-'+r,true);
 for(const id of articles){
  await snap('all/'+id,'read-'+id);
  await page.evaluate(()=>{const d=document.querySelector('dialog');d.querySelector('details').open=true;d.style.cssText='position:relative;inset:auto;max-height:none;height:auto;overflow:visible;margin:20px auto';});
@@ -48,6 +46,12 @@ for(const id of articles){
 }
 await board('stories',articles.map(id=>'read-'+id),162,101,9);
 await board('families',groups.map(r=>'full-'+r),360,270,3);
-await board('walls',['posters','life'].flatMap(r=>Array.from({length:pages[r]},(_,i)=>'full-'+r+'-'+(i+1))),212,220,5);
+// The collections have different row counts. Preserve both full scrolls and
+// line up their footers on the proof without cropping or stretching either.
+const [prints,scenes]=await Promise.all(['posters','life'].map(r=>
+  sharp(folder+'full-'+r+'.jpg').resize({height:3000}).png().toBuffer({resolveWithObject:true})));
+await sharp({create:{width:prints.info.width+8+scenes.info.width,height:3000,channels:3,background:'#534b43'}})
+  .composite([{input:prints.data,left:0,top:0},{input:scenes.data,left:prints.info.width+8,top:0}])
+  .jpeg({quality:90}).toFile(folder+'walls.jpg');
 console.log('Finished',fs.readdirSync(folder).length);
 }finally{await b.close()}})();

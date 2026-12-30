@@ -6,7 +6,7 @@ const modes = ['map','all','posters','life'];
 const views = ['Map','All ideas','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
 // Keep each revised animation and its resting print on the same cache key.
-const asset = window.resolvePlate || (path=>path+'?edition='+(/night[013]\.(gif|webp)$/.test(path)?7:6));
+const asset = window.resolvePlate || (path=>path+'?edition='+(path.startsWith('art/frontispieces/')?12:/night[013]\.(gif|webp)$/.test(path)?7:6));
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');
@@ -144,26 +144,10 @@ function drawMap(){
       <a href="#all" class="browse">${searchIcon} Explore all ${atlas.length} ideas</a>
     </div>${doors}</section>`;
 }
-// Interleave families so each new sheet starts somewhere different from the last idea.
+// Interleave the six families so neighboring prints come from different chapters.
 const wall=Array.from({length:Math.max(...sections.map(g=>g.articles.length))},(_,i)=>sections.map(g=>g.articles[i]).filter(Boolean)).flat();
 // Place the die next to the balloon in the opening row.
 [wall[3],wall[5]]=[wall[5],wall[3]];
-let page=0;
-function movePage(to){
-  const sheets=Math.ceil(wallEntries().length/wallSize(mode==='life'));
-  page=(to+sheets)%sheets;
-  history.pushState(null,'',wallURL());
-  paintSheet();
-  window.scrollTo(0,0);
-}
-function wallURL(){
-  const suffix=wallSuffix();
-  return '#'+mode+(page||suffix?'/page-'+(page+1):'')+suffix;
-}
-function paintSheet(){
-  activeList=wallEntries();
-  paintWall();
-}
 // The lettering is part of each engraving. The HTML heading stays in the
 // accessibility tree and stands in for the print on a slow connection.
 function bookTitle(title){
@@ -175,7 +159,7 @@ function drawExamples(){
   const life=mode==='life';
   const hero=bookTitle(life?'Examples':'Poster wall');
   main.innerHTML=`<section class="wall wrap">${wallView(life,hero)}${ornament('shore','coast')}</section>`;
-  paintSheet();
+  paintWall();
 }
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’']/g,'').replace(/[-‐‑–—]/g,' ');
@@ -394,20 +378,14 @@ function render(immediate=false){
   const finishTurn=window.beginTurn?.(last,selected);
   clearTimeout(rollTimeout);
   rolls=[];
-  const previousPage=page;
-  const pageFromURL=/^page-\d+$/.test(id)?Number(id.slice(5))-1:0;
-  if(['posters','life'].includes(newMode)){
-    const rows=wallEntries(),perPage=wallSize(newMode==='life');
-    page=selected?Math.floor(Math.max(0,rows.indexOf(selected))/perPage):Math.min(Math.ceil(rows.length/perPage)-1,Math.max(0,pageFromURL));
-  }
   if(mode!==newMode){
     mode=newMode;
     lastFocus=null;
     drawGallery();
     window.scrollTo(0,0);
   }
-  else if(isWall()&&(previousPage!==page||activeList!==wallEntries())){
-    paintSheet();
+  else if(isWall()&&activeList!==wallEntries()){
+    paintWall();
     window.scrollTo(0,0);
   }
   document.title=selected?selected.name+' — Second Look':(mode==='map'?'Second Look — How we fool ourselves':label()+' — Second Look');
@@ -441,6 +419,7 @@ function render(immediate=false){
     dialog.close();
     if(searchRequested&&mode==='all')findIdeas();
     else if(last&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
+    else if(isWall()&&!last)restoreWall(id);
     searchRequested=false;
   }
   finishTurn?.();
@@ -504,7 +483,6 @@ window.addEventListener('keydown',ev=>{
    ev.preventDefault();
    findIdeas();
  }else if(!dialog.open&&/^[1-4]$/.test(ev.key))location.hash=modes[+ev.key-1];
- else if(!dialog.open&&isWall()&&['ArrowRight','ArrowLeft'].includes(ev.key))movePage(ev.key==='ArrowRight'?page+1:page-1);
  else if(selected&&['ArrowRight','ArrowLeft'].includes(ev.key)){
    const link=dialog.querySelectorAll('.paging a')[Number(ev.key==='ArrowRight')];
    if(link)pageTo(link.hash);
@@ -552,7 +530,7 @@ window.addEventListener('touchend',ev=>{
  if(selected){
    const a=dialog.querySelectorAll('.paging a')[Number(dx<0)];
    if(a)pageTo(a.hash);
- }else if(!dialog.open&&isWall())movePage(dx<0?page+1:page-1);
+ }
 },{passive:true});
 window.addEventListener('hashchange',()=>window.changeView(render));
 render();

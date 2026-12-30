@@ -1,4 +1,4 @@
-// A quiz uses the same six scenes as the open sheet. Each pair of alternatives
+// A quiz uses the scenes in the current collection. Each pair of alternatives
 // is chosen for that scene so two overlapping ideas needn't compete for credit.
 ;(() => {
   const clues = {
@@ -135,16 +135,37 @@
     }
   }
 
-  // One run per visit. Filters, sheet changes and opening a story keep
+  // Answers make every row taller. While the toolbar is pinned, keep the
+  // first unobscured story heading in place as all the rows above it change.
+  function bookmark(deck) {
+    const tools = deck.parentElement.querySelector('.wall-tools');
+    const edge = tools.getBoundingClientRect().bottom;
+    if(deck.getBoundingClientRect().top >= edge){
+      const y = scrollY;
+      return () => window.scrollTo(0,y);
+    }
+    const titles = deck.querySelectorAll('h2');
+    const index = [...titles].findIndex(el=>el.getBoundingClientRect().top >= edge);
+    // WebKit can temporarily release a sticky toolbar while replacing
+    // the cards. Measure both layouts against the viewport itself.
+    const position = () => index<0 ? deck.getBoundingClientRect().bottom :
+      deck.children[index].querySelector('h2').getBoundingClientRect().top;
+    const before = position();
+    return () => window.scrollBy({top:position()-before,behavior:'instant'});
+  }
+
+  // One run per visit. Filters and opening a story keep
   // previous guesses and the order of choices on unanswered scenes intact.
   const runs = new WeakMap();
-  function paint(root) {
+  function paint(root,content) {
     const toggle = root.querySelector('.spot-toggle');
     const deck = root.querySelector('.deck');
     const on = root.classList.contains('spot-on');
     toggle.onclick = () => {
+      const restore = bookmark(deck);
       root.classList.toggle('spot-on');
       paintWall();
+      restore();
     };
     toggle.setAttribute('aria-pressed',String(on));
     toggle.querySelector('span').textContent = on ? 'Show answers' : 'Guess the bias';
@@ -157,27 +178,34 @@
     const tally = document.createElement('div');
     tally.className = 'spot-tally';
     tally.innerHTML = `<span class="spot-prompt">Which idea fits each scene?</span>
-      <span class="spot-dots" aria-hidden="true"></span>
+      <progress class="spot-progress" aria-hidden="true" value="0" max="${activeList.length}"></progress>
       <span class="spot-score" role="status" aria-atomic="true"></span>`;
     deck.before(tally);
+    const finish = document.createElement('div');
+    deck.after(finish);
 
     function update() {
       const answered = current.filter(q=>q.pick);
       const correct = answered.filter(q=>q.pick===q.entry).length;
       const done = answered.length===current.length;
+      tally.querySelector('.spot-progress').value = answered.length;
       tally.querySelector('.spot-score').textContent = done ? correct+' of '+current.length+' correct' :
         answered.length+' of '+current.length+' answered';
-      tally.querySelector('.spot-dots').innerHTML = current.map(q=>{
-        if(!q.pick)return '<span></span>';
-        return q.pick===q.entry ? '<span class="spot-yes">'+check+'</span>' :
-          '<span class="spot-no">'+icon('close')+'</span>';
-      }).join('');
-      if(!done)return;
-      const finish = document.createElement('div');
+      if(!done){
+        const remaining = current.length - answered.length;
+        finish.className = 'spot-tally spot-continue';
+        finish.innerHTML = `<span>${remaining} to go</span><button type="button">
+          Next unanswered ${icon('next')}</button>`;
+        finish.querySelector('button').onclick = () => {
+          const choice = deck.querySelector('.spot-options button');
+          choice.focus({preventScroll:true});
+          choice.closest('.spot-card').scrollIntoView({block:'center'});
+        };
+        return;
+      }
       finish.className = 'spot-tally spot-finish';
       finish.innerHTML = `<span>${correct} of ${current.length} correct</span><button type="button">
-        ${icon('surprise')} Try this sheet again</button>`;
-      deck.after(finish);
+        ${icon('surprise')} Try again</button>`;
       finish.querySelector('button').onclick = () => {
         for(const q of current)round.delete(q.entry);
         paintWall();
@@ -186,8 +214,8 @@
       };
     }
 
-    for(const link of deck.querySelectorAll('a.vignette')){
-      const entry = lookup[link.hash.split('/')[1]];
+    for(const link of content.querySelectorAll('a.vignette')){
+      const entry = lookup[link.getAttribute('href').split('/')[1]];
       if(!round.has(entry)) round.set(entry,{entry,choices:options(entry)});
       const q = round.get(entry);
       current.push(q);

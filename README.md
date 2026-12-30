@@ -4,7 +4,7 @@
 
 [![The map, the octopus gallery, a reading spread and the harborside Examples page](docs/reading-edition.webp)](https://neovand.github.io/thinking-clearly/#all)
 
-An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and its share of the 87 ideas. Every entry has two everyday scenes, an exception, a practical check and research notes.
+An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and its share of the 87 ideas. Each entry opens with a plain-language definition, followed by two everyday scenes, an exception, a practical check and research notes.
 
 ## After dark
 
@@ -19,12 +19,12 @@ The six [night map illustrations and prompts](art/edition/twilight/) use gold, v
 ## Explore the guide
 
 - [**All 87 ideas**](https://neovand.github.io/thinking-clearly/#all) opens a gallery of illustrated ideas. Switch to **Index** to browse by question and family.
-- [**Posters**](https://neovand.github.io/thinking-clearly/#posters) pairs each idea with a line you might catch yourself saying. The poster opens its article. **View print** opens a full-size preview. Swipe or use the arrow keys to browse the whole set or a single family. **Download PNG** saves the current design at 1800 × 2700 pixels, using the existing illustration and freshly typeset lettering. Opening the source HTML directly from disk offers printing instead.
-- [**Examples**](https://neovand.github.io/thinking-clearly/#life) shows six situations at a time. Try **Guess the bias** for three choices per scene, a short explanation and a score for the sheet. Guesses stay with you as you filter, turn sheets and read articles during a visit to Examples.
+- [**Posters**](https://neovand.github.io/thinking-clearly/#posters) shows all 87 prints in one scroll. Each pairs an idea with a line you might catch yourself saying. The poster opens its article. **View print** opens a full-size preview. Swipe or use the arrow keys to browse the whole set or a single family. **Download PNG** saves the current design at 1800 × 2700 pixels, using the existing illustration and freshly typeset lettering. Opening the source HTML directly from disk offers printing instead.
+- [**Examples**](https://neovand.github.io/thinking-clearly/#life) shows all 87 situations on a single page. Try **Guess the bias** for three choices per scene, a short explanation and a running score. Your answers and reading position survive switches between the quiz and the examples. Use **Next unanswered** at the end to pick up a skipped question.
 
 [![Evidence, Influence, Attention, Value, Time and Chance in daylight and at night](docs/chapters.webp)](https://neovand.github.io/thinking-clearly/#evidence)
 
-Follow any family from the map, search or gallery. Each chapter opens with a question, an illustrated title and the number of ideas in that family. Switch between **Gallery** and **Index** to see full prints or a compact illustrated list. The numbers in each chapter match the full index. The links at the bottom take you to adjacent chapters or to posters and examples from that family.
+Follow any family from the map, search or gallery. On either wall, focus a card and use the left and right arrow keys to move between neighbors. Each chapter opens with a question, an illustrated title and the number of ideas in that family. Switch between **Gallery** and **Index** to see full prints or a compact illustrated list. The numbers in each chapter match the full index. The links at the bottom take you to adjacent chapters or to posters and examples from that family.
 
 Press **/** to search by idea, family or situation. Try “camera” or “second opinion”. Pick an illustrated result with the arrow keys and Enter. Escape closes suggestions. In a story, use arrow keys or swipe to turn pages. On a wide screen, use the arrow beside **In real life** to switch between the two stories. Smaller screens show both. Each family's first article offers an interactive experiment.
 
@@ -63,7 +63,7 @@ npm run review
 
 ## Artwork
 
-The six chapters, gallery, Poster Wall and Examples share [36 illustrated headings](edition/art/frontispieces/). Each has a wide and a compact composition in daylight and at night. The [three design studies and image generation prompts](art/edition/frontispieces/) trace the route from screenshots of the earlier site to the new lettering, characters and scenery.
+The six chapters, gallery, Poster Wall and Examples share [36 illustrated headings](edition/art/frontispieces/). Each has a wide and a compact composition in daylight and at night. The [three design studies and image generation prompts](art/edition/frontispieces/) trace the route from screenshots of the earlier site to the original lettering and scenery. The [second set of illustration prompts](art/edition/bestiary/) covers the eight new pairs of characters in both formats.
 
 The [map and reader illustrations](art/edition/atelier) include a hand-lettered title, six chapter scenes, six horizons and a set of small engravings. Each cloud has its own wind speed, vertical drift and response to the pointer. A small WebGL canvas adds reflected light to the water. The complete print remains in place when WebGL is unavailable.
 

@@ -4,7 +4,7 @@ const entries = [
     "name": "Confirmation bias",
     "family": "Evidence",
     "question": "What would change my mind?",
-    "idea": "Once you’re rooting for an answer, you start grading on a curve. One shaky clue in its favor gets a pass. A whole stack of evidence against it gets sent back for more work.",
+    "idea": "We tend to look for evidence that supports what we already believe and discount evidence that challenges it. A bad review has to work harder when you love the place.",
     "cases": [
       [
         "The sunny apartment",
@@ -40,7 +40,7 @@ const entries = [
     "name": "Sunk cost fallacy",
     "family": "Value",
     "question": "Would I still choose this today?",
-    "idea": "When you’ve poured hours or money into something, walking away feels like wasting it all. So you put in more. The old expense is gone either way. You still get to decide what happens to the next dollar.",
+    "idea": "You keep going because of what you’ve already spent, even when stopping would leave you better off. You can’t get that time or money back either way.",
     "cases": [
       [
         "One more repair",
@@ -68,7 +68,7 @@ const entries = [
     "name": "Social proof",
     "family": "Influence",
     "question": "Who made up their own mind?",
-    "idea": "Other people’s choices can save us the work of finding out for ourselves. The trouble is, they may have had exactly the same idea. What looks like a landslide can start with one coin toss.",
+    "idea": "When we’re unsure, we often take other people’s choices as a sign of what’s good. The first person in line may be guessing too.",
     "cases": [
       [
         "The long line",
@@ -96,7 +96,7 @@ const entries = [
     "name": "Anchoring",
     "family": "Attention",
     "question": "Who picked the first number?",
-    "idea": "A number can sneak into your judgment simply by getting there first. You move away from it as you learn more, but often stop too soon. An ambitious asking price has just done some negotiating on its own.",
+    "idea": "The first number you hear can pull your estimate toward it, even if the person who suggested it picked it out of thin air.",
     "cases": [
       [
         "The used camera",
@@ -128,7 +128,7 @@ const entries = [
     "name": "Planning fallacy",
     "family": "Time",
     "question": "How long did it take last time?",
-    "idea": "When we estimate a job, we picture ourselves doing the job. We rarely picture ourselves looking for the ladder. All those little delays vanish from the plan, even when they turn up every Saturday.",
+    "idea": "We tend to underestimate how long a job will take by picturing a smooth run and overlooking past delays. In the estimate, there’s always enough tape.",
     "cases": [
       [
         "Done by lunch",
@@ -156,7 +156,7 @@ const entries = [
     "name": "Gambler’s fallacy",
     "family": "Chance",
     "question": "Can the next roll remember?",
-    "idea": "A long streak makes us expect a correction. But a fair die has no way to keep score. Over many rolls, the early streak can shrink to a tiny fraction of the total without a single catch-up roll.",
+    "idea": "A long run of misses can make a win feel overdue. A fair die gives you the same chance of rolling a six whether you’ve missed once or a hundred times.",
     "cases": [
       [
         "Waiting for six",

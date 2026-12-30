@@ -23,7 +23,6 @@ html[data-theme=dark] #theme .icon-sun{display:block;color:var(--accent)}
  [data-theme=dark] :is(.cut>div,.link-print,.case-print,.margin-print,.example-print,.finder-picture,.cover,.wall .impression):after{
   filter:brightness(0) saturate(100%) invert(6%) sepia(70%) saturate(632%) hue-rotate(169deg) brightness(96%)
  }
- [data-theme=dark] .spot{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
  [data-theme=dark] .family-mark{fill:var(--ink);color:var(--ink)}
 }
 /* A change in ambient light, with one continuous exposure. */
@@ -84,10 +83,9 @@ html.eclipse::view-transition-old(root){z-index:1;mix-blend-mode:normal;animatio
  [data-theme=dark] :is(.topic:hover,.cover:hover h2,.cover span,.siblings a[aria-current=page],.siblings a:hover){color:var(--accent)}
  [data-theme=dark] :is(.cut,.vignette) p{color:var(--chalk)}
  [data-theme=dark] .wall .wall-topics{background:transparent}
- [data-theme=dark] .wall .wall-filter select,[data-theme=dark] .wall .leaf button{
+ [data-theme=dark] .wall .wall-filter select{
    background-color:var(--surface);border-color:var(--rule-color)
  }
- [data-theme=dark] .wall .leaf button:hover{background:var(--accent);color:var(--paper)}
  [data-theme=dark] .wall .broadside{--ink:#171211;--paper:#fffcef}
  [data-theme=dark] .wall .broadside .impression:after{filter:brightness(.08) sepia(.3) saturate(2) hue-rotate(174deg)}
  [data-theme=dark] .coast{height:auto}
@@ -113,4 +111,16 @@ html.eclipse::view-transition-old(root){z-index:1;mix-blend-mode:normal;animatio
    clip-path:none;display:flex;flex-direction:column;justify-content:center;
    font:720 15cqw/1 var(--display);letter-spacing:-.06em
  }
+}
+
+/* Let the fibres read at night as well. Dark ink multiplied by an ivory
+   sheet hides almost all its grain. Subtract the stock's warm base instead
+   to reveal the same fine variation on indigo paper, even inside the reader. */
+@media screen{
+  html[data-theme=dark] :is(body,.compass,.wall .wall-tools,.index .ribbon,
+       .index .search,dialog.about,dialog.detail,.folio .spread,.detail .folio .bar,.folio .glance){
+    background-image:var(--grain),linear-gradient(#eedcc8,#eedcc8);
+    background-blend-mode:difference,normal;
+    background-size:560px auto,auto;
+  }
 }

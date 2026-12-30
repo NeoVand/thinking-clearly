@@ -4,6 +4,17 @@
   const status = text => `<p class="exp-answer" role="status" aria-atomic="true">${text}</p>`
   const press = (control, state) => control.setAttribute('aria-pressed', String(state))
 
+  // The reader calls mount for every article, including those without a study.
+  // Resolve each companion engraving through the same file / offline catalogue
+  // as the other night plates. CSS can then swap it without remounting a study.
+  function lightSpots(root, id) {
+    const spots = ['quill', 'rose', 'quotes', 'scope', 'book']
+    for (const mark of root.querySelectorAll('.folio .spot')) {
+      const key = mark.matches('.exercise-print') ? id : spots.find(name => mark.classList.contains(name))
+      if (key) mark.style.setProperty('--night-spot', `url("${nightPrint('reader-' + key)}")`)
+    }
+  }
+
   const studies = new Map([
     ['confirmation', {
       title: 'Can you break the rule?',
@@ -132,6 +143,7 @@
       </section>`
     },
     mount(root, id) {
+      lightSpots(root, id)
       const study = studies.get(id)
       if (!study) return
       const el = root.querySelector(`[data-experiment="${id}"]`)

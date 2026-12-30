@@ -33,13 +33,20 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       await p.evaluate(hash=>location.hash=hash,route);
       await p.waitForFunction(r=>document.body.dataset.mode===r&&!document.documentElement.classList.contains('changing-scene'),route);
     };
+    const titleBounds=new Map();
     const checkTitle=async(section,theme)=>{
       const size=p.viewportSize().width<=695?'-small':'';
-      const file=await p.locator('.intro h1 img').evaluate(async i=>{
+      const {file,x,width}=await p.locator('.intro h1 img').evaluate(async i=>{
         await i.decode();
-        return new URL(i.currentSrc).pathname;
+        const {x,width}=i.getBoundingClientRect();
+        return {file:new URL(i.currentSrc).pathname,x,width};
       });
       assert.equal(file,'/art/frontispieces/'+section+size+'-'+theme+'.webp');
+      const viewport=JSON.stringify(p.viewportSize());
+      if(!titleBounds.has(viewport))titleBounds.set(viewport,{x,width});
+      const first=titleBounds.get(viewport);
+      assert.ok(width>0&&Math.abs(x-first.x)<=1&&Math.abs(width-first.width)<=1,
+        section+' banner edges differ from All at '+viewport);
     };
     const reels=new Set();
     p.on('request',r=>{
@@ -108,7 +115,7 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     await p.evaluate(()=>ink.length=0);
     for(const route of ['posters','life','attention','map','all']){
       await open(route);
-      if(['posters','life'].includes(route))await checkTitle(route,'day');
+      if(route!=='map')await checkTitle(route,'day');
     }
     assert.equal(await p.evaluate(()=>ink.length),0);
     await p.locator('#motion').click();
@@ -122,11 +129,12 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     await p.emulateMedia({reducedMotion:'reduce'});
     await p.evaluate(()=>ink.length=0);
     await p.locator('#theme').click();await expectTheme('dark');
+    const chapters=await p.evaluate(()=>sections.map(g=>g.id));
     for(const [width,height] of [[320,568],[390,844],[820,1180],[1024,768],[1440,960]]){
       await p.setViewportSize({width,height});
-      for(const section of ['map','all','posters','life','attention']){
+      for(const section of ['map','all','posters','life',...chapters]){
         await open(section);
-        if(['all','posters','life'].includes(section))await checkTitle(section,'night');
+        if(section!=='map')await checkTitle(section,'night');
         const problems=await p.evaluate(async()=>{
           await Promise.all([...document.querySelectorAll('img[data-scene]')].filter(i=>!i.loading||i.loading!=='lazy').map(i=>i.decode()));
           const issues=[];

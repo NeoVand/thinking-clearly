@@ -1,45 +1,49 @@
-/* A round of six, printed in the margins of the current Examples sheet. */
-.wall .spot-toggle {
-  flex:none;gap:.45em;min-height:clamp(44px,3.57cqw,72px);padding:.48em 1em;border-radius:3em;
-  font:800 clamp(16px,1.3vw,22px)/1.1 var(--caps);letter-spacing:.018em;white-space:nowrap;
-  background:var(--ink);color:var(--paper);
-  box-shadow:inset 0 0 0 2.5px var(--ink),inset 0 0 0 3.5px #cfa75899;
+/* The guessing game is stamped in marigold ink, with a red eye and a
+   second inner keyline. The paper-coloured state reveals the answers. */
+.wall .spot-toggle{
+  --stamp:#ffc454;--stamp-ink:#28150d;
+  flex:none;gap:.48em;min-height:clamp(44px,3.57cqw,72px);padding:.36em 1.04em .4em .79em;
+  font:800 clamp(16px,1.37cqw,25px)/1 var(--caps);letter-spacing:.015em;
+  background:var(--stamp);color:var(--stamp-ink);
+  border:1.3px solid var(--stamp-ink);border-radius:4em;
+  box-shadow:0 2px 0 #40220c,inset 0 0 0 2.25px var(--stamp),inset 0 0 0 3px #86420c;
 }
-.wall .spot-toggle svg.spot-eye {width:1.72em;height:1.36em;overflow:visible}
-.wall .spot-toggle .spot-eye circle {fill:#c22d14}
-.wall .spot-toggle .spot-eye path:last-child {stroke:#fff7db}
-.wall .spot-toggle[aria-pressed=true] {color:var(--ink);background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.wall .spot-toggle:is(:hover,:focus-visible) {box-shadow:inset 0 0 0 2px var(--accent)}
-[data-theme=dark] .wall .spot-toggle[aria-pressed=false] {
-  background:var(--accent);box-shadow:inset 0 0 0 2.5px var(--accent),inset 0 0 0 3.5px #4a221c;
-}
+.wall .spot-toggle .spot-eye{width:1.85em;height:1.44em;overflow:visible;stroke:var(--stamp-ink)}
+.wall .spot-toggle .spot-eye path:first-child{fill:#fff7df}
+.wall .spot-toggle .spot-eye circle{fill:#c83015}
+.wall .spot-toggle .spot-eye path:last-child{stroke:#fff7db}
+.wall .spot-toggle[aria-pressed=true]{--stamp:var(--edge-paper);--stamp-ink:var(--ink);box-shadow:none}
+[data-theme=dark] .wall .spot-toggle[aria-pressed=false]{border-color:var(--stamp);box-shadow:inset 0 0 0 2px var(--stamp),inset 0 0 0 3px #4a221c}
+.wall .spot-toggle:is(:hover,:focus-visible){--stamp:#ffd989}
+.wall .spot-toggle[aria-pressed=true]:is(:hover,:focus-visible){--stamp:var(--paper);color:var(--accent)}
+.wall .spot-toggle[aria-pressed=true] .spot-eye path:first-child{fill:var(--paper)}
+.wall .spot-toggle:active{transform:translateY(1px)}
 .wall .spot-tally {
   margin:0 var(--inset) .9em;display:flex;gap:1.2em;justify-content:center;align-items:center;
   color:var(--lake);font:650 clamp(15px,1.12vw,21px)/1.25 DM,sans-serif;
   font-variant-numeric:tabular-nums;
 }
-.wall .spot-prompt,.wall .spot-finish>span {
+.wall .spot-prompt,.wall :is(.spot-finish,.spot-continue)>span {
   font:italic 620 1.4em/1.1 var(--reading);color:var(--ink);text-align:center
 }
 .wall .spot-tally::before,.wall .spot-tally::after {
   content:"";height:1px;flex:1;background:var(--rule-color)
 }
-.wall .spot-dots {display:flex;align-items:center;gap:.42em}
-.wall .spot-dots span {
-  border:1px solid var(--rule-color);border-radius:50%;width:1.24em;height:1.24em;
-  display:grid;place-items:center;
+.wall .spot-progress{
+  appearance:none;display:block;width:clamp(90px,15cqw,275px);height:.55em;overflow:hidden;
+  border:0;border-radius:1em;background-color:var(--rule-color);color:var(--accent)
 }
+.spot-progress::-webkit-progress-bar{background:transparent}
+.spot-progress::-webkit-progress-value{background:var(--accent);border-radius:1em}
+.spot-progress::-moz-progress-bar{background:var(--accent);border-radius:1em}
 .wall .spot-yes {color:var(--lake)}
 .wall .spot-no {color:var(--accent)}
 [data-theme=dark] .wall .spot-no {color:var(--red)}
-.wall .spot-dots span:has(svg) {border-color:currentColor}
-.wall .spot-dots svg.ink-mark {width:.94em;height:.94em}
-.wall .spot-dots .spot-yes svg.ink-mark {transform:translate(.1em,-.12em) scale(1.23)}
-.wall .spot-finish {margin-top:1.6em;flex-wrap:wrap}
-.wall .spot-finish button {
+.wall :is(.spot-finish,.spot-continue) {margin-top:1.6em;flex-wrap:wrap}
+.wall :is(.spot-finish,.spot-continue) button {
   min-height:44px;gap:.55em;font:800 1.14em/1 var(--caps);color:var(--accent);letter-spacing:.015em
 }
-.wall .spot-finish button:hover {text-decoration:underline;text-underline-offset:.24em}
+.wall :is(.spot-finish,.spot-continue) button:hover {text-decoration:underline;text-underline-offset:.24em}
 .wall .spot-card.vignette {
   display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:1fr auto;
   align-items:center;gap:clamp(10px,1.05vw,21px) 4%;container-type:inline-size;
@@ -86,16 +90,15 @@
 }
 @keyframes spot-reveal {from{opacity:.45}to{opacity:1}}
 @media(max-width:739px){
-  .wall .spot-toggle {font-size:16px;padding-inline:.9em}
+  .wall .spot-toggle {font-size:16px;padding-inline:.77em}
   .wall .spot-card.vignette {grid-template-columns:32% minmax(0,1fr);gap:12px 4%}
   .wall.spot-on .deck {row-gap:18px}
   .wall .spot-tally {flex-wrap:wrap;gap:.5em .85em}
   .wall .spot-tally::before,.wall .spot-tally::after {display:none}
   .wall .spot-prompt {width:100%}
-  .wall .spot-dots {gap:.28em}
 }
 @media(max-width:370px) {
-  .wall .spot-toggle {font-size:15px;padding-inline:.78em}
+  .wall .spot-toggle {font-size:14.5px;padding-inline:.6em}
   .wall .spot-tally {font-size:14px}
 }
 @media print {

@@ -2,7 +2,7 @@
 const stories = {
   "Contrast effect": {
     "line": "Even a modest apartment feels palatial when you’ve just toured a broom closet.",
-    "idea": "Every comparison needs a yardstick. If you haven’t picked one, whatever you saw a minute ago can do the job. A perfectly ordinary room acquires a few imaginary feet of floor space that way.",
+    "idea": "Seeing two things in quick succession can exaggerate the difference between them. After a tour of a tiny apartment, an ordinary living room looks palatial.",
     "thought": "“We could host Christmas in here!”",
     "cases": [
       [
@@ -35,7 +35,7 @@ const stories = {
   },
   "Framing": {
     "line": "Ninety-five parcels on time or five late? The same hundred, two different reactions.",
-    "idea": "Two descriptions can tell you exactly the same thing and leave you picturing quite different scenes. One fills the room with satisfied customers. The other puts you on the phone to the five who want refunds.",
+    "idea": "The same facts can sway you in different directions depending on how they’re worded. “95% on time” sounds more reassuring than “5% late.”",
     "thought": "“Five late? We can’t afford that.”",
     "cases": [
       [
@@ -68,7 +68,7 @@ const stories = {
   },
   "First and last impressions": {
     "line": "The middle of a list can be a terrible place to put the best candidate.",
-    "idea": "The first few items on a list get a head start. The last few may still be fresh when you’re asked to choose. If you rely on memory, a candidate’s time slot can quietly count toward the score.",
+    "idea": "We often remember the first and last items in a list better than the ones in the middle. Spare a thought for the third applicant of six.",
     "thought": "“Who was the third one again?”",
     "cases": [
       [
@@ -101,7 +101,7 @@ const stories = {
   },
   "Salience": {
     "line": "The loudest problem can jump the queue ahead of forty quieter ones.",
-    "idea": "A flash of color, a furious voice or one conspicuous flaw can win your attention in a second. Trouble starts when the thing that caught your eye also gets first claim on your time or money.",
+    "idea": "A detail can carry extra weight in a decision simply because it caught your attention. One loud complaint can set the agenda for an entire meeting.",
     "thought": "“Cancel lunch. They hate the logo.”",
     "cases": [
       [
@@ -134,7 +134,7 @@ const stories = {
   },
   "Inattentional blindness": {
     "line": "Count the flashes of a lighthouse and you might miss the whale.",
-    "idea": "You can look straight at something and miss it. When a task takes all your attention, even a spectacular surprise can slip by. Afterwards, “I didn’t see it” feels a lot like “It never happened.”",
+    "idea": "Watching one thing closely can make you miss an unexpected event in plain sight. You can count every pirouette and miss the dog onstage.",
     "thought": "“What dog?”",
     "cases": [
       [
@@ -167,7 +167,7 @@ const stories = {
   },
   "Missing signals": {
     "line": "A silent complaint box can mean wonderful service. Or a broken complaint box.",
-    "idea": "A complaint announces itself. A missing complaint leaves you to notice the gap. To learn anything from silence, you need an idea of what you would normally hear and some confidence that you can still hear it.",
+    "idea": "The absence of something you expected can be a valuable clue, but it’s easy to overlook. A broken complaints line has an excellent track record.",
     "thought": "“Finally, a quiet week.”",
     "cases": [
       [
@@ -200,7 +200,7 @@ const stories = {
   },
   "Availability heuristic": {
     "line": "One spectacularly bad night can feel more common than a hundred uneventful ones.",
-    "idea": "Try to judge how often something happens. If an example springs to mind, it’s tempting to think there must be plenty more. A particularly good storyteller can do wonders for the apparent size of a problem.",
+    "idea": "We often judge how common something is by how easily we can recall an example. Vivid stories give rare events an unfair advantage.",
     "thought": "“Those things are everywhere.”",
     "cases": [
       [
@@ -233,7 +233,7 @@ const stories = {
   },
   "The identifiable victim": {
     "line": "One child with a name and a face can draw help away from equally cold children.",
-    "idea": "A photograph gives you someone to care about. A tally asks you to imagine the people behind it. That small difference in effort can influence who gets help when there’s only so much to go around.",
+    "idea": "When we can picture one person in trouble, we may be more willing to help than when we hear about a whole group facing the same problem.",
     "thought": "“Can we get him a coat today?”",
     "cases": [
       [
@@ -266,7 +266,7 @@ const stories = {
   },
   "News as a sample": {
     "line": "A canceled train makes the paper. The daily ten-minute delay rarely does.",
-    "idea": "An editor needs a reason to put something in the paper today. Something that happened yesterday, last Tuesday and practically every day since 1998 has a hard time passing that test. Count headlines and you inherit the editor’s priorities.",
+    "idea": "News favors the unusual. If you use headlines to judge how often things happen, spectacular mishaps can look common and daily nuisances almost extinct.",
     "thought": "“Another cancellation? That explains the hours.”",
     "cases": [
       [
@@ -299,7 +299,7 @@ const stories = {
   },
   "Novelty": {
     "line": "We can mistake the thrill of trying something for the pleasure of owning it.",
-    "idea": "The first time you try a new feature, it solves one problem for certain. For the next few minutes you’re curious and entertained. That little pleasure can sneak into your estimate of what you’ll get from it every day.",
+    "idea": "The pleasure of trying something new can make us overestimate its lasting value. A feature that delights you in the shop may get two outings at home.",
     "thought": "“Hang on. It talks to my phone?”",
     "cases": [
       [
@@ -332,7 +332,7 @@ const stories = {
   },
   "Affect heuristic": {
     "line": "Falling in love with a house can make a crack in the wall look smaller.",
-    "idea": "Ask how much you stand to gain and how much could go wrong. A strong feeling about the whole deal can answer both questions for you. Excitement makes the rewards look bigger and the risks smaller. Dread can do the reverse.",
+    "idea": "A good feeling about something can make the benefits look larger and the risks smaller. A bad feeling can tilt both judgments the other way.",
     "thought": "“Even the cracks have character.”",
     "cases": [
       [
@@ -365,7 +365,7 @@ const stories = {
   },
   "The professional lens": {
     "line": "Knowing a good solution can make it surprisingly hard to see a better one.",
-    "idea": "Practice teaches you which clues usually matter. The moment you recognize a familiar problem, your attention goes straight to those clues. Even as you hunt for a second solution, you may still be looking where you found the first.",
+    "idea": "Expertise can steer you toward the solutions you know best. When people miss the entrance, a sign painter thinks about lettering. A gardener notices the hedge.",
     "thought": "“I can fix that by Thursday.”",
     "cases": [
       [
@@ -398,7 +398,7 @@ const stories = {
   },
   "When to slow down": {
     "line": "A second thought can save you two dollars or cost you the first chord.",
-    "idea": "Thinking through each step helps when you’re checking an answer. A movement you’ve practiced for years may run smoothly because the steps have become one familiar action. Trying to direct each one again can break the rhythm.",
+    "idea": "Checking each step can catch a mistake in your reasoning. During a well-practiced task like playing a familiar tune, concentrating on each movement can trip you up.",
     "thought": "“Thumb first. Or was it the third finger?”",
     "cases": [
       [
@@ -435,7 +435,7 @@ const stories = {
   },
   "Decision fatigue": {
     "line": "After a long string of choices, “whatever comes with it” starts to sound perfect.",
-    "idea": "Toward the end of a long series of decisions, one feature starts to look particularly attractive. You can say yes and go home. What you end up buying may depend on how late in the afternoon someone asked.",
+    "idea": "After a string of demanding choices, you may give later ones less thought. Whatever the salesperson has already checked on the form starts to look remarkably suitable.",
     "thought": "“Please tell me it only comes in white.”",
     "cases": [
       [
@@ -468,7 +468,7 @@ const stories = {
   },
   "Survivorship bias": {
     "line": "Every bakery still in business sells sourdough. So did the four that folded.",
-    "idea": "Success tends to leave a forwarding address. You can visit a thriving shop or interview a famous musician. The people who tried the same thing and lost money are harder to find. Their experiences could change the advice considerably.",
+    "idea": "When we study only the people who succeeded, we can mistake a common habit for the secret of success. The people who failed may have done it too.",
     "thought": "“We’re going to need a stone oven.”",
     "cases": [
       [
@@ -501,7 +501,7 @@ const stories = {
   },
   "Selection into a program": {
     "line": "Some courses are very good at spotting the talent they promise to develop.",
-    "idea": "A program can turn out remarkable graduates simply by admitting remarkable beginners. When you look at the work on display, two questions get tangled up. How good is the teaching? How good are the auditions?",
+    "idea": "A course can get credit for skills its students had before they enrolled. The secret of a brilliant graduating class may be a tough entrance exam.",
     "thought": "“They painted that in a week?”",
     "cases": [
       [
@@ -534,7 +534,7 @@ const stories = {
   },
   "Sampling bias": {
     "line": "Who gets a chance to answer can settle the question before the survey begins.",
-    "idea": "A survey of ten thousand people can give you ten thousand honest answers to the wrong question. If the way you recruit leaves out people with different needs, the results may describe a much narrower group than you intended.",
+    "idea": "The way we choose whom to ask can distort the answer. A survey of library visitors at noon will miss people whose jobs keep them away until six.",
     "thought": "“We asked everyone who came in.”",
     "cases": [
       [
@@ -567,7 +567,7 @@ const stories = {
   },
   "Switching groups in a trial": {
     "line": "A fair lottery can lead to a lopsided comparison if people switch sides.",
-    "idea": "Drawing lots gives two groups a fair start. After that, the people finding it hardest may switch to the other group. Sort the results by where everyone finished and the group that took them in can look responsible for their struggles.",
+    "idea": "Drawing lots gives two groups a fair start. If the people struggling most switch sides, comparing the final groups can make the program they left look unusually effective.",
     "thought": "“Clearly we should all run hills.”",
     "cases": [
       [
@@ -600,7 +600,7 @@ const stories = {
   },
   "Cherry-picking": {
     "line": "An honest set of numbers can tell a tall story if you choose the dates.",
-    "idea": "Once you’ve seen the results, you know exactly which weeks, customers or attempts make you look good. Show only those and every figure can survive a fact-check while the conclusion falls apart.",
+    "idea": "Show only the results that support your argument and you can make a poor record look brilliant. Every number on the chart can be accurate.",
     "thought": "“Start the chart right there.”",
     "cases": [
       [
@@ -633,7 +633,7 @@ const stories = {
   },
   "Untestable promises": {
     "line": "A promise is hard to check when both possible outcomes count as good news.",
-    "idea": "A useful prediction takes a small risk. It names something you might see if the prediction is wrong. If every imaginable turn of events earns the same triumphant explanation, you’ve bought a story you can never check.",
+    "idea": "If no possible result would count against a claim, there’s no way to test it. The campaign gets credit whether the phone rings or stays silent.",
     "thought": "“They’re thinking about it. Very deeply.”",
     "cases": [
       [
@@ -666,7 +666,7 @@ const stories = {
   },
   "Causal shortcuts": {
     "line": "Two things can rise together because a third thing gave them both a lift.",
-    "idea": "When sales jump right after you change something, you’ve got a very attractive explanation. Before you give yourself all the credit, ask what prompted the change. That same thing might also have brought in the customers.",
+    "idea": "When two things change together, it’s tempting to assume that one caused the other. Heat can drive up both ice cream sales and sunburns.",
     "thought": "“Order ten more tables.”",
     "cases": [
       [
@@ -699,7 +699,7 @@ const stories = {
   },
   "Narrative bias": {
     "line": "A good story can make a connection feel true before anyone checks the dates.",
-    "idea": "Once you know the ending, you can choose a beginning that makes it feel inevitable. The events may all be real. It’s the little words in between, like “so” and “because,” that deserve another look.",
+    "idea": "A tidy story can make the causes of an event seem more certain than the evidence warrants. It’s easy to overlook facts that spoil the plot.",
     "thought": "“That’s where it all began.”",
     "cases": [
       [
@@ -732,7 +732,7 @@ const stories = {
   },
   "Associations and contagion": {
     "line": "A desk can lose half its charm the minute you learn who sat there.",
-    "idea": "It’s easy to feel as if a little of a person stays behind on the things they touch. Admiration or disgust can change what we’ll pay for an object, even what we imagine it can do.",
+    "idea": "Our feelings about a person can rub off on things they’ve owned. A musician’s old guitar may seem worth a fortune, even without the talent.",
     "thought": "“He sat here? Keep it.”",
     "cases": [
       [
@@ -765,7 +765,7 @@ const stories = {
   },
   "The Forer effect": {
     "line": "A description can fit you beautifully and fit everyone else in the room.",
-    "idea": "A broad statement leaves room for you to supply a very particular memory. Once you’ve filled in the details, it’s easy to credit the person who made the statement with knowing those details all along.",
+    "idea": "A vague description can feel uncannily personal, even when it fits almost everyone. You supply the details and the fortune teller gets the credit.",
     "thought": "“How did she know about the canoe?”",
     "cases": [
       [
@@ -798,7 +798,7 @@ const stories = {
   },
   "The limits of introspection": {
     "line": "We know what we chose. Why we chose it can take some detective work.",
-    "idea": "When someone asks why you picked one thing over another, you can usually offer a sensible answer. Sometimes you’re figuring it out on the spot, using much the same clues as anyone else watching you.",
+    "idea": "We can be sincere and still be wrong about what influenced a choice. Sometimes we piece together a plausible reason only after we’ve decided.",
     "thought": "“I go there for the soup.”",
     "cases": [
       [
@@ -831,7 +831,7 @@ const stories = {
   },
   "Fluent explanations": {
     "line": "It all makes perfect sense until the teacher hands you the chalk.",
-    "idea": "A good speaker does a lot of work for you, choosing the next step and pointing out which details matter. Following along feels so easy that you can leave with a generous estimate of what you’ll manage on your own.",
+    "idea": "When a teacher makes a lesson easy to follow, we can mistake that ease for evidence that we’ll remember the material or use it on our own.",
     "thought": "“I could do that. Probably.”",
     "cases": [
       [
@@ -864,7 +864,7 @@ const stories = {
   },
   "Empty reasons": {
     "line": "Sometimes “because” is followed by the very claim it was meant to explain.",
-    "idea": "The word “because” tells us a reason is coming. By the time someone finishes a confident sentence, we may have nodded along without noticing that all we got was a second helping of the claim.",
+    "idea": "A sentence can sound like an explanation without giving you a reason. Sometimes the words after “because” just repeat the claim in fancier language.",
     "thought": "“Ah, well, that explains it.”",
     "cases": [
       [
@@ -901,7 +901,7 @@ const stories = {
   },
   "Transfer of learning": {
     "line": "Recognizing a rule on a quiz is easier than spotting it out in the wild.",
-    "idea": "A lesson often supplies two things at once. It teaches a rule and tells you when to use it. Outside the lesson you’re on your own for that second part, and the clues can look quite different.",
+    "idea": "Knowing a rule in one setting doesn’t mean you’ll recognize it in another. Spotting a scam gets harder when the subject line no longer says “Quiz.”",
     "thought": "“I got full marks on this.”",
     "cases": [
       [
@@ -934,7 +934,7 @@ const stories = {
   },
   "Information bias": {
     "line": "A fact can be fascinating, easy to find and useless for the decision at hand.",
-    "idea": "Looking something up feels like progress. Once you’ve spent an hour getting an answer, it can be surprisingly hard to admit that you’d have made exactly the same choice either way.",
+    "idea": "We sometimes seek extra information even when no possible answer would change our decision. It feels like progress while the last seat sells.",
     "thought": "“Just checking what’s in the soup.”",
     "cases": [
       [
@@ -967,7 +967,7 @@ const stories = {
   },
   "Base-rate neglect": {
     "line": "A violin case is a fine clue. How many violinists are touring soloists?",
-    "idea": "We see a detail that fits a theory and skip a step. How common is the thing we suspect? A clue shared by plenty of ordinary cases may tell us very little.",
+    "idea": "A striking clue can make us overlook how common each possibility is. That violin case fits a soloist, but there are far more students than soloists.",
     "thought": "“She must be on tour.”",
     "cases": [
       [
@@ -1000,7 +1000,7 @@ const stories = {
   },
   "Probability neglect": {
     "line": "The image of a shattered vase stays vivid even when the odds fall a thousandfold.",
-    "idea": "Some outcomes come with such strong feelings that we respond much the same way whether they’re likely or barely possible. It happens with things we dread and things we’d dearly love.",
+    "idea": "Strong feelings about a possible outcome can make us pay too little attention to its odds. A thousandfold drop in risk may barely change what we’ll pay to avoid it.",
     "thought": "“But it was Grandma’s.”",
     "cases": [
       [
@@ -1033,7 +1033,7 @@ const stories = {
   },
   "Conjunction fallacy": {
     "line": "Every new detail makes the story easier to picture and harder to get exactly right.",
-    "idea": "A good story can make two things happening together sound likelier than one of them happening at all. But every way the whole story could come true already counts toward that one event.",
+    "idea": "A detailed prediction can sound likelier than a broader one that includes it. Adding another requirement can only leave the odds unchanged or lower them.",
     "thought": "“I can see her porch already.”",
     "cases": [
       [
@@ -1066,7 +1066,7 @@ const stories = {
   },
   "Small samples": {
     "line": "A perfect record is easier to keep when you’ve faced two shots.",
-    "idea": "A percentage can look impressively precise while resting on very few tries. When there’s little to count, one stroke of luck can make an ordinary performer look unbeatable or hopeless.",
+    "idea": "When a percentage rests on just a few observations, chance can push it to extremes. A goalkeeper can earn a perfect record in two kicks.",
     "thought": "“Hasn’t let one through all season.”",
     "cases": [
       [
@@ -1099,7 +1099,7 @@ const stories = {
   },
   "Misleading averages": {
     "line": "One generous neighbor can put almost everyone on the block below average.",
-    "idea": "Add up the numbers and divide by how many there are. That gives you the mean. A single large value can pull it so far from the crowd that it describes nobody in particular.",
+    "idea": "One unusually large or small number can pull the average far from what’s typical. A neighborhood can have an average donation that nobody gave.",
     "thought": "“Who here gave a hundred?”",
     "cases": [
       [
@@ -1132,7 +1132,7 @@ const stories = {
   },
   "The Will Rogers phenomenon": {
     "line": "One runner switches teams. Both teams get faster on paper.",
-    "idea": "A person below one group’s average can still be above another’s. Move that person across and the first group loses a low score while the second gains a high one. Both averages rise.",
+    "idea": "Moving one person can raise two groups’ averages without anyone improving. Their score just has to be below the old group’s average and above the new one.",
     "thought": "“Two records, one transfer.”",
     "cases": [
       [
@@ -1165,7 +1165,7 @@ const stories = {
   },
   "Clusters and coincidences": {
     "line": "A remarkable coincidence gets less mysterious when you count all its chances to happen.",
-    "idea": "After a match, we ask how likely that exact match was. A moment earlier, any of a hundred other matches might have given us just as good a story to tell.",
+    "idea": "We underestimate how often coincidences happen when we forget how many different matches would have surprised us. Any shared birthday could have earned a toast.",
     "thought": "“Of all the songs in the world!”",
     "cases": [
       [
@@ -1198,7 +1198,7 @@ const stories = {
   },
   "Regression to the mean": {
     "line": "When a dreadful week gets better, whatever you did on Monday can look brilliant.",
-    "idea": "An extreme result can take both a real problem and a run of bad luck. The problem may still be there next week. The extra helping of bad luck often drops out of the picture.",
+    "idea": "When luck plays a part, an unusually good or bad result tends to be followed by one closer to normal, even if nothing has changed.",
     "thought": "“Order more yellow paint.”",
     "cases": [
       [
@@ -1231,7 +1231,7 @@ const stories = {
   },
   "Luck and skill": {
     "line": "When enough people guess, somebody can look uncannily good at it.",
-    "idea": "We tend to judge the winner by the distance to second place. When a lot of people compete and luck matters, the winner may simply have had the most help from chance.",
+    "idea": "A spectacular result can make us overestimate someone’s skill. Give enough people a chance to guess and one may look like a genius.",
     "thought": "“I’m copying his picks next week.”",
     "cases": [
       [
@@ -1264,7 +1264,7 @@ const stories = {
   },
   "Illusion of control": {
     "line": "A lucky win can give an innocent little ritual a permanent job.",
-    "idea": "A win feels different when we’ve had a hand in the proceedings. It’s easy to give a gesture credit for the result, even when the gesture couldn’t possibly change the odds.",
+    "idea": "We sometimes believe our actions influence a chance result even when they leave the odds untouched. Picking your own raffle ticket can feel almost tactical.",
     "thought": "“Middle of the stack, please.”",
     "cases": [
       [
@@ -1301,7 +1301,7 @@ const stories = {
   },
   "Outcome bias": {
     "line": "A happy ending can make a reckless decision look like good judgment.",
-    "idea": "Once we know how a decision turned out, it’s hard to judge it fairly. The very same choice can earn praise or blame depending on a piece of news that came too late to help.",
+    "idea": "Knowing how a decision turned out can overshadow what the person knew when they made it. A lucky escape can make a reckless choice look wise.",
     "thought": "“See? We got away with it.”",
     "cases": [
       [
@@ -1334,7 +1334,7 @@ const stories = {
   },
   "Ambiguity aversion": {
     "line": "How much of a prize would you give up to know the odds?",
-    "idea": "Sometimes we’ll take a smaller prize for a little certainty about the rules. When one option gives us clear odds and the other leaves us guessing, we may treat the unknown odds as worse.",
+    "idea": "We often favor an option with known odds over one with uncertain odds, even when there’s no evidence that the mystery option is worse.",
     "thought": "“At least I know my chances.”",
     "cases": [
       [
@@ -1367,7 +1367,7 @@ const stories = {
   },
   "Rare shocks": {
     "line": "Saving a little every day looks clever until one accident costs you the lot.",
-    "idea": "Small savings turn up on every bill. A rare loss can stay off the books for years. That clean record may hide how much is riding on one pipe, one tray or one mistake.",
+    "idea": "When a serious loss happens rarely, a long run of small savings can hide the risk. One mishap can wipe out years of gains.",
     "thought": "“It’s been fine for years.”",
     "cases": [
       [
@@ -1400,7 +1400,7 @@ const stories = {
   },
   "Groupthink": {
     "line": "Everyone has a private objection. The meeting ends in unanimous agreement.",
-    "idea": "When raising a problem feels disloyal, people bite their tongues. Each person hears a roomful of apparent agreement. That makes the next objection even harder to voice, and a weak plan can sail through.",
+    "idea": "Pressure to agree can keep a group from questioning a weak plan. Once a few skeptics stay quiet, everyone else hears a roomful of support.",
     "thought": "“I hate to spoil the mood.”",
     "cases": [
       [
@@ -1437,7 +1437,7 @@ const stories = {
   },
   "False consensus": {
     "line": "Our own vote feels like a surprisingly good opinion poll.",
-    "idea": "We have ready access to all the reasons our choice makes sense. When we try to picture other people choosing, those same reasons come to mind. Our side of the vote can start to look crowded.",
+    "idea": "We tend to overestimate how many people share our tastes, opinions or habits. One early riser can end up planning a sunrise hike for the whole family.",
     "thought": "“Who doesn’t love a sunrise?”",
     "cases": [
       [
@@ -1470,7 +1470,7 @@ const stories = {
   },
   "Authority bias": {
     "line": "A Nobel Prize sounds impressive even when the question is how to learn French.",
-    "idea": "A hard-earned title is a useful shortcut when we need expert help. It can also open doors several corridors down from the subject the person actually knows. A claim gets a hearing on the strength of the name attached.",
+    "idea": "A respected title can make us trust a claim more than the evidence justifies, even when the expert is speaking outside their field.",
     "thought": "“Well, she did win the Nobel.”",
     "cases": [
       [
@@ -1503,7 +1503,7 @@ const stories = {
   },
   "Halo effect": {
     "line": "One beautiful menu and somehow we’re sure dinner will arrive on time.",
-    "idea": "An attractive quality can cast a flattering light on everything else about a person. We start feeling confident about traits we’ve had no chance to observe. A bad first impression can work in the other direction.",
+    "idea": "Admiring one thing about someone can lead you to assume they have other good qualities. A chess champion suddenly looks like a patient teacher.",
     "thought": "“Just look at that menu.”",
     "cases": [
       [
@@ -1536,7 +1536,7 @@ const stories = {
   },
   "Liking": {
     "line": "A good conversation can spare a bad offer a lot of awkward questions.",
-    "idea": "It feels good to agree with someone we like. That small pleasure can follow us from the conversation to the contract. We find ourselves saying yes to terms we’d have questioned from a stranger.",
+    "idea": "An offer can sound better simply because you like the person making it. A few minutes swapping dog stories can save a salesman some awkward questions.",
     "thought": "“His dog’s called Pickle too!”",
     "cases": [
       [
@@ -1573,7 +1573,7 @@ const stories = {
   },
   "Reciprocity": {
     "line": "A free slice of peach can leave you feeling you owe someone a basket.",
-    "idea": "A favor changes the question. A minute ago you were deciding whether you wanted something. Now you’re also wondering what kind of person would accept such kindness and walk away.",
+    "idea": "Even a favor you never asked for can leave you feeling obliged to return it. A free sample can make walking away feel rude.",
     "thought": "“I can’t leave empty-handed now.”",
     "cases": [
       [
@@ -1606,7 +1606,7 @@ const stories = {
   },
   "In-group favoritism": {
     "line": "A missed deadline can look surprisingly reasonable when it’s your team that missed it.",
-    "idea": "The closer we feel to a group, the easier it is to give its members the benefit of the doubt. We may even believe we’re applying the same rule to everyone.",
+    "idea": "We often give members of our own group more help or leeway than outsiders. The same foul looks smaller in a familiar jersey.",
     "thought": "“Surely we can bend the rule once.”",
     "cases": [
       [
@@ -1639,7 +1639,7 @@ const stories = {
   },
   "Status and envy": {
     "line": "A rival’s best quality can look like a drawback when it’s your specialty.",
-    "idea": "Someone else’s talent can be delightful right up to the point where it threatens our place. Then a decision about what would help the group quietly becomes a decision about who gets to shine.",
+    "idea": "We may hesitate to recommend someone who could outshine us, especially at the very thing we’re used to getting applause for.",
     "thought": "“Do we really need another tenor?”",
     "cases": [
       [
@@ -1672,7 +1672,7 @@ const stories = {
   },
   "Attribution error": {
     "line": "We spot a rude stranger long before we spot what they’re up against.",
-    "idea": "We see someone’s behavior in close detail. The instructions they’re following, the deadline they’re facing and the choices they’ve been given can be invisible. It’s tempting to fill in the gaps with a character judgment.",
+    "idea": "It’s easy to mistake someone’s reaction to a difficult situation for a lasting character trait. A librarian in a hurry becomes “that rude librarian.”",
     "thought": "“Well, she’s a ray of sunshine.”",
     "cases": [
       [
@@ -1705,7 +1705,7 @@ const stories = {
   },
   "Self-serving bias": {
     "line": "The pies sell out because you’re talented. The leftovers are the weather’s fault.",
-    "idea": "When things go well, we have a good view of all the work we put in. When things go badly, we get a much better view of everything beyond our control.",
+    "idea": "We’re often quicker to take credit for success than to accept responsibility for failure. A bull’s-eye proves we practiced, and a miss proves the board’s crooked.",
     "thought": "“Great recipe. Terrible weather.”",
     "cases": [
       [
@@ -1738,7 +1738,7 @@ const stories = {
   },
   "Social loafing": {
     "line": "When the whole boat gets the credit, it’s easier to let your oar coast.",
-    "idea": "A shared job can make our own contribution feel tiny and hard to see. If everyone gets the same result anyway, we may put in less effort than we would on our own.",
+    "idea": "People sometimes put less effort into a shared task than they would alone, especially when nobody can tell who did how much.",
     "thought": "“They’ve got it covered.”",
     "cases": [
       [
@@ -1771,7 +1771,7 @@ const stories = {
   },
   "Misaligned incentives": {
     "line": "Rewarding a fast repair can give you four closed tickets and one broken printer.",
-    "idea": "We pick something easy to count as a sign of success and reward people for improving the number. Sometimes the quickest way to earn the reward leaves the original problem untouched.",
+    "idea": "A reward can steer people toward the wrong goal. Pay people to close repair tickets quickly and you can get excellent paperwork for a broken printer.",
     "thought": "“Another ticket closed!”",
     "cases": [
       [
@@ -1804,7 +1804,7 @@ const stories = {
   },
   "Rewards and motivation": {
     "line": "Pay a child for every book and reading can start to feel like a job.",
-    "idea": "When a reward arrives every time we do something we love, it can change what brings us back. Once the payments stop, the old pleasure may have trouble competing with the feeling of working for free.",
+    "idea": "An expected prize for something you already enjoy can change why you do it. When the prizes stop, you may do it less often than before.",
     "thought": "“How much per chapter?”",
     "cases": [
       [
@@ -1841,7 +1841,7 @@ const stories = {
   },
   "Strategic misrepresentation": {
     "line": "The forecast that wins the contract may be one the bidder knows is impossible.",
-    "idea": "Sometimes the person making a forecast has a very good idea what will happen. They also know which number will get the job approved. The estimate you hear may be the second one.",
+    "idea": "To win approval, someone may deliberately exaggerate the benefits of a plan or play down how much time or money it will take.",
     "thought": "“We can tell them after they sign.”",
     "cases": [
       [
@@ -1874,7 +1874,7 @@ const stories = {
   },
   "The sleeper effect": {
     "line": "The claim sticks. The reason you doubted it gets harder to remember.",
-    "idea": "A convincing argument can come with a warning that makes us put it aside. Months later the argument may come back without the warning. The same words can sound much more persuasive the second time.",
+    "idea": "A message you initially dismissed can grow more persuasive over time, especially if you remember the claim more clearly than the reason you doubted it.",
     "thought": "“I’m sure I read a study.”",
     "cases": [
       [
@@ -1907,7 +1907,7 @@ const stories = {
   },
   "Effort justification": {
     "line": "Eight hours of folding butter can do wonders for your opinion of a croissant.",
-    "idea": "Say the result was ordinary and you have to explain where Sunday went. It can feel easier to upgrade your verdict on the pastry than to admit how little all that folding did for it.",
+    "idea": "We can rate a result more highly simply because we worked hard for it. It’s tough to give a whole Sunday’s worth of pastry two stars.",
     "thought": "“The bakery could learn a thing or two.”",
     "cases": [
       [
@@ -1944,7 +1944,7 @@ const stories = {
   },
   "Cognitive dissonance": {
     "line": "The neighborhood gets a glowing review the minute your lease becomes binding.",
-    "idea": "When your actions clash with something you believe, it can be uncomfortable to sit with both. One way to get comfortable again is to rewrite the belief to suit what you’ve already done.",
+    "idea": "Acting against your beliefs can feel uncomfortable. To ease that feeling, you may quietly revise what you believe to fit what you’ve done.",
     "thought": "“I sleep better with a bass line.”",
     "cases": [
       [
@@ -1981,7 +1981,7 @@ const stories = {
   },
   "Endowment effect": {
     "line": "A free ticket becomes precious in the short trip from your friend’s hand to yours.",
-    "idea": "Ask what you’d pay to get something, then put it in your pocket and ask what you’d accept to give it up. The second price can be quite a bit higher, even a minute later.",
+    "idea": "Simply owning something can raise the value you put on it. You might ask more to sell it than you’d have paid for it five minutes ago.",
     "thought": "“Forty dollars? For my ticket?”",
     "cases": [
       [
@@ -2014,7 +2014,7 @@ const stories = {
   },
   "Loss aversion": {
     "line": "An extra ten minutes would be nice. Take ten away and we’ll call a meeting.",
-    "idea": "The point you start from matters. A small improvement may barely get your attention, while the prospect of losing the very same amount can get you out of the house on a rainy night.",
+    "idea": "Losing something can hurt more than gaining the same thing would please you. Finding $20 is nice. Losing it can spoil lunch.",
     "thought": "“Those were my ten minutes.”",
     "cases": [
       [
@@ -2055,7 +2055,7 @@ const stories = {
   },
   "Scarcity": {
     "line": "The sleeves are still too short. Suddenly it’s the last jacket in your size.",
-    "idea": "A nearly empty shelf can make us want something we were quite happy to walk past. We learn how many are left and quietly revise our opinion of how good they are.",
+    "idea": "Learning that something is hard to get can make you want it more. A jacket can gain a lot of appeal without gaining an inch of sleeve.",
     "thought": "“Funny. I like green now.”",
     "cases": [
       [
@@ -2088,7 +2088,7 @@ const stories = {
   },
   "Winner’s curse": {
     "line": "Sometimes winning tells you exactly whose estimate was the most optimistic.",
-    "idea": "When everyone is guessing the same hidden value, even sensible guesses will spread out. The highest one usually wins the auction. If you pay every penny of that estimate, an ordinary error can wipe out your profit.",
+    "idea": "When everyone is guessing what the same thing is worth, an overestimate can help you win the auction and leave you paying too much.",
     "thought": "“Nobody else thought it was worth that much.”",
     "cases": [
       [
@@ -2125,7 +2125,7 @@ const stories = {
   },
   "House-money effect": {
     "line": "Last night’s winnings can feel a lot cheaper to risk than this morning’s pay.",
-    "idea": "We sometimes give a windfall its own little pocket. Lose everything in that pocket and it feels as though we broke even. We forget that a minute ago we could have taken the whole lot home.",
+    "idea": "We sometimes feel freer to gamble with a recent win than with money we earned. Losing it all can feel like breaking even.",
     "thought": "“It’s only the money I just won.”",
     "cases": [
       [
@@ -2158,7 +2158,7 @@ const stories = {
   },
   "Opportunity cost": {
     "line": "A free bookcase can cost you the one afternoon your sister has left in town.",
-    "idea": "A price tag leaves out something important. Every time you commit money or time, you give up the best other thing you could have done with it. That alternative deserves a place in the comparison.",
+    "idea": "Whenever you commit time or money to one choice, you give up the value of the best alternative. Even a free bookcase can cost you an afternoon.",
     "thought": "“It’s free. All it costs is Saturday.”",
     "cases": [
       [
@@ -2191,7 +2191,7 @@ const stories = {
   },
   "Keeping options open": {
     "line": "When a door is about to close, even an empty room can seem worth renting.",
-    "idea": "There’s a little pang in giving up a possibility for good. Sometimes we pay to put that moment off, even when we’ve made up our minds and another week is unlikely to change anything.",
+    "idea": "We sometimes pay to keep an option available long after we’ve decided against it. Giving up the chance to change our minds can hurt.",
     "thought": "“We’ve narrowed it down to both.”",
     "cases": [
       [
@@ -2224,7 +2224,7 @@ const stories = {
   },
   "Choice overload": {
     "line": "Forty shades of white and the wall is still the same old yellow.",
-    "idea": "Choice gets harder when you have lots of options, no easy way to compare them and only a hazy sense of what you want. You might give up or keep wondering about the ones you left behind.",
+    "idea": "A wider selection can make us put off choosing altogether, especially when the options are hard to compare or we’re unsure what we want.",
     "thought": "“One more sample. Then I’ll know.”",
     "cases": [
       [
@@ -2257,7 +2257,7 @@ const stories = {
   },
   "Default effect": {
     "line": "Whoever fills in the form first gets a surprising say in what we choose.",
-    "idea": "Leaving a box checked takes no work at all. It can also feel as though someone has saved you the trouble of working out what’s best, even if that person knows nothing about you.",
+    "idea": "We’re more likely to stick with the option someone has already selected for us. A checked box can look remarkably like a recommendation.",
     "thought": "“Someone must have ticked that for a reason.”",
     "cases": [
       [
@@ -2290,7 +2290,7 @@ const stories = {
   },
   "Anticipated regret": {
     "line": "Sometimes the thing we’re buying is a way to avoid saying “if only.”",
-    "idea": "Picture tomorrow’s version of you learning what you missed. The more vividly you can imagine that sinking feeling, the more you may be willing to spend today to spare yourself the comparison.",
+    "idea": "We try to spare ourselves the pain of wishing we’d chosen differently. Sometimes we pay to keep a second option open just in case.",
     "thought": "“I’ll kick myself when I see the photos.”",
     "cases": [
       [
@@ -2323,7 +2323,7 @@ const stories = {
   },
   "Acting and standing by": {
     "line": "We’re often gentler on the person who watched it happen. Especially when that person is us.",
-    "idea": "When something goes wrong, doing nothing can seem easier to defend than taking action. We may let harm happen simply because we’d feel more responsible for the same harm if we’d stepped in.",
+    "idea": "We often blame someone less for letting harm happen than for causing the same harm by acting. Staying out of it can feel safer.",
     "thought": "“At least nobody can say I touched it.”",
     "cases": [
       [
@@ -2356,7 +2356,7 @@ const stories = {
   },
   "Exponential growth": {
     "line": "If the lily pads double each week, half a pond means one week left.",
-    "idea": "When something grows by the same percentage each time, that percentage applies to a bigger total at every step. Adding the same amount again and again can leave you badly behind.",
+    "idea": "When something grows by the same percentage each time, each increase is bigger than the last. A pond of lily pads that doubles daily goes from half full to full overnight.",
     "thought": "“Plenty of room. It’s only half full.”",
     "cases": [
       [
@@ -2389,7 +2389,7 @@ const stories = {
   },
   "Present bias": {
     "line": "We’re very good at waiting for a reward until we could have it right now.",
-    "idea": "When both rewards are some way off, waiting a little longer for the bigger one can seem easy. Bring the smaller one within reach and we sometimes reverse our choice, even if the gap between them stays the same.",
+    "idea": "A reward gets an extra pull when we can have it right now. We might wait a day to double next month’s payment but turn down the same deal today.",
     "thought": "“Yesterday I was willing to wait.”",
     "cases": [
       [
@@ -2422,7 +2422,7 @@ const stories = {
   },
   "Procrastination": {
     "line": "Closing the email brings instant relief. The apology you owe gets longer every day.",
-    "idea": "One reason we put off an unpleasant job is that putting it off works beautifully for a few minutes. The discomfort goes away. That small reward can keep us delaying while the job gets harder.",
+    "idea": "We put off a task even though we expect the delay to make things worse. A few minutes of relief can be reason enough.",
     "thought": "“I feel better already. I’ll start tomorrow.”",
     "cases": [
       [
@@ -2455,7 +2455,7 @@ const stories = {
   },
   "Unfinished tasks": {
     "line": "Nine guests, eight chairs. Good luck following the rest of the film.",
-    "idea": "An unfinished job can keep interrupting whatever you’re trying to do next. Sometimes all it takes to quiet the interruptions is deciding exactly when and how you’ll pick the job up again.",
+    "idea": "A job you still need to finish can keep interrupting whatever you do next. A specific plan for returning to it can help you concentrate.",
     "thought": "“Lovely film. Where will Aunt Rose sit?”",
     "cases": [
       [
@@ -2492,7 +2492,7 @@ const stories = {
   },
   "Overconfidence": {
     "line": "A careful-sounding range can leave surprisingly little room for being wrong.",
-    "idea": "Putting a low and a high number around a guess feels reassuringly cautious. The real test is how often the answer lands between them. Even a good guess can come with a much too narrow range.",
+    "idea": "We can give our best guesses too little room for error. Even ranges we’re 90% confident in may miss the answer more than once in ten.",
     "thought": "“I’m allowing a whole box either way.”",
     "cases": [
       [
@@ -2525,7 +2525,7 @@ const stories = {
   },
   "Forecast quality": {
     "line": "An impressive forecast deserves a race against a very boring opponent.",
-    "idea": "A prediction can sound wonderfully accurate until you compare it with a simple rule. Give the rule and the expert the same information, then see whose mistakes are smaller over a run of fresh forecasts.",
+    "idea": "One lucky prediction tells you little about a method. Compare its errors over many new cases with a simple guess like “same as last Tuesday.”",
     "thought": "“Our software almost beat last Tuesday.”",
     "cases": [
       [
@@ -2558,7 +2558,7 @@ const stories = {
   },
   "Limits of induction": {
     "line": "A ferry can run half empty for years. Then the bridge closes.",
-    "idea": "A long run of similar mornings gives you good reason to expect another. It can also hide the condition that made every one of those mornings alike. What happens if that condition changes?",
+    "idea": "What happened every time in the past can guide a prediction, but it can’t guarantee the next result. The conditions may change.",
     "thought": "“There’s always a seat at eight.”",
     "cases": [
       [
@@ -2595,7 +2595,7 @@ const stories = {
   },
   "Hedonic adaptation": {
     "line": "The view can stay spectacular long after you stop looking up.",
-    "idea": "A welcome change may eventually feel like the ordinary way things are. When you’re deciding whether an upgrade is worth paying for, it’s easy to imagine years of the delight you’ll feel that first week.",
+    "idea": "As we get used to a pleasant change, the extra happiness it brings can fade. The extra rent for that sunset view proves remarkably persistent.",
     "thought": "“Was there always a sunset out there?”",
     "cases": [
       [
@@ -2632,7 +2632,7 @@ const stories = {
   },
   "Expectations": {
     "line": "We can be excellent at predicting behavior we’ve helped bring about.",
-    "idea": "A hunch about someone can change how we treat them. They respond to the invitation we offer, the time we allow or the chance we withhold. Their response can look like proof of our original hunch.",
+    "idea": "What you expect from someone can shape how you treat them. Their response to that treatment may then seem to prove you right.",
     "thought": "“She never speaks up. Shall we skip her?”",
     "cases": [
       [
@@ -2665,7 +2665,7 @@ const stories = {
   },
   "Hindsight bias": {
     "line": "Once we know the score, it takes real effort to remember our doubts before kickoff.",
-    "idea": "Knowing the ending makes certain clues stand out. The clues that pointed the other way get harder to recall, and the whole thing can start to feel a lot more predictable than it was.",
+    "idea": "Once you know the result, it can seem easier to predict than it was. You may even remember being sure when you were still undecided.",
     "thought": "“I called it. Right after the whistle.”",
     "cases": [
       [
@@ -2698,7 +2698,7 @@ const stories = {
   },
   "Reconstructed memory": {
     "line": "Sometimes the most vivid detail you remember came from someone else’s story.",
-    "idea": "Remembering an event can bring together what you saw and what you heard about it later. Once the pieces fit together, even the detail somebody else supplied can feel like something you saw with your own eyes.",
+    "idea": "When you recall an event, details you learned later can slip into your memory and feel just as vivid as things you saw yourself.",
     "thought": "“I see it perfectly. In the wrong color.”",
     "cases": [
       [

@@ -49,6 +49,12 @@ const url=home+'?theme=dark#all/';
     assert.match(await css('.full-plate','maskImage'),/reader-impression/);
     assert.match(await css('.spread','backgroundImage','::after'),/coast/);
     assert.match(await css('.swift','content'),/reader-swallow/);
+    for(const name of ['book','scope','quotes','quill','rose']){
+      assert.ok((await css('.spot.'+name,'content')).includes('reader-'+name+'.webp'),name);
+      assert.equal(await css('.spot.'+name,'filter'),'none');
+    }
+    assert.match(await css('.spread','backgroundImage'),/paper.webp/);
+    assert.equal(await css('.full-plate','backgroundPositionY'),'0%');
     await visibleInk('.full-plate');
     await p.locator('#theme').click();
     assert.equal(await css('.full-plate','maskImage'),'none');
@@ -68,6 +74,8 @@ const url=home+'?theme=dark#all/';
     ]){
       await p.setViewportSize({width,height});
       await open(id);
+      assert.ok((await css('.exercise-print','content')).includes('reader-'+id+'.webp'),id);
+      assert.equal(await css('.exercise-print','filter'),'none');
       const answer=p.locator('.exp-answer');
       const before=await answer.textContent();
       if(id==='sunk-cost')await p.locator('.exp-bill input').press('End');

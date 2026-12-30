@@ -120,7 +120,7 @@
   window.previewPoster = (entry, opener=document.activeElement) => {
     if (room?.open || document.body.dataset.mode!=='posters') return;
     const entries=wallEntries();
-    let position=entry?entries.indexOf(entry):page*wallSize(false);
+    let position=entry?entries.indexOf(entry):0;
     if(position<0 || position>=entries.length) return;
     const viewer=document.createElement('dialog');
     room=viewer;

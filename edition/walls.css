@@ -1,4 +1,4 @@
-/* A sheet of four full-color posters or three illustrated anecdotes. */
+/* Continuous walls of prints and illustrated scenes. */
 .wall.wrap{
   --inset:var(--margin,clamp(18px,3.45vw,70px));
   --reading-face:var(--reading,Georgia,serif);
@@ -21,7 +21,7 @@
   content:"";position:absolute;right:1.1em;top:50%;width:.81em;height:.51em;background:var(--ink);
   clip-path:polygon(0 0,100% 4%,48% 100%);transform:translateY(-35%);pointer-events:none
 }
-.wall select:focus-visible,.wall .sheet-jump:has(select:focus-visible){
+.wall select:focus-visible{
   outline:2px dashed var(--accent);outline-offset:3px
 }
 .wall .wall-filter:hover select{border-color:var(--accent);color:var(--accent)}
@@ -40,29 +40,6 @@
 .wall-topics a[aria-current=true]{
   text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em
 }
-.wall .leaf{
-  min-height:0;display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.16vw,24px);
-  margin:0;font-size:clamp(15px,1.22vw,23px);position:relative;z-index:1
-}
-.wall .leaf.foot{width:max-content;margin:clamp(24px,3vw,62px) auto 0}
-.wall .leaf button{
-  width:max(44px,2.45em);height:max(44px,2.45em);
-  border:1.35px solid currentColor;background-color:#fff7e56b;
-  transition:color .2s,background-color .2s
-}
-.wall .leaf svg.ink-mark{width:1.08em;height:1.08em}
-.wall .leaf button:hover,.wall .leaf button:focus-visible{color:var(--paper);background:var(--ink);border-color:var(--ink)}
-.wall .sheet-jump{display:grid;position:relative;place-items:center;border-radius:.2em}
-.wall .sheet-jump select{
-  position:absolute;inset:0;width:100%;height:100%;transform:none;opacity:0;
-  color:var(--ink);background-color:var(--paper);font:inherit;cursor:pointer
-}
-.wall .leaf .sheet-no{
-  font:645 1em/1 DM,sans-serif;min-width:5.3em;letter-spacing:-.015em;
-  border:none;outline:none;font-variant-numeric:tabular-nums
-}
-.wall .sheet-jump:hover .sheet-no{color:var(--accent);text-decoration:underline;text-underline-offset:.25em}
-
 [data-mode=posters] .wall .deck{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--wall-gap)}
 .wall .broadside{
   display:flex;position:relative;background:none;box-shadow:none;border:0;
@@ -150,16 +127,19 @@
   [data-mode=life] .wall .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wall .wall-tools{gap:2vw}
 }
-@media(max-width:940px){
+@media(max-width:970px){
+  [data-mode=posters] .wall .deck{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){
   [data-mode=posters] .wall .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:940px){
   .wall .wall-topics{padding-inline:0;gap:0}
   .wall-topics a{font-size:14px;gap:.3em}
   .wall-topics svg.family-mark{width:1.2em;height:1.2em}
 }
 @media(max-width:850px){
   .wall .vignette{grid-template-columns:35% minmax(0,1fr)}
-  .wall .wall-topics{display:grid;grid-template-columns:repeat(3,1fr);border-radius:20px;gap:0 1vw}
-  .wall .wall-topics a{font-size:16px}
 }
 @media(max-width:739px){
   [data-mode=life] .wall .deck{grid-template-columns:minmax(0,1fr);padding:0}
@@ -167,12 +147,8 @@
   .wall .vignette .incident{padding:3.25cqi 4cqi 3.25cqi 0}
   .wall .wall-filter select{font-size:15px;padding:.52em 2.2em .52em 1.1em}
   .wall .wall-filter::after{right:1em}
-  .wall .leaf{font-size:15px;gap:7px}
-  .wall .leaf button{width:42px;height:42px;min-width:42px;min-height:42px}
 }
 @media(max-width:590px){
-  .wall .wall-topics{display:none}
-  [data-mode=life] .wall .wall-tools{justify-content:center}
   .wall.wrap{--wall-gap:clamp(9px,2.7vw,14px)}
   .wall .broadside .quote b{font-size:clamp(10px,5.4cqi,14px);letter-spacing:.045em}
   .wall .impression .quote{min-height:63cqi;padding-inline:4cqi}
@@ -180,8 +156,6 @@
   .wall .vignette b{letter-spacing:.055em}
 }
 @media(max-width:380px){
-  .wall .leaf{font-size:14px;gap:4px}
-  .wall .leaf button{min-width:37px;min-height:37px;width:37px;height:37px}
   .wall .wall-filter select{padding-left:.85em;padding-right:1.8em;font-size:14px}
   .wall .wall-filter::after{right:.64em}
   .wall .vignette{grid-template-columns:31% minmax(0,1fr)}
@@ -195,7 +169,7 @@
   .wall .vignette b .ink-mark,.wall .quote svg.rule-mark{transition:none}
 }
 @media print{
-  .wall .wall-tools,.wall .leaf.foot{display:none}
+  .wall .wall-tools,.wall .wall-top{display:none}
   [data-mode=posters] .wall .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
   .wall .broadside,.wall .vignette{break-inside:avoid}
 }

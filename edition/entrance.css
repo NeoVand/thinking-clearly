@@ -29,7 +29,7 @@ html.changing-scene::view-transition-new(running-head){animation:none;mix-blend-
 @keyframes ink-arrives{from{opacity:0}}
 @keyframes proof-breath{from{opacity:.42}to{opacity:.8}}
 @media screen and (prefers-reduced-motion:no-preference){
- html[data-motion=on] .at-press:before{
+ html[data-motion=on] .at-press:not(:has(>img[loading=lazy])):before{
   animation:ink-arrives .22s .16s backwards,proof-breath 1.25s ease-in-out .38s infinite alternate
  }
 }

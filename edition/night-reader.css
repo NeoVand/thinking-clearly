@@ -43,10 +43,18 @@
   }
   html[data-theme=dark] .citations a { color:var(--lake) }
   html[data-theme=dark] .citations a:hover { color:var(--accent) }
-  html[data-theme=dark] .related h2 .swift {
-    content:var(--night-swallow);
+  /* The night engravings have black ground and black shadows. Leave the
+     original red, ivory and brass highlights in place on the dark paper. */
+  html[data-theme=dark] .folio .spot {
+    content:var(--night-spot,normal);
     mix-blend-mode:screen;
     filter:none;
+  }
+  /* Hold the space while the companion engravings load. */
+  html[data-theme=dark] .exercise-print { aspect-ratio:1 }
+  html[data-theme=dark] .folio-notes summary .book { aspect-ratio:9/7 }
+  html[data-theme=dark] .related h2 .swift {
+    content:var(--night-swallow);
   }
 
   /* Keep the animated die and its landing frames in exactly the same crop. */
@@ -61,8 +69,14 @@
     --exp-type:var(--paper);
     --exp-accent:var(--accent);
   }
+  html[data-theme=dark] .experiment button[aria-pressed] { border-color:var(--brass) }
+  html[data-theme=dark] .experiment button[aria-pressed=true] {
+    box-shadow:none;
+    border-color:var(--accent);
+  }
   html[data-theme=dark] .experiment :is(button,input):focus-visible { outline-color:var(--lake) }
   html[data-theme=dark] .experiment .exp-bill input { color-scheme:dark;accent-color:var(--accent) }
+  html[data-theme=dark] .experiment .exp-bill input:focus-visible { outline-offset:-2px }
   html[data-theme=dark] .experiment .exp-price s { text-decoration-color:var(--red) }
   html[data-theme=dark] .experiment .exp-answer { color:var(--lake) }
 

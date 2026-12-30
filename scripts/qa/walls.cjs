@@ -1,9 +1,11 @@
-// Check the two grids, including all chapter filters and deep links.
+// Check the continuous galleries, including filters and old bookmarks.
 const fs = require('node:fs'), path = require('node:path'), {pathToFileURL}=require('node:url');
 const assert = require('node:assert/strict');
 process.chdir(path.resolve(__dirname,'../..'));
 const { chromium,webkit } = require(require.resolve('playwright',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
 const safari=process.argv.includes('--webkit');
+const sizes=[[1440,900],[1280,780],[1151,720],[1101,760],[1100,760],[1024,768],
+  [1000,800],[999,800],[971,800],[970,800],[941,700],[820,1180],[740,820],[696,800],[695,800],[681,840],[680,840],[651,820],[650,800],[590,850],[390,844],[360,800],[320,568]];
 const dest='reports/walls/';
 const url=pathToFileURL('edition/index.html').href;
 fs.mkdirSync(dest,{recursive:true});
@@ -14,67 +16,100 @@ async function run(){
     p.on('pageerror',e=>errors.add(e.message));
     p.setDefaultTimeout(5200);
     for(const route of ['posters','life']){
-      await p.goto(url+'#'+route);
-      const family=p.locator('.wall-filter select');
+      const home=url+'#'+route;
+      await p.goto(home);
+      await p.waitForFunction(route=>document.body.dataset.mode===route,route);
+      const family=p.locator('.wall-filter select'), cards=p.locator('.deck a');
       await family.waitFor();
-      for(const [width,height] of [[1440,900],[1280,780],[1024,768],[941,700],[820,1180],[740,820],[390,844],[360,800],[320,568]]){
+      assert.equal(await cards.count(),87);
+      assert.equal(await p.locator('.sheet-jump,[data-shift]').count(),0);
+      assert.equal(await cards.last().locator('img').getAttribute('loading'),'lazy');
+      for(const [width,height] of sizes){
         await p.setViewportSize({width,height});
         await p.evaluate(()=>document.fonts.ready);
-        await p.evaluate(()=>Promise.all([...document.querySelectorAll('.deck img')].map(i=>i.decode())));
-        if(!safari)await p.screenshot({path:dest+route+width+'.jpg',quality:92,fullPage:true});
-        const failures=await p.evaluate(async()=>{
+        if(!safari){
+          await p.evaluate(()=>Promise.all([...document.querySelectorAll('.intro img,.deck img')]
+            .filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>i.decode())));
+          await p.screenshot({path:dest+route+width+'.jpg',quality:92});
+        }
+        const failures=await p.evaluate(()=>{
           const bad=[],all=new Set();
           const check=el=>{
             if(!el.clientWidth)return;
             if(el.scrollWidth > el.clientWidth+1) bad.push([el.tagName,el.className,el.textContent.trim().slice(0,35),'overflow',el.scrollWidth-el.clientWidth].join(' '));
           };
-          for(let i=0;i<Math.ceil(wall.length/wallSize(mode==='life'));i++){
-            // Paint every batch without exhausting the browser’s history rate limit.
-            page=i;paintWall();
-            if(i===0)await document.fonts.ready;
-            document.querySelectorAll('.deck h2,.deck b,.deck p,.deck a,.quote,.leaf,.wall-tools,.wall-topics').forEach(check);
-            document.querySelectorAll('.deck a').forEach(a=>{
-              all.add(a.hash);
-              if(a.innerHTML.includes('undefined'))bad.push(a.hash+' missing content');
-              if(a.clientHeight<a.scrollHeight-1)bad.push(a.hash+' vertical overflow');
-              const quote=a.querySelector('.quote');
-              if(quote&&quote.clientHeight>quote.clientWidth*.85)bad.push(a.hash+' long quote');
-            });
-            if(document.documentElement.scrollWidth>innerWidth)bad.push('horizontal scroll');
+          document.querySelectorAll('.deck h2,.deck b,.deck p,.deck a,.quote,.wall-tools,.wall-tools>*,.wall-topics a').forEach(check);
+          const controls=[...document.querySelectorAll('.wall-filter,.wall-topics a,.spot-toggle,.wall-count')]
+            .map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height);
+          if(Math.max(...controls.map(r=>r.top))>=Math.min(...controls.map(r=>r.bottom)))
+            bad.push('wall controls split across rows');
+          document.querySelectorAll('.deck a').forEach((a,i)=>{
+            all.add(a.hash);
+            if(!a.clientHeight||a.hash!==pathFor(wall[i]))bad.push(a.hash+' missing or reordered');
+            if(!a.querySelector('img')?.alt||a.innerHTML.includes('undefined'))bad.push(a.hash+' missing content');
+            if(a.clientHeight<a.scrollHeight-1)bad.push(a.hash+' vertical overflow');
+            const quote=a.querySelector('.quote');
+            if(quote&&quote.clientHeight>quote.clientWidth*.85)bad.push(a.hash+' long quote');
+          });
+          for(const label of document.querySelectorAll('.wall-count,.spot-toggle span')){
+            const text=document.createRange();
+            text.selectNodeContents(label);
+            if(text.getBoundingClientRect().height>parseFloat(getComputedStyle(label).fontSize)*1.6)
+              bad.push(label.textContent+' wraps');
           }
-          if(all.size!==wall.length)bad.push('lost a page');
-          page=0;paintWall();
+          if(document.documentElement.scrollWidth>innerWidth)bad.push('horizontal scroll');
+          if(all.size!==wall.length)bad.push('incomplete collection');
           return bad;
         });
         failures.forEach(e=>errors.add(route+' '+width+' '+e));
       }
       await p.setViewportSize({width:1280,height:800});
+      // Walk across an old page break, then open the idea at the very end.
+      const size=route==='life'?6:8;
+      await cards.nth(size-1).press('ArrowRight');
+      assert.ok(await cards.nth(size).evaluate(a=>a===document.activeElement));
+      await p.keyboard.press('ArrowLeft');
+      assert.ok(await cards.nth(size-1).evaluate(a=>a===document.activeElement));
+      await cards.last().scrollIntoViewIfNeeded();
+      await cards.last().focus();
+      const y=await p.evaluate(()=>scrollY);
+      assert.ok(y>800);
+      await p.keyboard.press('Enter');
+      await p.locator('dialog[open]').waitFor();
+      await p.keyboard.press('Escape');
+      await p.locator('dialog[open]').waitFor({state:'hidden'});
+      assert.ok(await cards.last().evaluate((a,y)=>a===document.activeElement&&Math.abs(scrollY-y)<3,y),
+        route+' should restore focus and scroll position');
+      await p.locator('.wall-top').click();
+      await p.waitForFunction(()=>scrollY===0&&document.activeElement===document.querySelector('main'));
+      await p.goto(home+'/page-3');
+      await p.waitForFunction(i=>document.querySelectorAll('.deck a')[i]===document.activeElement,2*size);
+      assert.equal(await cards.count(),87);
+      assert.ok(await cards.nth(2*size).evaluate(a=>{
+        const r=a.getBoundingClientRect();
+        return r.top>=0&&r.bottom<=innerHeight;
+      }),route+' bookmark should reveal its card');
       for(const [id,count] of await p.evaluate(()=>sections.map(g=>[g.id,g.articles.length]))){
         await family.selectOption(id);
         await p.waitForFunction(id=>activeList===byGroup[id].articles,id);
-        assert.equal(await p.locator('.deck a').count(),route==='life'?6:8);
-        const total=await p.locator('.counter .sheet-no').textContent();
-        assert.ok(total.endsWith(' of '+count));
-        await p.locator('.counter [data-shift="-1"]').click();
-        const sheetHash=await p.evaluate(()=>location.hash);
-        assert.match(sheetHash,new RegExp('/page-[23]/'+id+'$'));
-        await p.locator('.deck a').last().click();
+        assert.equal(await cards.count(),count);
+        if(route==='posters')assert.equal(await p.locator('.wall-count').textContent(),count+' posters');
+        const filtered=home+'/page-1/'+id;
+        assert.equal(p.url(),filtered);
+        await cards.last().click();
         await p.locator('dialog[open]').waitFor();
         assert.equal(await p.evaluate(()=>selected.family===byGroup[wallFamily()].family),true);
         await p.keyboard.press('Escape');
-        assert.equal(await p.evaluate(()=>location.hash),sheetHash);
+        assert.equal(p.url(),filtered);
         await p.reload();
         assert.equal(await family.inputValue(),id);
-        await p.locator('.counter [data-shift="1"]').click();
-        assert.equal(await p.evaluate(()=>page),0);
-        if(route==='life'){
-          await p.locator('.wall-topics [aria-current="true"]').click();
-          await p.waitForFunction(()=>activeList===wall);
-        }
+        await p.locator('.wall-topics [aria-current="true"]').click();
+        await p.waitForFunction(()=>activeList===wall);
+        assert.equal(await cards.count(),87);
       }
     }
     if(errors.size)throw Error([...errors].join('\n'));
-    console.log(safari?'WebKit':'Chrome','passed all 87 posters, 87 examples, 12 filters and 9 viewport widths.');
+    console.log(safari?'WebKit':'Chrome','passed all 87 posters, 87 examples, 12 filters, bookmarks and',sizes.length,'viewport widths.');
   }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

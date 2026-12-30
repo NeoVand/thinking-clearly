@@ -16,19 +16,14 @@
  [data-theme=dark] .wall .print-mark{color:var(--chalk)}
 }
 .intro h1{
-  width:100%;aspect-ratio:1983/394;display:grid;align-items:center;
+  width:100%;aspect-ratio:1774/441;display:grid;align-items:center;
   position:relative;font:italic 750 8.8cqw/1 var(--reading);text-align:center;
 }
 .intro h1 span{position:absolute;left:0;right:0;opacity:0}
 .intro h1:has([data-waiting]) span{opacity:1}
 .intro .scene{width:100%;height:100%;position:absolute;inset:0}
-.wall .intro{margin:9px auto 0}
-[data-mode=life] .wall .intro{
-  margin:0 auto;border-block:1px solid var(--hairline);
-}
-[data-mode=life] header:after{display:none}
-.voyage{position:relative;margin-top:5px}
-.voyage h1{aspect-ratio:1774/441}
+.intro{margin:clamp(10px,.85cqw,17px) auto 0}
+.voyage{position:relative}
 .voyage .scrollwork{position:absolute;display:grid;place-items:center;width:100%;left:0;bottom:1.1cqw}
 .voyage .search{
   width:49.5cqw;height:clamp(50px,4.78cqw,95px);
@@ -57,12 +52,8 @@
   .scrollwork .crest+svg{left:77%}
 }
 @media(max-width:695px){
-  .wall .intro{margin-top:9px}
-  [data-mode=life] .wall .intro{margin-top:8px}
-  .intro h1{aspect-ratio:1374/570;font-size:14cqw}
-  [data-mode=life] .intro h1,.chapter .intro h1{aspect-ratio:1448/541}
-  .voyage{margin-top:10px;padding-bottom:34px}
-  .voyage h1{aspect-ratio:1345/582}
+  .intro h1{aspect-ratio:2.30;font-size:14cqw}
+  .voyage{padding-bottom:34px}
   .voyage .scrollwork{bottom:5px}
   .scrollwork .crest{display:none}
   .voyage .search{
@@ -114,52 +105,76 @@
   font:800 clamp(16px,1.34cqw,26px)/1 var(--caps);letter-spacing:.01em;
   min-height:clamp(44px,3.57cqw,72px);padding:.45em 2.65em .45em 1em
 }
-.wall .leaf .sheet-no{font:750 1.16em/1 var(--caps);letter-spacing:.008em;min-width:4.9em}
-.wall .leaf{gap:clamp(6px,.67cqw,18px)}
-.wall .leaf.counter{padding:0}
-.wall .leaf.foot{gap:1em;margin:clamp(24px,2.4cqw,46px) auto 0}
-.wall .leaf.foot:before,.wall .leaf.foot:after{
-  content:'';width:13cqw;height:3px;border-block:1px solid var(--hairline);
-  mask-image:linear-gradient(90deg,transparent,#000 64%);
+
+/* Keep a single filter rail in reach all the way down either collection. */
+.wall .wall-tools{
+  position:sticky;top:0;z-index:2;flex-wrap:nowrap;
+  gap:clamp(12px,1.4cqw,28px);padding-block:clamp(10px,1.05cqw,20px);
 }
-.wall .leaf.foot:after{transform:rotate(180deg)}
+.wall .wall-tools,.wall .wall-tools a{white-space:nowrap}
+.wall .wall-count{
+  flex:none;font:italic 620 clamp(19px,1.68cqw,32px)/1 var(--reading);
+  letter-spacing:-.022em;display:flex;align-items:center;gap:.48em;
+}
+.wall .wall-count:before{
+  content:'';width:.34em;height:.34em;background:var(--accent);transform:rotate(45deg)
+}
+.wall .deck,.wall .deck>*,.wall .deck :is(.spot-options,.spot-result,a,button){
+  scroll-margin-top:clamp(74px,6.5cqw,132px)
+}
+.wall .wall-top{
+  display:flex;position:relative;z-index:1;gap:.55em;margin:clamp(22px,2.2cqw,45px) auto 0;
+  min-height:44px;font:780 clamp(17px,1.45cqw,28px)/1 var(--caps);
+}
+.wall .wall-top svg.ink-mark{transform:rotate(-90deg);color:var(--accent);width:1em;height:1em}
+.wall .wall-top:is(:hover,:focus-visible){color:var(--accent)}
+.wall .wall-top:before,.wall .wall-top:after{
+  content:'';width:11cqw;height:3px;border-block:1px solid var(--hairline);
+  mask-image:linear-gradient(90deg,transparent,#000 75%);
+}
+.wall .wall-top:after{transform:rotate(180deg)}
 .wall .coast{margin-top:-3.6cqw}
 @media screen and (min-width:696px) and (orientation:portrait){
   .wall.wrap{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar))}
   .wall .intro{width:100%}
-  .wall .leaf.foot{margin-bottom:auto}
   [data-mode=life] .wall .deck{row-gap:clamp(16px,2.18svh,33px)}
   [data-mode=life] .wall .deck:has(>a.vignette:nth-child(5)){flex:1 0 auto}
   [data-mode=life] .wall a.vignette{grid-template-columns:40% 1fr}
   [data-mode=life] .wall a.vignette .incident{padding-block:.45em}
   [data-mode=life] .wall a.vignette p{font-size:clamp(17px,4.52cqi,24px)}
 }
-/* A short laptop can still show a first row of ideas with its lettering.
-   Keep the prints square and give any spare space to the outer margins. */
+/* All nine headings use the same page width, without rectangular frames. */
 @media screen and (min-width:1151px) and (min-aspect-ratio:29/20){
-  .wall.wrap,.index.wrap{max-width:clamp(1151px,146svh,var(--limit))}
-  [data-mode=posters] .wall.wrap{max-width:clamp(1101px,144svh,var(--limit))}
-  .wall .intro h1{aspect-ratio:5.27}
-  .voyage h1{aspect-ratio:4.1}
-  .wall .leaf.foot{margin-top:1.6cqw}
-  .index .ribbon,.wall .wall-tools{padding-block:.99cqw}
+  .index .ribbon{padding-block:.99cqw}
   .index #shelf .cut h3{font-size:1.85cqw}
   .wall .deck .broadside .impression .quote{min-height:44cqi}
 }
-@media screen and (min-aspect-ratio:3/2) and (min-width:1190px),(min-width:1981px){
-  .intro h1:after{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    border:1px solid var(--hairline);outline:1px solid var(--hairline);outline-offset:3px;
+@media screen and (min-width:1981px){
+  .intro .scene{
+    --sides:linear-gradient(90deg,transparent,#000 3.2% 96.8%,transparent);
+    mask-image:var(--sides);
   }
-  [data-mode=life] .wall .intro{border:0;margin-top:9px}
 }
 @media(min-width:926px) and (max-width:1100px){
   .index .ribbon .layout button{padding:0 .65em}
   .index .ribbon .siblings a{padding-inline:.2em;gap:.18em}
 }
-@media(max-width:1100px){
-  .wall .wall-tools{flex-wrap:wrap;row-gap:11px}
-  .wall .wall-topics{order:3;flex-basis:100%;display:flex}
+@media(min-width:1000px) and (max-width:1170px){
+  .wall .wall-tools{gap:10px}
+  .wall .wall-topics a{font-size:15px;gap:.18em;padding-inline:.16em}
+  .wall .wall-topics{padding-inline:0}
+}
+@media(max-width:999px){
+  .wall .wall-topics a>span{
+    position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;
+  }
+  .wall .wall-topics a{gap:0;min-width:43px;padding:0}
+  .wall .wall-topics a[aria-current=true]:after{
+    content:'';position:absolute;bottom:3px;height:2px;width:1.35em;background:currentColor
+  }
+}
+@media(max-width:650px){
+  .wall .wall-topics{display:none}
 }
 @media(max-width:925px){
   .index .ribbon{gap:10px;padding-block:13px}
@@ -175,18 +190,13 @@
   .index .ribbon .siblings a:nth-child(4):before{display:none}
   .index .ribbon .layout button{min-height:32px;font-size:15px}
   .index .ribbon .layout svg.ink-mark{display:block}
-  .wall .wall-topics{display:none}
-  .wall .wall-tools{flex-wrap:nowrap;justify-content:space-between;gap:6px}
+  .wall .wall-tools{justify-content:space-between;gap:6px}
   [data-mode=life] .wall .wall-tools{justify-content:space-between}
   .wall .wall-filter select{font-size:16px;min-height:41px;padding:7px 2em 7px .9em}
-  .wall .leaf.foot{gap:8px}
-  .wall .leaf.foot:before,.wall .leaf.foot:after{width:10cqw}
   .wall .coast{margin-top:0}
 }
 @media(max-width:375px){
   .wall .wall-filter select{font-size:15px;padding-left:.72em}
-  .wall .leaf{gap:4px}
-  .wall .leaf .sheet-no{font-size:1.05em}
   .index .ribbon .siblings a{font-size:13.5px;gap:.23em}
 }
 
@@ -338,9 +348,8 @@
 
 /* Each family shares All's engraved cards, ribbon and sheet width. The title,
    reading question and count stay in the same place from chapter to chapter. */
-.chapter .intro{margin:9px auto 0}
 .chapter .family-title{
-  margin:clamp(13px,1.1cqw,22px) var(--margin) 0;
+  margin:clamp(8px,.58cqw,14px) var(--margin) 0;
   display:flex;align-items:center;justify-content:center;gap:.42em;
   font:italic 610 clamp(22px,2.17cqw,43px)/1.1 var(--reading);
   letter-spacing:-.02em;
@@ -439,4 +448,18 @@
 }
 @media print{
   .chapter-turn,.chapter .ribbon{display:none}
+}
+
+/* Let the existing All engraving keep its original sky, octopus and ship.
+   Carve the bottom of its unbroken sea into individual ripples. */
+.voyage .intro .scene{
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V280C1167 275 1154 306 1102 285C1036 257 1025 303 967 288S903 278 867 287S796 300 746 282S649 294 611 291S531 273 491 286S417 297 373 284S308 278 277 289S211 293 169 285S139 272 71 289Q36 300 0 284Z'/%3E%3Cpath d='M0 287Q31 306 82 288Q38 309 0 289ZM86 287Q122 273 153 285Q121 277 86 287ZM146 285Q206 308 249 296Q206 304 146 285ZM252 296C304 286 321 267 374 289C326 274 304 289 252 296ZM256 298L282 292L272 296ZM374 287Q428 306 475 294Q421 302 374 287ZM463 295C505 282 531 274 575 290C536 279 505 286 463 295ZM551 287Q628 309 663 288Q625 300 551 287ZM675 287Q716 272 751 287Q714 276 675 287ZM753 288Q795 307 854 294Q789 303 753 288ZM811 297C875 297 895 270 946 289C897 276 879 300 811 297ZM924 285Q995 309 1035 289Q990 300 924 285ZM1005 296C1027 293 1063 266 1102 290Q1073 272 1017 296ZM1099 287Q1139 309 1190 285Q1136 302 1099 287Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat,var(--sides,linear-gradient(black,black));
+ mask-composite:intersect;
+}
+@media(min-width:696px){
+ /* Keep the contours of the café tables below the cups. */
+ [data-mode=life] .intro .scene{
+   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 225' preserveAspectRatio='none'%3E%3Cpath d='M0 0H900V225H850C814 211 742 240 633 219L626 225H260L254 220Q179 230 51 220L40 225H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat,var(--sides,linear-gradient(black,black));
+   mask-composite:intersect;
+ }
 }

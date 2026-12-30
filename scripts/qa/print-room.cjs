@@ -27,7 +27,7 @@ async function run(){
     await links.first().press(tab);
     await p.keyboard.press('Enter');
     await ready();
-    assert.equal(await buttons.count(),8);
+    assert.equal(await buttons.count(),87);
     assert.match(await viewer.getByRole('img').getAttribute('aria-label'),/Confirmation bias/);
     const [download]=await Promise.all([
       p.waitForEvent('download'),viewer.getByRole('button',{name:'Download PNG'}).click()
@@ -43,13 +43,15 @@ async function run(){
     await p.keyboard.press('Escape');
     await viewer.waitFor({state:'detached'});
     assert.ok(await buttons.first().evaluate(b=>document.activeElement===b));
-    for(const width of [346,390,536,555,820,1080,1132,1366,1440]){
+    for(const width of [320,346,390,536,555,820,941,1080,1101,1132,1151,1366,1440]){
       await p.setViewportSize({width,height:width===1366?768:960});
       const clear=await p.locator('.print-card').evaluateAll(cards=>cards.every(card=>{
         const label=document.createRange();
         label.selectNodeContents(card.querySelector('.print-mark'));
         const button=card.querySelector('.view-print').getBoundingClientRect();
-        return label.getBoundingClientRect().right<=button.left && button.right<=innerWidth;
+        const caption=label.getBoundingClientRect();
+        return caption.right<=button.left && button.right<=card.getBoundingClientRect().right+1 &&
+          caption.top>=button.top-1 && caption.bottom<=button.bottom+1;
       }));
       assert.ok(clear,'Poster labels and preview actions should have their own space at '+width);
     }

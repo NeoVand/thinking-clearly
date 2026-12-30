@@ -34,7 +34,7 @@ async function run(){
     const root=document.querySelector('dialog[open]')||document.body;
     const bad=[];
     if(document.documentElement.scrollWidth>innerWidth+1)bad.push('page wider by '+(document.documentElement.scrollWidth-innerWidth));
-    for(let el of root.querySelectorAll('h1,h2,h3,p,.legend,.first,.case,.bar,.cut,.vignette,.broadside,.detail,.exp-controls,.read-on,.siblings,.options,.brand,header,.actions,nav,.leaf,.layout,.door')){
+    for(let el of root.querySelectorAll('h1,h2,h3,p,.legend,.first,.case,.bar,.cut,.vignette,.broadside,.detail,.exp-controls,.read-on,.siblings,.options,.brand,header,.actions,nav,.wall-tools,.spot-toggle,.layout,.door')){
       if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)bad.push(el.className||el.textContent.slice(0,20));
     }
     if(/undefined|\[object Object\]|short draft/.test(root.innerText))bad.push('invalid copy');
@@ -42,7 +42,7 @@ async function run(){
       const a=[...els].map(el=>el.getBoundingClientRect()).filter(b=>b.width);
       return a.every((r,i)=>a.slice(i+1).every(s=>r.right<=s.left+1||s.right<=r.left+1||r.bottom<=s.top+1||s.bottom<=r.top+1));
     };
-    for(let s of ['header>*','header nav a','.legend','.bar>*','.head .layout,.head h1','.counter h1,.counter .leaf']){
+    for(let s of ['header>*','header nav a','.legend','.bar>*','.head .layout,.head h1','.wall-tools>*','.wall-topics a']){
       if(!noOverlap(root.querySelectorAll(s)))bad.push('overlap '+s);
     }
     return bad;
@@ -64,6 +64,10 @@ async function run(){
     await goto(route);
     await check(label+' '+route);
     if(keep)await snap(label+'-'+route.replace('/','-'));
+    if(route==='posters'||route==='life'){
+      const ids=await p.locator('.deck a').evaluateAll(a=>a.map(x=>x.hash));
+      expect(ids.length===87&&new Set(ids).size===87,label,route,'incomplete collection');
+    }
     if(route==='all'){
       expect(await p.locator('.cut').count()===87,label,'missing tiles');
       expect(!await p.locator('input[type=search]').evaluate(el=>el.matches(':focus')),label,'search focused on arrival');
@@ -133,17 +137,22 @@ async function run(){
   if([390,1440].includes(width)){
     for(const path of ['posters','life']){
       await goto(path);
-      const found=new Set();
-      const count=await p.locator('.sheet-jump select').first().locator('option').count();
-      for(let i=0;i<count;i++){
-        const ids=await p.locator('.deck a').evaluateAll(a=>a.map(x=>x.hash));
-        ids.forEach(id=>found.add(id));
-        expect(await p.evaluate(async()=>Promise.all([...document.querySelectorAll('.deck img')].map(i=>i.decode().then(()=>true,()=>false))).then(r=>r.every(Boolean))),label,path,'wall illustration missing on sheet '+i);
-        await check(label+' '+path+' sheet '+(i+1));
-        if(i===3||i===count-1)await snap(label+'-'+path+'-'+i);
-        await p.locator('.counter [data-shift="1"]').click();
+      // Try real scroll jumps first. Only then fetch every remaining print to
+      // verify its file in both the served and the self-contained edition.
+      for(const i of [43,86]){
+        const card=p.locator('.deck a').nth(i);
+        await card.scrollIntoViewIfNeeded();
+        await card.locator('img').evaluate(img=>img.decode());
+        await snap(label+'-'+path+'-'+i);
       }
-      expect(found.size===87,label,path,'visited',found.size);
+      const broken=await p.locator('.deck img').evaluateAll(async images=>{
+        const bad=[];
+        for(const i of images)i.loading='eager';
+        await Promise.all(images.map(i=>i.decode().catch(()=>bad.push(i.alt))));
+        return bad;
+      });
+      expect(!broken.length,label,path,'missing illustrations',broken.join(', '));
+      await check(label+' '+path+' after scroll');
     }
   }
  }

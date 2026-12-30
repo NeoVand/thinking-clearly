@@ -1,7 +1,7 @@
 {
   "Base-rate neglect": {
     "line": "A violin case is a fine clue. How many violinists are touring soloists?",
-    "idea": "We see a detail that fits a theory and skip a step. How common is the thing we suspect? A clue shared by plenty of ordinary cases may tell us very little.",
+    "idea": "A striking clue can make us overlook how common each possibility is. That violin case fits a soloist, but there are far more students than soloists.",
     "thought": "“She must be on tour.”",
     "cases": [
       [
@@ -27,7 +27,7 @@
   },
   "Probability neglect": {
     "line": "The image of a shattered vase stays vivid even when the odds fall a thousandfold.",
-    "idea": "Some outcomes come with such strong feelings that we respond much the same way whether they’re likely or barely possible. It happens with things we dread and things we’d dearly love.",
+    "idea": "Strong feelings about a possible outcome can make us pay too little attention to its odds. A thousandfold drop in risk may barely change what we’ll pay to avoid it.",
     "thought": "“But it was Grandma’s.”",
     "cases": [
       [
@@ -53,7 +53,7 @@
   },
   "Conjunction fallacy": {
     "line": "Every new detail makes the story easier to picture and harder to get exactly right.",
-    "idea": "A good story can make two things happening together sound likelier than one of them happening at all. But every way the whole story could come true already counts toward that one event.",
+    "idea": "A detailed prediction can sound likelier than a broader one that includes it. Adding another requirement can only leave the odds unchanged or lower them.",
     "thought": "“I can see her porch already.”",
     "cases": [
       [
@@ -79,7 +79,7 @@
   },
   "Small samples": {
     "line": "A perfect record is easier to keep when you’ve faced two shots.",
-    "idea": "A percentage can look impressively precise while resting on very few tries. When there’s little to count, one stroke of luck can make an ordinary performer look unbeatable or hopeless.",
+    "idea": "When a percentage rests on just a few observations, chance can push it to extremes. A goalkeeper can earn a perfect record in two kicks.",
     "thought": "“Hasn’t let one through all season.”",
     "cases": [
       [
@@ -105,7 +105,7 @@
   },
   "Misleading averages": {
     "line": "One generous neighbor can put almost everyone on the block below average.",
-    "idea": "Add up the numbers and divide by how many there are. That gives you the mean. A single large value can pull it so far from the crowd that it describes nobody in particular.",
+    "idea": "One unusually large or small number can pull the average far from what’s typical. A neighborhood can have an average donation that nobody gave.",
     "thought": "“Who here gave a hundred?”",
     "cases": [
       [
@@ -131,7 +131,7 @@
   },
   "The Will Rogers phenomenon": {
     "line": "One runner switches teams. Both teams get faster on paper.",
-    "idea": "A person below one group’s average can still be above another’s. Move that person across and the first group loses a low score while the second gains a high one. Both averages rise.",
+    "idea": "Moving one person can raise two groups’ averages without anyone improving. Their score just has to be below the old group’s average and above the new one.",
     "thought": "“Two records, one transfer.”",
     "cases": [
       [
@@ -157,7 +157,7 @@
   },
   "Clusters and coincidences": {
     "line": "A remarkable coincidence gets less mysterious when you count all its chances to happen.",
-    "idea": "After a match, we ask how likely that exact match was. A moment earlier, any of a hundred other matches might have given us just as good a story to tell.",
+    "idea": "We underestimate how often coincidences happen when we forget how many different matches would have surprised us. Any shared birthday could have earned a toast.",
     "thought": "“Of all the songs in the world!”",
     "cases": [
       [
@@ -183,7 +183,7 @@
   },
   "Regression to the mean": {
     "line": "When a dreadful week gets better, whatever you did on Monday can look brilliant.",
-    "idea": "An extreme result can take both a real problem and a run of bad luck. The problem may still be there next week. The extra helping of bad luck often drops out of the picture.",
+    "idea": "When luck plays a part, an unusually good or bad result tends to be followed by one closer to normal, even if nothing has changed.",
     "thought": "“Order more yellow paint.”",
     "cases": [
       [
@@ -209,7 +209,7 @@
   },
   "Luck and skill": {
     "line": "When enough people guess, somebody can look uncannily good at it.",
-    "idea": "We tend to judge the winner by the distance to second place. When a lot of people compete and luck matters, the winner may simply have had the most help from chance.",
+    "idea": "A spectacular result can make us overestimate someone’s skill. Give enough people a chance to guess and one may look like a genius.",
     "thought": "“I’m copying his picks next week.”",
     "cases": [
       [
@@ -235,7 +235,7 @@
   },
   "Illusion of control": {
     "line": "A lucky win can give an innocent little ritual a permanent job.",
-    "idea": "A win feels different when we’ve had a hand in the proceedings. It’s easy to give a gesture credit for the result, even when the gesture couldn’t possibly change the odds.",
+    "idea": "We sometimes believe our actions influence a chance result even when they leave the odds untouched. Picking your own raffle ticket can feel almost tactical.",
     "thought": "“Middle of the stack, please.”",
     "cases": [
       [
@@ -265,7 +265,7 @@
   },
   "Outcome bias": {
     "line": "A happy ending can make a reckless decision look like good judgment.",
-    "idea": "Once we know how a decision turned out, it’s hard to judge it fairly. The very same choice can earn praise or blame depending on a piece of news that came too late to help.",
+    "idea": "Knowing how a decision turned out can overshadow what the person knew when they made it. A lucky escape can make a reckless choice look wise.",
     "thought": "“See? We got away with it.”",
     "cases": [
       [
@@ -291,7 +291,7 @@
   },
   "Ambiguity aversion": {
     "line": "How much of a prize would you give up to know the odds?",
-    "idea": "Sometimes we’ll take a smaller prize for a little certainty about the rules. When one option gives us clear odds and the other leaves us guessing, we may treat the unknown odds as worse.",
+    "idea": "We often favor an option with known odds over one with uncertain odds, even when there’s no evidence that the mystery option is worse.",
     "thought": "“At least I know my chances.”",
     "cases": [
       [
@@ -317,7 +317,7 @@
   },
   "Rare shocks": {
     "line": "Saving a little every day looks clever until one accident costs you the lot.",
-    "idea": "Small savings turn up on every bill. A rare loss can stay off the books for years. That clean record may hide how much is riding on one pipe, one tray or one mistake.",
+    "idea": "When a serious loss happens rarely, a long run of small savings can hide the risk. One mishap can wipe out years of gains.",
     "thought": "“It’s been fine for years.”",
     "cases": [
       [
@@ -343,7 +343,7 @@
   },
   "Groupthink": {
     "line": "Everyone has a private objection. The meeting ends in unanimous agreement.",
-    "idea": "When raising a problem feels disloyal, people bite their tongues. Each person hears a roomful of apparent agreement. That makes the next objection even harder to voice, and a weak plan can sail through.",
+    "idea": "Pressure to agree can keep a group from questioning a weak plan. Once a few skeptics stay quiet, everyone else hears a roomful of support.",
     "thought": "“I hate to spoil the mood.”",
     "cases": [
       [
@@ -373,7 +373,7 @@
   },
   "False consensus": {
     "line": "Our own vote feels like a surprisingly good opinion poll.",
-    "idea": "We have ready access to all the reasons our choice makes sense. When we try to picture other people choosing, those same reasons come to mind. Our side of the vote can start to look crowded.",
+    "idea": "We tend to overestimate how many people share our tastes, opinions or habits. One early riser can end up planning a sunrise hike for the whole family.",
     "thought": "“Who doesn’t love a sunrise?”",
     "cases": [
       [
@@ -399,7 +399,7 @@
   },
   "Authority bias": {
     "line": "A Nobel Prize sounds impressive even when the question is how to learn French.",
-    "idea": "A hard-earned title is a useful shortcut when we need expert help. It can also open doors several corridors down from the subject the person actually knows. A claim gets a hearing on the strength of the name attached.",
+    "idea": "A respected title can make us trust a claim more than the evidence justifies, even when the expert is speaking outside their field.",
     "thought": "“Well, she did win the Nobel.”",
     "cases": [
       [
@@ -425,7 +425,7 @@
   },
   "Halo effect": {
     "line": "One beautiful menu and somehow we’re sure dinner will arrive on time.",
-    "idea": "An attractive quality can cast a flattering light on everything else about a person. We start feeling confident about traits we’ve had no chance to observe. A bad first impression can work in the other direction.",
+    "idea": "Admiring one thing about someone can lead you to assume they have other good qualities. A chess champion suddenly looks like a patient teacher.",
     "thought": "“Just look at that menu.”",
     "cases": [
       [
@@ -451,7 +451,7 @@
   },
   "Liking": {
     "line": "A good conversation can spare a bad offer a lot of awkward questions.",
-    "idea": "It feels good to agree with someone we like. That small pleasure can follow us from the conversation to the contract. We find ourselves saying yes to terms we’d have questioned from a stranger.",
+    "idea": "An offer can sound better simply because you like the person making it. A few minutes swapping dog stories can save a salesman some awkward questions.",
     "thought": "“His dog’s called Pickle too!”",
     "cases": [
       [
@@ -481,7 +481,7 @@
   },
   "Reciprocity": {
     "line": "A free slice of peach can leave you feeling you owe someone a basket.",
-    "idea": "A favor changes the question. A minute ago you were deciding whether you wanted something. Now you’re also wondering what kind of person would accept such kindness and walk away.",
+    "idea": "Even a favor you never asked for can leave you feeling obliged to return it. A free sample can make walking away feel rude.",
     "thought": "“I can’t leave empty-handed now.”",
     "cases": [
       [
@@ -507,7 +507,7 @@
   },
   "In-group favoritism": {
     "line": "A missed deadline can look surprisingly reasonable when it’s your team that missed it.",
-    "idea": "The closer we feel to a group, the easier it is to give its members the benefit of the doubt. We may even believe we’re applying the same rule to everyone.",
+    "idea": "We often give members of our own group more help or leeway than outsiders. The same foul looks smaller in a familiar jersey.",
     "thought": "“Surely we can bend the rule once.”",
     "cases": [
       [
@@ -533,7 +533,7 @@
   },
   "Status and envy": {
     "line": "A rival’s best quality can look like a drawback when it’s your specialty.",
-    "idea": "Someone else’s talent can be delightful right up to the point where it threatens our place. Then a decision about what would help the group quietly becomes a decision about who gets to shine.",
+    "idea": "We may hesitate to recommend someone who could outshine us, especially at the very thing we’re used to getting applause for.",
     "thought": "“Do we really need another tenor?”",
     "cases": [
       [
@@ -559,7 +559,7 @@
   },
   "Attribution error": {
     "line": "We spot a rude stranger long before we spot what they’re up against.",
-    "idea": "We see someone’s behavior in close detail. The instructions they’re following, the deadline they’re facing and the choices they’ve been given can be invisible. It’s tempting to fill in the gaps with a character judgment.",
+    "idea": "It’s easy to mistake someone’s reaction to a difficult situation for a lasting character trait. A librarian in a hurry becomes “that rude librarian.”",
     "thought": "“Well, she’s a ray of sunshine.”",
     "cases": [
       [
@@ -585,7 +585,7 @@
   },
   "Self-serving bias": {
     "line": "The pies sell out because you’re talented. The leftovers are the weather’s fault.",
-    "idea": "When things go well, we have a good view of all the work we put in. When things go badly, we get a much better view of everything beyond our control.",
+    "idea": "We’re often quicker to take credit for success than to accept responsibility for failure. A bull’s-eye proves we practiced, and a miss proves the board’s crooked.",
     "thought": "“Great recipe. Terrible weather.”",
     "cases": [
       [
@@ -611,7 +611,7 @@
   },
   "Social loafing": {
     "line": "When the whole boat gets the credit, it’s easier to let your oar coast.",
-    "idea": "A shared job can make our own contribution feel tiny and hard to see. If everyone gets the same result anyway, we may put in less effort than we would on our own.",
+    "idea": "People sometimes put less effort into a shared task than they would alone, especially when nobody can tell who did how much.",
     "thought": "“They’ve got it covered.”",
     "cases": [
       [
@@ -637,7 +637,7 @@
   },
   "Misaligned incentives": {
     "line": "Rewarding a fast repair can give you four closed tickets and one broken printer.",
-    "idea": "We pick something easy to count as a sign of success and reward people for improving the number. Sometimes the quickest way to earn the reward leaves the original problem untouched.",
+    "idea": "A reward can steer people toward the wrong goal. Pay people to close repair tickets quickly and you can get excellent paperwork for a broken printer.",
     "thought": "“Another ticket closed!”",
     "cases": [
       [
@@ -663,7 +663,7 @@
   },
   "Rewards and motivation": {
     "line": "Pay a child for every book and reading can start to feel like a job.",
-    "idea": "When a reward arrives every time we do something we love, it can change what brings us back. Once the payments stop, the old pleasure may have trouble competing with the feeling of working for free.",
+    "idea": "An expected prize for something you already enjoy can change why you do it. When the prizes stop, you may do it less often than before.",
     "thought": "“How much per chapter?”",
     "cases": [
       [
@@ -693,7 +693,7 @@
   },
   "Strategic misrepresentation": {
     "line": "The forecast that wins the contract may be one the bidder knows is impossible.",
-    "idea": "Sometimes the person making a forecast has a very good idea what will happen. They also know which number will get the job approved. The estimate you hear may be the second one.",
+    "idea": "To win approval, someone may deliberately exaggerate the benefits of a plan or play down how much time or money it will take.",
     "thought": "“We can tell them after they sign.”",
     "cases": [
       [
@@ -719,7 +719,7 @@
   },
   "The sleeper effect": {
     "line": "The claim sticks. The reason you doubted it gets harder to remember.",
-    "idea": "A convincing argument can come with a warning that makes us put it aside. Months later the argument may come back without the warning. The same words can sound much more persuasive the second time.",
+    "idea": "A message you initially dismissed can grow more persuasive over time, especially if you remember the claim more clearly than the reason you doubted it.",
     "thought": "“I’m sure I read a study.”",
     "cases": [
       [
