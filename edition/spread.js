@@ -59,7 +59,7 @@
     const i=list.indexOf(e),prev=list.at(i-1),next=list[(i+1)%list.length];
     // Fit the longest words to the type area without splitting them.
     const titleSize = {
-      'strategic-misrepresentation':11.9, 'reconstructed-memory':15.2,
+      'strategic-misrepresentation':11.9, 'reconstructed-memory':14.5,
       procrastination:13.9, overconfidence:13.9, 'house-money-effect':15.7,
       'cherry-picking':14.6, 'inattentional-blindness':16.5, confirmation:16.4
     }[e.id] || (e.name.length>22 ? 15.5 : 17.35);

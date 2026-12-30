@@ -156,6 +156,19 @@ async function run(){
     }
   }
  }
+ // At the first three-column width the definition has the least room.
+ // A split inside a word still fits the box, so an overflow check misses it.
+ await p.setViewportSize({width:1041,height:860});
+ await goto('all/reconstructed-memory');
+ const split=await p.locator('#dialog-title').evaluate(title=>{
+   const range=document.createRange();
+   for(const m of title.textContent.matchAll(/[A-Za-z]+/g)){
+     range.setStart(title.firstChild,m.index);
+     range.setEnd(title.firstChild,m.index+m[0].length);
+     if(range.getClientRects().length>1)return m[0];
+   }
+ });
+ expect(!split,'1041px split title word',split);
  await p.setViewportSize({width:390,height:844});
  await goto('all');
  const q=p.getByRole('combobox',{name:'Search ideas or situations'});
