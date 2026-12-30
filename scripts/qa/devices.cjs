@@ -84,11 +84,27 @@ async function run(){
         names.add(title);
         const details=sheet.querySelector('details');
         details.open=true;
+        const plate=sheet.querySelector('.full-plate');
+        if(plate){
+          const image=new Image();
+          image.src=plate.style.backgroundImage.slice(5,-2);
+          await image.decode().catch(()=>result.push('feature print '+title));
+          if(image.naturalWidth<450||!plate.getAttribute('aria-label')||!plate.clientHeight)result.push('print size or description '+title);
+        } else if(!sheet.querySelector('#roll'))result.push('no feature print '+title);
         const pictures=[...sheet.querySelectorAll('img')];
         await Promise.all(pictures.map(img=>img.decode().catch(()=>result.push('decode '+title))));
         if(pictures.length!==3||pictures.some(p=>!p.alt||p.naturalWidth<100)||sheet.querySelectorAll('.case').length!==2||!details.querySelector('a[href^="https://"]'))result.push('assets '+title);
         if(sheet.scrollWidth>sheet.clientWidth+2||[...sheet.querySelectorAll('h1,h2,h3,p,.bar,.experiment,.read-on')].some(e=>e.scrollWidth>e.clientWidth+2))result.push('overflow '+title);
         if(sheet.scrollTop>1)result.push('scroll reset '+title);
+        const [first,second]=sheet.querySelectorAll('.case');
+        const flip=sheet.querySelector('.turn-scene');
+        if(!first.clientHeight)result.push('missing first case '+title);
+        if(innerWidth>1040){
+          if(second.clientHeight||!flip.clientHeight)result.push('first scene '+title);
+          flip.click();
+          if(first.clientHeight||flip.textContent.trim()!=='2 / 2')result.push('turn second case '+title);
+        }
+        if(!second.clientHeight||second.scrollWidth>second.clientWidth+2)result.push('second case '+title);
         const next=sheet.querySelector('.paging a:last-child');
         // WebKit rate limits repeated navigation. Use the rendered article template
         // to inspect all 87 layouts there and exercise real paging separately.
@@ -112,12 +128,13 @@ async function run(){
     for(const path of ['posters','life']){
       await goto(path);
       const found=new Set();
-      for(let i=0;i<15;i++){
+      const count=await p.locator('.sheet-jump select').first().locator('option').count();
+      for(let i=0;i<count;i++){
         const ids=await p.locator('.deck>a').evaluateAll(a=>a.map(x=>x.hash));
         ids.forEach(id=>found.add(id));
         expect(await p.evaluate(async()=>Promise.all([...document.querySelectorAll('.deck img')].map(i=>i.decode().then(()=>true,()=>false))).then(r=>r.every(Boolean))),label,path,'wall illustration missing on sheet '+i);
         await check(label+' '+path+' sheet '+(i+1));
-        if(i===3||i===14)await snap(label+'-'+path+'-'+i);
+        if(i===3||i===count-1)await snap(label+'-'+path+'-'+i);
         await p.locator('.counter [data-shift="1"]').click();
       }
       expect(found.size===87,label,path,'visited',found.size);

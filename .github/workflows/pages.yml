@@ -40,6 +40,8 @@ jobs:
           node scripts/qa/devices.cjs --quick
           node scripts/qa/families.cjs
           node scripts/qa/marks-motion.cjs
+          node scripts/qa/gaze.cjs
+          node scripts/qa/walls.cjs
           node scripts/qa/motion.cjs
       - name: Record checksums for the live site
         id: verify
@@ -47,7 +49,7 @@ jobs:
         run: |
           {
             echo "checksums<<END"
-            sha256sum index.html board.css ink.css board.js stories.js motion.js marks.js marks.css fonts/dm-sans.woff2 art/motion/wide0.gif art/motion/map5.gif art/motion/p8.gif art/motion/p78.gif art/motion/s0.gif
+            sha256sum index.html board.css ink.css folio.css walls.css spread.css board.js gaze.js artbook.js spread.js walls.js outline.js ideas.js experiments.js stories.js motion.js marks.js marks.css fonts/dm-sans.woff2 fonts/newsreader.woff2 art/folio/0.webp art/ornaments/tide.webp art/motion/wide0.gif art/ornaments/whale.webp art/motion/map5.gif art/motion/p8.gif art/motion/p78.gif art/motion/s0.gif
             echo "END"
           } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

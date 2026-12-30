@@ -112,7 +112,7 @@ const outline = {
     ],
     [
       "Fluent explanations",
-      "Can the speaker explain a new case in plain language?"
+      "Can I solve a fresh problem once the teacher puts down the chalk?"
     ],
     [
       "Empty reasons",
@@ -146,7 +146,7 @@ const outline = {
     ],
     [
       "Misleading averages",
-      "What does the middle person get, and how far apart are the extremes?"
+      "Where’s the middle of the group, and how far away are the extremes?"
     ],
     [
       "The Will Rogers phenomenon",
@@ -240,7 +240,7 @@ const outline = {
     ],
     [
       "Rewards and motivation",
-      "How might paying for a favor change why someone does it?"
+      "Will they still want to do it when the payments stop?"
     ],
     [
       "Strategic misrepresentation",

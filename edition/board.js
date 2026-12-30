@@ -3,7 +3,7 @@ const dialog = document.querySelector('dialog');
 const modes = ['map','all','posters','life'];
 const views = ['Map','All ideas','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
-const asset = window.resolvePlate || (path=>path+'?edition=4');
+const asset = window.resolvePlate || (path=>path+'?edition=5');
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');
@@ -11,6 +11,7 @@ function img(file,alt='',cls='') {
   const choices=wide?`srcset="${asset('art/press-'+file.replace('wide','small')+'.webp')} 414w, ${url} 1254w" sizes="${sizes}"`:'';
   return `<img data-motion="${file}" class="${cls}" ${cls==="thumbnail"?'loading="lazy" decoding="async"':""} ${choices} src="${url}" alt="${escapeText(alt)}" draggable="false">`;
 }
+document.documentElement.style.setProperty('--grain','url("'+asset('art/ornaments/paper.webp')+'")');
 const icon=window.inkIcon;
 const familyLabel=family=>window.familyIcon(family)+family;
 for(const a of document.querySelectorAll('header nav a')){
@@ -41,29 +42,21 @@ const byGroup=Object.fromEntries(sections.map(group=>[group.id,group]));
 const atlas=sections.flatMap(group=>group.articles);
 const lookup=Object.fromEntries(atlas.map(e=>[e.id,e]));
 const label=()=>byGroup[mode]?.family||views[modes.indexOf(mode)];
-const pathFor=e=>`#${mode}/${e.id}`;
+const wallSuffix=()=>isWall() && wallFamily() ? `/${wallFamily()}` : "";
+const pathFor=e=>`#${mode}/${e.id}${wallSuffix()}`;
 const searchIcon=icon('search');
+const findButton=document.getElementById('find');
+findButton.innerHTML=searchIcon;
+function findIdeas(){
+  if(mode!=='all'){searchRequested=true;location.hash='all'}
+  else main.querySelector('input').focus();
+}
+findButton.onclick=findIdeas;
 const print=(group,wide=false)=>img(wide?'wide'+group.index:group.lead.plate,group.lead.art,group.lead.id);
 // The engravings share the same paper as the text. Only the iris and
 // reflected light travel, within the unprinted area between the eyelids.
 function ornament(name,cls=name){
   return `<img class="etching ${cls}" aria-hidden="true" src="${asset('art/ornaments/'+name+'.webp')}" alt="" draggable="false">`;
-}
-function frontispiece(){
- const hatching=Array.from({length:137},(_,i)=>{
-   const u=Math.sin(i*177.95),v=Math.cos(i*16.44);
-   const r=30+7*u+6*v, thickness=1.25+.7*v;
-   return `<path transform="rotate(${i*360/137})" opacity="${.6+.32*u}" d="M0 -${r.toFixed(2)}L-${thickness.toFixed(2)} -51L.6 -51Z"/>`;
- }).join('');
- return `<div class="sun-eye" aria-hidden="true">${ornament('radiant-eye')}
-   <svg class="lens" viewBox="0 0 510 340">
-    <defs><clipPath id="lid"><path d="M116 173Q254 74 394 173Q256 259 116 173Z"/></clipPath></defs>
-    <g clip-path="url(#lid)"><g transform="translate(255 170)"><g class="pupil">
-     <circle r="51" fill="#df3715" stroke="#1f1712" stroke-width="3"/>
-     <g fill="#221410">${hatching}</g><circle r="26.5" fill="var(--ink)"/>
-     <circle cx="18" cy="-19" r="8" fill="#fff7db"/>
-    </g></g></g>
-   </svg></div>`;
 }
 const mapSubjects=[
  'A flock is reflected in a man’s round red spectacles.',
@@ -97,47 +90,33 @@ function drawMap(){
 }
 // Interleave families so each new sheet starts somewhere different from the last idea.
 const wall=Array.from({length:Math.max(...sections.map(g=>g.articles.length))},(_,i)=>sections.map(g=>g.articles[i]).filter(Boolean)).flat();
-const size=6, sheets=Math.ceil(wall.length/size);
+// Place the die next to the balloon in the opening row.
+[wall[3],wall[5]]=[wall[5],wall[3]];
 let page=0;
 function movePage(to){
+  const sheets=Math.ceil(wallEntries().length/wallSize(mode==='life'));
   page=(to+sheets)%sheets;
   history.pushState(null,'',wallURL());
   paintSheet();
   window.scrollTo(0,0);
 }
 function wallURL(){
-  return '#'+mode+(page?'/page-'+(page+1):'');
+  const suffix=wallSuffix();
+  return '#'+mode+(page||suffix?'/page-'+(page+1):'')+suffix;
 }
 function paintSheet(){
-  const life=mode==='life';
-  const start=page*size, batch=wall.slice(start,start+size);
-  const deck=main.querySelector('.deck');
-  deck.innerHTML=batch.map((e,i)=>{
-    const section=byGroup[slug(e.family)];
-    return life?`<a class="vignette" href="${pathFor(e)}">
-      ${img(e.spots[0],e.cases[0][2])}
-      <div><h2>${e.cases[0][0]}</h2><p>${e.cases[0][1]}</p><b>${e.name} ${icon('next')}</b></div>
-    </a>`:`<a class="broadside t${section.index}" href="${pathFor(e)}">
-      ${img(e.plate,e.art)}
-      <div><h2>${e.thought}</h2><p><b>${e.name}.</b> ${e.line}</p></div>
-    </a>`;
-  }).join('');
-  main.querySelectorAll('.sheet-no').forEach(element=>element.textContent=(start+1)+'–'+(start+batch.length)+' of '+wall.length);
-  main.querySelector('.counter select').value=page;
+  activeList=wallEntries();
+  paintWall();
 }
 function drawExamples(){
-  const controls=`<button data-shift="-1" aria-label="Previous six">${icon('back')}</button><span class="sheet-no"></span><button data-shift="1" aria-label="Next six">${icon('next')}</button>`;
-  main.innerHTML=`<section class="wall wrap">
-    <div class="counter">
-      <h1>${mode==='life'?'In real life':'Poster wall'}</h1>${ornament(mode==="life"?"lighthouse":"voyage","mast-art")}
-      <div class="leaf">${controls}
-      <select aria-label="Go to sheet">${Array.from({length:sheets},(_,n)=>`<option value="${n}">${n*size+1}–${Math.min((n+1)*size,wall.length)} of ${wall.length}</option>`).join('')}</select></div>
-    </div>
-    <div class="deck" aria-live="polite" aria-atomic="false"></div>
-    <div class="leaf foot">${controls}</div>
-  </section>`;
-  main.querySelectorAll('button[data-shift]').forEach(b=>b.onclick=()=>movePage(page+Number(b.dataset.shift)));
-  main.querySelector('select').onchange=e=>movePage(Number(e.target.value));
+  const life=mode==='life';
+  const hero=`<div class="panorama">
+    ${ornament(life?'headland':'cloudflight','scene panorama-left')}
+    ${ornament(life?'headland':'cloudflight','scene panorama-right')}
+    <h1>${life?'Examples':'Poster wall'}</h1>
+    <p>${life?'Everyday situations that bring each idea to life.':'A collection of illustrated ideas for thinking more clearly.'}</p>
+  </div>`;
+  main.innerHTML=`<section class="wall wrap">${wallView(life,hero)}${ornament('shore','coast')}</section>`;
   paintSheet();
 }
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -147,11 +126,8 @@ function tile(e,showFamily=false){
  return `<a href="${pathFor(e)}" class="cut">
    <div>${img(e.plate,e.art,'thumbnail')}</div>
    ${showFamily?`<b>${familyLabel(e.family)}</b>`:''}
-   <h3>${e.name}</h3><p>${e.line}</p>
+   <h3>${e.name}</h3><p>${e.line} ${icon("next")}</p>
   </a>`;
-}
-function shelfRow(g){
- return `<section class="row"><a class="section-title" href="#${g.id}"><h2>${familyLabel(g.family)} ${icon('next')}</h2><span>${g.prompt}</span></a><div class="cuts">${g.articles.map(e=>tile(e)).join('')}</div></section>`;
 }
 const directory=()=>`<div class="columns">${sections.map(g=>`<section class="col t${g.index}">
   <a class="cover" href="#${g.id}">${print(g,true)}<div><h2>${familyLabel(g.family)}</h2><span>${g.articles.length}</span></div></a>
@@ -161,19 +137,38 @@ const haystack=atlas.map(e=>normalize([e.name,e.family,e.line,e.thought,e.questi
 let compact=false,searchRequested=false;
 function drawIndex(){
   main.innerHTML=`<section class="index wrap">
-    <div class="head"><h1>All ${atlas.length} ideas</h1>${ornament("ship","mast-art")}
-    <div class="options"><label class="search">${searchIcon}<input type="search" placeholder="Search ideas or situations" aria-label="Search ideas or situations"><button class="clear" type="button" aria-label="Clear search" hidden>${icon('close')}</button><kbd aria-hidden="true">/</kbd></label>
-    <div class="layout"><button type="button">${icon("gallery")}Gallery</button><button type="button">${icon("index")}Index</button></div></div></div>
-    ${siblings()}<div id="shelf"></div></section>`;
+    <div class="sea-title">
+      ${ornament('tide','horizon')}
+      <div class="intro">
+        <h1>All ${atlas.length} ideas</h1>
+        <p>The little tricks our minds play on us, and how to catch them.</p>
+      </div>
+      <div class="scrollwork">
+        ${ornament('scroll','wave-frame')}
+        <form class="search" role="search">
+          ${searchIcon}<input type="search" placeholder="Search ideas or situations…" aria-label="Search ideas or situations">
+          <button class="clear" type="button" aria-label="Clear search" hidden>${icon('close')}</button>
+          <button class="submit" type="submit" aria-label="Open first result">${icon('next')}</button>
+        </form>
+      </div>
+    </div>
+    <div class="ribbon">
+      ${siblings()}
+      <div class="layout"><button type="button">${icon("gallery")}Gallery</button><button type="button">${icon("index")}Index</button></div>
+    </div>
+    <div id="shelf"></div>
+    ${ornament('shore','coast')}
+  </section>`;
   const field=main.querySelector('input'),clear=main.querySelector('.clear'),shelf=main.querySelector('#shelf');
   const buttons=main.querySelectorAll('.layout button');
   function filter(){
     const input=field.value.trim(),query=normalize(input);
     clear.hidden=!input;
+    field.form.querySelector('.submit').setAttribute('aria-label',input?'Open first result':'Browse the collection');
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(compact))));
     if(!query){
       activeList=atlas;
-      shelf.innerHTML=compact?directory():sections.map(shelfRow).join('');
+      shelf.innerHTML=compact?directory():`<div class="cuts collection">${atlas.map(e=>tile(e)).join('')}</div>`;
     }else{
       const terms=query.split(/\s+/);
       activeList=atlas.filter((_,i)=>terms.every(k=>haystack[i].includes(k)));
@@ -181,9 +176,16 @@ function drawIndex(){
     }
   }
   buttons.forEach((button,i)=>button.onclick=()=>{compact=Boolean(i);filter()});
+  field.form.onsubmit=ev=>{
+    ev.preventDefault();
+    if(!field.value.trim()){
+      document.querySelector('#shelf').scrollIntoView({block:'start'});
+      shelf.querySelector('a')?.focus({preventScroll:true});
+    }else if(activeList.length)location.hash=pathFor(activeList[0]);
+    else field.focus();
+  };
   field.oninput=filter;
   field.onkeydown=ev=>{
-    if(ev.key==='Enter'&&field.value.trim()&&activeList.length)location.hash=pathFor(activeList[0]);
     if(ev.key==='Escape'){ev.preventDefault();field.value='';filter()}
   };
   clear.onclick=()=>{field.value='';filter();field.focus()};
@@ -218,7 +220,7 @@ function study(e){
    ${list.length===1?'':`<div class="paging"><a href="${pathFor(prev)}" aria-label="Previous idea, ${prev.name}">${icon('back')}</a><span>${i+1} / ${list.length}</span><a href="${pathFor(next)}" aria-label="Next idea, ${next.name}">${icon('next')}</a></div>`}
    <button data-dismiss aria-label="Close article">${icon('close')}</button>
   </div>`;
- return top+`
+ const markup=top+`
     <div class="spread">
       <div class="first">
         <a class="chapter-link" href="#${parent.id}">${familyLabel(parent.family)}</a>
@@ -240,6 +242,7 @@ function study(e){
     <footer class="read-on"><a href="#${parent.id}">${parent.family} · ${parent.articles.length} ideas</a>
     ${list.length>1?`<a href="${pathFor(next)}">Next · ${next.name} ${icon('next')}</a>`:''}</footer>
   </article>`;
+ return printSpread(e,markup);
 }
 function openSheet(markup,isAbout=false) {
   dialog.className=isAbout?'about':'detail';
@@ -297,7 +300,10 @@ function render(){
   rolls=[];
   const previousPage=page;
   const pageFromURL=/^page-\d+$/.test(id)?Number(id.slice(5))-1:0;
-  if(['posters','life'].includes(newMode))page=selected?Math.floor(wall.indexOf(selected)/size):Math.min(sheets-1,Math.max(0,pageFromURL));
+  if(['posters','life'].includes(newMode)){
+    const rows=wallEntries(),perPage=wallSize(newMode==='life');
+    page=selected?Math.floor(Math.max(0,rows.indexOf(selected))/perPage):Math.min(Math.ceil(rows.length/perPage)-1,Math.max(0,pageFromURL));
+  }
   if(mode!==newMode){
     mode=newMode;
     lastFocus=null;
@@ -306,7 +312,7 @@ function render(){
     if(mode==='all'&&searchRequested)main.querySelector('input').focus({preventScroll:true});
     searchRequested=false;
   }
-  else if(isWall()&&previousPage!==page){
+  else if(isWall()&&(previousPage!==page||activeList!==wallEntries())){
     paintSheet();
     window.scrollTo(0,0);
   }
@@ -346,7 +352,7 @@ document.getElementById('about').addEventListener('click',()=>openSheet(`
   <div class="bar"><button data-dismiss aria-label="Close about">${icon('close')}</button></div>
   ${img(0,'','reader')}
   <h1 id="dialog-title">Second Look</h1>
-  <p>Six questions organize the guide. When a crowd sways you, start with Influence. When a number feels suspiciously persuasive, try Attention. Some ideas belong in several places.</p>
+  <p>Why does a long queue make ice cream taste better before you’ve tried it? Why does a bargain feel so expensive the next morning? Start with any of the six families on the Map.</p>
   <p>Each of the 87 prints opens two everyday scenes, a check you can try and an exception. The scenes are invented. Research notes link to the evidence behind each idea.</p>
   <p>Use the arrow keys to turn pages, Escape to close a story and / to search. On a touchscreen, swipe across a story to turn the page.</p>
   <a href="#all" data-dismiss class="browse">Browse the collection</a>`,true));
@@ -354,8 +360,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.matches('input,select'))return;
  if(!dialog.open&&ev.key==='/'){
    ev.preventDefault();
-   if(mode!=='all'){searchRequested=true;location.hash='all'}
-   else main.querySelector('input').focus();
+   findIdeas();
  }else if(!dialog.open&&/^[1-4]$/.test(ev.key))location.hash=modes[+ev.key-1];
  else if(!dialog.open&&isWall()&&['ArrowRight','ArrowLeft'].includes(ev.key))movePage(ev.key==='ArrowRight'?page+1:page-1);
  else if(selected&&['ArrowRight','ArrowLeft'].includes(ev.key)){
@@ -380,16 +385,6 @@ dialog.addEventListener('click',ev=>{
     if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)dismiss();
   }
 });
-if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-  window.addEventListener('pointermove',ev=>{
-    const eye=document.querySelector('.lens');
-    if(!eye||dialog.open||!window.printMotion?.enabled)return;
-    const b=eye.getBoundingClientRect();
-    const x=ev.clientX-b.x-b.width/2,y=ev.clientY-b.y-b.height/2;
-    const d=Math.max(80,Math.hypot(x,y));
-    eye.querySelector('.pupil').setAttribute('transform',`translate(${44*x/d} ${11*y/d})`);
-  });
-}
 let startTouch;
 window.addEventListener('touchstart',ev=>{
  const touch=ev.touches[0];

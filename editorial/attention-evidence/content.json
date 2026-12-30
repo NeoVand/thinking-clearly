@@ -1,23 +1,23 @@
 {
   "Contrast effect": {
-    "line": "What we just saw can change how the next thing looks.",
-    "idea": "After a cramped room, an ordinary one can feel huge. A comparison we never chose can stretch the difference in our minds.",
-    "thought": "“Look at all this space!”",
+    "line": "Even a modest apartment feels palatial when you’ve just toured a broom closet.",
+    "idea": "Every comparison needs a yardstick. If you haven’t picked one, whatever you saw a minute ago can do the job. A perfectly ordinary room acquires a few imaginary feet of floor space that way.",
+    "thought": "“We could host Christmas in here!”",
     "cases": [
       [
         "The second viewing",
-        "After touring a studio where the bed blocks the fridge, you call the next place palatial. Your sofa gets stuck halfway through the door.",
-        "A sofa wedged in a doorway."
+        "In the first studio you have to climb onto the bed to open the fridge. The next place seems enormous. You sign on the spot. On moving day, the sofa fits through the front door. Once it’s inside, the door won’t open again.",
+        "A sofa with red cushions tilts as it jams in a doorway."
       ],
       [
         "The dessert cart",
-        "You take a bite of lemon tart after a spoonful of caramel. It tastes fiercely sour. You ask the baker to sweeten the whole batch.",
-        "A slice of lemon tart."
+        "You’re tasting desserts for Saturday’s wedding. After a spoonful of caramel, the lemon tart makes your jaw ache. You ask the baker to sweeten all eighty. She offers you some water and, a minute later, another forkful of exactly the same tart.",
+        "A slice of lemon tart disappears bite by bite, leaving only crumbs."
       ]
     ],
-    "action": "Bring the dimensions of the furniture you plan to keep. Measure the doorways, too.",
-    "limit": "If your guests will eat the tart straight after the caramel, their experience of that sequence matters.",
-    "note": "In a study of scholarship interviews, candidates tended to get lower ratings after a strong applicant. The pattern was strongest when the pair had similar backgrounds.",
+    "action": "Before you visit a single apartment, pick a test. Will your sofa fit through the door, around the corner and along the wall? Take a tape measure.",
+    "limit": "Serving lemon tart right after a spoonful of caramel? Taste them in that order. The contrast is part of what you’re serving.",
+    "note": "In scholarship interviews, candidates tended to receive lower ratings when they followed a strong applicant. The pattern was most pronounced when the two had similar backgrounds.",
     "sources": [
       [
         "Radbruch & Schiprowski (2021), contrast in interview ratings",
@@ -26,24 +26,24 @@
     ]
   },
   "Framing": {
-    "line": "Different descriptions of the same result can change our minds.",
-    "idea": "Call attention to what goes right and a service sounds reliable. Describe exactly how often it goes wrong and the offer can lose its shine.",
-    "thought": "“Five late? Absolutely not.”",
+    "line": "Ninety-five parcels on time or five late? The same hundred, two different reactions.",
+    "idea": "Two descriptions can tell you exactly the same thing and leave you picturing quite different scenes. One fills the room with satisfied customers. The other puts you on the phone to the five who want refunds.",
+    "thought": "“Five late? We can’t afford that.”",
     "cases": [
       [
         "The courier’s promise",
-        "A courier promises 95 of every 100 parcels will arrive on time. You’re ready to sign. Your partner says, “So five in every hundred arrive late?” Now you hesitate.",
-        "A parcel tied with string."
+        "A courier promises to deliver 95 percent of your parcels on time. You reach for a pen. “We sent a hundred parcels last week,” says your partner. “So that would be five late?” The pen hovers over the dotted line.",
+        "A red ribbon unties itself and the parcel springs open."
       ],
       [
         "Peach season",
-        "One grower promises nine unbruised peaches in every ten. A second warns that one in ten will bruise. You pay extra for the first grower’s basket.",
-        "A basket of ripe peaches."
+        "At the orchard, one grower promises nine unbruised peaches in every ten. The next warns that one in ten will bruise. You pay extra for the first basket. Back home, you count out nine for the fruit bowl and one for the cook.",
+        "Peaches tumble into a wicker basket until it overflows."
       ]
     ],
-    "action": "Translate both offers into successes and failures per hundred. Compare them again.",
-    "limit": "If a late parcel would spoil a wedding, counting failures helps you decide how many deliveries need a backup plan.",
-    "note": "People rated ground beef more favorably when the label emphasized the lean portion. Once they tasted it, the wording made less difference.",
+    "action": "Comparing two offers? Rewrite both as counts out of 100. Put the successes in one column and the failures in the next. Is either offer worth paying extra for?",
+    "limit": "For a wedding florist, five late deliveries could mean five bare altars. It’s reasonable to focus on the cost of those failures.",
+    "note": "People rated ground beef more favorably when its label emphasized how lean it was. Tasting the beef reduced the influence of the wording.",
     "sources": [
       [
         "Levin & Gaeth (1988), framing product information",
@@ -52,24 +52,24 @@
     ]
   },
   "First and last impressions": {
-    "line": "The middle of a sequence can slip out of memory.",
-    "idea": "When we recall a list, the opening and closing items often come back most easily. That gives them an edge when we choose from memory.",
+    "line": "The middle of a list can be a terrible place to put the best candidate.",
+    "idea": "The first few items on a list get a head start. The last few may still be fresh when you’re asked to choose. If you rely on memory, a candidate’s time slot can quietly count toward the score.",
     "thought": "“Who was the third one again?”",
     "cases": [
       [
         "The shortlist",
-        "You remember the first applicant’s firm handshake and the last one’s terrific joke. Who spotted the error in the budget? You draw a blank.",
-        "An empty chair across a desk."
+        "Six interviews for a job managing the budget. You remember the first applicant’s handshake and the last applicant’s excellent joke about accountants. Somebody in between spotted a costly error in your figures. It would be particularly useful to know who.",
+        "A desk lamp lights up a stack of books beside an empty chair."
       ],
       [
         "Six little bottles",
-        "At the perfume counter, you remember the first scent, all roses, and the last, all smoke. The one you liked best is somewhere in between.",
-        "A row of perfume bottles."
+        "At the perfume counter you try six scents. The first smells of roses, the last of a small house fire. You’d love to buy the one that smelled like your grandmother’s garden. The assistant holds up the four middle bottles.",
+        "A puff of perfume drifts from a bottle with a red squeeze bulb."
       ]
     ],
-    "action": "Give each candidate a score on the same tasks while the interview is fresh. Keep the notes.",
-    "limit": "If you’re testing which closing line an audience remembers, its position is part of the performance.",
-    "note": "In short memory tests, people often remember the ends of a word list best. When words arrived an hour apart, the advantage was much weaker, especially for the last few.",
+    "action": "At a job interview, give every candidate the same short task. Write down a score and one piece of evidence before the next person walks in.",
+    "limit": "If you need an audience to remember one line of your speech, give it a good seat. Try the very beginning or the very end.",
+    "note": "In tests with words presented close together, people often recalled the first and last words best. Spacing the words an hour apart weakened that advantage, especially at the end of the list.",
     "sources": [
       [
         "Cortis Mack et al. (2017), timing and recall",
@@ -78,24 +78,24 @@
     ]
   },
   "Salience": {
-    "line": "What stands out can get more weight than it deserves.",
-    "idea": "A loud complaint or a bright mark can pull attention away from other clues. We may end up fixing the most visible problem first.",
-    "thought": "“How could anyone miss that?”",
+    "line": "The loudest problem can jump the queue ahead of forty quieter ones.",
+    "idea": "A flash of color, a furious voice or one conspicuous flaw can win your attention in a second. Trouble starts when the thing that caught your eye also gets first claim on your time or money.",
+    "thought": "“Cancel lunch. They hate the logo.”",
     "cases": [
       [
         "The logo emergency",
-        "A customer posts a furious video about your new logo. You call a design meeting while forty quiet refund requests sit unopened in the mailroom.",
-        "A stack of unopened envelopes."
+        "A customer posts a furious video about your new logo. By noon six people are in a meeting discussing the precise shade of green. Downstairs, forty requests for refunds sit unopened.",
+        "Envelopes sealed with red wax land in a growing stack."
       ],
       [
         "Tea for twelve",
-        "One chipped cup catches your eye at the flea market. You haggle over that tiny flaw and get home with twelve cups and only eight saucers.",
-        "A teacup with a chip in its rim."
+        "A chip in the rim of a teacup gives you an excellent opening at the flea market. Ten minutes of spirited bargaining later, you’ve saved six dollars on a service for twelve. You have twelve cups, eight saucers and four guests who’d better hope nobody spills.",
+        "A floral cup tips over and spills tea across its saucer."
       ]
     ],
-    "action": "Make a second pass. Rank each problem by how many people it affects and how badly.",
-    "limit": "One complaint about a dangerous fault can justify stopping everything, even if nobody else has spotted it.",
-    "note": "In an experiment with food packaging, making an organic label larger and easier to see drew more looks and influenced product choices. The researchers tested three kinds of food.",
+    "action": "Set the vivid example aside for a minute. Rank the problems by how many people they affect, how seriously and how soon you need to act.",
+    "limit": "One report of a dangerous fault may be plenty. If a kettle catches fire, you can put the counting on hold.",
+    "note": "Researchers varied how much an organic label stood out on three kinds of food packaging. A more conspicuous label drew more looks and influenced which products people chose.",
     "sources": [
       [
         "Peschel, Orquin & Mueller Loose (2019), labels and food choice",
@@ -104,24 +104,24 @@
     ]
   },
   "Inattentional blindness": {
-    "line": "A demanding task can hide something in plain sight.",
-    "idea": "Our eyes can point right at an unexpected event while our attention follows something else. Later, we may swear it never happened.",
-    "thought": "“A dog? Onstage?”",
+    "line": "Count the flashes of a lighthouse and you might miss the whale.",
+    "idea": "You can look straight at something and miss it. When a task takes all your attention, even a spectacular surprise can slip by. Afterwards, “I didn’t see it” feels a lot like “It never happened.”",
+    "thought": "“What dog?”",
     "cases": [
       [
         "Eight perfect turns",
-        "You watch the recital video twice to count your daughter’s turns. Only on the third viewing do you spot the dog trotting across the stage.",
-        "A dog between two stage curtains."
+        "Your daughter asks how many turns she did in the recital. You watch the video twice. Eight, beautifully executed. “Did you see the dog?” she asks. On the third viewing, a spaniel trots across the stage, untroubled by the choreography.",
+        "A spotted dog bounds across a stage between red curtains."
       ],
       [
         "A familiar face",
-        "You scan a park bench for your friend’s red hat and tell her the bicycle she locked there is gone. She asks you to look again. There it is.",
-        "A bicycle beside a park bench."
+        "At the park, you scan the benches for your friend’s red hat. She calls and asks if her bike is still there. “No, I just looked.” Then you look for a bicycle. It’s chained to the bench right in front of you.",
+        "A red bicycle rolls up to a park bench."
       ]
     ],
-    "action": "Watch again with a different task. Follow the background action or scan the edges of the scene.",
-    "limit": "If you watched the bike while someone locked it, you have much better grounds for describing it.",
-    "note": "While tracking one activity in a film, some viewers missed an unexpected arrival. What they noticed depended partly on how demanding their task was.",
+    "action": "Play a dance video twice. On the first pass, count the dancer’s turns. On the second, let your eyes wander. What just walked into the picture?",
+    "limit": "Counting a dancer’s turns is a good way to find out how many turns she did. It’s a poor way to be sure she had the stage to herself.",
+    "note": "In a study by Simons and Chabris, viewers tracked basketball passes on film. Some missed a person in a gorilla suit walking through the game. How often people noticed the visitor depended in part on the counting task.",
     "sources": [
       [
         "Simons & Chabris (1999), inattentional blindness",
@@ -130,24 +130,24 @@
     ]
   },
   "Missing signals": {
-    "line": "A missing event can be a clue that’s easy to overlook.",
-    "idea": "We notice a complaint when it arrives. It takes an extra step to notice that something we count on has stopped arriving.",
+    "line": "A silent complaint box can mean wonderful service. Or a broken complaint box.",
+    "idea": "A complaint announces itself. A missing complaint leaves you to notice the gap. To learn anything from silence, you need an idea of what you would normally hear and some confidence that you can still hear it.",
     "thought": "“Finally, a quiet week.”",
     "cases": [
       [
         "Perfect service",
-        "Your shop hasn’t had a single complaint all week. You’re about to congratulate the team when you realize the usual flood of delivery questions has vanished too.",
-        "An open, empty mailbox."
+        "A whole week without a complaint. You’re halfway through writing a thank-you note to the team when you realize that nobody has asked where their parcel is, either. On an ordinary Monday you get six of those before the kettle boils.",
+        "An empty mailbox swings open and its red flag goes up."
       ],
       [
         "The long rehearsal",
-        "You always stop practicing when the cuckoo calls at six. Tonight you play straight through dinner. The clock stopped hours ago.",
-        "A silent cuckoo clock."
+        "You’ve made a deal with yourself. When the cuckoo calls six, you can stop practicing the violin. Tonight you get through the entire concerto, twice. At half past seven, someone comes looking for you. The clock still says quarter to five.",
+        "A blue bird pops out of a wooden cuckoo clock."
       ]
     ],
-    "action": "Name one signal you expect even on a good day. Send a test question through the customer form.",
-    "limit": "If ordinary questions still come in and orders are steady, a quiet complaint box is more encouraging.",
-    "note": "In a learning experiment, people found it harder to spot a pattern when a missing cue mattered. Telling them to consider absent clues reduced the gap.",
+    "action": "Check the route a message would take. Send a question through your own contact form and see where it lands.",
+    "limit": "If orders are steady and the usual delivery questions keep turning up, a fall in complaints gives you better grounds for celebrating.",
+    "note": "In a learning experiment, people had more trouble spotting a pattern when the absence of a cue mattered. Prompting them to consider missing cues narrowed the gap.",
     "sources": [
       [
         "Rassin (2014), learning from absent cues",
@@ -156,24 +156,24 @@
     ]
   },
   "Availability heuristic": {
-    "line": "Events that come to mind easily can seem more common.",
-    "idea": "Ask how often something happens and your memory supplies examples. A single vivid story can come back as readily as a weekly nuisance.",
+    "line": "One spectacularly bad night can feel more common than a hundred uneventful ones.",
+    "idea": "Try to judge how often something happens. If an example springs to mind, it’s tempting to think there must be plenty more. A particularly good storyteller can do wonders for the apparent size of a problem.",
     "thought": "“Those things are everywhere.”",
     "cases": [
       [
         "Lights out",
-        "A friend tells you exactly what she found in the seams of a hotel mattress. By bedtime you’re convinced half the hotels in town have bedbugs.",
-        "A suitcase beside a hotel bed."
+        "A friend describes, in exquisite detail, what she found in the seams of her hotel mattress. By bedtime you’re sure half the hotels in town have bedbugs. Nobody ever called you from a hotel to describe a perfectly ordinary sheet.",
+        "A suitcase springs open beside a bed, tossing clothes into the air."
       ],
       [
         "The long walk",
-        "You still remember walking six miles home with a broken bike chain. You pack a spare and leave the patch kit behind. You’ve had five flats since that walk.",
-        "A bicycle with a broken chain."
+        "You once walked six miles home pushing a bike with a broken chain. As you pack for a long ride, the spare chain gets the last spot in the saddlebag. The patch kit stays home. You’ve had five flats since that walk.",
+        "A bicycle chain snaps, scattering broken links."
       ]
     ],
-    "action": "Count the incidents over a set period. Include the uneventful nights or rides in your total.",
-    "limit": "If you ride the same route every day, dozens of ordinary memories may give you a fair guide to the usual delays.",
-    "note": "In a study using lists of names, people remembered celebrities especially well. Asked which group was larger, most chose the one with the more famous names. It was smaller by one.",
+    "action": "What goes in your bike bag after a broken chain leaves you six miles from home? Count the snapped chains and flat tires in your repair log while that walk is still arguing its case.",
+    "limit": "If you cycle the same route every day and remember plenty of ordinary trips, your first guess about the usual delay may be quite good.",
+    "note": "After hearing lists of names, people were especially good at recalling celebrities. Most judged the group with the more famous names to be larger. It was smaller by one.",
     "sources": [
       [
         "Tversky & Kahneman (1973), estimating frequency from memory",
@@ -182,24 +182,24 @@
     ]
   },
   "The identifiable victim": {
-    "line": "Picturing one person in need can make us more willing to help.",
-    "idea": "A name, a face or a small detail can make one person’s need feel especially urgent, even when others need just as much help.",
-    "thought": "“But I know his name.”",
+    "line": "One child with a name and a face can draw help away from equally cold children.",
+    "idea": "A photograph gives you someone to care about. A tally asks you to imagine the people behind it. That small difference in effort can influence who gets help when there’s only so much to go around.",
+    "thought": "“Can we get him a coat today?”",
     "cases": [
       [
         "Outgrown sleeves",
-        "A boy in a video shows how his sleeves stop at his elbows. You send his family the whole winter coat fund. Three equally cold families sent in plain forms.",
-        "A child’s hooded winter coat."
+        "In a ten-second video, a boy holds out his arms. His winter coat ends at the elbows. You send his family the whole coat fund. Three other families described the same problem in the little box marked “Additional information.”",
+        "A red coat twirls on a hanger, its white cuffs flying out."
       ],
       [
         "Meet Pickle",
-        "The shelter posts a photo of Pickle with a bandaged paw. You earmark your donation for him alone. Three equally injured puppies are still waiting for their photographs.",
-        "A puppy with a bandaged paw."
+        "The shelter posts a picture of Pickle with a bandaged paw. You ask that every dollar of your gift go to him. Three puppies with injuries just as painful are still waiting for the volunteer who takes the photos.",
+        "A puppy sits up and offers a bandaged paw."
       ]
     ],
-    "action": "Compare the needs on one sheet before you open the photos. Then decide how to divide the money.",
-    "limit": "A picture can supply real evidence. Seeing the short sleeves might tell you a child needs a bigger size right now.",
-    "note": "A review of 41 studies found a small average increase in help for identified people. The pattern was clearest in some kinds of appeals, including those showing a single child.",
+    "action": "Read the requests for help side by side before opening the photos. If you care most about urgency, decide what counts as urgent for anyone on the list.",
+    "limit": "A photo can tell you something a form left out. If a child needs a winter coat and the sleeves are six inches short, you’ve learned something useful about the size to buy.",
+    "note": "Across 41 studies, identifying the person in need produced a small average increase in help. The effect was clearer in some kinds of appeals, including ones showing a single child.",
     "sources": [
       [
         "Lee & Feeley (2016), review of the identifiable victim effect",
@@ -208,24 +208,24 @@
     ]
   },
   "News as a sample": {
-    "line": "An event can make the news precisely because it’s rare.",
-    "idea": "What makes a good story can make a poor sample. Count the headlines and you miss the ordinary events that rarely make the news.",
-    "thought": "“Another one? Already?”",
+    "line": "A canceled train makes the paper. The daily ten-minute delay rarely does.",
+    "idea": "An editor needs a reason to put something in the paper today. Something that happened yesterday, last Tuesday and practically every day since 1998 has a hard time passing that test. Count headlines and you inherit the editor’s priorities.",
+    "thought": "“Another cancellation? That explains the hours.”",
     "cases": [
       [
         "The slow signal",
-        "Every canceled train makes the local paper. The ten minutes you lose at the same signal each morning go unreported. You blame cancellations for most of your lost time.",
-        "A train waiting at a signal."
+        "Your train gets canceled twice this month. Both times you make the local paper, looking cold. The two cancellations cost you an hour between them. Twenty mornings at the same red signal cost you three hours and twenty minutes. No photographer comes for those.",
+        "A steam train pulls up to a red signal."
       ],
       [
         "Rough water",
-        "Your sailing club’s newsletter runs a dramatic photograph every time a sail tears. You order spare sails. The repair log shows most boats sit idle for want of rope.",
-        "A sailboat with a torn sail."
+        "Every time a sail tears, the sailing club newsletter gets a magnificent cover photo. You vote to buy spare sails. The repair log says most of the boats sitting idle could be back on the water for the price of a little rope.",
+        "A sail tears as a red boat pitches through heavy seas."
       ]
     ],
-    "action": "Find the full record for one month. Compare lost hours by cause, including the routine delays.",
-    "limit": "If the question is what will draw the public’s attention, past headlines may be precisely the sample you need.",
-    "note": "Researchers compared a year of US news coverage with records of deaths. The space each cause received was out of proportion to its frequency. How readers interpreted that coverage is a separate question.",
+    "action": "Find a record that includes the uneventful days. For one month, add up minutes lost to each cause and see which repair would give people the most time back.",
+    "limit": "If you’re trying to predict what will get the sailing club onto the front page, last year’s covers are an excellent place to start.",
+    "note": "Researchers compared a year of US news coverage with records of deaths. The space given to each cause was out of proportion to how often it occurred. The comparison alone can’t tell us what readers believed.",
     "sources": [
       [
         "Frost et al. (1997), comparing news coverage with public records",
@@ -234,24 +234,24 @@
     ]
   },
   "Novelty": {
-    "line": "Newness can make an option look better before we test it.",
-    "idea": "A fresh feature gives us something to explore. We may count the pleasure of discovering it as a benefit we’ll enjoy every day.",
-    "thought": "“Wait, it does what?”",
+    "line": "We can mistake the thrill of trying something for the pleasure of owning it.",
+    "idea": "The first time you try a new feature, it solves one problem for certain. For the next few minutes you’re curious and entertained. That little pleasure can sneak into your estimate of what you’ll get from it every day.",
+    "thought": "“Hang on. It talks to my phone?”",
     "cases": [
       [
         "Connected cooking",
-        "You replace your kitchen scale with one that sends weights to your phone. Two cakes later you’re back to writing every measurement on the flour bag.",
-        "A kitchen scale and a bag of flour."
+        "Your new kitchen scale sends the weight of each ingredient to your phone. You bake two cakes and show everyone how it works. By the third cake, your phone is upstairs and you’re writing “225 g” on the flour bag again.",
+        "Flour pours onto a kitchen scale, sending the needle around the dial."
       ],
       [
         "The fern upgrade",
-        "At the garden shop you try a watering can with seven spray patterns. You carry it home to your one fern, which you water from a saucer.",
-        "A watering can beside a fern."
+        "Between the gentle mist and the full monsoon, the watering can at the garden shop has seven settings. You try them all. At home, on the kitchen windowsill, your entire garden awaits. One fern. You water it from a saucer.",
+        "A potted fern spreads its fronds as a watering can pours."
       ]
     ],
-    "action": "Picture using it on an ordinary Tuesday six months from now. Which recurring problem disappears?",
-    "limit": "Curiosity can be worth paying for. An inexpensive trial may reveal a use you couldn’t have predicted.",
-    "note": "In a laboratory choice task, people favored unfamiliar options even when novelty gave no clue to the reward. A new product may also offer genuine improvements.",
+    "action": "Imagine the fiftieth time you’ll use it. Which step will you skip, what will you do better, or how much more will you enjoy the job?",
+    "limit": "Sometimes the whole point is to try something unfamiliar. A cheap trial can also turn up a use you’d never have thought of in the shop.",
+    "note": "In a laboratory choice task, participants favored unfamiliar options even when novelty gave them no clue about the reward. Outside the lab, a new product may also work better.",
     "sources": [
       [
         "Wittmann et al. (2008), novelty and choice",
@@ -260,24 +260,24 @@
     ]
   },
   "Affect heuristic": {
-    "line": "Our feelings about an option can color our estimates of risk.",
-    "idea": "When we like an idea, its benefits can look bigger and its dangers smaller. Dread can tilt both judgments the other way.",
-    "thought": "“How bad could it be?”",
+    "line": "Falling in love with a house can make a crack in the wall look smaller.",
+    "idea": "Ask how much you stand to gain and how much could go wrong. A strong feeling about the whole deal can answer both questions for you. Excitement makes the rewards look bigger and the risks smaller. Dread can do the reverse.",
+    "thought": "“Even the cracks have character.”",
     "cases": [
       [
         "Apple season",
-        "You fall for a cottage the moment you see the orchard. On the way out, the crack above the front door looks almost charming.",
-        "A cottage beside an apple tree."
+        "The cottage has an orchard. Before you’ve seen the bathroom, you’ve assigned a tree to each grandchild. On the way out you notice a crack above the front door. Yesterday, at a house without apple trees, you called that sort of thing structural.",
+        "Red apples drop from a tree beside a thatched cottage."
       ],
       [
         "The birthday jump",
-        "Your friends show you a film of a parachute jump at sunset. Suddenly the same jump you turned down yesterday seems safer. All you’ve learned is how beautiful it looks.",
-        "A brightly striped parachute."
+        "Yesterday you turned down a parachute jump for your birthday. Tonight your friends show you a film of the jump at sunset. You find yourself saying it looks quite safe. You’ve learned a good deal about the view.",
+        "A red and white parachute billows open above a skydiver."
       ]
     ],
-    "action": "Write down the risks before watching the pitch. Change each estimate only when you learn something relevant.",
-    "limit": "The orchard belongs in your estimate of how much you’d enjoy living there. The wall needs its own inspection.",
-    "note": "Under time pressure, people were especially likely to give low risk ratings to things they saw as beneficial. Actual risks and rewards can both be high.",
+    "action": "Write down what could go wrong before you hear the pitch. If a risk starts to look smaller, name the new fact that changed your estimate.",
+    "limit": "If you’re buying a cottage, loving its apple orchard is an excellent reason to pay more for it. You might still want a second opinion on that crack in the wall.",
+    "note": "Under time pressure, people were especially likely to rate something as low risk if they saw it as highly beneficial. In practice, a choice can offer both considerable benefits and considerable risks.",
     "sources": [
       [
         "Finucane et al. (2000), feelings and perceived risk",
@@ -286,24 +286,24 @@
     ]
   },
   "The professional lens": {
-    "line": "A familiar solution can get in the way of a better one.",
-    "idea": "Experience lets us spot a workable answer quickly. Once we have one, we may keep looking at the same clues while searching for alternatives.",
-    "thought": "“I know just the tool.”",
+    "line": "Knowing a good solution can make it surprisingly hard to see a better one.",
+    "idea": "Practice teaches you which clues usually matter. The moment you recognize a familiar problem, your attention goes straight to those clues. Even as you hunt for a second solution, you may still be looking where you found the first.",
+    "thought": "“I can fix that by Thursday.”",
     "cases": [
       [
         "A bigger arrow",
-        "You design signs for a living. When visitors keep walking past the entrance, you start sketching a bigger arrow. The caretaker trims the hedge.",
-        "A hedge obscuring a gate."
+        "Visitors keep walking past the entrance. You design signs, so you spend the morning sketching a much bigger arrow. At lunchtime the caretaker trims the hedge. By two o’clock, visitors can see the perfectly good arrow you designed last year.",
+        "A thick hedge grows over a wooden garden gate."
       ],
       [
         "The mysterious buzz",
-        "You repair violins for a living. When yours buzzes during rehearsal, you check every seam. The pianist asks you to take off your necklace. The buzzing stops.",
-        "A violin and bow."
+        "You repair violins for a living. A buzz in yours during rehearsal sends you hunting for a loose seam. You’ve checked almost every inch of the instrument when the pianist asks you to take off your necklace. Silence.",
+        "A musician draws a bow across a red violin."
       ]
     ],
-    "action": "Imagine your favorite fix is unavailable. Ask someone in another trade what they’d inspect first.",
-    "limit": "If the hedge is clear and the arrow points the wrong way, your usual tools may be exactly right.",
-    "note": "Chess experts searching for a better move kept glancing back at squares involved in their first solution. Even a deliberate search can follow a familiar path.",
+    "action": "Suppose you can’t use your usual fix. What would you inspect first? Invite someone who does a different job to watch the trouble happen once.",
+    "limit": "If visitors keep missing the front door and you discover the entrance sign points straight at the loading dock, by all means put your design skills to work.",
+    "note": "Chess experts looking for a better move kept glancing back at squares involved in their first solution. Their eye movements showed how a familiar answer could steer the search that followed.",
     "sources": [
       [
         "Bilalić, McLeod & Gobet (2008), familiar solutions in chess",
@@ -312,24 +312,24 @@
     ]
   },
   "When to slow down": {
-    "line": "Checking a guess can help. Monitoring a practiced movement can interfere.",
-    "idea": "A little arithmetic can catch a hasty answer. Trying to supervise every detail of a movement you know by heart can break its rhythm.",
-    "thought": "“Which finger goes where?”",
+    "line": "A second thought can save you two dollars or cost you the first chord.",
+    "idea": "Thinking through each step helps when you’re checking an answer. A movement you’ve practiced for years may run smoothly because the steps have become one familiar action. Trying to direct each one again can break the rhythm.",
+    "thought": "“Thumb first. Or was it the third finger?”",
     "cases": [
       [
-        "Opening night",
-        "You play the opening bars easily at home. At the audition you start naming every finger movement in your head and stumble over the first chord.",
-        "A grand piano with its lid open."
+        "The audition",
+        "At home you can play the opening bars while arguing about whose turn it is to wash up. At the audition, with the room beautifully quiet, you give each finger its own set of instructions. You miss the first chord.",
+        "A grand piano opens and a ripple runs along the keys."
       ],
       [
         "Oil by the liter",
-        "You need a liter of oil. The little bottle looks cheaper at $6, until you notice it holds half a liter. Two cost $12. The full liter costs $10.",
-        "Two bottles of olive oil in different sizes."
+        "You need a liter of olive oil. You’re halfway to the checkout with the $6 bottle before you wonder why the other one costs $10. A second look at the label settles it. Yours holds half a liter. Two cost $12. The $10 bottle holds a full liter.",
+        "Olive oil pours from a round jug into a tall bottle."
       ]
     ],
-    "action": "Check a price against the quantity you need. At the piano, try listening for the whole phrase.",
-    "limit": "A beginner learning the same chord may benefit from watching each finger carefully. Practice changes what needs attention.",
-    "note": "In sports drills, focusing on individual movements helped novices and sometimes hindered skilled players. In separate reasoning tests, people sometimes moved toward a tempting wrong answer before choosing correctly.",
+    "action": "At the store, stop and work out the price per liter. At a piano recital, try listening for the whole phrase the way you do at home.",
+    "limit": "The first time you learn a tricky chord, watching one finger at a time may be exactly what helps. Practice changes where attention pays off.",
+    "note": "In sports drills, attention to individual movements helped beginners and sometimes hindered skilled players. In separate reasoning experiments, people sometimes started toward a tempting wrong answer before choosing correctly.",
     "sources": [
       [
         "Beilock et al. (2002), attention and practiced movement",
@@ -342,24 +342,24 @@
     ]
   },
   "Decision fatigue": {
-    "line": "After many choices, the easiest option can start to look appealing.",
-    "idea": "Once we’ve compared a long series of options, agreeing to the next suggestion can feel like a reward in itself. At last, we’re done.",
-    "thought": "“Whatever comes as standard.”",
+    "line": "After a long string of choices, “whatever comes with it” starts to sound perfect.",
+    "idea": "Toward the end of a long series of decisions, one feature starts to look particularly attractive. You can say yes and go home. What you end up buying may depend on how late in the afternoon someone asked.",
+    "thought": "“Please tell me it only comes in white.”",
     "cases": [
       [
         "The last appliance",
-        "By the time you’ve picked tiles, taps and handles, you agree to the oven that comes with the kitchen. Your roasting pan won’t fit.",
-        "A roasting pan beside an oven."
+        "You’ve chosen the tiles, the taps and, after some discussion, the handles. When the kitchen designer gets to the oven, you accept the one in the drawing. On Sunday, the roasting pan your family has used for thirty years sticks out by an inch.",
+        "A steaming roast slides out of an oven in a red pan."
       ],
       [
         "The boot counter",
-        "After a whole afternoon fitting the kids for winter, you take the first pair of boots the clerk brings out for you. You can barely wiggle your toes.",
-        "A pair of winter boots."
+        "It takes all afternoon to fit the children for winter boots. By the time the clerk gets to you, the first pair will do nicely. You’ve only just persuaded your youngest to wiggle all ten toes. You can barely move yours.",
+        "Red boots with wool cuffs splash through slush."
       ]
     ],
-    "action": "Choose the oven before the handles. If you hear yourself saying “anything,” save the next choice for tomorrow.",
-    "limit": "An ordinary handle you can swap in five minutes may deserve exactly five seconds of your attention.",
-    "note": "In studies of custom suits and cars, putting complicated choices early could increase acceptance of later defaults. The order mattered. That alone can’t tell us how tired each buyer felt.",
+    "action": "Planning a kitchen? Choose the oven before the drawer handles. If you catch yourself saying “anything” about an expensive purchase, ask the shop to hold the quote overnight.",
+    "limit": "A handle you can swap in five minutes may deserve precisely five seconds of your attention. Save the deliberation for choices you’ll have to live with.",
+    "note": "In studies of people customizing suits and cars, putting complicated choices first could increase acceptance of later defaults. The order changed choices. That result alone doesn’t tell us how tired any particular buyer felt.",
     "sources": [
       [
         "Levav et al. (2010), the order of choices in a purchase",
@@ -368,24 +368,24 @@
     ]
   },
   "Survivorship bias": {
-    "line": "Studying only the survivors can make a losing strategy look brilliant.",
-    "idea": "We copy what the winners have in common. The same habit might be just as common among people who dropped out of sight.",
-    "thought": "“All the greats did it.”",
+    "line": "Every bakery still in business sells sourdough. So did the four that folded.",
+    "idea": "Success tends to leave a forwarding address. You can visit a thriving shop or interview a famous musician. The people who tried the same thing and lost money are harder to find. Their experiences could change the advice considerably.",
+    "thought": "“We’re going to need a stone oven.”",
     "cases": [
       [
         "Daily bread",
-        "Every bakery left on your street sells sourdough. You put a deposit on a stone oven. Then you learn the four bakeries that closed all baked sourdough too.",
-        "A round loaf of sourdough with a scored crust."
+        "You spend a morning visiting every bakery on the street. Each one sells sourdough. By lunch you’ve put down a deposit on a stone oven. The delivery driver knows the street well. All four bakeries that closed sold sourdough, too.",
+        "A round loaf rises, its scored crust splitting open."
       ],
       [
         "Life on tour",
-        "Every guitarist in a documentary about famous bands quit a day job to tour. The musicians who quit, toured and went back to work never got a call.",
-        "A guitar in an open case."
+        "Every guitarist in a documentary about famous bands quit a day job to go on tour. You draft your resignation during the credits. Your uncle did three tours in a van and went back to plumbing. Nobody rang him for an interview.",
+        "A black case opens to reveal a guitar nestled in red velvet."
       ]
     ],
-    "action": "Start with everyone who set out. Compare success rates for those who used the strategy and those who didn’t.",
-    "limit": "If you want to know where to buy a loaf this morning, the bakeries still open are the right ones to count.",
-    "note": "A model of business survival shows how risky practices can look profitable among surviving firms even when they have no advantage overall. The result depends on which firms disappear.",
+    "action": "Make a list of everyone who started. How often did people who tried the strategy succeed? How often did the others succeed?",
+    "limit": "If you want to know where to get a good loaf this morning, you can safely skip the bakeries that closed.",
+    "note": "Denrell used a model of business survival to show how risky practices can look profitable among surviving firms even when they offer no advantage overall. Which firms disappear makes a difference.",
     "sources": [
       [
         "Denrell (2003), what surviving businesses can teach us",
@@ -394,24 +394,24 @@
     ]
   },
   "Selection into a program": {
-    "line": "Students may bring the very skill a program promises to teach.",
-    "idea": "A selective course gets a head start by choosing strong applicants. Its graduates’ skill tells us little on its own about how much they learned.",
-    "thought": "“Look what a week can do!”",
+    "line": "Some courses are very good at spotting the talent they promise to develop.",
+    "idea": "A program can turn out remarkable graduates simply by admitting remarkable beginners. When you look at the work on display, two questions get tangled up. How good is the teaching? How good are the auditions?",
+    "thought": "“They painted that in a week?”",
     "cases": [
       [
         "Summer portraits",
-        "An art camp shows off dazzling portraits painted by ten-year-olds in a week. To earn a place, each child had to submit three finished portraits.",
-        "Paintbrushes in a paint-spattered jar."
+        "At the summer camp exhibition, a ten-year-old has captured her father’s weary smile in oils. One week! You ask for an application. Under “Materials required,” the camp asks your child to send in three finished portraits.",
+        "Paint splashes from a jar of brushes."
       ],
       [
         "Prize slippers",
-        "A ballet slipper company boasts that dancers who wear its shoes win more prizes. It offers free shoes to anyone who’s already won a national medal.",
-        "A pair of ballet slippers."
+        "A ballet company’s star wears a particular brand of slippers. So do an impressive number of prizewinners. Before buying a pair for your daughter, you read the sponsorship terms. A national medal entitles a dancer to free shoes.",
+        "A dancer rises onto tiptoe and leaps, red ribbons flying."
       ]
     ],
-    "action": "Ask to see work from before and after the course. Compare progress with similar students who stayed home.",
-    "limit": "If your goal is to find accomplished classmates, a selective admissions process may be a real benefit.",
-    "note": "In Boston and New York, researchers compared students just above and below entrance exam cutoffs. They found little overall gain in test scores for students near those cutoffs, with some exceptions.",
+    "action": "Impressed by the paintings at an art camp? Ask to see each child’s work before and after the week. Compare their progress with that of similar children who stayed home.",
+    "limit": "If you want your child to paint alongside accomplished young artists, a camp that asks for three finished portraits just to get in has told you something useful.",
+    "note": "Researchers compared pupils just above and below entrance exam cutoffs in Boston and New York. With some exceptions, they found little overall gain in test scores for students near those cutoffs. The comparison says less about students far above them.",
     "sources": [
       [
         "Abdulkadiroğlu, Angrist & Pathak (2011), selective schools in two cities",
@@ -420,24 +420,24 @@
     ]
   },
   "Sampling bias": {
-    "line": "Who gets asked can shape the answer before anyone speaks.",
-    "idea": "A survey can collect thousands of honest answers and still give a distorted picture if some people have little chance of taking part.",
-    "thought": "“We asked absolutely everyone here.”",
+    "line": "Who gets a chance to answer can settle the question before the survey begins.",
+    "idea": "A survey of ten thousand people can give you ten thousand honest answers to the wrong question. If the way you recruit leaves out people with different needs, the results may describe a much narrower group than you intended.",
+    "thought": "“We asked everyone who came in.”",
     "cases": [
       [
         "The library vote",
-        "Your library asks visitors at noon whether it should open later. Few say yes. People who work across town until six never see the survey.",
-        "A stack of library books."
+        "The library asks everyone who walks in at noon whether it should stay open later. Hardly anyone sees the need. Across town, the people who finish work at six would love to vote. The library closes at five.",
+        "Books drop one by one onto a growing stack."
       ],
       [
         "The missing riders",
-        "The bus company asks passengers how easy it is to climb aboard. Anyone who stopped riding when the buses got steeper steps misses the survey.",
-        "A row of empty bus seats."
+        "A bus company asks passengers how easy it is to climb the new, steeper steps. The results are reassuring. To fill in the survey, of course, you first have to get on the bus. Some former regulars have given up trying.",
+        "A bus passes outside the window behind two empty seats."
       ]
     ],
-    "action": "Write down who the result is meant to describe. Find another way to reach anyone your invitation misses.",
-    "limit": "If the librarian wants to choose music for a lunchtime event, asking the lunchtime crowd makes sense.",
-    "note": "Survey researchers call this undercoverage. It matters most when the people who are hard to reach would answer differently. Asking more of the same crowd leaves that gap open.",
+    "action": "Write down whose needs you’re trying to measure. Look for a way to reach someone who couldn’t have answered the first time.",
+    "limit": "If you’re choosing music for a lunchtime event at the library, the people who come in at noon are a fine audience to ask.",
+    "note": "Survey researchers call this gap in coverage “undercoverage.” It matters most when the people left out would answer differently. Taking a larger sample from the same narrow group leaves the gap in place.",
     "sources": [
       [
         "Statistics Canada, coverage and other survey errors",
@@ -446,24 +446,24 @@
     ]
   },
   "Switching groups in a trial": {
-    "line": "Sorting people by what they actually did can undo a fair comparison.",
-    "idea": "A lottery gives two groups a fair start. If struggling participants switch sides, comparing the final groups can give their new assignment the blame.",
-    "thought": "“Look who finished first!”",
+    "line": "A fair lottery can lead to a lopsided comparison if people switch sides.",
+    "idea": "Drawing lots gives two groups a fair start. After that, the people finding it hardest may switch to the other group. Sort the results by where everyone finished and the group that took them in can look responsible for their struggles.",
+    "thought": "“Clearly we should all run hills.”",
     "cases": [
       [
         "Hill practice",
-        "A coach assigns runners by lottery to hills or flat laps. Tired hill runners move to the flat group. Come race day, the remaining hill runners look remarkably fast.",
-        "Running shoes on a hillside path."
+        "The coach draws names from a hat. Half the runners train on hills, half on the track. One by one, exhausted hill runners ask to do flat laps instead. Come race day, the runners left on the hills are astonishingly fast.",
+        "Red running shoes jog along a path through the hills."
       ],
       [
         "The knitting circle",
-        "Beginners draw lots for a video course or a weekly class. Frustrated video learners join the class. The teacher gets blamed when her group needs extra help.",
-        "Knitting needles and a ball of yarn."
+        "Beginners draw lots for knitting lessons by video or in person. By week three, the teacher has taken in everyone who got hopelessly tangled watching the videos. The organizers wonder why so many of her students need extra help.",
+        "A ball of red yarn rolls up to a pair of knitting needles."
       ]
     ],
-    "action": "To judge the offer, keep everyone’s results with the group they first drew. Check whose results are missing.",
-    "limit": "If you need to order knitting supplies for next Tuesday, count the people who actually attend the class.",
-    "note": "Comparing groups as assigned helps estimate the effect of offering a program. Estimating the effect of completing it takes extra assumptions, especially when people switch for reasons related to the outcome.",
+    "action": "To judge the effect of offering each program, count people with the group they originally drew. Check whose results are missing, too.",
+    "limit": "If you’re buying yarn for a knitting class, count the people who actually turn up. Anyone who switched from video lessons will need a ball, too.",
+    "note": "Comparing groups as assigned helps estimate the effect of offering each program. Estimating the effect of completing it requires further assumptions, especially when the reasons for switching are connected to the result.",
     "sources": [
       [
         "Cochrane Handbook, assignment and changes during a trial",
@@ -472,24 +472,24 @@
     ]
   },
   "Cherry-picking": {
-    "line": "A carefully chosen slice of the facts can sell almost anything.",
-    "idea": "Choose the dates, scores or examples after seeing the results and an entirely accurate report can leave its audience with the wrong impression.",
+    "line": "An honest set of numbers can tell a tall story if you choose the dates.",
+    "idea": "Once you’ve seen the results, you know exactly which weeks, customers or attempts make you look good. Show only those and every figure can survive a fact-check while the conclusion falls apart.",
     "thought": "“Start the chart right there.”",
     "cases": [
       [
         "Grand reopening",
-        "The café owner says sales doubled after the remodel. His chart starts on the day scaffolding blocked the front door. Sales are back to normal.",
-        "Scaffolding across a café entrance."
+        "Sales at the café have doubled since the remodel, the owner tells a prospective buyer. The chart starts on the day scaffolding blocked the front door. Go back another month and you can see what the renovation achieved. Sales are back to normal.",
+        "Scaffolding goes up across a café entrance."
       ],
       [
         "A perfect round",
-        "You shoot ten rounds of arrows and send the coach a photo of your tightest group. She moves you up a class. You keep the other nine photos to yourself.",
-        "An archery target."
+        "At archery practice you shoot ten rounds and send your coach a photo of the tightest group. She moves you up a class. The other nine photos stay on your phone, including a lovely shot of the grass.",
+        "Three arrows land together at the center of a target."
       ]
     ],
-    "action": "Ask for the full run of results. Pick a fair comparison period before you look at the numbers.",
-    "limit": "If the coach wants to see what your best shot looks like, send it. Tell her how many tries it took.",
-    "note": "Reviewers check whether researchers selected a result from several analyses after seeing which looked best. An analysis plan written before the results came in gives reviewers a useful comparison.",
+    "action": "When a sales chart shows a dramatic rise, ask to see the months on either side. Pick dates by a rule you’d happily use next year, whatever the numbers look like.",
+    "limit": "If your archery coach asks for your best round, send the photograph you’re proudest of. Tell her how many tries it took.",
+    "note": "Reviewers look for signs that researchers chose which analysis to report after seeing the results. A plan recorded in advance lets them compare the published choice with what the researchers originally intended.",
     "sources": [
       [
         "Cochrane Handbook, selection of reported results",
@@ -498,24 +498,24 @@
     ]
   },
   "Untestable promises": {
-    "line": "A promise survives every test if every outcome counts as success.",
-    "idea": "If someone can explain away any result, there’s no way to tell whether the promise held. Decide what would count against it before you start.",
-    "thought": "“It’s working. Just very quietly.”",
+    "line": "A promise is hard to check when both possible outcomes count as good news.",
+    "idea": "A useful prediction takes a small risk. It names something you might see if the prediction is wrong. If every imaginable turn of events earns the same triumphant explanation, you’ve bought a story you can never check.",
+    "thought": "“They’re thinking about it. Very deeply.”",
     "cases": [
       [
         "Perfect publicity",
-        "Your publicity coach calls a full inbox proof the campaign worked. An empty inbox? That means customers are giving the offer serious thought. Either way, the invoice arrives.",
-        "An overflowing mailbox."
+        "A full inbox, says your publicity coach, will prove the campaign worked. A week later the inbox is empty. Excellent, she says. Customers are giving the offer serious thought. On Friday the first email finally arrives. It’s her invoice.",
+        "Letters spill from an overstuffed mailbox."
       ],
       [
         "The lemon tonic",
-        "A seller says new leaves prove his tonic works. When your lemon tree sheds its leaves, he says it’s putting all that energy into its roots.",
-        "A lemon tree in a pot."
+        "The man at the garden show says you’ll know his tonic works when your lemon tree puts out new leaves. Two weeks later you’re sweeping up the old ones. He’s delighted. All that energy, he explains, is going into the roots.",
+        "A seedling grows into a lemon tree laden with fruit."
       ]
     ],
-    "action": "Agree on an observable result, a deadline and a reason to stop. Write them down before paying.",
-    "limit": "Progress can take time. A gardener who predicts a month of bare branches followed by buds gives you a reason to wait and a date to check.",
-    "note": "Philosophers use falsifiability to ask which observations could count against a claim. A missed prediction warrants investigation. A faulty measurement could also explain it.",
+    "action": "Before you pay, agree on a result you can observe, a date to check and a reason to stop. Put those three things in writing.",
+    "limit": "A gardener who predicts a month of bare branches followed by new buds has given you both a reason to wait and a date to take another look.",
+    "note": "Philosophers call a claim falsifiable if some possible observation could count against it. A failed prediction is reason to investigate. A faulty measurement, for instance, could also explain a surprising result.",
     "sources": [
       [
         "Stanford Encyclopedia of Philosophy, Karl Popper on testing claims",
@@ -524,24 +524,24 @@
     ]
   },
   "Causal shortcuts": {
-    "line": "When several things change together, one can get all the credit.",
-    "idea": "Two changes may share a cause, or several things may have helped. The timing alone can’t tell us how much each one contributed.",
-    "thought": "“It must be the tables.”",
+    "line": "Two things can rise together because a third thing gave them both a lift.",
+    "idea": "When sales jump right after you change something, you’ve got a very attractive explanation. Before you give yourself all the credit, ask what prompted the change. That same thing might also have brought in the customers.",
+    "thought": "“Order ten more tables.”",
     "cases": [
       [
         "Outdoor service",
-        "A heat wave brings the café tables out onto the pavement. Lemonade sales double. You order ten more tables, expecting the same trick to work in November.",
-        "A pitcher of lemonade under a parasol."
+        "A heat wave persuades you to put tables out on the pavement. Lemonade sales double. You order ten more tables for November. The café down the street also sold twice as much lemonade. All it has is a serving hatch.",
+        "A pitcher pours lemonade into a glass under a striped parasol."
       ],
       [
         "The spring eggs",
-        "You switch the hens to a pricier feed just as the days get longer. The egg basket fills up. You give the feed a glowing review.",
-        "A hen sitting on eggs."
+        "You switch the hens to a more expensive feed. Within weeks the egg basket is full and you’ve written a glowing review. Meanwhile, the days have been getting longer. You’ve given the feed company five stars for what might be spring.",
+        "A white hen rises to reveal the eggs beneath her."
       ]
     ],
-    "action": "Compare equally hot days with and without the tables. Check what else differed between those days.",
-    "limit": "If you alternated the seating plan at random over many comparable days, a consistent sales difference would carry more weight.",
-    "note": "An outside factor can influence both the supposed cause and the result. Researchers call this confounding. Fair comparisons help rule out specific rival explanations.",
+    "action": "Did outdoor tables boost lemonade sales, or did the heat wave do it? Compare equally hot days with and without the tables. What else differed between those days?",
+    "limit": "If you chose the seating plan by tossing a coin on many comparable days and sales consistently rose with the extra tables, you’d have stronger evidence.",
+    "note": "An outside factor can affect both the proposed cause and the result. Researchers call this confounding. A carefully chosen comparison can help rule out a particular rival explanation.",
     "sources": [
       [
         "Penn State, comparative studies and confounding",
@@ -550,24 +550,24 @@
     ]
   },
   "Narrative bias": {
-    "line": "A tidy story can make a shaky explanation feel convincing.",
-    "idea": "We connect separate facts into a chain of events. When the story flows beautifully, it’s easy to forget which links we supplied ourselves.",
+    "line": "A good story can make a connection feel true before anyone checks the dates.",
+    "idea": "Once you know the ending, you can choose a beginning that makes it feel inevitable. The events may all be real. It’s the little words in between, like “so” and “because,” that deserve another look.",
     "thought": "“That’s where it all began.”",
     "cases": [
       [
         "The rainy weekend",
-        "You tell everyone a rainy weekend inspired your first novel. Then an old friend forwards an email. You sent her the first three chapters the previous spring.",
-        "A typewriter by a rain-streaked window."
+        "At every bookshop you tell the story of the rainy weekend that inspired your first novel. A friend finds an old email. You’d sent her the first three chapters the previous spring. It really did rain that weekend, though.",
+        "A page feeds through a typewriter beside a rain-streaked window."
       ],
       [
         "The broken cup",
-        "The club newsletter says a rival cracked the team trophy, inspiring a furious comeback. A video turns up. There’s the captain dropping it during the victory parade.",
-        "A cracked trophy cup."
+        "According to the club newsletter, a rival cracked the team trophy, inspiring a furious comeback. It’s a splendid story right up to the moment someone finds the video. There’s the captain dropping the trophy off the float in the victory parade.",
+        "A gold trophy cracks down the middle and splits in two."
       ]
     ],
-    "action": "Put dated facts on a timeline. Mark each connecting explanation you had to invent. Try a second version.",
-    "limit": "A story can help you remember a complicated sequence. Keep the records nearby so you can check the connecting details.",
-    "note": "In a mock trial, rearranging the same evidence to make one side’s story easier to follow changed the verdicts. The experiment shows what order can do in that setting.",
+    "action": "Put the events in date order. Wherever you’ve written “because,” pencil in a second possible explanation. What evidence would settle it?",
+    "limit": "A story can be a wonderful way to remember a complicated sequence. Keep the dates and documents handy if anyone needs to know what caused what.",
+    "note": "In a mock trial, researchers changed the order of the same evidence. Making one side’s story easier to follow influenced the verdicts. The experiment shows how the order of presentation can matter in that setting.",
     "sources": [
       [
         "Pennington & Hastie, how mock jurors build a story",
@@ -576,24 +576,24 @@
     ]
   },
   "Associations and contagion": {
-    "line": "Feelings about a person can rub off on things they touched.",
-    "idea": "An object can seem to carry something of its owner. Learning who used it can change what we’ll pay, even when its condition stays the same.",
-    "thought": "“He sat here? Never mind.”",
+    "line": "A desk can lose half its charm the minute you learn who sat there.",
+    "idea": "It’s easy to feel as if a little of a person stays behind on the things they touch. Admiration or disgust can change what we’ll pay for an object, even what we imagine it can do.",
+    "thought": "“He sat here? Keep it.”",
     "cases": [
       [
         "The perfect desk",
-        "The secondhand desk fits your alcove perfectly. You love the deep drawers. Then you learn your least favorite boss once owned it. Suddenly you’d rather keep looking.",
-        "An old wooden writing desk."
+        "The secondhand desk fits the alcove to the inch. Deep drawers, solid oak, a secret compartment. While you’re arranging delivery the dealer mentions that it belonged to your least favorite boss. Suddenly you can hear him clearing his throat every time you sit down.",
+        "A quill leaps off the page and dips into an inkwell."
       ],
       [
         "A lucky catch",
-        "A collector offers you two identical baseball gloves. You pay double for the one your favorite pitcher wore once, convinced it will help your daughter catch better.",
-        "A well-worn baseball glove."
+        "A collector offers you two identical baseball gloves. Your favorite pitcher wore one of them once. You pay double for that one, convinced your daughter will catch better with it. She was hoping for lessons.",
+        "A baseball glove snaps shut around a flying ball."
       ]
     ],
-    "action": "Price the object for the job it needs to do. Decide separately what the connection is worth to you.",
-    "limit": "If you collect baseball memorabilia, a verified link to a player can be the whole point of the purchase.",
-    "note": "In several celebrity auctions, objects thought to have had more physical contact with an admired owner attracted higher prices. The pattern reversed for one notorious owner. Buyers could have several motives.",
+    "action": "Put a price on a secondhand desk before you hear who owned it. If your price changes, how much is the desk worth to you and how much is the story?",
+    "limit": "For a collector, proof that a favorite pitcher once wore a baseball glove may be the whole reason to buy it.",
+    "note": "At several celebrity auctions, belongings thought to have had more physical contact with an admired owner fetched higher prices. For one notorious owner the pattern reversed. Auction prices alone can’t reveal every buyer’s motive.",
     "sources": [
       [
         "Newman & Bloom (2014), previous owners and auction prices",
@@ -602,24 +602,24 @@
     ]
   },
   "The Forer effect": {
-    "line": "A broad description can feel uncannily personal when it’s addressed to us.",
-    "idea": "A general description invites us to supply the perfect example from our own lives. It can fit us beautifully and still fit everyone else.",
-    "thought": "“How did they know?”",
+    "line": "A description can fit you beautifully and fit everyone else in the room.",
+    "idea": "A broad statement leaves room for you to supply a very particular memory. Once you’ve filled in the details, it’s easy to credit the person who made the statement with knowing those details all along.",
+    "thought": "“How did she know about the canoe?”",
     "cases": [
       [
         "The personality quiz",
-        "Your report says you enjoy company but sometimes need a quiet evening. You’re impressed by its accuracy until your roommate reads the same sentence from her envelope.",
-        "Two identical sealed envelopes."
+        "Your personality report says you enjoy company but sometimes need a quiet evening. You think of last Friday, when you left a party early to finish a crossword. Across the kitchen, your roommate is reading the same sentence from her envelope.",
+        "Two winged envelopes sealed with red wax fly side by side."
       ],
       [
         "A private reading",
-        "A fortune teller senses an unfinished project you still think about. You picture the half-built canoe in the shed. You walk out wondering how she knew about the boat.",
-        "A crystal ball on a stand."
+        "A fortune teller senses an unfinished project that still weighs on you. You picture the half-built canoe taking up most of the shed. On the bus home, you wonder how she knew about the boat. Play back her exact words.",
+        "A dark cloud swirls inside a crystal ball."
       ]
     ],
-    "action": "Hide the names on several reports. Try to pick yours, then ask which details ruled the others out.",
-    "limit": "Specific predictions that hold up on new occasions deserve a closer look, especially if you can distinguish your own results from someone else’s.",
-    "note": "In Forer’s classroom demonstration, students generally rated the same profile as a good personal fit. The exercise shows why a reader’s agreement alone is a weak test of a profile.",
+    "action": "Cover the names on several personality reports. Try to pick out your own. Which detail could belong to you and almost nobody else?",
+    "limit": "If you can reliably identify your own report, see whether its specific predictions also hold up in situations the writer never saw.",
+    "note": "In Forer’s classroom demonstration, students generally gave high marks for accuracy to a personal profile that was identical for everyone. A reader’s feeling of recognition makes a poor test of how well a profile distinguishes people.",
     "sources": [
       [
         "Forer (1949), a classroom test of personal validation",
@@ -628,24 +628,24 @@
     ]
   },
   "The limits of introspection": {
-    "line": "We can sound certain about our motives and still miss a clue.",
-    "idea": "Asked why we chose something, we can build a plausible explanation from what’s in front of us. The real influence may have slipped past.",
-    "thought": "“I know exactly why.”",
+    "line": "We know what we chose. Why we chose it can take some detective work.",
+    "idea": "When someone asks why you picked one thing over another, you can usually offer a sensible answer. Sometimes you’re figuring it out on the spot, using much the same clues as anyone else watching you.",
+    "thought": "“I go there for the soup.”",
     "cases": [
       [
         "The window table",
-        "You say you pick lunch spots for the food. Then you notice how often you walk past your favorite café when the window table is taken.",
-        "A café table beside a window."
+        "You insist you go to that café for the soup. A friend who walks to lunch with you suggests a small experiment. For a week, count how often you walk straight past the place when someone’s sitting at the window table.",
+        "A striped awning unfurls above a café table for two."
       ],
       [
         "The softer sole",
-        "You explain that you chose the blue running shoes because they felt softer. The clerk looks puzzled. You tried the red pair twice. The blue ones never left the shelf.",
-        "A row of running shoes."
+        "You choose the blue running shoes. Softer soles, you tell the clerk. He turns both pairs over. Same model, same soles. Would you like to try the red ones again, this time with the thick socks?",
+        "A red running shoe and a blue one race side by side."
       ]
     ],
-    "action": "Write down what matters before choosing. Predict what you’ll do next time the window table is taken.",
-    "limit": "If you set a price ceiling beforehand and reject every pair above it, you have a record supporting your explanation.",
-    "note": "In one experiment, researchers sometimes showed people the face they’d passed over. Some missed the switch and gave reasons for preferring it. The experiment tested a simple choice between two photos.",
+    "action": "Turn your explanation into a prediction. If you go to a café for the soup, will you still go in when the soup is excellent and the window table is taken?",
+    "limit": "If you set a price ceiling before shopping for shoes and rejected every pair above it, you have good evidence for at least one reason behind your choice.",
+    "note": "After participants chose between two photographs of faces, researchers sometimes showed them the one they’d passed over. Some missed the switch and supplied reasons for preferring that face. This was a simple choice between two photos.",
     "sources": [
       [
         "Johansson et al. (2005), choice blindness",
@@ -654,24 +654,24 @@
     ]
   },
   "Fluent explanations": {
-    "line": "A polished explanation can make understanding look deeper than it is.",
-    "idea": "A smooth delivery makes a lesson feel easy. We can leave impressed by the speaker and overconfident about what we could do alone.",
-    "thought": "“That made perfect sense a minute ago.”",
+    "line": "It all makes perfect sense until the teacher hands you the chalk.",
+    "idea": "A good speaker does a lot of work for you, choosing the next step and pointing out which details matter. Following along feels so easy that you can leave with a generous estimate of what you’ll manage on your own.",
+    "thought": "“I could do that. Probably.”",
     "cases": [
       [
         "An afternoon swim",
-        "The guide explains tide tables beautifully. You feel confident picking a beach. Then you try to work out which one will still have sand at four. You’re stumped.",
-        "A beach umbrella surrounded by waves."
+        "The guide gives a beautifully clear explanation of tide tables. You volunteer to organize the afternoon swim. Back at the cottage, six people in bathing suits wait while you try to work out which beach will still have sand at four.",
+        "A wave swallows a striped beach umbrella."
       ],
       [
         "A simple stitch",
-        "You watch a wonderfully clear sewing lesson and skip the practice scrap. The thread tangles on your first seam. You can repeat the instructor’s words exactly.",
-        "A spool of tangled thread."
+        "The sewing instructor makes a straight seam look so simple that you skip the practice scrap and go straight to the silk. The thread tangles on the first pass. You can still repeat every word she said about tension.",
+        "A spool rolls away, leaving loops of red thread behind."
       ]
     ],
-    "action": "Close the lesson and try a new example. Ask the speaker to walk you through the first snag.",
-    "limit": "A clear teacher who can handle unfamiliar cases may well deserve the praise. Try a fresh problem to see how much you absorbed.",
-    "note": "In experiments with video lectures, students rated a polished speaker more highly and sometimes expected to remember more. Their test results showed no clear advantage from the smoother delivery.",
+    "action": "Close the lesson. Try a fresh example without hints. Take the first point where you got stuck back to the teacher.",
+    "limit": "Good explanations are worth seeking out. A teacher who can help you through an unfamiliar problem deserves credit for more than a lovely delivery.",
+    "note": "In experiments with video lectures, students rated a polished speaker more highly and sometimes expected to remember more. On later tests, the smoother delivery showed no clear advantage.",
     "sources": [
       [
         "Carpenter et al. (2013), lecture delivery and learning",
@@ -680,24 +680,24 @@
     ]
   },
   "Empty reasons": {
-    "line": "A sentence can sound like an explanation while adding nothing.",
-    "idea": "A familiar phrase like “because” signals that a reason is coming. Sometimes what follows just repeats the claim we were supposed to question.",
-    "thought": "“Well, now that you explain it.”",
+    "line": "Sometimes “because” is followed by the very claim it was meant to explain.",
+    "idea": "The word “because” tells us a reason is coming. By the time someone finishes a confident sentence, we may have nodded along without noticing that all we got was a second helping of the claim.",
+    "thought": "“Ah, well, that explains it.”",
     "cases": [
       [
         "Standing room",
-        "The chair says the club needs a bigger hall because the current one is too small. Everyone nods. Nobody asks how many people stood at the last meeting.",
-        "Folding chairs in a small hall."
+        "“We need a bigger hall,” says the chair, “because the one we have is too small.” Heads nod all around the table. You’re about to vote on doubling the rent. Can anyone remember how many people had to stand last time?",
+        "Rows of empty chairs fold up beneath red stage curtains."
       ],
       [
         "The bread knife",
-        "A baker says the new knife cuts better because it gives a superior slice. You order one without asking to see what happens to a warm loaf.",
-        "A loaf beside a bread knife."
+        "A baker recommends an expensive new bread knife. It cuts better, he says, because it gives you a superior slice. You’re nearly at the till before it occurs to you that the shop is unusually well equipped for a demonstration.",
+        "A knife cuts a thick slice from a loaf of bread."
       ]
     ],
-    "action": "Ask for one observation you could check. How many chairs were available, and how many people came?",
-    "limit": "A simple restatement can clarify what someone wants. If you already know the hall was packed, that may be enough.",
-    "note": "In one study, adding an empty reason helped people get ahead in a copier queue for a small job. Later experiments failed to reproduce that pattern. Wording alone is an unreliable guide to how someone will respond.",
+    "action": "“We need a bigger hall because this one’s too small.” Ask for something you can check. How many people came last time? How many chairs were there?",
+    "limit": "If you spent the last meeting standing in the corridor, a quick reminder may be all you need before voting to rent a bigger hall.",
+    "note": "In one experiment, giving an empty reason helped people get ahead in a copier queue for a small job. Later experiments failed to reproduce that pattern. There’s little reason to treat “because” as a magic word.",
     "sources": [
       [
         "Langer, Blank & Chanowitz (1978), requests at a copier",
@@ -710,24 +710,24 @@
     ]
   },
   "Transfer of learning": {
-    "line": "A skill can stay tied to the setting where we learned it.",
-    "idea": "A familiar example tells us which rule to use. When the scenery changes, we may know the rule perfectly and still miss the moment to use it.",
+    "line": "Recognizing a rule on a quiz is easier than spotting it out in the wild.",
+    "idea": "A lesson often supplies two things at once. It teaches a rule and tells you when to use it. Outside the lesson you’re on your own for that second part, and the clues can look quite different.",
     "thought": "“I got full marks on this.”",
     "cases": [
       [
         "Special delivery",
-        "You spot every fake email in the training quiz. A text about a missed parcel arrives as you leave work. You tap the link before checking who sent it.",
-        "A parcel beside a sealed envelope."
+        "You spot every fake email in the training quiz. On your way home, a text says you’ve missed a parcel. You tap the link before checking the sender. The quiz had one useful feature the text left out. It said “Spot the fake” at the top.",
+        "An envelope sealed with red wax lands on a parcel."
       ],
       [
         "Pizza night",
-        "You can shade a third of a circle on any worksheet. At dinner someone asks you to save a third of a six-slice pizza. You put three slices aside.",
-        "A pizza cut into wedges."
+        "You can shade a third of a circle on any worksheet. At dinner, your brother asks you to save him a third of a pizza cut into six slices. You set aside three. He’s very supportive of your new approach to fractions.",
+        "A pizza splits into six wedges that slide apart."
       ]
     ],
-    "action": "Practice the same rule in three different settings. Say aloud what tells you it applies in each one.",
-    "limit": "If the job really does repeat the same steps in the same setting, practicing that exact routine can be efficient.",
-    "note": "A review of learning research found that varied examples can help people apply an idea in a new setting. Understanding what the examples share matters, too.",
+    "action": "Practice the same rule in three different settings. Each time, name the clue that tipped you off. Then try a mixed set where some problems call for a different rule.",
+    "limit": "If the work really does involve the same steps in the same setting, practicing that exact routine can be a good use of time.",
+    "note": "A review of research on learning found that varying the examples can help people use an idea in a new setting. It also matters whether learners understand what the examples have in common.",
     "sources": [
       [
         "National Research Council (2000), learning and transfer",
@@ -736,24 +736,24 @@
     ]
   },
   "Information bias": {
-    "line": "Extra facts can feel useful even when they can’t change our choice.",
-    "idea": "We can spend an hour chasing a detail with no bearing on the decision. After all that work, it may feel too important to ignore.",
-    "thought": "“One more thing to look up.”",
+    "line": "A fact can be fascinating, easy to find and useless for the decision at hand.",
+    "idea": "Looking something up feels like progress. Once you’ve spent an hour getting an answer, it can be surprisingly hard to admit that you’d have made exactly the same choice either way.",
+    "thought": "“Just checking what’s in the soup.”",
     "cases": [
       [
         "The wedding ferry",
-        "Only one ferry reaches the island before the wedding. You spend an hour comparing lunch menus on all three. The last morning seat sells while you’re reading about soup.",
-        "A ferry approaching an island."
+        "Three ferries serve the island. Only the morning boat gets you there before the wedding. You spend an hour comparing the lunch menus on all three. While you’re reading about the soup, someone buys the last seat on the morning boat.",
+        "A passenger ferry passes a rocky island."
       ],
       [
         "The flower show",
-        "Your wilted tulips have to come out of the display before the doors open. You spend the last ten minutes tracing the delivery date. The tulips are still there.",
-        "A vase of wilted tulips."
+        "Ten minutes until the flower show opens. The tulips in the entrance hall have wilted. You dig through the delivery notes to find out exactly when they arrived. As the first visitors walk in, you have the answer and a magnificent display of wilted tulips.",
+        "Three red tulips wilt and droop over the rim of a vase."
       ]
     ],
-    "action": "Before looking anything up, name an answer that would change your next move. If you can’t, decide now.",
-    "limit": "The delivery date may help you prevent a repeat. Save that investigation for after the fresh flowers are in place.",
-    "note": "In decision experiments, people sometimes pursued details that made little difference when provided upfront. Once people had sought them out, those same details could change their choices.",
+    "action": "Before looking something up, name an answer that would change your next move. If only one ferry gets you to a wedding on time, you can skip comparing the lunch menus.",
+    "limit": "If your tulips wilt ten minutes before a flower show, checking the delivery date could help you plan next year’s order. It can wait until you’ve changed the flowers.",
+    "note": "In decision experiments, people sometimes sought details that made little difference when supplied from the start. After people went looking for those same details, the answers could change their choices.",
     "sources": [
       [
         "Bastardi & Shafir (1998), seeking irrelevant information",

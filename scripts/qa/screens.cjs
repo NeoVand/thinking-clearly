@@ -18,7 +18,14 @@ async function snap(route,tag=route.replace('/','-'),full=false){
  await page.goto(url+'#'+route);await page.waitForFunction(r=>document.body.dataset.mode===r.split('/')[0]&&Boolean(document.querySelector('dialog[open]'))===(r.includes('/')&&!r.includes('/page-')),route);
  if(route==='all')await page.getByRole('button',{name:tag==='directory'?'Index':'Gallery',exact:true}).click();
  if(tag==='about')await page.click('#about');
- await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().height).map(i=>{i.loading='eager';return i.decode().catch(()=>{})}));});
+ await page.evaluate(async()=>{await document.fonts.ready;
+   const plate=document.querySelector('dialog[open] .full-plate');
+   if(plate){
+     const image=new Image();
+     image.src=plate.style.backgroundImage.slice(5,-2);
+     await image.decode();
+   }
+   await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().height).map(i=>{i.loading='eager';return i.decode().catch(()=>{})}));});
  await page.mouse.move(0,0);
  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
  await page.screenshot({path:folder+tag+'.jpg',quality:89,fullPage:full,animations:'disabled'});
@@ -32,7 +39,8 @@ for(const [width,height]of [[390,844],[820,1180]]){await page.setViewportSize({w
 await page.setViewportSize({width:1440,height:900});
 const groups=await page.evaluate(()=>sections.map(g=>g.id)),articles=await page.evaluate(()=>atlas.map(e=>e.id));
 for(const r of ['all',...groups])await snap(r,'full-'+r,true);
-for(const r of ['posters','life'])for(let i=1;i<=15;i++)await snap(r+'/page-'+i,'full-'+r+'-'+i,true);
+const pages=await page.evaluate(()=>Object.fromEntries(['posters','life'].map(s=>[s,Math.ceil(atlas.length/(window.wallSize?.(s==='life')||6))])));
+for(const r of ['posters','life'])for(let i=1;i<=pages[r];i++)await snap(r+'/page-'+i,'full-'+r+'-'+i,true);
 for(const id of articles){
  await snap('all/'+id,'read-'+id);
  await page.evaluate(()=>{const d=document.querySelector('dialog');d.querySelector('details').open=true;d.style.cssText='position:relative;inset:auto;max-height:none;height:auto;overflow:visible;margin:20px auto';});
@@ -40,6 +48,6 @@ for(const id of articles){
 }
 await board('stories',articles.map(id=>'read-'+id),162,101,9);
 await board('families',groups.map(r=>'full-'+r),360,270,3);
-await board('walls',['posters','life'].flatMap(r=>Array.from({length:15},(_,i)=>'full-'+r+'-'+(i+1))),212,220,5);
+await board('walls',['posters','life'].flatMap(r=>Array.from({length:pages[r]},(_,i)=>'full-'+r+'-'+(i+1))),212,220,5);
 console.log('Finished',fs.readdirSync(folder).length);
 }finally{await b.close()}})();

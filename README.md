@@ -2,11 +2,13 @@
 
 [**Open Second Look**](https://neovand.github.io/thinking-clearly/) · [All 87 ideas](https://neovand.github.io/thinking-clearly/#all) · [Posters](https://neovand.github.io/thinking-clearly/#posters) · [Examples](https://neovand.github.io/thinking-clearly/#life)
 
-[![Six animated prints from Second Look](docs/second-look.gif)](https://neovand.github.io/thinking-clearly/)
+[![Gallery, poster wall, a reading spread and the examples browser](docs/reading-edition.webp)](https://neovand.github.io/thinking-clearly/#all/inattentional-blindness)
 
 An illustrated field guide to 87 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and its share of the 87 ideas. Every entry has two everyday scenes, an exception, a practical check and research notes.
 
 ## Explore the guide
+
+Browse a continuous gallery or use the text index grouped by family. Filter the poster wall and examples by family. On a wide screen, use the arrow beside **In real life** to switch between the two stories. Smaller screens show both.
 
 Press **/** to open and focus search. Use arrow keys or swipe to turn pages. Press **Escape** to return. Each family's first article offers an interactive experiment.
 
@@ -40,7 +42,11 @@ npm run review
 - `npm run review` runs Chrome and WebKit at 17 viewport sizes, checks the standalone copy, and renders a single A1 poster. It writes tests and screenshots to `reports/` and deliverables to `output/`.
 - `npm run offline` produces `output/Second-Look-Complete.html`. Research links need a connection.
 
-## Animated artwork
+## Artwork
+
+The [reading edition](art/edition/folio) adds 86 portrait illustrations. Each pairs a large still image with a smaller moving print. [Gambler’s fallacy](https://neovand.github.io/thinking-clearly/#chance/gambler) keeps its interactive die. The large eye on the Map follows the pointer, glances at taps and blinks when motion is enabled.
+
+[![Six animated prints from Second Look](docs/second-look.gif)](https://neovand.github.io/thinking-clearly/)
 
 The 273 films include 87 main prints, 174 scene drawings, six wide index banners and six separate Map illustrations. The [original sheets](art/edition/film) and [new sheets](art/edition/impressions) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) and [new sequences](scripts/motion/impressions.cjs) set each print’s resting pose and timing. The player keeps the still in place and starts each animation with its own clock, including repeat hovers. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The [Map die](scripts/motion/map-die.cjs) renders a tumbling 3D solid with fixed pips. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
 
@@ -54,4 +60,4 @@ See the [review process](reports/REVIEW.md), [editorial sources](editorial), [ar
 
 ## Typography
 
-DM Sans and Fraunces are included under the SIL Open Font License. See the [DM Sans](edition/fonts/dm-sans-LICENSE.txt) and [Fraunces](edition/fonts/fraunces-LICENSE.txt) notices.
+Newsreader, DM Sans and Fraunces are included under the SIL Open Font License. See the [Newsreader](edition/fonts/newsreader-LICENSE.txt), [DM Sans](edition/fonts/dm-sans-LICENSE.txt) and [Fraunces](edition/fonts/fraunces-LICENSE.txt) notices.

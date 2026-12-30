@@ -78,7 +78,7 @@
           <input type="range" min="0" max="500" step="10" value="120" aria-valuetext="$120">
           <b aria-hidden="true">$120</b>
         </label>
-        ${status('Repair $210. Replace $190. Replacing saves $20.')}`,
+        ${status('With repairs you’ll have spent $210 in all. With a replacement, $190. Replacing saves $20.')}`,
       mount(el, answer) {
         const slider = el.querySelector('input')
         const bill = el.querySelector('b')
@@ -86,7 +86,7 @@
           const cost = Number(slider.value)
           bill.textContent = '$' + cost
           slider.setAttribute('aria-valuetext', bill.textContent)
-          answer.textContent = `Repair $${cost + 90}. Replace $${cost + 70}. Replacing saves $20.`
+          answer.textContent = `With repairs you’ll have spent $${cost + 90} in all. With a replacement, $${cost + 70}. Replacing saves $20.`
         })
       }
     }],

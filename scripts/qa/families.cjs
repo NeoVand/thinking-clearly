@@ -57,8 +57,11 @@ async function run(){
       await check('map','.door');
       await page.locator('header [href="#all"]').click();
       await page.getByRole('button',{name:'Gallery',exact:true}).click();
-      await check('nav','.siblings a');
-      await check('gallery','.section-title');
+      await check('gallery','.siblings a');
+      const gallery = await page.locator('#shelf .cut').evaluateAll(cards=>cards.length===87 && cards.every((card,i)=>
+        card.hash==='#all/'+atlas[i].id && card.querySelector('img')?.alt &&
+        card.scrollWidth<=card.clientWidth+2 && card.querySelector('h3').textContent===atlas[i].name));
+      if (!gallery) errors.push(width+' gallery order, artwork or layout');
       const nav = page.getByRole('navigation',{name:'Explore families'});
       for (const name of names) {
         if (await nav.getByRole('link',{name,exact:true}).count()!==1) errors.push(width+' link '+name);

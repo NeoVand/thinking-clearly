@@ -32,9 +32,13 @@ Watch a full loop at the size a reader sees. Can you tell what the subject did a
 
 The article die chooses an outcome for each roll. Its GIF on the map is a choreographed preview. Both use the original rendered geometry. Keep the approved illustrations unchanged. The new motion uses [complete frame drawings](../art/edition/film) or [individually drawn geometry](../scripts/motion/plates.cjs). Compare the opening frame with the resting WebP. In particular, watch the boundaries between cells, the shape of moving hands or animal legs and the moment each sequence repeats.
 
+## Reading edition
+
+Keep the advice intelligible when read before either scene. Compare each short example in [walls.js](../edition/walls.js) with the first scene in its story. Try the numbered example control at desktop width and inspect both scenes on a phone. Check every [portrait](../art/edition/folio) against its own description. The large artwork and the animated study have different compositions.
+
 ## Source files
 
-- Six map stories live in [ideas.js](../edition/ideas.js). The other 81 use the three content files under [editorial](../editorial), with final line edits in [edits.json](../editorial/edits.json). The order and search questions live in [outline.js](../edition/outline.js). Rebuild [stories.js](../edition/stories.js) with `node scripts/assemble.cjs`.
+- Six map stories live in [ideas.js](../edition/ideas.js). The other 81 use the three content files under [editorial](../editorial). The order and search questions live in [outline.js](../edition/outline.js). Rebuild [stories.js](../edition/stories.js) with `node scripts/assemble.cjs`.
 - [Plate assignments](../editorial/plates.json), the three art description files and [replacements](../editorial/repairs.json) determine what each spread shows. Render changed animations first, then refresh the proof sheets with `node scripts/prints.cjs`. The [built-in image generation prompts](../art/edition/prompts) include source references. The [rolling die](../art/atlas/die/NOTES.md) uses geometry and rendered frames.
 
 ## Map and gallery proofs

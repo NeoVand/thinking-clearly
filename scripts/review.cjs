@@ -23,6 +23,21 @@ function validateArt(name,alt,title){
  check(alt?.length>6,'Missing description · '+title+' '+name);
  read.add(name);
 }
+const {folioArt}=vm.runInNewContext(fs.readFileSync('edition/artbook.js','utf8')+'\nwindow',{window:{}});
+const plates=new Set();
+function checkPlate(e){
+ const whale=e.plate==='p4';
+ const file='edition/art/'+(whale?'ornaments/whale':'folio/'+e.plate)+'.webp';
+ if(!whale){
+  const alt=folioArt[e.plate];
+  check(alt?.length>14,'Missing reading description '+file);
+  unique('portrait description',alt,file);
+ }
+ if(!fs.existsSync(file)){errors.push('Missing '+file);return}
+ const bytes=fs.readFileSync(file);
+ check(bytes.subarray(8,12).toString()==='WEBP'&&bytes.length>1024,'Reading WebP '+file);
+ plates.add(createHash('sha256').update(bytes).digest('hex'));
+}
 const summary={};
 for(const [group,topics] of Object.entries(outline)){
  const lead=sequence.find(x=>x.family===group);
@@ -43,6 +58,7 @@ for(const [group,topics] of Object.entries(outline)){
     if(text.split(/\s+/g).length>max)warn.push(name+' · '+key+' · longer than '+max+' words');
   }
   validateArt(e.plate,e.art,name);
+  if(id!=='gambler')checkPlate(e);
   check(e.cases.length===2&&e.spots.length===2,name+' · two scenes');
   e.cases.forEach(([k,v,a],i)=>{
    check(k?.length>2&&v?.length>35,name+' · case '+i);
@@ -59,13 +75,14 @@ for(const [group,topics] of Object.entries(outline)){
 }
 check(titles.size===87&&Object.keys(stories).length===81&&sequence.length===6,'Full coverage');
 check(marks.size===261&&read.size===261,'All 261 images');
+check(plates.size===86&&Object.keys(folioArt).length===85&&fs.readdirSync('edition/art/folio').filter(f=>f.endsWith('.webp')).length===85,'86 distinct feature prints');
 const reviewed=Object.assign({},...['cover-alts','scenes-a-alts','scenes-b-alts'].map(f=>fs.existsSync('editorial/'+f+'.json')?require('../editorial/'+f+'.json'):{}));
 check(Object.keys(reviewed).length===243,'Manual art pass');
 for(let i=1;i<=6;i++){
   check(fs.existsSync('edition/art/faces/'+i+'.webp'),'Face '+i);
   for(let j=1;j<=6;j++)check(fs.existsSync('edition/art/rolls/'+i+'-'+j+'.webp'),'Roll '+i+'-'+j);
 }
-const report={topics:titles.size,families:summary,scenes:titles.size*2,illustrations:marks.size,descriptionsReviewed:Object.keys(reviewed).length,references,uniqueLinks:links.size,checksPassed:checks.length,warn,errors};
+const report={topics:titles.size,families:summary,scenes:titles.size*2,illustrations:marks.size,featurePrints:plates.size,descriptionsReviewed:Object.keys(reviewed).length,references,uniqueLinks:links.size,checksPassed:checks.length,warn,errors};
 fs.mkdirSync('reports',{recursive:true});
 fs.writeFileSync('reports/edition.json',JSON.stringify(report,null,2)+'\n');
 console.log({...report,errors:errors.length});
