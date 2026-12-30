@@ -67,14 +67,18 @@
     }else hot.fetchPriority=priority;
   }
   function intent(event){
-    const link=event.target.closest?.('.cut,.broadside,a.vignette,.spot-result a,.link-idea,.paging a,.read-on a:last-child');
+    const link=event.target.closest?.('.cut,.broadside,a.vignette,.spot-result a,.link-idea,.paging a,.read-on a:last-child,.door,.siblings a,.cover,.chapter-link,.chapter-turn>a');
     if(!link||event.relatedTarget instanceof Node&&link.contains(event.relatedTarget))return;
     clearTimeout(timer);
     if(event.type==='pointerout'||event.type==='focusout'||event.pointerType==='touch')return;
     const network=navigator.connection;
-    if(network?.saveData||/2g/.test(network?.effectiveType)||!navigator.onLine)return;
+    if(network?.saveData||/2g/.test(network?.effectiveType)||!navigator.onLine||window.resolvePlate)return;
     timer=setTimeout(()=>{
-      if(link.isConnected&&!document.hidden)warm(lookup[link.hash.split('/')[1]],'low');
+      if(!link.isConnected||document.hidden)return;
+      const hash=link.hash.slice(1);
+      if(Object.hasOwn(byGroup,hash)){
+        if(hash!==mode)window.warmChapter(hash);
+      }else warm(lookup[hash.split('/')[1]],'low');
     },145);
   }
   for(const event of ['pointerover','pointerout','focusin','focusout'])document.addEventListener(event,intent);

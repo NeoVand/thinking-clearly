@@ -192,7 +192,7 @@ const matchesWords=(s,terms)=>terms.every(t=>wordStart(s,t)!==-1);
 const siblings=group=>`<nav class="siblings" aria-label="Explore families">${sections.map(g=>`<a href="#${g.id}" aria-current="${g===group?'page':'false'}">${familyLabel(g.family)}</a>`).join('')}</nav>`;
 function tile(e,showFamily=false){
  return `<a href="${pathFor(e)}" class="cut">
-   <div>${img(e.plate,e.art,'thumbnail')}${mode==='all'?printCorners:''}</div>
+   <div>${img(e.plate,e.art,'thumbnail')}${printCorners}</div>
    ${showFamily?`<b>${familyLabel(e.family)}</b>`:''}
    <h3>${e.name}</h3><p>${e.line} ${icon("next")}</p>
   </a>`;
@@ -221,7 +221,32 @@ function searchResults(query){
     .map(row=>({e:row.e,score:relevance(row)}))
     .sort((a,b)=>b.score-a.score).map(hit=>hit.e);
 }
-let compact=false,searchRequested=false;
+// Each chapter is a smaller edition of the gallery. Keep its view setting
+// when turning to the next chapter, independently of the full directory.
+let compact=false,chapterCompact=false,searchRequested=false;
+function galleryRibbon(group){
+  return `<div class="ribbon">
+    ${siblings(group)}
+    <div class="layout" role="group" aria-label="Display ideas">
+      <button type="button">${icon('gallery')}Gallery</button>
+      <button type="button">${icon('index')}Index</button>
+    </div>
+  </div>`;
+}
+function galleryLayout(group,paint){
+  const buttons=main.querySelectorAll('.layout button');
+  const update=()=>{
+    const list=group?chapterCompact:compact;
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(list))));
+    paint(list);
+  };
+  buttons.forEach((button,i)=>button.onclick=()=>{
+    if(group)chapterCompact=Boolean(i);
+    else compact=Boolean(i);
+    update();
+  });
+  update();
+}
 function drawIndex(){
   main.innerHTML=`<section class="index wrap">
     <div class="voyage">
@@ -235,20 +260,15 @@ function drawIndex(){
         </form>
       </div>
     </div>
-    <div class="ribbon">
-      ${siblings()}
-      <div class="layout"><button type="button">${icon("gallery")}Gallery</button><button type="button">${icon("index")}Index</button></div>
-    </div>
+    ${galleryRibbon()}
     <div id="shelf"></div>
     ${ornament('shore','coast')}
   </section>`;
   const field=main.querySelector('input'),clear=main.querySelector('.clear'),shelf=main.querySelector('#shelf');
-  const buttons=main.querySelectorAll('.layout button');
   function filter(){
     const input=field.value.trim(),query=normalize(input).trim();
     clear.hidden=!input;
     field.form.querySelector('.submit').setAttribute('aria-label',input?'Open first result':'Browse the collection');
-    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Number(compact))));
     if(!query){
       activeList=atlas;
       shelf.innerHTML=compact?directory():`<div class="cuts collection">${atlas.map(e=>tile(e)).join('')}</div>`;
@@ -257,7 +277,6 @@ function drawIndex(){
       shelf.innerHTML=`<p class="results" role="status">${activeList.length} ${activeList.length===1?'result':'results'} for “${escapeText(input)}”</p>${activeList.length?`<div class="cuts ${compact?'text-only':''}">${activeList.map(e=>tile(e,true)).join('')}</div>`:'<div class="try-search">Try '+['money','crowd','planning'].map(word=>'<button type="button">'+word+'</button>').join(' ')+'</div>'}`;
     }
   }
-  buttons.forEach((button,i)=>button.onclick=()=>{compact=Boolean(i);filter()});
   shelf.addEventListener('click',ev=>{
     if(!ev.target.matches('.try-search button'))return;
     field.value=ev.target.textContent;
@@ -277,28 +296,37 @@ function drawIndex(){
     if(ev.key==='Escape'){ev.preventDefault();field.value='';filter()}
   };
   clear.onclick=()=>{field.value='';filter();field.focus()};
-  filter();
+  galleryLayout(null,filter);
   window.mountFinder?.(field);
 }
 function drawSection(group){
  const {family,articles,prompt,index,id}=group;
+ const previous=sections[(index+sections.length-1)%sections.length];
  const nextGroup=sections[(index+1)%sections.length];
- main.innerHTML=`<section class="chapter t${index} wrap">
-  ${siblings(group)}
-  <div class="family-title">
-   <div><h1>${familyLabel(family)}</h1><p>${prompt}</p></div>
-   <img class="etching landscape" ${sceneSource('atelier/'+id)} alt="">
-  </div>
-  <div class="cuts">${articles.map(e=>tile(e)).join('')}</div>
-  <a class="another" href="#${nextGroup.id}">Next family ${familyLabel(nextGroup.family)} ${icon('next')}</a>
-  <img class="etching chapter-foot" loading="lazy" alt="" ${sceneSource('atelier/horizon-'+id)}>
+ main.innerHTML=`<section class="chapter index wrap t${index}">
+  ${bookTitle(family)}
+  <p class="family-title">${familyIcon(family)}${prompt} <span>${articles.length} ideas</span></p>
+  ${galleryRibbon(group)}
+  <div id="shelf"><div class="cuts collection">${articles.map(e=>tile(e)).join('')}</div></div>
+  <nav class="chapter-turn" aria-label="Continue exploring">
+    <a href="#${previous.id}" rel="prev">${icon('back')}${familyLabel(previous.family)}</a>
+    <div>
+      <a href="#posters/page-1/${id}">${icon('posters')}${family} posters</a>
+      <a href="#life/page-1/${id}">${icon('life')}${family} examples</a>
+    </div>
+    <a href="#${nextGroup.id}" rel="next">${familyLabel(nextGroup.family)} ${icon('next')}</a>
+  </nav>
+  <img class="etching chapter-foot coast" loading="lazy" alt="" ${sceneSource('atelier/horizon-'+id)}>
  </section>`;
+ const cards=main.querySelector('.cuts');
+ cards.style.setProperty('--offset',atlas.indexOf(articles[0]));
+ galleryLayout(group,list=>cards.classList.toggle('register',list));
 }
 function drawGallery(){
  document.body.dataset.mode=mode;
  const group=byGroup[mode];
  activeList=group?group.articles:mode==='all'?atlas:wall;
- document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+(group?'map':mode)?'page':'false'));
+ document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+(group?'all':mode)?'page':'false'));
  if(group)drawSection(group);
  else if(mode==='map')drawMap();
  else if(mode==='all')drawIndex();

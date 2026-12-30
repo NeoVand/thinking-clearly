@@ -124,10 +124,7 @@ body[data-mode=map] main{overflow:clip}
 .siblings a{font-weight:590}
 .section-title{gap:1.2em;margin-top:clamp(22px,2.5vw,54px)}
 .section-title h2{font-weight:720;gap:.27em}
-.section-title span,.family-title p{color:#655545;font-weight:485;letter-spacing:-.025em}
-.chapter.wrap{padding-top:.7vw}
-.family-title{margin:1.5vw 0}
-.chapter-cloud{width:0;flex:1;max-height:9vw;object-fit:contain;object-position:right}
+.section-title span{color:#655545;font-weight:485;letter-spacing:-.025em}
 .cut>div,.vignette>img,.case>img,.cover>img,.detail .main-art{border-radius:3px}
 .cut>div,.cover{mix-blend-mode:multiply}
 .cut h3{font-weight:700;letter-spacing:-.043em}
@@ -160,8 +157,6 @@ body[data-mode=map] main{overflow:clip}
  .index .head{display:grid;grid-template-columns:auto 1fr;gap:10px 3vw;padding-bottom:18px;align-items:center}
  .index .options{grid-column:1/-1}
  .head .mast-art{width:100%;max-height:14vw;height:14vw;object-position:right}
- .family-title{margin:3.5vw 0}
- .chapter-cloud{max-width:35vw}
  .counter h1{font-size:clamp(34px,4.7vw,51px)}
  .vignette{padding:24px 0}
 }
@@ -174,13 +169,10 @@ body[data-mode=map] main{overflow:clip}
  .head .search{grid-column:1/-1;grid-row:3;width:100%;padding:0 3px;height:45px}
  .head h1,.counter h1{grid-column:1;grid-row:2}
  .head .options{display:contents}
- .chapter-cloud{display:none}
  .siblings{gap:0;padding:5px 0}
  .section-title{gap:.8em;margin:26px 0 17px}
  .section-title h2{font-size:clamp(24px,6.7vw,32px)}
  .section-title span{font-size:16px}
- .chapter.wrap{padding-top:12px}
- .family-title{margin:22px 0}
  .wall .counter .leaf{grid-column:2;grid-row:2}
  .vignette{padding:20px 0}
  .spread .first{padding-top:14px}

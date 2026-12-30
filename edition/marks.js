@@ -199,7 +199,8 @@
   function introduce(){
     clearTimeout(cue);
     if(!enabled) return;
-    const queue = [...document.querySelectorAll('main .family-mark')].slice(0,6);
+    const queue = [...document.querySelectorAll('main .family-title .family-mark, main .siblings .family-mark')];
+    if(!queue.length)queue.push(...[...document.querySelectorAll('main .family-mark')].slice(0,6));
     function next(){
       if(document.querySelector('dialog[open]')) return;
       const mark = queue.shift();

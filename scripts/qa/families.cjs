@@ -16,7 +16,7 @@ async function run(){
   const errors = [];
   const browser = safari ? await webkit.launch() : await chromium.launch({channel:'chrome'});
   try {
-    const page = await browser.newPage({reducedMotion:'reduce'});
+    const page = await browser.newPage({reducedMotion:'reduce',colorScheme:'light'});
     page.on('pageerror', err=>errors.push(err.message));
     await page.goto(pathToFileURL('edition/index.html').href);
     await page.evaluate(()=>document.fonts.ready);
@@ -79,6 +79,59 @@ async function run(){
       await page.locator('.family-title .family-mark').waitFor();
       await check('chapter','.siblings a');
     }
+    // Walk the same path as a reader, including all four illustrations of each
+    // family. The layouts must share their link targets and their saved place.
+    for(const width of [1366,390]){
+      await page.setViewportSize({width,height:width===390?844:768});
+      for(const theme of ['day','night']){
+        const dark=theme==='night';
+        if(await page.locator('#theme').getAttribute('aria-pressed')!==String(dark)){
+          await page.locator('#theme').click();
+        }
+        for(const name of names){
+          const id=name.toLowerCase();
+          await page.locator('.siblings a[href="#'+id+'"]').click();
+          await page.locator('body[data-mode="'+id+'"] .chapter h1 img:not([data-waiting])').waitFor({timeout:6000});
+          const failures=await page.evaluate(async id=>{
+            const bad=[], group=byGroup[id];
+            const img=document.querySelector('.chapter h1 img');
+            await img.decode();
+            const plate=id+(innerWidth<=695?'-small':'')+(document.documentElement.dataset.theme==='dark'?'-night':'-day');
+            if(!new URL(img.currentSrc).pathname.endsWith('/frontispieces/'+plate+'.webp'))bad.push('wrong plate');
+            if(img.parentElement.textContent!==group.family)bad.push('missing accessible name');
+            if(!document.querySelector('header nav a[href="#all"][aria-current=page]'))bad.push('wrong section');
+            if(document.querySelector('.siblings [aria-current=page]')?.hash!=='#'+id)bad.push('wrong family');
+            if(!document.querySelector('.family-title').textContent.includes(group.prompt))bad.push('missing question');
+            const cards=[...document.querySelectorAll('#shelf .cut')];
+            const correct=()=>cards.length===group.articles.length && cards.every((a,i)=>
+              a.hash==='#'+id+'/'+group.articles[i].id && a.querySelector('.corners') &&
+              a.querySelector('img')?.alt && a.scrollWidth<=a.clientWidth+2);
+            if(!correct())bad.push('wrong gallery contents');
+            const [gallery,list]=document.querySelectorAll('.layout button');
+            list.click();
+            if(!correct()||list.getAttribute('aria-pressed')!=='true'||!document.querySelector('.register'))bad.push('wrong index');
+            if(document.documentElement.scrollWidth>innerWidth+1)bad.push('overflow');
+            gallery.click();
+            for(const wall of ['posters','life']){
+              if(!document.querySelector('.chapter-turn a[href="#'+wall+'/page-1/'+id+'"]'))bad.push(wall+' missing');
+            }
+            return bad;
+          },id);
+          if(failures.length)errors.push([width,theme,id,...failures].join(' '));
+        }
+      }
+    }
+    await page.locator('.layout button').last().click();
+    await page.locator('.chapter-turn [rel=next]').click();
+    const card=page.locator('.register a[href="#evidence/confirmation"]');
+    await card.press('Enter');
+    await page.locator('dialog.detail[open]').waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('dialog.detail[open]').waitFor({state:'detached'});
+    if(!await card.evaluate(a=>document.activeElement===a))errors.push('lost focus on return');
+    await page.locator('.chapter-turn a[href="#life/page-1/evidence"]').click();
+    await page.locator('.wall-filter select').waitFor();
+    if(await page.locator('.wall-filter select').inputValue()!=='evidence')errors.push('lost examples filter');
   } finally {
     await browser.close();
   }

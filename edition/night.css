@@ -91,7 +91,6 @@ html.eclipse::view-transition-old(root){z-index:1;mix-blend-mode:normal;animatio
  [data-theme=dark] .wall .broadside{--ink:#171211;--paper:#fffcef}
  [data-theme=dark] .wall .broadside .impression:after{filter:brightness(.08) sepia(.3) saturate(2) hue-rotate(174deg)}
  [data-theme=dark] .coast{height:auto}
- [data-theme=dark] .landscape{object-fit:contain}
 }
 @media screen and (max-width:925px),screen and (max-aspect-ratio:10/9){
  [data-theme=dark] .compass .door .cameo{width:98%}

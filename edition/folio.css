@@ -69,30 +69,25 @@ html[data-motion=off] header nav a:hover:after{animation:none}
 .search .clear{font-size:1.3cqw}
 .search .clear:hover{color:var(--accent)}
 .index .ribbon{margin:1.7cqw var(--margin) 1.5cqw;padding:.64cqw 0;display:flex;align-items:center;gap:3.4cqw;position:sticky;top:0;z-index:2}
-.index .ribbon .siblings,.chapter .siblings{flex:1;position:static;display:flex;justify-content:space-evenly;align-items:center;flex-wrap:nowrap;border:1px solid var(--rule-color);border-radius:40px;gap:0;padding:0 .5em;background:transparent}
-.ribbon .siblings a,.chapter .siblings a{font:610 clamp(15px,1.29cqw,25px)/1.15 DM,sans-serif;min-height:max(3.45cqw,42px);padding:.45em .16em;letter-spacing:-.028em}
+.index .ribbon .siblings{flex:1;position:static;display:flex;justify-content:space-evenly;align-items:center;flex-wrap:nowrap;border:1px solid var(--rule-color);border-radius:40px;gap:0;padding:0 .5em;background:transparent}
+.ribbon .siblings a{font:610 clamp(15px,1.29cqw,25px)/1.15 DM,sans-serif;min-height:max(3.45cqw,42px);padding:.45em .16em;letter-spacing:-.028em}
 .siblings svg.family-mark{width:1.45em;height:1.45em}
 .ribbon .layout{border-color:var(--ink);background:none;padding:2px;gap:0}
 .ribbon .layout button{font-size:clamp(15px,1.23cqw,23px);min-height:max(38px,3.16cqw);padding:0 1.1em}
 #shelf{margin:0 var(--margin);scroll-margin-top:94px}
-#shelf .cuts,.chapter .cuts{gap:2.75cqw 1.2cqw;grid-template-columns:repeat(5,minmax(0,1fr))}
+#shelf .cuts{gap:2.75cqw 1.2cqw;--across:5;grid-template-columns:repeat(var(--across),minmax(0,1fr))}
 .cut>div{border-radius:1.4% 1% 1.7% 1%;clip-path:polygon(.2% .45%,32% 0,75% .4%,99.7% 0,100% 39%,99.6% 78%,100% 99.6%,53% 100%,.2% 99.7%,0 63%,.22% 16%)}
 .cut h3{hyphens:manual;font-size:clamp(21px,1.94cqw,38px);letter-spacing:-.048em;text-align:center;line-height:1.08;word-spacing:.035em;margin-top:.38em;font-weight:715}
 .cut p{font:italic 500 clamp(17px,1.44cqw,27px)/1.17 var(--reading);padding:0 .35em;margin-top:.27em;text-align:center;letter-spacing:-.015em;text-wrap:pretty}
 .cut p .ink-mark{font-size:.8em;vertical-align:-.16em;color:var(--accent);margin-left:.13em}
 .cut b{justify-content:center}
-.chapter.wrap{max-width:var(--limit);container-type:inline-size;padding:1.35vw var(--margin) 0}
-.chapter.wrap .family-title{margin:2.45cqw 0}
-.chapter .family-title h1{font-size:6cqw;line-height:1.03}
-.chapter .family-title p{font:italic 500 2.34cqw/1.16 var(--reading)}
-.chapter .another{margin-bottom:2.5em}
 .index .text-only .cut>div{display:none}
 .index .text-only .cut{border-top:var(--rule)}
 .index .coast{margin-top:3cqw}
 @media(max-width:1150px){
  .index .ribbon{gap:1.65cqw}
  .ribbon .layout button{padding-inline:1.4cqw}
- #shelf .cuts,.chapter .cuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:3.5cqw 1.75cqw}
+ #shelf .cuts{--across:4;gap:3.5cqw 1.75cqw}
  .index .search{height:max(52px,5.25cqw);width:53cqw}
  .search .submit{width:max(38px,3.8cqw);font-size:19px}
  .search input{font-size:max(20px,2.1cqw)}
@@ -100,22 +95,20 @@ html[data-motion=off] header nav a:hover:after{animation:none}
 }
 @media(max-width:925px){
  .index .ribbon{flex-direction:column-reverse;align-items:center;gap:12px;margin-top:14px;padding:7px 0 10px;position:static}
- .index .siblings,.chapter .siblings{width:100%}
+ .index .siblings{width:100%}
  .ribbon .layout button{padding-inline:1.35em}
- #shelf .cuts,.chapter .cuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:4cqw 2.1cqw}
+ #shelf .cuts{--across:3;gap:4cqw 2.1cqw}
  .search>.ink-mark{width:24px;height:24px}
  .index .search{height:50px;gap:12px;padding-right:5px}
- .chapter .family-title p{font-size:22px}
- .chapter.wrap{padding-top:16px}
 }
 
 @media(max-width:695px){
- .index .ribbon .siblings,.chapter .siblings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:0;border-inline:none;padding:3px 0;row-gap:0}
- .ribbon .siblings a,.chapter .siblings a{font-size:clamp(14px,3.55vw,18px);gap:.3em;min-height:37px}
+ .index .ribbon .siblings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:0;border-inline:none;padding:3px 0;row-gap:0}
+ .ribbon .siblings a{font-size:clamp(14px,3.55vw,18px);gap:.3em;min-height:37px}
  .siblings svg.family-mark{width:1.31em;height:1.31em}
  .index .ribbon{margin-block:10px 19px;padding:5px 0 0;gap:14px}
  .ribbon .layout button{min-height:33px;font-size:14px}
- #shelf .cuts,.chapter .cuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 3.6vw}
+ #shelf .cuts{--across:2;gap:26px 3.6vw}
  .cut h3{font-size:clamp(18px,5vw,25px);letter-spacing:-.041em;line-height:1.07;text-wrap:balance}
  .cut p{font-size:clamp(16px,4.33vw,21px);line-height:1.2;padding:0}
  .cut p svg.ink-mark{display:none}
@@ -125,13 +118,10 @@ html[data-motion=off] header nav a:hover:after{animation:none}
  .search .submit{width:36px;font-size:18px}
  .search .clear{width:22px}
  .wall .wall-tools{margin-top:2cqw}
- .chapter .family-title h1{font-size:9.5cqw}
- .chapter.wrap .family-title{margin-block:21px 18px}
- .chapter .family-title p{font-size:20px}
  .coast{height:15cqw}
 }
 @media(max-width:365px){
- .ribbon .siblings a,.chapter .siblings a{font-size:13.5px}
+ .ribbon .siblings a{font-size:13.5px}
  .index .search{width:91%;gap:6px;padding-left:8px}
  .search input{font-size:15px}
  .search .submit{width:32px}

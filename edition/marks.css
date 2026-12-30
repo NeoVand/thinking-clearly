@@ -39,7 +39,7 @@ html[data-motion=off] .cut:hover img,html[data-motion=off] .door:hover img,html[
 svg.family-mark,.section-title svg.family-mark{
   width:1em;height:1em;fill:var(--ink);stroke:none;pointer-events:none
 }
-.legend h2,.cover h2,.family-title h1,.cut b,.siblings a{
+.legend h2,.cover h2,.cut b,.siblings a{
   display:flex;align-items:center;gap:.23em
 }
 .door:nth-of-type(odd) h2{flex-direction:row-reverse;justify-content:flex-end}

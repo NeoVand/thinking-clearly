@@ -1,7 +1,7 @@
 /* The small prints */
 :root{--rule:1px solid #18171346;--accent:#a52d14}
 .wrap{max-width:1760px}
-.options,.layout,.section-title,.family-title,.counter,.leaf,.another,.read-on,.read-on a,.vignette b{display:flex;align-items:center}
+.options,.layout,.section-title,.counter,.leaf,.another,.read-on,.read-on a,.vignette b{display:flex;align-items:center}
 .options{gap:1.4vw}
 .layout{gap:2px;border:1.5px solid;padding:4px;border-radius:32px}
 .layout button{font-weight:670;font-size:16px;border-radius:26px;min-height:40px;padding:0 17px}
@@ -25,9 +25,7 @@
 .columns{margin-top:32px}
 .results{overflow-wrap:anywhere}
 .text-only .cut>div{display:none}
-.family-title{gap:2.2vw;margin:clamp(24px,3vw,48px) 0}
-.family-title h1,.counter h1{font-weight:675;letter-spacing:-.05em;line-height:1;font-size:clamp(46px,5vw,86px)}
-.family-title p{font-size:clamp(21px,2vw,36px);letter-spacing:-.04em}
+.counter h1{font-weight:675;letter-spacing:-.05em;line-height:1;font-size:clamp(46px,5vw,86px)}
 .another{width:fit-content;gap:.6em;margin:3em auto 0;font-size:19px;font-weight:680}
 .read-on{justify-content:space-between;border-top:var(--rule);padding:18px 4%;gap:15px}
 .read-on a{font-weight:670;min-height:44px;gap:6px}
@@ -89,10 +87,8 @@
  .siblings{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0;padding-block:4px}
  .siblings a{min-height:39px;align-content:center}
  .siblings a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
- .section-title,.family-title{display:block;margin:23px 0 18px}
- .section-title h2,.family-title h1{margin-bottom:6px}
- .family-title h1{font-size:39px}
- .family-title p{font-size:20px}
+ .section-title{display:block;margin:23px 0 18px}
+ .section-title h2{margin-bottom:6px}
  .row+.row{margin-top:28px}
  .cuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 4vw}
  .cut h3{font-size:clamp(19px,5.2vw,25px);line-height:1.08}

@@ -19,7 +19,6 @@
   'atelier/mist0':['mist'],'atelier/mist1':['cirrus'],'atelier/mist2':['mist']
  };
  for(const name of ['attention','evidence','time','value','chance','influence']){
-   editions['atelier/'+name]=[name];
    editions['atelier/horizon-'+name]=['coast'];
  }
  const handset=matchMedia('(max-width: 695px)');
@@ -41,6 +40,9 @@
    return {sizes,srcset:file('-small')+' '+(night?small:daySize)+'w, '+src+' '+large+'w',src};
  }
  window.sceneSource=id=>'data-scene="'+id+'" '+Object.entries(source(id,root.dataset.theme)).map(([k,v])=>k+'="'+v+'"').join(' ');
+ // Use the same responsive source as bookTitle, even if the reader changed
+ // the theme or rotated the device while looking at the category list.
+ window.warmChapter=id=>Object.assign(new Image(),{fetchPriority:'low'},source('frontispieces/'+id,root.dataset.theme));
 
  // Browsers retain the previous pixels until a replacement is decoded.
  // A daylight print has a white base, a night print a black one. Never blend

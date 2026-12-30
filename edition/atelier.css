@@ -39,39 +39,6 @@
  .compass .legend p{font-size:14px}
 }
 
-/* The chapter opening. Each chapter has its own skyline and horizon. */
-.chapter.wrap .family-title{
- position:relative;display:flex;align-items:center;justify-content:space-between;
- margin:.9cqw 0 1.55cqw;gap:0;
-}
-.chapter .family-title>div{position:relative;z-index:1;padding-left:2.5cqw}
-.chapter .family-title h1{font-size:7.6cqw;letter-spacing:-.056em;line-height:1.05;gap:.24em}
-.chapter .family-title h1 .family-mark{width:.94em;height:.94em}
-.chapter .family-title p{
- margin:.22em 0 0 9.2cqw;line-height:1.05;font-size:2.42cqw;
- letter-spacing:-.022em;color:var(--ink)
-}
-.landscape{width:55%;height:15cqw;object-fit:fill}
-.chapter .another{margin:2.1em auto .22em;display:flex;align-items:center;gap:.45em;
- font:italic 700 clamp(20px,2.12cqw,36px)/1.2 var(--display);letter-spacing:-.035em}
-.chapter .another .family-mark{margin-left:.32em}
-.chapter .another .ink-mark{color:var(--vermilion)}
-.chapter-foot{width:calc(100% + 2 * var(--margin));max-width:none;margin-inline:calc(-1 * var(--margin));height:9cqw}
-@media(max-width:925px){
- .chapter.wrap .family-title{margin:2.5cqw 0 3cqw}
- .chapter .family-title h1{font-size:8.3cqw}
- .chapter .family-title p{font-size:3.3cqw;margin-left:0}
- .chapter .family-title>div{padding-left:0}
- .landscape{height:18cqw}
-}
-@media(max-width:620px){
- .chapter.wrap .family-title{display:block;margin:6cqw 0 5cqw;text-align:center}
- .chapter .family-title h1{font-size:12cqw;justify-content:center}
- .chapter .family-title p{font-size:clamp(19px,5cqw,26px);margin:.48em 0 .2em}
- .landscape{width:100%;height:auto;aspect-ratio:3.38}
- .chapter-foot{height:15cqw}
-}
-
 /* Article typography and the small carved marginalia. */
 .folio .folio-chapter .chapter-link{gap:.36em}
 .folio .folio-chapter:after,.glance h2:after{
