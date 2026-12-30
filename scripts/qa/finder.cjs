@@ -1,7 +1,7 @@
 // Exercise illustrated suggestions on the real search field, with and without a keyboard.
 const path=require('node:path'),fs=require('node:fs'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
-const {ideaCount}=require('./catalogue.cjs');
+const {ideaCount,familyNames}=require('./catalogue.cjs');
 process.chdir(path.resolve(__dirname,'../..'));
 const {chromium,webkit}=require(require.resolve('playwright',{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
@@ -13,6 +13,7 @@ fs.mkdirSync(dest,{recursive:true});
 
 async function run(){
  const browser=await (safari?webkit.launch():chromium.launch({channel:'chrome'}));
+ const expectedTitles=ideaCount*3+familyNames.length;
  try{
   for(const mobile of [false,true]){
     const p=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:900},
@@ -50,9 +51,11 @@ async function run(){
     assert.equal(await p.locator('.broadside').count(),ideaCount);
     if(!mobile){
       // An exact title should win over the same words buried in another story.
-      const mismatches=await q.evaluate(field=>{
+      const {count,mismatches}=await q.evaluate(field=>{
         const bad=[];
+        let count=0;
         function check(title,href){
+          count++;
           field.value=title;
           field.dispatchEvent(new Event('input',{bubbles:true}));
           const first=document.querySelector('.finder:not([hidden]) [role=option]');
@@ -63,8 +66,9 @@ async function run(){
           e.cases.forEach(([title],i)=>check(title,'#posters/'+e.id+'/case-'+(i+1)));
         }
         for(const g of sections)check(g.family,'#'+g.id);
-        return bad;
+        return {count,mismatches:bad};
       });
+      assert.equal(count,expectedTitles);
       assert.deepEqual(mismatches,[]);
     }
     await q.fill('cafe');
@@ -152,7 +156,7 @@ async function run(){
     assert.deepEqual(errors,[]);
     await p.close();
   }
-  console.log(safari?'WebKit':'Chrome','passed all 267 suggestion titles, accents, keyboard, touch, case links, filtering and reset.');
+  console.log(safari?'WebKit':'Chrome','passed all '+expectedTitles+' suggestion titles, accents, keyboard, touch, case links, filtering and reset.');
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});
