@@ -94,6 +94,8 @@ async function checkPages(page){
       await page.setViewportSize({width,height});
       await share.click();
       await panel.waitFor();
+      assert.ok(await panel.locator('button[data-share=share] path').first()
+        .evaluate(path=>path.getTotalLength()>0),'Missing device share mark');
       if(height>=680){
         await panel.locator('img').waitFor();
         await panel.locator('img').evaluate(i=>i.decode());

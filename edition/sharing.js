@@ -17,10 +17,11 @@
 
   const trigger=document.getElementById('share');
   const kit=trigger.closest('.share-kit'), notice=kit.querySelector('.share-notice');
-  trigger.innerHTML=`<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  const shareMark=`<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <path class="send-arrow" d="M11 1.1Q12 .2 13 1.1L19.4 7.5 17.1 9.6 13.5 5.5 13.3 15 10.5 15 10.7 5.5 6.7 9.6 4.6 7.6Z"/>
     <path d="M2.1 10.6 5.1 10.4 4.9 19.6 19.2 19.5 19 10.6 21.9 10.5 22.1 20.8Q22 22 20.5 22.2L3.6 22.4Q2 22.3 2 20.6Z"/>
   </svg>`;
+  trigger.innerHTML=shareMark;
   let entry,noticeTimer,revision=0;
 
   // One masthead travels between the gallery and the article dialog. A
@@ -43,7 +44,7 @@
       ['facebook','Facebook','https://www.facebook.com/sharer/sharer.php?u='+encode(url)],
       ['x','Post on X','https://twitter.com/intent/tweet?url='+encode(url)+'&text='+encode(message)]
     ];
-    const action=(key,label)=>`<button type="button" data-share="${key}">${mark(key)}${label}</button>`;
+    const action=(key,label)=>`<button type="button" data-share="${key}">${key==='share'?shareMark:mark(key)}${label}</button>`;
     return `<section class="share-options" id="share-options" aria-labelledby="share-title">
       <div class="share-heading">
         <h2 id="share-title">Share this idea</h2>

@@ -14,7 +14,17 @@
   async function load(path) {
     const image = new Image();
     image.src = asset('art/'+path+'.webp');
-    await image.decode();
+    try{
+      await image.decode();
+    }catch(error){
+      // One failed request should not cost the reader a whole sheet. Use
+      // a fresh URL once, since the browser may have cached a broken image.
+      const retry=new URL(image.src);
+      if(!/^https?:$/.test(retry.protocol))throw error;
+      retry.searchParams.set('retry','1');
+      image.src=retry.href;
+      await image.decode();
+    }
     return image;
   }
   const illustration = e => load((String(e.plate).startsWith('p')?'prints/':'press-')+e.plate);

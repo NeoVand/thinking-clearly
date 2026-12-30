@@ -83,8 +83,17 @@ async function run(){
     await p.waitForFunction(()=>activeList===byGroup.evidence.articles);
     // A chapter still opens the entire poster, independent of the filter.
     const all=p.getByRole('dialog',{name:'Collection poster preview'});
+    const online=!process.argv.includes('--offline');
+    let attempts=0;
+    if(online){
+      await p.route(url=>url.pathname.endsWith('/frontispieces/chance-day.webp'),route=>{
+        attempts++;
+        return attempts===1?route.abort('failed'):route.continue();
+      });
+    }
     await p.locator('#collection-print').click();
     await all.locator('[aria-busy=false] canvas:visible').waitFor();
+    if(online)assert.equal(attempts,2,'The print should recover from a failed chapter image');
     const {painted,expected}=await p.evaluate(()=>window.readPrint());
     assert.equal(painted.length,ideaCount);
     assert.deepEqual(painted.map(a=>a.id),expected,'All family illustrations should print once in reading order');
