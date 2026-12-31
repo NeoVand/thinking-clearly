@@ -69,8 +69,12 @@ async function maps() {
   for(const id of names)await convert('press-'+id);
   for(const id of names)await convert('motion/'+id,{film:true});
 }
+async function nightClouds() {
+  for(const id of ['mist','cirrus','wisp'])await convert('nocturne/'+id,{maxWidth:640});
+}
 async function run() {
   if(process.argv.includes('--maps'))return maps();
+  if(process.argv.includes('--night-clouds'))return nightClouds();
   for(const id of ['ornaments/shore','nocturne/coast'])await convert(id,{maxWidth:1200});
   for(let i=0;i<6;i++)for(const plate of ['shore','night']){
     await convert('print-house/'+plate+'-'+i,{maxWidth:1200});
@@ -82,9 +86,10 @@ async function run() {
     await convert('nocturne/reader-'+(id==='swift'?'swallow':id));
   }
   for(const id of ['atelier/astrolabe','ornaments/radiant-eye'])await convert(id,{maxWidth:576});
-  for(const id of ['atelier/mist0','atelier/mist1','atelier/mist2','nocturne/mist','nocturne/cirrus']){
+  for(const id of ['atelier/mist0','atelier/mist1','atelier/mist2']){
     await convert(id,{maxWidth:640});
   }
+  await nightClouds();
   await maps();
 }
 run().catch(error=>{console.error(error);process.exitCode=1});

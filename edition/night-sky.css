@@ -1,14 +1,11 @@
-.night-dial,.night-sclera,svg.star-atlas { display:none }
+.night-dial,svg.star-atlas { display:none }
 html[data-theme=dark] .sun-eye { mix-blend-mode:normal }
-html[data-theme=dark] .sun-eye > img { visibility:hidden }
-html[data-theme=dark] .sun-eye .lens { isolation:isolate }
-html[data-theme=dark] .lens :is(.night-dial,.night-sclera) { display:inline }
-html[data-theme=dark] .lens > path[fill="#fff"] { fill:#112e35 }
-html[data-theme=dark] .lens > g[stroke] { stroke:#e7bb6f }
-html[data-theme=dark] .lens :is(.rim,.upper) { stroke:#07131f }
-html[data-theme=dark] .lens .lash { fill:url(#brass) }
-html[data-theme=dark] .lens .pupil { fill:#180f11 }
-html[data-theme=dark] .lens .pupil circle:first-child { fill:#ff5124;stroke:#130f10 }
+html[data-theme=dark] .lens .night-dial { display:inline }
+/* Leave a little clear sky under the south point of the dial. The old
+   crescent in the title would sit on the tip of the new compass. */
+html[data-theme=dark] .compass .calligraphy{
+  mask-image:radial-gradient(ellipse 2.85% 6.3% at 50.6% 9.1%,transparent 93%,#000)
+}
 html[data-theme=dark] .compass svg.star-atlas {
   position:absolute;
   display:block;
@@ -42,7 +39,7 @@ html[data-theme=dark] .compass svg.star-atlas {
   33%{opacity:1}
 }
 @media(max-width:925px),(max-aspect-ratio:10/9){
-  .star-trace,.night-burin { display:none }
+  .star-trace { display:none }
 }
 /* Replace only the disk above the horizon with the same print's 226 × 198
    detail at (971,322) in the 2172 × 724 plate. All offsets are proportional,

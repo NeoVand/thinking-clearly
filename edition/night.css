@@ -35,7 +35,6 @@ html.eclipse::view-transition-old(root){z-index:1;mix-blend-mode:normal;animatio
  [data-theme=dark] .sky .mist{opacity:.68}
  [data-theme=dark] .sky .sea-stack{isolation:isolate}
  [data-theme=dark] .sky .sea-stack .seascape{mix-blend-mode:normal}
- [data-theme=dark] .sky:before,[data-theme=dark] .sky:after{display:none}
  [data-theme=dark] :is(header #surprise,.hub .browse){
    background:var(--accent);color:var(--paper);box-shadow:inset 0 0 0 2.5px var(--accent), inset 0 0 0 3.5px #4a221c
  }

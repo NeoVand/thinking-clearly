@@ -1,94 +1,22 @@
-// The astrolabe is registered to the original 1050 × 700 engraving. The
-// existing movable eye, aperture, catchlight and lids stay in place.
 ;(() => {
   const root = document.documentElement;
   const main = document.querySelector('main');
   const arc = (n,fn)=>Array.from({length:n},(_,i)=>fn(i,i*2*Math.PI/n)).join('');
   const xy = (x,y)=>x.toFixed(1)+' '+y.toFixed(1);
   const polar = (a,r,h=r)=>xy(Math.cos(a)*r,Math.sin(a)*h);
-  const ring = (r,width,ink='url(#brass)')=>`<circle r="${r}" fill="none" stroke="${ink}" stroke-width="${width}"/>`;
   const star = (r)=>arc(8,(i,a)=>{
     const side=i%2?r*.49:r;
     return (i?'L':'M')+polar(a,side)+' '+polar(a+Math.PI/8,r*.19);
   })+'Z';
 
+  // Follow the printed stars around the ring. Each points to its own family.
   function dial(){
-    // Alternate high points and short burrs, like a wheel cut by hand.
-    const rays = arc(160,(i,a)=>{
-      const tip=(i%5? .79 : .99) - .065*Math.sin(27*i)**2;
-      const point=polar(a,480*tip,310*tip);
-      const w=i%5?.007:.013;
-      return 'M'+polar(a-w,235,129)+'L'+point+' '+polar(a+w,235,129)+'Z';
-    });
-    const hatching = arc(240,(i,a)=>{
-      const tip=.84-.14*Math.sin(i*3.29)**2;
-      return 'M'+polar(a,176,125)+'L'+polar(a,538*tip,354*tip);
-    });
-    const notches = arc(180,(i,a)=>{
-      const inset=i%15 ? (i%5 ? 276:267):261;
-      return 'M'+polar(a-.004,284)+'L'+polar(a,inset)+' '+polar(a+.004,284)+'Z';
-    });
-    const lashes = arc(61,i=>{
-      const t=(i-30)/31, x=t*315, y=5+101*(1-t*t);
-      const dl=(1-t*t)*(19+24*Math.sin(i*13.17)**2);
-      return 'M'+xy(x-6,y)+'Q'+xy(x-3+dl*t*.3,y+dl*.48)+' '+xy(x+dl*t*.89,y+dl)
-        +'Q'+xy(x+3+dl*t*.3,y+dl*.48)+' '+xy(x+6,y)+'Z';
-    });
-    const lines = arc(7,i=>{
-      const x=348-i*4;
-      return 'M'+xy(-x,5)+'Q'+xy(0,-390+i*9.3)+' '+xy(x,5)+'Q'+xy(0,244-i*5.9)+' '+xy(-x,5);
-    });
-    // Each stone on the orbital ring points toward its own family on the map.
-    const stones = [211,-31,180,0,149,31].map((angle,index)=>{
-      const a=angle*Math.PI/180;
-      return `<g transform="translate(${polar(a,442,340)})">
-        <g class="north-star guiding-star-${index}">
-          <path d="${star(39)}" fill="url(#brass)"/>
-          <circle r="9" stroke="#ffe7a0" stroke-width="2.5" fill="#0d2c36"/>
-          <circle class="stone" r="5.2" fill="#f37c48"/>
-        </g>
-      </g>`;
-    }).join('');
-    return `<g class="night-dial" transform="translate(524 350)">
-      <defs>
-        <linearGradient id="brass" x1="0" y1="0" x2=".21" y2="1">
-          <stop stop-color="#ffd477"/><stop offset=".23" stop-color="#c3833b"/>
-          <stop offset=".55" stop-color="#fff4b7"/><stop offset=".8" stop-color="#bd7f3b"/>
-          <stop offset="1" stop-color="#ffe296"/>
-        </linearGradient>
-        <radialGradient id="blue-enamel">
-          <stop stop-color="#33888b"/><stop offset=".64" stop-color="#105661"/>
-          <stop offset=".91" stop-color="#0b303d"/><stop offset="1" stop-color="#0a1c2a"/>
-        </radialGradient>
-        <radialGradient id="ivory">
-          <stop stop-color="#fffbea"/><stop offset=".64" stop-color="#fff2d1"/>
-          <stop offset="1" stop-color="#cca866"/>
-        </radialGradient>
-      </defs>
-      <circle r="290" fill="url(#blue-enamel)"/>
-      <path class="night-burin" d="${hatching}" fill="none" stroke="#73d5cc" stroke-width="1.25" opacity=".78"/>
-      <path d="${rays}" fill="url(#brass)"/>
-      <circle r="273" stroke="#0c2934" stroke-width="25" fill="none"/>
-      ${ring(258,2)}${ring(263,1.1)}${ring(284,3.4)}${ring(293,1.25)}
-      <path class="night-burin" d="${notches}" fill="#ffe3a1"/>
-      ${[-21,21].map(a=>`<g transform="rotate(${a})" fill="none" stroke="url(#brass)">
-         <ellipse rx="475" ry="117" stroke-width="2.7"/>
-         <ellipse rx="484" ry="126" stroke-width="1.7" stroke-dasharray="1 8" stroke-linecap="round"/>
-      </g>`).join('')}
-      ${[1,-1].map(sign=>`<g transform="scale(${sign})">
-        <path d="M-38 -292L0 -304 38 -292 0 -251Z" fill="#081624"/>
-        <path d="${star(44)}" transform="translate(0 -290)" fill="url(#brass)"/>
-        <g transform="translate(-295 -128)">
-          <circle r="32" fill="#081624"/>
-          <path fill="url(#brass)" d="M12 -24A27 27 0 1 0 12 24A31 31 0 0 1 12 -24Z"/>
-          <path fill="#fff1c9" d="${star(11)}" transform="translate(12 0)"/>
-        </g>
-      </g>`).join('')}
-      ${stones}
-      <path d="M-356 5Q0-402 356 5Q0 258-356 5" fill="#081624" stroke="url(#brass)" stroke-width="4"/>
-      <path class="night-burin" d="${lines}" fill="none" stroke="url(#brass)" stroke-width="2.6"/>
-      <path class="night-burin" d="${lashes}" fill="url(#brass)"/>
-    </g>`;
+    const stars = [[220,240],[828,240],[182,351],[866,351],[220,460],[828,460]];
+    return '<g class="night-dial">'+stars.map(([x,y],index)=>
+      '<g transform="translate('+x+' '+y+')"><g class="north-star guiding-star-'+index+'">'+
+        '<path d="'+star(24)+'" fill="#f7c377"/><path d="'+star(15)+'" fill="#ffecad"/>'+
+        '<circle class="stone" r="4.5"/></g></g>'
+    ).join('')+'</g>';
   }
 
   function atlas(){
@@ -141,8 +69,6 @@
     plate ||= dial();
     chart ||= atlas();
     lens.querySelector('defs').insertAdjacentHTML('afterend',plate);
-    lens.querySelector('[clip-path]').insertAdjacentHTML('afterbegin',
-      '<rect class="night-sclera" x="207" y="170" width="635" height="324" fill="url(#ivory)"/>');
     main.querySelector('.compass').insertAdjacentHTML('afterbegin',chart);
   }
   const observer=new MutationObserver(sync);

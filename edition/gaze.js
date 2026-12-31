@@ -1,83 +1,86 @@
-// The gilt rays and outside contours are part of the original print.
-// Redraw the moving parts of both lids inside them, in the print's coordinates.
+// Both engraved dials share the same 1050 × 700 plate. Register the live eye
+// to the inner edge of the cut so neither the iris nor the lashes double up.
 ;(() => {
-  const ink = '#1c170f';
+  const ink = '#160d09';
   const fixed = n => n.toFixed(2);
   const around = (n, fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
 
   function lids(closed,pitch=0) {
-    // Keep the tear ducts fixed. The top lid travels farther than the lower one.
-    const X = t => 524 + 315*t;
-    const seam = t => 355 + 41*(1-t*t);
-    const arch = (t,h) => 355 + h*(1-t*t)*(1-.44*t*t);
+    // Fix the corners of the eye, with the upper lid travelling further.
+    const X = t => 524 + 258*t;
+    const seam = t => 356 + 32*(1-t*t);
+    const arch = (t,h) => 356 + h*(1-t*t)*(1-.28*t*t);
     const edge = (t,h) => (1-closed)*arch(t,h) + closed*seam(t);
-    const height = -100+.34*pitch;
-    const upper = t => edge(t,height);
-    const lower = t => edge(t,91+.16*pitch);
+    const upper = t => edge(t,-84+.29*pitch);
+    const lower = t => edge(t,78+.12*pitch);
     const pts = (curve,reverse=false) => around(49,i=>{
       const t=(i/24-1)*(reverse?-1:1);
       return ' '+fixed(X(t))+','+fixed(curve(t));
     });
     const top=pts(upper);
-    // A tapered cut, curling out from the edge of the upper lid. Shorter at
-    // the corners. The cuts turn down as the top lid rolls over the iris.
-    const lashes=around(65,i=>{
-      const t=(i-32)/33, x=X(t), y=upper(t);
-      const size=.72+.21*Math.cos(i*2.91)+.05*Math.sin(i*23);
-      const dx=(88*t*size+4*Math.sin(i*19))*(1-t*t);
-      const tipX=x+dx, u=(tipX-524)/315;
-      const reach=arch(t,height)-(355-162*(1-u*u));
-      const tipY=y+size*(closed*31*(1-t*t)-(1-closed)*reach);
+    const lashes=around(53,i=>{
+      const t=(i-26)/27, x=X(t), y=upper(t);
+      const size=(.72+.21*Math.cos(i*2.91)+.05*Math.sin(i*23))*(1-t*t);
+      const dx=(62*t+4*Math.sin(i*19))*size;
+      const tipX=x+dx, tipY=y+size*(closed*56-24);
       const bend=x+dx*.12, mid=y+(tipY-y)*.28;
       return 'M'+fixed(x-6)+' '+fixed(y)+'Q'+fixed(bend-2)+' '+fixed(mid)
         +' '+fixed(tipX)+' '+fixed(tipY)+'Q'+fixed(bend+4)+' '+fixed(mid)
         +' '+fixed(x+6)+' '+fixed(y)+'Z';
     });
-    const fold=around(6,i=>'M'+pts(t=>{
-      const depth=(1-t*t);
-      return upper(t)-depth*(7+i*7+closed*(14+i*12));
-    }));
+    const fold=around(5,i=>'M'+pts(t=>upper(t)-(1-t*t)*(4+i*4+closed*(12+i*14))));
     return {opening:'M'+top+pts(lower,true)+'Z', rim:'M'+top, lashes, fold};
   }
 
   const rest=lids(0);
-  const shadows=around(18,i=>{
-    const x=224+i*4.6, h=8+i*2.7, tip=44-i*.8;
+  const shadows=around(20,i=>{
+    const x=270+i*4.4, h=8+i*2.45, tip=44-i*.78;
     return 'M'+fixed(x+tip)+' '+fixed(355-h)+'q-'+fixed(tip*1.8)+' '+fixed(h)+' 0 '+fixed(2*h)
-      +'q-'+fixed(tip*1.6+i*.35)+' -'+fixed(h-2)+' 0 -'+fixed(2*h)+'Z';
+      +'q-'+fixed(tip*1.6+i*.32)+' -'+fixed(h-2)+' 0 -'+fixed(2*h)+'Z';
   });
-  const grooves=around(169,i=>{
-    const a=i*2.39996, x=Math.cos(a), y=Math.sin(a);
-    const inner=66+12*Math.sin(4.3*i)+8*Math.cos(8*i);
-    return 'M'+fixed(inner*x)+' '+fixed(inner*y)+'L'+fixed(103*x-2*y)+' '+fixed(103*y+2*x)
-      +' '+fixed(103*x+2*y)+' '+fixed(103*y-2*x)+'Z';
+  // Cut two interleaved rings rather than repeating one flat spoke.
+  const cuts=(count,r,depth,width)=>around(count,i=>{
+    const a=(i+.07*Math.cos(i*9.3))*2*Math.PI/count;
+    const x=Math.cos(a), y=Math.sin(a);
+    const tip=r+depth*(.65+.25*Math.sin(4.3*i)+.18*Math.cos(8*i));
+    return 'M'+fixed(tip*x)+' '+fixed(tip*y)+'L'+fixed(r*x-width*y)+' '+fixed(r*y+width*x)
+      +' '+fixed(r*x+width*y)+' '+fixed(r*y-width*x)+'Z';
   });
+  const grooves=cuts(137,90,-35,2.1), threads=cuts(101,44,28,1.5);
 
-  window.frontispiece = () => `<div class="sun-eye" aria-hidden="true"><img ${sceneSource('atelier/astrolabe')} class="meridian" alt="">${ornament('radiant-eye')}
+  window.frontispiece = () => `<div class="sun-eye" aria-hidden="true">
+    <img ${sceneSource('atelier/solar-eye')} class="dial-plate" fetchpriority="high" width="1050" height="700" alt="">
     <svg class="lens" viewBox="0 0 1050 700" fill="${ink}">
       <defs>
         <clipPath id="map-aperture"><path d="${rest.opening}"/></clipPath>
+        <radialGradient id="ivory">
+          <stop stop-color="#fffcf2"/><stop offset=".69" stop-color="#ffefd5"/><stop offset="1" stop-color="#ddbe89"/>
+        </radialGradient>
+        <radialGradient id="cinnabar" cy=".58">
+          <stop offset=".39" stop-color="#a3200c"/><stop offset=".58" stop-color="#fb441b"/>
+          <stop offset=".78" stop-color="#ed3210"/><stop offset="1" stop-color="#8f1908"/>
+        </radialGradient>
       </defs>
-      <path fill="#fff" d="M209 355Q524 28 839 355Q524 556 209 355Z"/>
-      <g stroke="${ink}" fill="none">
-        <path d="M209 355Q524 28 839 355" stroke-width="2.4"/>
-        <path d="M209 355Q524 40 839 355" stroke-width="1.7" stroke-dasharray="4 5"/>
-        <path class="fold" d="${rest.fold}" stroke-width="1.65" stroke-dasharray="3 8 2 4 3 6" opacity=".53"/>
-      </g>
+      <path fill="#f3d9aa" stroke="${ink}" stroke-width="7" d="${rest.opening}"/>
+      <path class="fold" fill="none" stroke="${ink}" d="${rest.fold}" stroke-width="1.6" stroke-dasharray="3 8 2 4 3 6" opacity=".6"/>
       <g clip-path="url(#map-aperture)">
+        <rect class="sclera" x="260" y="240" width="528" height="220" fill="url(#ivory)"/>
         <path d="${shadows}"/><path transform="translate(1048 0) scale(-1 1)" d="${shadows}"/>
         <g transform="translate(524 350)">
           <g class="pupil" style="transition:none" transform="translate(0 0)">
-            <circle r="102" fill="#df3715" stroke="${ink}" stroke-width="6"/>
-            <path opacity=".7" d="${grooves}"/>
-            <circle r="53"/>
-            <circle class="glint" cx="34" cy="-34" r="16" fill="#fff"/>
+            <circle r="89" fill="url(#cinnabar)" stroke="${ink}" stroke-width="6"/>
+            <path d="${grooves}"/>
+            <path fill="#ffae47" opacity=".57" d="${threads}"/>
+            <circle class="core" r="45" fill="#0e0805"/>
+            <g class="glint" transform="translate(31 -30)" fill="#fffdf2">
+              <circle r="13.5"/><circle cx="5" cy="22" r="3.6"/>
+            </g>
           </g>
         </g>
       </g>
       <path class="rim" fill="none" d="${rest.opening}" stroke="${ink}" stroke-width="5"/>
       <path class="lash" d="${rest.lashes}"/>
-      <path class="upper" fill="none" d="${rest.rim}" stroke="${ink}" stroke-width="8"/>
+      <path class="upper" fill="none" d="${rest.rim}" stroke="${ink}" stroke-width="9"/>
     </svg></div>`;
 
   const root = document.documentElement;
@@ -97,8 +100,7 @@
   }
   function look() {
     pupil.setAttribute('transform',`translate(${fixed(x)} ${fixed(y)}) scale(${(1-.13*(x/162)**2).toFixed(3)} 1)`);
-    glint.setAttribute('cx',fixed(34-.105*x));
-    glint.setAttribute('cy',fixed(-34-.27*y));
+    glint.setAttribute('transform','translate('+fixed(31-.09*x)+' '+fixed(-30-.21*y)+')');
   }
   const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
   function tick(now) {
@@ -143,7 +145,7 @@
     // Preserve a visible sideways glance even toward the bottom two links.
     const reach=window.phoneMap.matches?146:110;
     targetX=dx/Math.hypot(1,dx/158,dy/reach);
-    targetY=dy/Math.hypot(1,dx/252,dy/49)*(1-.65*(targetX/158)**2);
+    targetY=dy/Math.hypot(1,dx/252,dy/46)*(1-.65*(targetX/158)**2);
     wake();
   }
   function release(){
@@ -187,6 +189,14 @@
   document.addEventListener('visibilitychange',sync);
   document.addEventListener('pointermove',track,{passive:true});
   document.addEventListener('pointerdown',track,{passive:true});
+  document.addEventListener('focusin',event=>{
+    if(!eye||!event.target.matches('.door:focus-visible'))return;
+    const box=event.target.querySelector('.cameo').getBoundingClientRect();
+    track({clientX:box.left+box.width/2,clientY:box.top+box.height/2});
+  });
+  document.addEventListener('focusout',event=>{
+    if(eye&&event.target.matches('.door'))release();
+  });
   document.addEventListener('pointerout',e=>{
     if(!e.relatedTarget && e.pointerType==='mouse')release();
   });

@@ -8,7 +8,8 @@ const views = ['Map','Posters','Examples'];
 // Keep each revised animation and its resting print on the same cache key.
 const asset = window.resolvePlate || (path=>{
   const press=/^art\/(?:frontispieces\/|folio\/|endings\/|sheet\/|ornaments\/whale\.|prints\/|(?:phone\/)?(?:motion\/|press-))/;
-  return path+'?edition='+(press.test(path)?26:path.endsWith("/confirmation.webp")?7:6);
+  const chart=/^art\/(?:phone\/)?(?:nocturne\/(?:mist|cirrus|wisp)|starchart)\.webp$/;
+  return path+'?edition='+(chart.test(path)?28:press.test(path)?26:path.endsWith("/confirmation.webp")?7:6);
 });
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
@@ -26,9 +27,7 @@ const etching=name=>asset('art/atelier/'+name+'.webp');
 for(let i=0;i<9;i++){
  document.documentElement.style.setProperty('--edge'+i,'url("'+etching('edge'+i)+'")');
 }
-for(const name of ['sprig','foot']){
- document.documentElement.style.setProperty('--'+name,'url("'+etching(name)+'")');
-}
+document.documentElement.style.setProperty('--sprig','url("'+etching('sprig')+'")');
 const nightPrint=name=>asset('art/nocturne/'+name+'.webp');
 for(const [name,key] of Object.entries({impression:'reader-impression',cat:'reader-cat',coast:'coast'})){
   document.documentElement.style.setProperty('--night-'+name,'url("'+nightPrint(key)+'")');
@@ -142,11 +141,6 @@ function drawMap(){
   main.innerHTML=`<section class="compass" aria-label="Six families of thinking traps">
     <div class="sky" aria-hidden="true">
       <img class="pocket-chart" data-waiting fetchpriority="high" ${sceneSource('pocket-chart')} alt="">
-      <svg width="0" height="0" style="position:absolute">
-        <filter id="gilt" color-interpolation-filters="sRGB">
-          <feColorMatrix values="1.12 0 0 0 0  0 1.1 0 0 0  0 0 1.25 0 0  0 0 -1.58 1.47 0"/>
-        </filter>
-      </svg>
       <div class="drift">${[0,0,1,1,2,2].map((n,i)=>`<img class="etching mist mist${i}" ${sceneSource('atelier/mist'+n)} alt="">`).join('')}</div>
       <div class="sea-stack"><img class="etching seascape" ${sceneSource('atelier/map-sunset')} alt=""></div>
     </div>

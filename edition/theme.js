@@ -11,10 +11,11 @@
  // Choose the right printing before attaching a picture. Keep the same image
  // element and aspect ratio when switching, even in the self-contained file.
  const editions={
+  'atelier/solar-eye':['sidereal-eye',534,1050,'(max-width: 925px) 43vw, 33vw',534],
   'ornaments/shore':['coast'],
   'atelier/map-sunset':['moonrise',1080,2172,'100vw',1120],
   'atelier/map-title':['lettering',520,1110,'(max-width:550px) 47vw, 30vw',512],
-  'atelier/mist0':['mist'],'atelier/mist1':['cirrus'],'atelier/mist2':['mist']
+  'atelier/mist0':['mist'],'atelier/mist1':['cirrus'],'atelier/mist2':['wisp']
  };
  const horizons=new Map(sequence.map(({family},i)=>['atelier/horizon-'+family.toLowerCase(),i]));
  // Keep the stacked title only where a portrait composition fits.
@@ -35,10 +36,6 @@
    }
    if(phoneMap.matches){
      if(id==='atelier/map-title'||id==='atelier/map-sunset')return {src:blank};
-     // At night the live SVG dial replaces both daylight plates.
-     if(id==='atelier/astrolabe'||id==='ornaments/radiant-eye'){
-       return {src:theme==='dark'?blank:asset('art/phone/'+id+'.webp')};
-     }
    }
    if(id.startsWith('frontispieces/')){
      const format=handset.matches?'-small':'';

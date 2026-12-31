@@ -27,11 +27,19 @@
     const drift=document.querySelector('.sky .drift');
     if(!drift)return;
     const sky=drift.getBoundingClientRect();
-    drift.style.maskImage=Array.from(document.querySelectorAll('.door .cameo'),el=>{
+    const holes=Array.from(document.querySelectorAll('.door .cameo'),el=>{
       const r=el.getBoundingClientRect();
       const x=r.x-sky.x+r.width/2,y=r.y-sky.y+r.height/2;
       return `radial-gradient(circle ${r.width*.56}px at ${x}px ${y}px,transparent 86%,#000)`;
-    }).join(',');
+    });
+    // Broad, shallow curves leave a channel of sky between rows while
+    // protecting the first and last letters as the lines rewrap.
+    for(const el of document.querySelectorAll('.door .legend')){
+      const r=el.getBoundingClientRect();
+      const x=r.x-sky.x+r.width/2,y=r.y-sky.y+r.height/2;
+      holes.push(`radial-gradient(ellipse ${r.width*2}px ${r.height*.56+2}px at ${x}px ${y}px,transparent 92%,#000)`);
+    }
+    drift.style.maskImage=holes.join(',');
   }
   const layout=new ResizeObserver(clearPrints);
   function sync(){
@@ -46,7 +54,7 @@
     layout.disconnect();
     if(!sky)return;
     layout.observe(sky);
-    document.querySelectorAll('.compass .door,.cameo').forEach(el=>layout.observe(el));
+    document.querySelectorAll('.compass .door,.cameo,.door .legend').forEach(el=>layout.observe(el));
     clearPrints();
     const still=dialog.open||document.hidden||reduced.matches||document.documentElement.dataset.motion!=='on';
     sky.toggleAttribute('data-still',still);

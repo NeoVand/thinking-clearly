@@ -72,11 +72,12 @@
  .compass .sky .sea-stack{height:20cqh}
 }
 
-/* Wide pocket charts fit more ink in two rows of three. Use the same
-   illustration twice for independent lettering and horizon proportions. */
-@media screen and (460px <= width <= 680px) and (height > 500px) and (min-aspect-ratio:11/20){
+/* Wide pocket charts fit more ink in two rows of three. Below 501px
+   tall, phones 510px and wider have a separate landscape engraving. */
+@media screen and (460px <= width <= 680px) and (height > 500px) and (min-aspect-ratio:11/20),
+       screen and (400px <= width < 510px) and (min-aspect-ratio:7/10){
  .compass{
-   min-height:0;
+   min-height:345px;
    grid-template:clamp(25%,31.5vw,30%) repeat(2,minmax(0,1fr)) 15% / repeat(3,minmax(0,1fr))
  }
  .compass .door:nth-of-type(n) .print{
@@ -88,14 +89,54 @@
  .compass .map-question{font-size:clamp(14px,min(3.45cqw,2.8cqh),22px)}
  .compass .hub .sun-eye{width:clamp(19.9cqh,25cqw,23.5cqh)}
  .compass .hub h1{top:clamp(13cqh,16cqw,15cqh)}
+ /* Constrain the title independently of the coast. Let the cloud edges
+    dissolve into the paper when there is more room beside the lettering. */
  .compass .sky .pocket-chart{
-   height:clamp(100cqh,125cqw,118cqh);
-   mask-image:linear-gradient(transparent,#000 min(16px,3.2cqh) 25%,transparent 48%)
+   width:min(100%,74cqh);height:clamp(100cqh,125cqw,118cqh);margin-inline:auto;
+   mask-image:linear-gradient(transparent,#000 min(16px,3.2cqh) 25%,transparent 48%),
+              radial-gradient(ellipse 53% 24% at 50% 15%,#000 84%,transparent 94%);
+   mask-composite:intersect
  }
+ html[data-theme] .compass .sky:has(.pocket-chart:not([data-waiting])):before,
  html[data-theme] .compass .sky:has(.pocket-chart:not([data-waiting])):after{
    content:"";display:block;position:absolute;inset:0;
    background:var(--chart-ink) center bottom/100% 100% no-repeat;
    mask-image:linear-gradient(transparent 55%,#000 73%)
  }
+ /* Register the centre of the same print at its natural aspect ratio.
+    This keeps the disc round and its reflection on the waterline. */
+ html[data-theme] .compass .sky:has(.pocket-chart:not([data-waiting])):after{
+   background-size:auto 100%;
+   mask-image:radial-gradient(ellipse 15cqw 18cqh at 50% 92%,#000 53%,transparent 82%)
+ }
  html[data-theme] .compass .sky :is(.mist0,.mist1){top:clamp(20.4cqh,25cqw,24cqh)}
+ @media (min-aspect-ratio:4/5){
+   html[data-theme] .compass .sky :is(.mist0,.mist1){
+     top:11cqh;width:clamp(13cqw,calc(51cqw - 35cqh),29cqw);height:5cqh
+   }
+ }
+}
+
+/* Keep the panoramic lettering near its printed proportions on short,
+   almost square landscape screens. The coast stays pinned to the trim. */
+@media screen and (510px <= width <= 960px) and (height <= 500px) and (aspect-ratio < 2/1){
+ .compass .sky .pocket-chart{
+   height:min(100%,45cqw);top:auto;
+   mask-image:linear-gradient(transparent,#000 30%)
+ }
+ .compass .hub .sun-eye{width:29cqw;margin-top:max(1.4cqh,calc(63cqh - 28cqw))}
+ .compass .door:nth-of-type(n) .print{width:min(13cqw,24cqh)}
+}
+
+/* Keep the original measure of the map (ink.css) but let the ocean
+   run all the way to the viewport edges on a widescreen display. */
+@media screen and (min-width:2221px) and (aspect-ratio > 10/9),
+       screen and (width > 960px) and (min-aspect-ratio:43/20){
+ .compass{
+   --wings:max(0px,calc((100vw - min(215svh,2220px))/2));
+   width:100%;padding-inline:var(--wings)
+ }
+ .compass .sky{mask-image:none}
+ .compass .sky .drift{inset-inline:var(--wings)}
+ [data-theme=light] .compass .sky .sea-stack{height:21.5cqh}
 }

@@ -45,8 +45,17 @@ const url = pathToFileURL(offline?'output/Second-Look-Complete.html':'edition/in
     assert.ok(await sky.isVisible());
     assert.equal(await sky.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
     assert.equal(await lens.locator('.north-star').count(),6);
-    assert.equal(await lens.locator('.night-sclera').evaluate(el=>el.parentNode.getAttribute('clip-path')),'url(#map-aperture)');
-    assert.equal(await page.locator('.sun-eye .radiant-eye').isVisible(),false);
+    assert.equal(await lens.locator('.sclera').evaluate(el=>el.parentNode.getAttribute('clip-path')),'url(#map-aperture)');
+    async function plate(name){
+      const source=await page.locator('.sun-eye .dial-plate').evaluate(async img=>{
+        await img.decode();
+        return img.currentSrc;
+      });
+      if(offline)assert.ok(source.startsWith('blob:'));
+      else assert.ok(source.includes('/'+name+'-eye'),source);
+      return source;
+    }
+    const nightSource=await plate('sidereal');
     const night=await lens.boundingBox();
     assert.ok(Math.abs(box.width-night.width)<1.5,'theme changed the eye size');
     await page.evaluate(()=>{
@@ -77,7 +86,7 @@ const url = pathToFileURL(offline?'output/Second-Look-Complete.html':'edition/in
     if(shade!==null)assert.equal(shade,1);
     await theme('light');
     assert.ok(!await dial.isVisible()&&!await sky.isVisible());
-    assert.ok(await page.locator('.sun-eye .radiant-eye').isVisible());
+    assert.notEqual(await plate('solar'),nightSource);
     assert.equal(await page.locator('.seascape').evaluate(img=>getComputedStyle(img).clipPath),'none');
     if(shade!==null)assert.equal(await reflection(),0);
     await theme('dark');
