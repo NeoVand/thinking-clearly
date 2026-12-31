@@ -56,7 +56,7 @@ jobs:
           node scripts/qa/print-room.cjs
           node scripts/qa/spot-it.cjs
           node scripts/qa/motion.cjs
-      - name: Print and verify every social preview
+      - name: Build the illustrated guide and verify sharing previews
         run: |
           npm run build:pages
           node scripts/qa/sharing.cjs
@@ -66,6 +66,7 @@ jobs:
         run: |
           {
             echo "checksums<<END"
+            sha256sum Second-Look.pdf
             sha256sum phone*.css scenes.css phone.js art/{,phone/}atelier/confirmation.webp art/phone/nocturne/reader-confirmation.webp manifest.webmanifest icon-*.png art/phone/{sun,star}{chart,scape}.webp art/phone/{binding,seals}-{day,night}.webp art/phone/press-*.webp art/phone/motion/{night,map}0.webp
             sha256sum collections.css spot-it.{css,js} print-room.{css,js} art/frontispieces/*.webp art/nocturne/reader-*.webp experiments.js walls.css walls.js spread.css
             sha256sum art/folio/p{81..89}.webp art/prints/p{81..89}.webp art/motion/p{81..89}.gif

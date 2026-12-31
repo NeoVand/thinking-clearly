@@ -200,6 +200,9 @@
         stroke(c,left-6,top-6,size+12,size+12,brass,1.8);
         c.fillStyle=ink;
         const entry=g.articles[i];
+        // The guide links each print and both lines of type to its article.
+        // Record the actual positions so its cover follows the print layout.
+        c.canvas.plates.push({id:entry.id,x:center-stride/2,y:top-7,width:stride,height:470});
         lettering(c,entry.name,center,top+size+52,stride-10,74,'735 * Print',35,2,1.02,-.035);
         lettering(c,entry.line,center,top+size+121,stride-16,54,'500 * News',23,2,1.11,-.01);
       }
@@ -210,6 +213,7 @@
     // to one backing store and decode only one chapter at a time.
     const compact=matchMedia('(pointer: coarse)').matches || navigator.deviceMemory<4;
     const c=surface(canvas,4800,6000,compact?2/3:1,paper);
+    canvas.plates=[];
     const [ship,lighthouse,shore]=await Promise.all(['ship','lighthouse','shore'].map(n=>load('ornaments/'+n)));
     if(!canvas.isConnected)return;
     c.save();
@@ -249,8 +253,8 @@
     const visible=()=>proof.isConnected?proof:original();
     const limit=full?18:5;
     let zoom=1;
-    // Browsers can drop entire lines of ink when shrinking a 6,000px
-    // print to a phone. Resample once at the screen's physical resolution.
+    // WebKit can drop fine strokes when scaling a 6,000px print directly
+    // to a small viewport. Halve in stages, then fit the physical pixels.
     function show(sheet,width) {
       const pixels=Math.round(width*devicePixelRatio);
       const small=pixels<sheet.width*.45;
@@ -266,7 +270,25 @@
         proof.height=Math.round(pixels*sheet.height/sheet.width);
         const c=proof.getContext('2d',{alpha:false});
         c.imageSmoothingQuality='high';
-        c.drawImage(sheet,0,0,proof.width,proof.height);
+        let source=sheet,w=sheet.width,h=sheet.height;
+        if(w>pixels*2){
+          const scratch=document.createElement('canvas');
+          scratch.width=Math.ceil(w/2);
+          scratch.height=Math.ceil(h/2);
+          const step=scratch.getContext('2d',{alpha:false});
+          if(step){
+            step.imageSmoothingQuality='high';
+            while(w>pixels*2 && w>1){
+              const half=Math.ceil(w/2),height=Math.ceil(h/2);
+              step.drawImage(source,0,0,w,h,0,0,half,height);
+              source=scratch;
+              w=half;
+              h=height;
+            }
+          }
+        }
+        c.drawImage(source,0,0,w,h,0,0,proof.width,proof.height);
+        if(source!==sheet)source.width=0;
         proof.setAttribute('aria-label',sheet.getAttribute('aria-label'));
         sheet.after(proof);
       }
@@ -327,6 +349,7 @@
     room=viewer;
     viewer.className='print-room'+(full?' collection-room':'');
     viewer.setAttribute('aria-label',full?'Collection poster preview':'Poster preview');
+    const guide=full && document.querySelector('link[rel="alternate"][type="application/pdf"]');
     viewer.innerHTML=`
       <div class="press-tools">
         <div class="print-paging">
@@ -342,6 +365,7 @@
       </div>
       <div class="print-easel" aria-busy="true"></div>
       <div class="print-actions">
+        ${guide?'<a class="print-read guide-download" download>'+save+'<span>Guide PDF</span></a>':''}
         ${full?'':'<a class="print-read">Read the idea '+inkIcon('next')+'</a>'}
         <button type="button" class="print-paper" aria-label="Print poster" title="Print poster">${printer}<span>Print</span></button>
         ${local?'':'<button type="button" class="print-save">'+save+'Download PNG</button>'}
@@ -350,6 +374,11 @@
     const easel=viewer.querySelector('.print-easel');
     const download=viewer.querySelector('.print-save');
     const read=viewer.querySelector('.print-read');
+    if(guide){
+      read.href=guide.href;
+      read.title=guide.title;
+      read.setAttribute('aria-label',guide.title);
+    }
     const print=viewer.querySelector('.print-paper');
     const status=viewer.querySelector('.print-status');
     const count=viewer.querySelector('.print-count');

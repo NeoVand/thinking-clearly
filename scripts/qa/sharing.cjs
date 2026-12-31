@@ -187,6 +187,27 @@ async function checkPages(page){
     assert.equal(await page.locator('.share-notice').textContent(),'');
     assert.equal(await page.evaluate(()=>window.copied.at(-1)),home+'#posters');
 
+    // The illustrated guide is part of the published edition only. Opening
+    // a print preview must not download the book or obscure the PNG action.
+    if(site===output){
+      await page.goto(home+'#posters');
+      await page.locator('#collection-print').click();
+      const link=page.locator('.guide-download');
+      assert.equal(await link.getAttribute('href'),home+'Second-Look.pdf');
+      assert.ok(await link.evaluate(a=>a.hasAttribute('download')));
+      assert.ok(fs.statSync(path.join(output,'Second-Look.pdf')).size>1000000);
+      for(const width of [320,390,768,1280]){
+        await page.setViewportSize({width,height:720});
+        const fits=await page.locator('.collection-room .print-actions').evaluate(el=>{
+          const boxes=Array.from(el.children,c=>c.getBoundingClientRect());
+          return boxes.length===3&&boxes.every((r,i)=>r.left>=0&&r.right<=innerWidth&&r.height>=42&&
+            (!i||r.left>=boxes[i-1].right));
+        });
+        assert.ok(fits,'Guide download and print actions at '+width);
+      }
+      await page.keyboard.press('Escape');
+    }
+
     // A standalone or file-based edition always shares the public address.
     const local=await browser.newPage({reducedMotion:'reduce'});
     await local.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));

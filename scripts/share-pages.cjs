@@ -153,6 +153,8 @@ async function paint(page,entry){
       await page.screenshot({path:path.join(dir,'card.jpg'),type:'jpeg',quality:90});
       if(e.id)fs.writeFileSync(path.join(dir,'index.html'),landing(e));
     }
+    await page.close();
+    await require('./guide.cjs')(browser,root,home);
     console.log('Printed one frontispiece and '+entries.length+' article previews to '+path.relative(process.cwd(),root));
   }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

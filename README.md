@@ -28,6 +28,7 @@ The six [night map illustrations and prompts](art/edition/twilight/) use gold, v
 
 - [**Posters**](https://neovand.github.io/thinking-clearly/#posters) pairs each print with a thought, a name and a plain-language explanation. Filter by family or switch to **Index**. Open an illustration to read the article, or choose **View print** to zoom, print or save an individual poster at 2400 × 3600 pixels.
 - **All in one poster** gathers the six families in matching 4 × 4 grids on a single sheet, even when browsing one family. Each illustration has a title and a two-line explanation. Tap the sheet to read a section up close. Download the PNG at 4800 × 6000 pixels on desktop or 3200 × 4000 on touch and low-memory devices. Opening the source HTML directly from disk supports printing. Use the live or standalone edition for PNG downloads.
+- The [**illustrated guide**](https://neovand.github.io/thinking-clearly/Second-Look.pdf) opens with the poster. Choose any print to read that idea, its two examples, history, sources and a practical question. Use **Back to poster** to return. On the site, choose **Guide PDF** in the full poster preview to save the book.
 - [**Examples**](https://neovand.github.io/thinking-clearly/#life) shows one situation for each of the 96 ideas. Open any [scene](https://neovand.github.io/thinking-clearly/#life/confirmation/case-1) for the full illustration and story. Switch to its companion example, share a link to the exact scene, or follow the illustrated link to the idea. Try **Guess the bias** for three choices per scene, a short explanation and a running score. Your answers and reading position survive switches between the quiz and the examples. Use **Next unanswered** at the end to pick up a skipped question.
 
 [![All 96 ideas on one poster, with sixteen prints per family](docs/collection.webp)](https://neovand.github.io/thinking-clearly/#posters)
@@ -68,7 +69,7 @@ npm run review
 - `npm run check` assembles the stories and validates the illustrations, copy and citation structure.
 - `npm run quick` checks three representative screens in Chrome.
 - `npm run review` runs Chrome and WebKit at 17 viewport sizes, checks the standalone copy, and renders a single A1 poster. It writes tests and screenshots to `reports/` and deliverables to `output/`.
-- `npm run build:pages` assembles the public site locally with its 1200 × 630 sharing images. Run `node scripts/qa/sharing.cjs` to verify the cards and sharing menu without posting anything.
+- `npm run build:pages` assembles the public site locally with its illustrated PDF and 1200 × 630 sharing images. Run `node scripts/qa/sharing.cjs` to verify the guide controls, cards and sharing menu without posting anything.
 - `npm run offline` produces `output/Second-Look-Complete.html`. Research links need a connection.
 
 ## Artwork
