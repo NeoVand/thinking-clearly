@@ -1,0 +1,24 @@
+/* Share the whole top row between the wordmark, the three destinations
+   and five touch targets. Short landscape phones keep their bottom dock. */
+@media screen and (680px < width <= 1100px) and (height > 500px),
+       screen and (960px < width <= 1100px) {
+  :root { --bar: clamp(65px, 8.5vw, 72px) }
+  header {
+    grid-template-columns: minmax(max-content,1fr) auto minmax(max-content,1fr);
+    grid-template-rows: 1fr;
+    padding-inline: clamp(12px, calc(6vw - 29px), 3.2vw);
+    gap: clamp(7px, calc(5vw - 28px), 16px);
+  }
+  header .brand {font-size: clamp(21px,3.16vw,29px);min-height:44px}
+  header nav {
+    grid-area: auto;
+    gap:clamp(10px,calc(5vw - 24px),22px);
+    padding:0 clamp(11px,calc(4vw - 17px),21px)
+  }
+  header nav a {min-height:44px;font-size:clamp(15px,2.06vw,18px);gap:.3em;letter-spacing:-.01em}
+  header nav a:after {bottom:3px}
+  header .actions {gap:0}
+  header .actions :is(#theme,#about,#share,#find,#surprise) {width:44px;height:44px}
+  header .actions #surprise {padding:0;font-size:16px;border-radius:50%}
+  header #surprise span {display:none}
+}

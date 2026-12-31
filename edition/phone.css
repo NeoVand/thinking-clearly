@@ -139,7 +139,7 @@
  /* The lacquer behind the plate keeps the links legible while it loads. */
  #masthead header>nav:before{
    content:"";position:absolute;z-index:-1;pointer-events:none;
-   inset:0 -.45vw env(safe-area-inset-bottom);
+   inset:0 max(-2px,-.45vw) env(safe-area-inset-bottom);
    box-sizing:border-box;padding:calc(.22 * var(--phone-face)) 4%;
    background:var(--lacquer) content-box;border-radius:99px;
    border-image:var(--frame) 37% 0 34% fill / var(--rim) 0 stretch;

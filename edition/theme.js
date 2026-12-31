@@ -17,7 +17,8 @@
   'atelier/mist0':['mist'],'atelier/mist1':['cirrus'],'atelier/mist2':['mist']
  };
  const horizons=new Map(sequence.map(({family},i)=>['atelier/horizon-'+family.toLowerCase(),i]));
- const handset=matchMedia('(max-width: 695px)');
+ // Keep the stacked title only where a portrait composition fits.
+ const handset=matchMedia('(width < 480px), (max-width: 680px) and (aspect-ratio < 4/5)');
  // These engravings carry their own transparency, including in the offline
  // edition where blob URLs do not identify the active rendition.
  const sideways=matchMedia('(min-width:510px) and (max-width:960px) and (max-height:500px) and (orientation:landscape)');

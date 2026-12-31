@@ -1,0 +1,101 @@
+/* On near-square and portrait tablets, the six family engravings flank
+   the live eye. The compact questions leave each picture its own margin. */
+@media screen and (width > 680px) and (height > 500px) and ((width <= 925px) or (aspect-ratio <= 10/9)){
+ .compass{
+   width:100%;min-height:0;height:calc(100dvh - var(--bar));padding:0;gap:0;
+   grid-template:repeat(3,29%) 1fr / 31% 38% 31%
+ }
+ .compass .hub{
+   grid-column:2;grid-row:1/4;align-self:center;flex-direction:column;
+   padding:0;gap:0
+ }
+ .compass .hub .sun-eye{width:min(43cqw,53cqh);margin:0}
+ .compass .hub h1{position:relative;width:min(39cqw,52cqh);mix-blend-mode:multiply}
+ .compass .hub h1 .calligraphy{display:block;width:100%;height:auto}
+ .compass .hub h1:not(:has([data-waiting])) span{
+   position:absolute;inset:0;overflow:hidden;clip-path:inset(50%);font-size:1px
+ }
+ .compass .hub h1:has([data-waiting]) span{
+   display:block;position:static;clip-path:none;white-space:normal;font-size:5.5cqw
+ }
+ .compass .hub h1:has([data-waiting]) img{position:absolute;inset:0}
+ .compass .hub .browse{
+   display:inline-flex;align-items:center;gap:.5em;margin-top:1.65cqh;
+   font:800 clamp(16px,min(2.18cqw,3cqh),25px)/1.1 var(--caps);
+   min-height:44px;letter-spacing:.005em;padding:.63em 1.12em
+ }
+ .compass .door:nth-of-type(n){padding:0;gap:.38cqh;flex-direction:column;justify-content:center}
+ .compass .door:nth-of-type(odd){grid-column:1}
+ .compass .door:nth-of-type(even){grid-column:3}
+ .compass .door .print{width:min(27.5cqw,20.7cqh,calc(28cqh - 38px))}
+ .compass .door:nth-of-type(n) .legend{width:100%;text-align:center}
+ .compass .door:nth-of-type(n) h2{
+   display:flex;flex-direction:row;justify-content:center;
+   font-size:clamp(19px,min(3.75cqw,3.95cqh),52px);gap:.18em
+ }
+ .compass .door .count{position:absolute;inset:0 auto auto 0;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .compass .door .legend p{display:none}
+ .map-question{display:block;font:500 clamp(14px,min(2.45cqw,2.6cqh),31px)/1.1 var(--reading);letter-spacing:-.018em;margin-top:.2em}
+ html[data-theme=dark] .map-question{color:#fae5c1}
+ .compass .sky .sea-stack{height:min(17.5cqh,28cqw)}
+ html[data-theme] .compass .sky :is(.mist0,.mist1){width:21cqw;height:min(6cqw,7cqh);--reach:.37}
+ .compass .sky .mist0{top:3.5cqh;left:25.6cqw}
+ .compass .sky .mist1{top:6cqh;right:25.6cqw}
+}
+
+/* Move the legend beside its illustration on shorter tablets. */
+@media screen and (680px < width <= 925px) and (height > 500px) and (min-aspect-ratio:5/4){
+ .compass{grid-template-columns:35% 30% 35%}
+ .compass .door:nth-of-type(n){flex-direction:row;gap:.15cqw}
+ .compass .door:nth-of-type(even){flex-direction:row-reverse}
+ .compass .door .print{width:min(17.2cqw,27cqh)}
+ .compass .door:nth-of-type(n) .legend{flex:1;min-width:0}
+ .compass .door:nth-of-type(n) h2{font-size:3cqw}
+ .compass .map-question{font-size:clamp(14px,2cqw,18px);text-wrap:balance;line-height:1.14}
+ .compass .hub .sun-eye{width:30cqw}
+ .compass .hub h1{width:30cqw}
+ .compass .hub .browse{font-size:clamp(15px,2.1cqw,18px);padding-inline:.92em}
+ html[data-theme] .compass .sky :is(.mist0,.mist1){top:1cqh;height:4cqw;width:16cqw}
+ .compass .sky .mist0{left:20cqw}
+ .compass .sky .mist1{right:20cqw}
+}
+
+/* On a low landscape screen, leave room for the waterline by using
+   the same short questions in place of multi-line descriptions. */
+@media screen and (925px < width <= 1100px) and (500px < height <= 705px),
+       screen and (width > 960px) and (height <= 640px){
+ .compass{min-height:370px;height:calc(100dvh - var(--bar))}
+ .compass .hub .sun-eye{width:min(29.5cqw,53cqh)}
+ .compass .door .print{width:min(17.55cqw,27cqh)}
+ .compass .door .legend p{display:none}
+ .map-question{display:block;margin-top:.45em;font:500 clamp(15px,1.8cqw,20px)/1.14 var(--reading);text-wrap:balance}
+ .compass .sky .sea-stack{height:20cqh}
+}
+
+/* Wide pocket charts fit more ink in two rows of three. Use the same
+   illustration twice for independent lettering and horizon proportions. */
+@media screen and (460px <= width <= 680px) and (height > 500px) and (min-aspect-ratio:11/20){
+ .compass{
+   min-height:0;
+   grid-template:clamp(25%,31.5vw,30%) repeat(2,minmax(0,1fr)) 15% / repeat(3,minmax(0,1fr))
+ }
+ .compass .door:nth-of-type(n) .print{
+   --row:clamp(27.5cqh,calc(42.5cqh - 15.75cqw),30cqh);
+   --caption:clamp(39px,min(9cqw,8cqh),58px);
+   width:min(30cqw,calc(var(--row) - var(--caption) - 1.3cqh));margin:0
+ }
+ .compass .door:nth-of-type(n) h2{font-size:clamp(19px,min(5cqw,4.2cqh),34px)}
+ .compass .map-question{font-size:clamp(14px,min(3.45cqw,2.8cqh),22px)}
+ .compass .hub .sun-eye{width:clamp(19.9cqh,25cqw,23.5cqh)}
+ .compass .hub h1{top:clamp(13cqh,16cqw,15cqh)}
+ .compass .sky .pocket-chart{
+   height:clamp(100cqh,125cqw,118cqh);
+   mask-image:linear-gradient(transparent,#000 min(16px,3.2cqh) 25%,transparent 48%)
+ }
+ html[data-theme] .compass .sky:has(.pocket-chart:not([data-waiting])):after{
+   content:"";display:block;position:absolute;inset:0;
+   background:var(--chart-ink) center bottom/100% 100% no-repeat;
+   mask-image:linear-gradient(transparent 55%,#000 73%)
+ }
+ html[data-theme] .compass .sky :is(.mist0,.mist1){top:clamp(20.4cqh,25cqw,24cqh)}
+}

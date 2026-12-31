@@ -1,0 +1,126 @@
+/* Match the chosen frontispiece in theme.js. In a short or square window
+   the two figures flank the title, leaving room for the first print. */
+@media screen and (480px <= width <= 695px) and (min-aspect-ratio:4/5),
+       screen and (680px < width <= 695px) {
+  .wall .intro h1 {aspect-ratio:21/4;font-size:8.8cqw}
+  .wall .voyage {padding-bottom:34px}
+  .wall .voyage .search {width:66cqw}
+  .wall .voyage .search input {font-size:clamp(16px,3cqw,19px)}
+  .chapter .family-title {font-size:clamp(20px,3.6cqw,23px)}
+}
+
+/* Keep the family engravings, their names and the actions together. The
+   shorter label leaves room for both Index and Gallery on split screens. */
+@media screen and (680px < width <= 1040px) {
+  .wall .wall-tools {flex-wrap:nowrap;gap:1.25cqw;padding:12px 0 16px}
+  .wall .wall-topics {flex:1;max-width:none;gap:0}
+  .wall .wall-topics a {
+    flex-direction:column;min-width:44px;padding:.3em .06em;
+    gap:4px;font-size:clamp(14px,1.91cqw,17px)
+  }
+  .wall .wall-topics a:first-child {font-size:clamp(16px,2.18cqw,20px)}
+  .wall .wall-topics .family-mark {width:1.6em;height:1.6em}
+  .wall .wall-topics a[aria-current=true]::after {bottom:0}
+  .wall .wall-tools :is(.spot-toggle,.index-toggle),
+  .wall .wall-tools #collection-print {font-size:clamp(15px,1.9cqw,18px);gap:.36em}
+  .wall .wall-tools .index-toggle {padding-inline:.1em}
+  .wall .wall-tools #collection-print {padding-inline:.78em}
+  .wall .wide-print-label {display:none}
+  .wall .phone-print-label {display:inline}
+  .chapter .family-title {margin-top:8px}
+}
+
+/* Use the pocket edition’s book face and short captions until the four
+   columns have room for the longer definitions. */
+@media screen and (680px < width <= 1250px) {
+  .wall .broadside .impression .quote {
+    min-height:0;
+    padding:3.25cqi 5cqi 6cqi;
+    gap:3cqi
+  }
+  .wall .broadside .quote h2 {margin:0 auto;line-height:1;min-height:25cqi}
+  .wall .broadside .quote b {
+    text-transform:none;font:770 clamp(18px,7.1cqi,24px)/1.06 var(--reading);
+    letter-spacing:-.026em
+  }
+  .wall .broadside .caption:not(.concise) {display:none}
+  .wall .broadside .caption.concise {
+    display:block;font-size:clamp(16px,6.22cqi,21px);line-height:1.17;text-wrap:balance
+  }
+  .wall .print-card .view-print {padding-right:.1em}
+}
+@media screen and (800px <= width < 1120px) {
+  .wall.index #shelf .deck {grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw 1.95cqw}
+  .chapter #shelf .deck .print-card:last-child:nth-child(3n+1) {grid-column:2}
+}
+
+/* Keep the phone sequence of a wide plate and two pairs until three
+   across fit. The landscape format leaves the caption above the fold. */
+@media screen and (680px < width < 800px) {
+  .wall.index #shelf .deck {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4cqw 2.5cqw}
+  .wall .print-card:nth-child(5n+1),
+  .wall .print-card:last-child:is(:nth-child(5n+2),:nth-child(5n+4)) {grid-column:1/-1}
+}
+@media screen and (480px <= width < 800px) {
+  @container (width > 70vw) {
+    .wall .broadside .impression {flex-direction:row;align-items:center}
+    .wall .impression img,.wall .impression.at-press::before {width:49%}
+    .wall .broadside .impression .quote {
+      padding:2cqi 3.1cqi;gap:2cqi;justify-content:center;min-width:0;align-self:stretch
+    }
+    .wall .broadside .quote h2 {font-size:6cqi;min-height:0}
+    .wall .broadside .quote h2:is(.long,.longest) {font-size:5.2cqi}
+    .wall .broadside .quote b {font-size:clamp(19px,4.3cqi,29px)}
+    .wall .broadside .caption.concise {font-size:clamp(16px,3.68cqi,25px)}
+    .wall .print-mark,.wall .print-card .view-print {font-size:clamp(16px,3.2cqi,19px)}
+  }
+}
+
+/* Make the example's movement visible before the scene and text fit
+   side by side. The illustration stays square throughout. */
+@media screen and (680px < width <= 930px) {
+  [data-mode=life] .wall .deck {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:4cqw;padding-top:0
+  }
+  [data-mode=life] .wall .deck .vignette {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto 1fr;
+    gap:1.6cqw;
+    align-items:start
+  }
+  .wall .vignette .example-print {justify-self:center}
+  .wall .vignette .incident {text-align:center;align-self:start}
+  .wall .spot-card.vignette {padding:0 1cqw 2cqw}
+  .wall .spot-card .example-print {width:min(55%,190px)}
+  .wall a.vignette .example-print {width:min(68%,240px)}
+  .wall a.vignette .incident {padding:0;gap:2cqi;align-items:center}
+  .wall .vignette h2 {font-size:clamp(24px,7.1cqi,30px)}
+  .wall .vignette p {font-size:clamp(18px,5.3cqi,21px);line-height:1.22;text-wrap:balance}
+  .wall a.vignette b {
+    font:750 clamp(16px,4.65cqi,20px)/1.1 var(--reading);
+    justify-content:center;letter-spacing:-.015em;padding-inline:.3em
+  }
+}
+
+@media screen and (930px < width <= 1250px) {
+  [data-mode=life] .wall a.vignette {grid-template-columns:44% minmax(0,1fr)}
+  .wall a.vignette b {line-height:1.28}
+}
+
+/* Keep a generous text measure and image size in the illustrated directory.
+   At an iPad's landscape width a six-column index makes long entries wrap. */
+@media screen and (680px < width <= 1280px) {
+  .wall.index #shelf .columns {grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.4cqw}
+  .wall.index .topic {min-height:44px;font-size:clamp(17px,1.85cqw,20px);align-content:center}
+  .wall.index .cover h2 {font-size:clamp(21px,2.55cqw,28px)}
+  .wall.index .index-question {font-size:clamp(18px,1.97cqw,23px)}
+  .chapter #shelf .register .cut {grid-template-columns:clamp(90px,11.4cqw,140px) minmax(0,1fr)}
+}
+@media screen and (680px < width < 800px) {
+  .wall.index #shelf .columns {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chapter #shelf .register {grid-template-columns:1fr}
+  .chapter #shelf .register .cut {grid-template-columns:clamp(110px,17cqw,140px) minmax(0,1fr);column-gap:2.5cqw}
+  .chapter #shelf .register h3 {font-size:24px}
+  .chapter #shelf .register p {font-size:19px}
+}

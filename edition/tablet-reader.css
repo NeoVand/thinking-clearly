@@ -1,0 +1,147 @@
+/* Give the opening film room as a tall phone widens into a small tablet. */
+@media screen and (min-width:501px) and (max-width:680px) {
+  .folio .margin-print,
+  html[data-motion=on] .frontispiece:not(.no-study) .hero-plate {
+    --study-size:min(79cqw, max(50vw, 42svh), 452px);
+    width:var(--study-size);
+    height:var(--study-size);
+    --clearance:calc(var(--study-size) * .46);
+  }
+  html[data-motion=on] .frontispiece:not(.no-study) .hero-plate {width:100%}
+  .frontispiece .hero-plate {--portrait-height:min(84cqw,max(57vw,45svh),512px)}
+}
+
+/* Two facing columns. Keep the portrait beside the opening paragraph and
+   let the reading key and history share the line below its engraved edge. */
+@media screen and (min-width:681px) and (max-width:1040px),
+       screen and (min-width:1041px) and (max-width:1200px) and (max-aspect-ratio:6/5) {
+  .folio .spread {
+    max-width:none;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+    grid-template-rows:auto auto auto;
+    grid-template-areas:
+      "intro picture"
+      "glance history"
+      "examples examples";
+    gap:3cqw 4.3cqw;
+    padding:3cqw var(--folio-side) 16cqw;
+  }
+  .folio .spread .first {align-self:center}
+  .folio .folio-chapter {
+    gap:4.2cqw;
+    margin:0 0 6cqw;
+  }
+  .folio .return {font-size:clamp(17px,5.6cqw,22px)}
+  .folio .chapter-link {font-size:clamp(18px,6.2cqw,25px)}
+  .folio .margin-print {width:29cqw}
+  .detail .folio .first h1 {font-size:var(--title-size)}
+  .folio .first>p {font-size:clamp(21px,7cqw,30px);line-height:1.29}
+  .folio .first>p.long-lead {font-size:clamp(20px,6.6cqw,28px)}
+  .folio .hero-plate {align-self:center;align-items:center;width:100%}
+  .frontispiece .hero-plate {aspect-ratio:3/4}
+  .frontispiece .full-plate {inset:-1.7cqw -2cqw}
+  .folio .spread .second {display:contents}
+  .folio .glance {
+    display:block;
+    align-self:center;
+    padding:3.8cqw 4cqw;
+    margin:0 -1.2cqw 0 -1.6cqw;
+  }
+  .folio .glance dl {gap:2cqw}
+  .folio .observation {--mark:5.5cqw;padding-left:7cqw}
+  .folio .observation dt {font-size:clamp(19px,2.5cqw,25px)}
+  .folio .observation dd,.folio .second p {
+    font-size:clamp(17px,2.18cqw,21px);
+    line-height:1.29;
+  }
+  .folio .second .lessons {
+    grid-area:history;
+    display:block;
+    align-self:center;
+    padding:0 1cqw 0 0;
+  }
+  .folio .second .lessons h2 {
+    justify-content:flex-start;
+    gap:.35em;
+    font-size:clamp(29px,3.87cqw,39px);
+    margin:0 0 .3em;
+  }
+  .folio .history-object {
+    order:0;
+    margin:0 0 0 auto;
+    width:40%;
+    height:10.6cqw;
+  }
+  .folio .lesson .history-links {margin-top:.5em}
+  .folio .history-links a,.folio .lessons .jump,.folio .open-scene {min-height:44px;font-size:clamp(16px,2cqw,19px)}
+  .folio .second .casebook {grid-area:examples}
+  .folio .case-title {margin:1.3em 0 1.5em}
+  .folio .case-title h2 {font-size:clamp(32px,4.4cqw,45px)}
+  .folio .scenes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4cqw}
+  .folio .casebook .case-print {width:46%;margin-inline-end:1em}
+  .folio .second .case h3 {font-size:clamp(23px,3.07cqw,32px)}
+}
+/* A square display wider than 1040px has the two-scene reader control.
+   Keep that control beside a single generous full-width example. */
+@media screen and (min-width:1041px) and (max-width:1200px) and (max-aspect-ratio:6/5) {
+  .folio .second .casebook {margin-inline:auto;width:83%;display:block}
+  .folio .case-title {justify-content:space-between}
+  .folio .turn-scene {font-size:19px}
+  .folio .scenes {display:block}
+  .folio .casebook .case-print {width:26%;margin-inline-end:1.6em}
+  .folio .second .case h3 {margin-top:.38em}
+}
+
+/* Let all three stories share their continuous landscape once they fit. */
+@media screen and (min-width:730px) and (max-width:850px) {
+  .related {width:95%;max-width:none}
+  .related h2 {font-size:5.1cqw;margin-bottom:.5em}
+  .related h2 i {display:inline}
+  .suggestions {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .link-idea,.link-idea:nth-child(2) {display:block;text-align:center;padding:0}
+  .link-idea:nth-child(n) .story-third {mask-image:none}
+  .related[data-idea="small-samples"] .link-idea:nth-child(2) img {margin-left:-100%}
+  .link-copy {padding:1.9cqw 1.25cqw 0}
+  .link-idea h3 {font-size:2.86cqw;line-height:1.08}
+  .link-idea p {font-size:17px}
+  .moment {font-size:16px}
+}
+
+/* The vignette is a separate scene. On tall tablets, read from the full
+   animated illustration down to the story, then on to its parent idea. */
+@media screen and (min-width:501px) and (max-width:740px),
+       screen and (min-width:741px) and (max-width:1100px) and (max-aspect-ratio:9/10) {
+  .folio.vignette-page .case {
+    display:flex;
+    flex-direction:column;
+    gap:2.6cqw;
+    align-items:center;
+    margin:auto 0;
+    padding:clamp(16px,2.7svh,34px) 0;
+  }
+  .folio.vignette-page .case .case-print {width:min(68cqw,max(49cqw,35svh),500px);margin:0}
+  .scene-copy {width:min(100%,30em);font-size:clamp(21px,3.25cqw,27px)}
+  .scene-family {font-size:clamp(17px,2.5cqw,23px)}
+  .vignette-page .scene-copy h1 {font-size:clamp(39px,7.65cqw,68px)}
+  .scene-copy>p {font-size:inherit}
+  .scene-idea h2 {font-size:clamp(22px,3.4cqw,30px)}
+  .scene-idea p {font-size:clamp(18px,2.65cqw,22px)}
+}
+@media screen and (min-width:741px) and (max-width:1200px) and (aspect-ratio > 9/10) {
+  .vignette-page .case {grid-template-columns:minmax(0,47%) minmax(0,1fr);margin-inline:0;gap:4.7cqw}
+  .folio.vignette-page .case .case-print {width:min(100%,60svh,512px)}
+  .vignette-page .scene-copy h1 {font-size:clamp(42px,6cqw,65px)}
+  .scene-copy>p {font-size:clamp(20px,2.52cqw,27px)}
+  /* Reserve the last word’s trailing space for its arrow. */
+  .scene-idea h2 {font-size:clamp(21px,2.6cqw,28px);padding-inline-end:1.2em;text-wrap:balance}
+  .scene-idea h2 svg {position:absolute;margin-inline-start:.2em}
+  .scene-idea p {font-size:clamp(17px,2cqw,22px)}
+}
+
+/* The moving die and each landing pose keep exactly the same ink edge. */
+@media screen and (min-width:501px) and (max-width:1200px) {
+  html[data-theme=light]:not([data-local-files]) .die-game img.main-art {
+    mask:linear-gradient(black,black), var(--edge2) center / 100% 100%;
+    mask-composite:exclude;
+  }
+}

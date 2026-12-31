@@ -6,7 +6,7 @@ const {chromium,webkit}=require(require.resolve('playwright',{paths:[process.cwd
 const safari=process.argv.includes("--webkit");
 const quick=process.argv.includes('--quick'),offline=process.argv.includes('--offline');
 const base='http://127.0.0.1:'+(process.env.EDITION_PORT||'4179')+'/'+(offline?'proof.html':'');
-const sizes=offline?[[390,844],[1366,768]]:quick?[[1440,900],[390,844],[768,1024]]:[[1440,900],[1366,768],[1280,720],[1024,768],[834,1194],[768,1024],[1024,1366],[820,1180],[430,932],[390,844],[375,667],[360,800],[320,568],[844,390],[1920,1080],[926,836],[700,920]];
+const sizes=offline?[[390,844],[1366,768]]:quick?[[1440,900],[390,844],[540,740],[680,680],[681,681],[768,1024],[1024,1024],[1024,768]]:[[1440,900],[1366,768],[1280,720],[1024,768],[834,1194],[768,1024],[1024,1366],[820,1180],[430,932],[390,844],[375,667],[360,800],[320,568],[844,390],[1920,1080],[926,836],[700,920]];
 const errors=new Set(),files=new Set();
 let count=0,stories=0;
 function expect(ok,...args){count++;if(!ok)errors.add(args.join(' '))}

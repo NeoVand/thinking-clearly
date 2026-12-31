@@ -154,6 +154,12 @@ function drawMap(){
       <h1><span>How we fool <i>ourselves</i></span><img class="etching calligraphy" data-waiting width="1110" height="555" ${sceneSource('atelier/map-title')} alt=""></h1>
       <a href="#posters" class="browse">${searchIcon} Explore the posters</a>
     </div>${doors}</section>`;
+  // On a short, square chart the lettering and the coast need different
+  // amounts of space. Reuse the decoded plate, including in the offline book.
+  const chart=main.querySelector('.pocket-chart');
+  chart.addEventListener('load',()=>{
+    if(window.phoneMap.matches)chart.parentElement.style.setProperty('--chart-ink','url("'+chart.currentSrc+'")');
+  });
 }
 // Interleave the six families so neighboring prints come from different chapters.
 const wall=Array.from({length:Math.max(...sections.map(g=>g.articles.length))},(_,i)=>sections.map(g=>g.articles[i]).filter(Boolean)).flat();
