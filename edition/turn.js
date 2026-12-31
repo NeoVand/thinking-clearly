@@ -80,7 +80,7 @@
       const hash=link.hash.slice(1);
       if(Object.hasOwn(byGroup,hash)){
         if(hash!==mode)window.warmChapter(hash);
-      }else warm(lookup[hash.split('/')[1]],'low');
+      }else warm(readRoute(link.hash).entry,'low');
     },145);
   }
   for(const event of ['pointerover','pointerout','focusin','focusout'])document.addEventListener(event,intent);
@@ -88,8 +88,7 @@
   window.turnReader=render=>{
     clearTimeout(timer);
     stop();
-    const id=location.hash.split('/')[1];
-    const next=Object.hasOwn(lookup,id)?lookup[id]:null;
+    const next=readRoute().entry;
     // Direct visits and browsers without native snapshots open immediately.
     if(!mode||next===selected||!motion()||!document.startViewTransition||
        root.classList.contains('eclipse'))return false;

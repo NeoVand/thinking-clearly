@@ -28,7 +28,7 @@
     const src=asset('art/endings/'+e.id+'.webp');
     const prints=links.map(([id,stage,caption],i)=>{
       const target=lookup[id];
-      const href=mode==='posters'||activeList.includes(target)?pathFor(target):'#'+slug(target.family)+'/'+id;
+      const href=mode==='posters'||activeList.includes(target)?pathFor(target):'#'+slug(target.family)+'/'+target.slug;
       return `<a class="link-idea" href="${href}" aria-labelledby="link-title-${i}" aria-describedby="link-note-${i}">
         <div class="story-third"><img src="${src}" alt="" width="2304" height="768" loading="lazy" decoding="async"></div>
         <div class="link-copy">

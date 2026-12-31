@@ -13,7 +13,7 @@
     close:'M4.4 2.7 12 10.2 19.8 2.6 21.5 4.5 13.9 12 21.5 19.5 19.7 21.4 11.9 13.9 4.4 21.6 2.5 19.7 10.1 12 2.5 4.6Z'
   };
   const mark=name=>`<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${marks[name]}"/></svg>`;
-  const publicURL=e=>e.exampleURL||home+'ideas/'+encode(e.id)+'/'+(e.noteSlug?encode(e.noteSlug)+'/':'');
+  const publicURL=e=>e.exampleURL||home+'ideas/'+encode(e.slug)+'/'+(e.noteSlug?encode(e.noteSlug)+'/':'');
 
   const trigger=document.getElementById('share');
   const kit=trigger.closest('.share-kit'), notice=kit.querySelector('.share-notice');
@@ -30,7 +30,7 @@
     close();
     entry=example<0?idea:{
       name:idea.cases[example][0],line:idea.line,
-      exampleURL:home+'#life/'+idea.id+'/case-'+(example+1)
+      exampleURL:home+'#examples/'+encode(idea.slug)+'/case-'+(example+1)
     };
     trigger.title=example>=0?'Share this example':idea?'Share this idea':'Share this page';
     trigger.setAttribute('aria-label',trigger.title);
@@ -139,7 +139,7 @@
 
   // Keep the main share sheet pointed at the illustrated chapter. The
   // bibliography has its own link that lands on the expanded research.
-  window.studyLinkButton=e=>`<button type="button" class="copy-study" data-study="${e.id}">${mark('copy')}<span aria-live="polite">Copy link to notes</span></button>`;
+  window.studyLinkButton=e=>`<button type="button" class="copy-study" data-study="${e.slug}">${mark('copy')}<span aria-live="polite">Copy link to notes</span></button>`;
   async function copyStudy(button){
     const url=home+'#posters/'+encode(button.dataset.study)+'/research';
     try{

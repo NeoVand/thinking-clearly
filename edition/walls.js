@@ -116,29 +116,9 @@
   }
 
   window.posterInk = e => inkByPlate[e.plate];
-  window.wallFamily = () => {
-    const id = location.hash.split('/')[2];
-    return Object.hasOwn(byGroup,id) ? id : '';
-  };
+  window.wallFamily = () => readRoute().filter;
   window.wallEntries = () => byGroup[wallFamily()]?.articles || wall;
-  // Keep existing filtered bookmarks and reader links valid. The old sheet
-  // number is now a position within one continuous collection.
-  window.wallURL = (id=wallFamily()) => '#' + mode + (id ? '/page-1/' + id : '');
-  window.restoreWall = id => {
-    if(!/^page-\d+$/.test(id))return;
-    const size = mode==='life' ? 6 : 8;
-    const last = Math.ceil(activeList.length/size);
-    const sheet = Math.min(Number(id.slice(5)),last);
-    if(sheet < 2)return;
-    const card = main.querySelector('.deck')?.children[(sheet-1)*size];
-    if(!card)return;
-    const hash = location.hash;
-    document.fonts.ready.then(()=>{
-      if(!card.isConnected || hash!==location.hash)return;
-      card.scrollIntoView({block:'center'});
-      (card.matches('a') ? card : card.querySelector('a,button')).focus({preventScroll:true});
-    });
-  };
+  window.wallURL = (id=wallFamily()) => '#examples' + (id ? '/' + id : '');
 
   const familyName = id=>byGroup[id] ? familyLabel(byGroup[id].family) : 'All ideas';
   window.familyRail = (life,family=wallFamily()) => {

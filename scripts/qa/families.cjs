@@ -98,7 +98,7 @@ async function run(){
       await openFilters();
       await check('gallery','.wall-topics a:not([data-group=""])');
       const gallery = await page.locator('#shelf .broadside').evaluateAll((cards,total)=>cards.length===total && cards.every((card,i)=>
-        card.hash==='#posters/'+wall[i].id && card.querySelector('img')?.alt &&
+        card.hash==='#posters/'+wall[i].slug && card.querySelector('img')?.alt &&
         card.scrollWidth<=card.clientWidth+2 && card.querySelector('.quote b').textContent===wall[i].name && card.querySelector('.caption').textContent===wall[i].idea && card.querySelector('.concise').textContent===wall[i].line),ideaCount);
       if (!gallery) errors.push(width+' gallery order, artwork or layout');
       const nav = page.getByRole('navigation',{name:'Filter posters'});
@@ -153,7 +153,7 @@ async function run(){
             if(!document.querySelector('.family-title').textContent.includes(group.prompt))bad.push('missing question');
             const correct=()=>{const cards=[...document.querySelectorAll('#shelf .broadside,#shelf .register .cut')];
             return cards.length===group.articles.length && cards.every((a,i)=>
-              a.hash==='#'+id+'/'+group.articles[i].id && !a.querySelector('.corners') && getComputedStyle(a).boxShadow==='none' &&
+              a.hash==='#'+id+'/'+group.articles[i].slug && !a.querySelector('.corners') && getComputedStyle(a).boxShadow==='none' &&
               a.querySelector('img')?.alt && a.scrollWidth<=a.clientWidth+2)};
             if(!correct())bad.push('wrong gallery contents');
             const list=document.querySelector('.index-toggle');
@@ -162,9 +162,7 @@ async function run(){
             if(document.documentElement.scrollWidth>innerWidth+1)bad.push('overflow');
             list.click();
             if(!document.querySelector('.chapter-turn a[href="#posters"]'))bad.push('missing posters link');
-            for(const wall of ['life']){
-              if(!document.querySelector('.chapter-turn a[href="#'+wall+'/page-1/'+id+'"]'))bad.push(wall+' missing');
-            }
+            if(!document.querySelector('.chapter-turn a[href="#examples/'+id+'"]'))bad.push('missing examples link');
             return bad;
           },id);
           if(failures.length)errors.push([width,theme,id,...failures].join(' '));
@@ -173,13 +171,13 @@ async function run(){
     }
     await page.locator('.index-toggle').click();
     await page.locator('.chapter-turn [rel=next]').click();
-    const card=page.locator('.register a[href="#evidence/confirmation"]');
+    const card=page.locator('.register a[href="#evidence/confirmation-bias"]');
     await card.press('Enter');
     await page.locator('dialog.detail[open]').waitFor();
     await page.keyboard.press('Escape');
     await page.locator('dialog.detail[open]').waitFor({state:'detached'});
     if(!await card.evaluate(a=>document.activeElement===a))errors.push('lost focus on return');
-    await page.locator('.chapter-turn a[href="#life/page-1/evidence"]').click();
+    await page.locator('.chapter-turn a[href="#examples/evidence"]').click();
     await openFilters();
     await page.locator('.wall-topics [data-group=evidence][aria-current=true]').waitFor();
     if(await page.locator('.wall-topics [aria-current=true]').getAttribute('data-group')!=='evidence')errors.push('lost examples filter');

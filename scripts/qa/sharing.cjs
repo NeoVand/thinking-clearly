@@ -23,39 +23,46 @@ async function checkImage(relative){
   images.add(createHash('sha256').update(buffer).digest('hex'));
 }
 async function checkPages(page){
-  const {ids,articles}=await page.evaluate(()=>({
-    ids:atlas.map(e=>e.id),
-    articles:atlas.flatMap(({id,name,line,idea,aliases,notes})=>[
-      {id,name,line,idea,aliases},
-      ...notes.map(n=>({id:id+'/'+n.slug,parent:id,name:n.title,line:n.line,idea:n.body,aliases:[]}))
+  const {slugs,articles,citationSlugs}=await page.evaluate(()=>({
+    slugs:atlas.map(e=>e.slug),
+    citationSlugs:atlas.flatMap(e=>window.studies[e.id].sources.map(()=>e.slug)),
+    articles:atlas.flatMap(({slug,name,line,idea,aliases,notes})=>[
+      {slug,name,line,idea,aliases},
+      ...notes.map(n=>({slug:slug+'/'+n.slug,parent:slug,name:n.title,line:n.line,idea:n.body,aliases:[]}))
     ])
   }));
-  assert.equal(ids.length,ideaCount);
-  assert.equal(new Set(ids).size,ideaCount,'unique article URLs');
+  assert.equal(slugs.length,ideaCount);
+  assert.equal(new Set(slugs).size,ideaCount,'unique article URLs');
   const notes=articles.filter(a=>a.parent);
   assert.equal(notes.length,17,'topical notes');
   assert.equal(new Set(notes.map(n=>n.parent)).size,16,'ideas with topical notes');
-  assert.equal(new Set(articles.map(a=>a.id)).size,articles.length,'unique public paths');
+  assert.equal(new Set(articles.map(a=>a.slug)).size,articles.length,'unique public paths');
   const sitemap=fs.readFileSync(path.join(output,'sitemap.xml'),'utf8');
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),
-    [home,...articles.map(a=>home+'ideas/'+a.id+'/')],'public article and note index');
+    [home,...articles.map(a=>home+'ideas/'+a.slug+'/')],'public article and note index');
+  const citations=fs.readFileSync(path.join(output,'Second-Look-sources.csv'),'utf8');
+  const research=[...citations.matchAll(/,"([^"]+)"\r?$/gm)].slice(1).map(m=>m[1]);
+  assert.deepEqual(research,citationSlugs.map(slug=>home+'#posters/'+slug+'/research'),
+    'every citation links to the current title');
+  const pagesOnDisk=fs.readdirSync(path.join(output,'ideas'),{recursive:true})
+    .filter(f=>f.endsWith('index.html')).map(f=>path.dirname(f).split(path.sep).join('/'));
+  assert.deepEqual(pagesOnDisk.sort(),articles.map(a=>a.slug).sort(),'one page for each public path');
   await checkImage('whale.jpg');
   const cover=fs.readFileSync(path.join(output,'whale.jpg'));
   assert.ok(cover.equals(fs.readFileSync('art/edition/share/whale.jpg')),'published cover');
-  assert.ok(cover.equals(fs.readFileSync(path.join(output,'card.jpg'))),'legacy cover URL');
   const pages=[];
-  for(const {id,parent} of articles){
-    const prefix='ideas/'+id+'/';
+  for(const {slug,parent} of articles){
+    const prefix='ideas/'+slug+'/';
     await checkImage(prefix+'card.jpg');
     if(parent){
       // The title and caption change. The artwork on the right and the
       // engraved horizon below the text should match the original print.
       for(const region of [{left:704,top:0,width:496,height:630},{left:0,top:544,width:704,height:86}]){
         const ink=key=>sharp(path.join(output,'ideas',key,'card.jpg')).extract(region).resize(128).raw().toBuffer();
-        const [picture,original]=await Promise.all([ink(id),ink(parent)]);
+        const [picture,original]=await Promise.all([ink(slug),ink(parent)]);
         // Leave room for subpixel rounding and JPEG compression.
         const difference=picture.reduce((sum,value,i)=>sum+Math.abs(value-original[i]),0);
-        assert.ok(difference/picture.length<1,id+' parent artwork');
+        assert.ok(difference/picture.length<1,slug+' parent artwork');
       }
     }
     pages.push(fs.readFileSync(path.join(output,prefix+'index.html'),'utf8'));
@@ -76,40 +83,40 @@ async function checkPages(page){
     if(!/How We Fool Ourselves.*ship.*whale/.test(meta(document,'og:image:alt')))failures.push('homepage cover description');
     for(const [i,source] of pages.entries()){
       const doc=new DOMParser().parseFromString(source,'text/html');
-      const e=articles[i],title=e.name+' — Second Look',url=home+'ideas/'+e.id+'/';
-      const target=(e.parent?'../../../':'../../')+'#posters/'+e.id;
+      const e=articles[i],title=e.name+' — Second Look',url=home+'ideas/'+e.slug+'/';
+      const target=(e.parent?'../../../':'../../')+'#posters/'+e.slug;
       const term=JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent);
-      if(term['@type']!=='DefinedTerm'||term.description!==e.idea||term.image!==url+'card.jpg')failures.push(e.id+' definition');
+      if(term['@type']!=='DefinedTerm'||term.description!==e.idea||term.image!==url+'card.jpg')failures.push(e.slug+' definition');
       if(term.name!==e.name||term.url!==url||JSON.stringify(term.alternateName||[])!==JSON.stringify(e.aliases)||
-        e.aliases.some(name=>!doc.querySelector('main').textContent.includes(name)))failures.push(e.id+' alternate names');
+        e.aliases.some(name=>!doc.querySelector('main').textContent.includes(name)))failures.push(e.slug+' alternate names');
       const values={
         'description':e.line,'og:type':'article','og:title':title,'og:description':e.line,'og:url':url,
         'og:image':url+'card.jpg','og:image:width':'1200','og:image:height':'630',
         'twitter:card':'summary_large_image','twitter:title':title,
         'twitter:description':e.line,'twitter:image':url+'card.jpg'
       };
-      for(const [key,value] of Object.entries(values))if(meta(doc,key)!==value)failures.push(e.id+' '+key);
-      if(doc.title!==title||!meta(doc,'og:image:alt')?.includes(e.name)||doc.querySelector('link[rel=canonical]')?.href!==url)failures.push(e.id+' metadata');
+      for(const [key,value] of Object.entries(values))if(meta(doc,key)!==value)failures.push(e.slug+' '+key);
+      if(doc.title!==title||!meta(doc,'og:image:alt')?.includes(e.name)||doc.querySelector('link[rel=canonical]')?.href!==url)failures.push(e.slug+' metadata');
       if(doc.querySelector('a')?.getAttribute('href')!==target||doc.querySelector('h1')?.textContent!==e.name||
-        !doc.querySelector('main').textContent.includes(e.idea))failures.push(e.id+' fallback');
+        !doc.querySelector('main').textContent.includes(e.idea))failures.push(e.slug+' fallback');
       if(doc.querySelector('script:not([type])')?.textContent!=="location.replace('"+target+"')"||
-        new URL(target,url).href!==home+'#posters/'+e.id)failures.push(e.id+' redirect');
-      if(new URL(doc.querySelector('link[rel=icon]')?.getAttribute('href'),url).href!==home+'favicon.svg')failures.push(e.id+' icon');
+        new URL(target,url).href!==home+'#posters/'+e.slug)failures.push(e.slug+' redirect');
+      if(new URL(doc.querySelector('link[rel=icon]')?.getAttribute('href'),url).href!==home+'favicon.svg')failures.push(e.slug+' icon');
     }
     return failures;
   },{pages,articles,home});
   assert.deepEqual(failures,[]);
   // Open two notes under the same idea. Neither the route nor a copied
   // link should lose the last segment and end up at the parent or sibling.
-  const siblings=notes.filter(n=>notes.some(other=>other.parent===n.parent&&other.id!==n.id));
+  const siblings=notes.filter(n=>notes.some(other=>other.parent===n.parent&&other.slug!==n.slug));
   assert.equal(siblings.length,2,'two distinct note links on one idea');
   for(const n of siblings){
-    const url=home+'ideas/'+n.id+'/';
+    const url=home+'ideas/'+n.slug+'/';
     await page.goto(url);
-    await page.waitForURL(home+'#posters/'+n.id);
+    await page.waitForURL(home+'#posters/'+n.slug);
     const note=page.locator('dialog[open] .field-note');
     assert.equal(await note.locator('#dialog-title').textContent(),n.name);
-    assert.ok((await note.textContent()).includes(n.idea),n.id+' note body');
+    assert.ok((await note.textContent()).includes(n.idea),n.slug+' note body');
     await page.locator('dialog[open] #share').click();
     await page.locator('.share-options [data-share=copy]').click();
     await page.waitForFunction(url=>window.copied.at(-1)===url,url);
@@ -131,7 +138,7 @@ async function checkPages(page){
       }
       let file=url.pathname.slice(new URL(home).pathname.length);
       if(!file||file.endsWith('/'))file+='index.html';
-      const base=file.startsWith('ideas/')||file==='card.jpg'||file==='whale.jpg'?output:site;
+      const base=file.startsWith('ideas/')||file==='whale.jpg'?output:site;
       return route.fulfill({path:path.join(base,file)});
     });
     await page.addInitScript(()=>{
@@ -141,9 +148,9 @@ async function checkPages(page){
         share:{value:async data=>{window.sent.push(data)},configurable:true}
       });
     });
-    const id='sunk-cost',url=home+'ideas/'+id+'/';
+    const slug='sunk-cost-fallacy',url=home+'ideas/'+slug+'/';
     await page.goto(url);
-    await page.waitForURL(home+'#posters/'+id);
+    await page.waitForURL(home+'#posters/'+slug);
     await page.locator('dialog[open] #dialog-title').waitFor();
     await checkPages(page);
     if(previewsOnly){
@@ -152,7 +159,7 @@ async function checkPages(page){
       return;
     }
     await page.goto(url);
-    await page.waitForURL(home+'#posters/'+id);
+    await page.waitForURL(home+'#posters/'+slug);
     await page.locator('dialog[open] #dialog-title').waitFor();
     assert.equal(await page.locator('dialog[open] header #share').count(),1);
     assert.equal(await page.locator('dialog[open] .bar,dialog[open] .paging').count(),0);
@@ -192,7 +199,7 @@ async function checkPages(page){
       await page.keyboard.press('Escape');
       await panel.waitFor({state:'detached'});
       assert.ok(await share.evaluate(el=>el===document.activeElement));
-      assert.equal(page.url(),home+'#posters/'+id);
+      assert.equal(page.url(),home+'#posters/'+slug);
     }
     assert.equal(await page.evaluate(()=>window.sent.length),0);
     await page.setViewportSize({width:390,height:844});
@@ -200,7 +207,7 @@ async function checkPages(page){
     await page.keyboard.press('Enter');
     assert.ok(await copy.evaluate(el=>el===document.activeElement));
     await page.keyboard.press('ArrowRight');
-    assert.equal(page.url(),home+'#posters/'+id);
+    assert.equal(page.url(),home+'#posters/'+slug);
     await panel.locator('[data-share=share]').click();
     assert.equal(await page.evaluate(()=>window.sent[0].url),url);
     await panel.waitFor({state:'detached'});
@@ -215,7 +222,7 @@ async function checkPages(page){
     await nextButton.click();
     await page.waitForURL(home+next);
     await page.keyboard.press('ArrowLeft');
-    await page.waitForURL(home+'#posters/'+id);
+    await page.waitForURL(home+'#posters/'+slug);
     await page.keyboard.press('ArrowRight');
     await page.waitForURL(home+next);
     await share.click();
@@ -235,9 +242,9 @@ async function checkPages(page){
     await page.keyboard.press('Escape');
     assert.equal(await more.getAttribute('aria-expanded'),'false');
     await page.evaluate(()=>window.blockCopy=false);
-    for(const destination of ['map','life/page-1/evidence','evidence','life','posters']){
+    for(const destination of ['map','examples/evidence','evidence','examples','posters']){
       await page.goto(home+'#'+destination);
-      await page.waitForFunction(route=>document.body.dataset.mode===route,destination.split('/')[0]);
+      await page.waitForFunction(route=>document.body.dataset.mode===route,destination.startsWith('examples')?'life':destination);
       await sharePage();
       assert.equal(await page.locator('.share-notice').textContent(),'Link copied');
       assert.ok(await page.locator('.share-notice').evaluate(el=>{
@@ -247,6 +254,14 @@ async function checkPages(page){
       assert.equal(await page.evaluate(()=>window.copied.at(-1)),home+'#'+destination);
     }
     await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async data=>window.sent.push(data)}));
+    await page.goto(home+'#examples/swimmers-body-illusion/case-2');
+    await page.getByRole('button',{name:'Share this example',exact:true}).click();
+    await copy.click();
+    assert.equal(await page.evaluate(()=>window.copied.at(-1)),home+'#examples/swimmers-body-illusion/case-2');
+    await page.keyboard.press('Escape');
+    await page.goto(home+'#posters/swimmers-body-illusion/research');
+    await page.locator('dialog[open] .copy-study').click();
+    await page.waitForFunction(url=>window.copied.at(-1)===url,home+'#posters/swimmers-body-illusion/research');
     await page.goto(home+'#chance');
     await page.waitForFunction(()=>document.body.dataset.mode==='chance');
     await sharePage();
@@ -254,7 +269,7 @@ async function checkPages(page){
     await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async()=>{throw new DOMException('Cancelled','AbortError')}}));
     await sharePage();
     assert.equal(await page.locator('.share-notice').textContent(),'');
-    assert.equal(await page.evaluate(()=>window.copied.at(-1)),home+'#posters');
+    assert.equal(await page.evaluate(()=>window.copied.at(-1)),home+'#posters/swimmers-body-illusion/research');
 
     // The illustrated guide is part of the published edition only. Opening
     // a print preview must not download the book or obscure the PNG action.
@@ -280,10 +295,10 @@ async function checkPages(page){
     // A standalone or file-based edition always shares the public address.
     const local=await browser.newPage({reducedMotion:'reduce'});
     await local.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
-    await local.goto(pathToFileURL('edition/index.html').href+'#chance/gambler');
+    await local.goto(pathToFileURL('edition/index.html').href+'#chance/gamblers-fallacy');
     await local.locator('.share-toggle').click();
     await local.locator('[data-share=copy]').click();
-    assert.equal(await local.locator('.share-options input').inputValue(),home+'ideas/gambler/');
+    assert.equal(await local.locator('.share-options input').inputValue(),home+'ideas/gamblers-fallacy/');
     assert.equal(await local.locator('.share-preview').count(),0);
     assert.deepEqual(errors,[]);
     console.log(safari?'WebKit':'Chrome','verified',images.size,'cards,',ideaCount,'idea pages, gallery sharing, device sharing, cancellation, clipboard and local fallback.');

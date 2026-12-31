@@ -14,7 +14,7 @@ const base='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
   const errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   p.setDefaultTimeout(8500);
-  await p.goto(base+'?theme=light#life');
+  await p.goto(base+'?theme=light#examples');
   const first=p.locator('.vignette').first();
   await first.tap();
   const heading=p.locator('dialog[open] h1');
@@ -23,7 +23,7 @@ const base='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
   assert.equal(await p.locator('#share').getAttribute('aria-label'),'Share this example');
   await p.locator('.next-scene').tap();
   await title('A second opinion');
-  assert.ok(p.url().endsWith('#life/confirmation/case-2'));
+  assert.ok(p.url().endsWith('#examples/confirmation-bias/case-2'));
   await p.reload();
   await title('A second opinion');
   assert.equal(await p.locator('.scene-copy>p').textContent(),await p.evaluate(()=>selected.cases[1][1]));
@@ -43,7 +43,15 @@ const base='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
   assert.ok(await p.locator('.exp-practice').isVisible());
   await p.keyboard.press('Escape');
   await first.waitFor();
-  await p.goto(base+'?theme=dark#posters/confirmation');
+  // A filtered scene is directly addressable and restores its shelf on close.
+  await p.goto(base+'#examples/evidence/swimmers-body-illusion/case-1');
+  await title('Summer portraits');
+  assert.equal(await p.locator('.scene-idea').getAttribute('href'),'#examples/evidence/swimmers-body-illusion');
+  await p.keyboard.press('Escape');
+  await heading.waitFor({state:'hidden'});
+  assert.ok(p.url().endsWith('#examples/evidence'));
+  assert.equal(await p.locator('.wall-topics [aria-current=true]').getAttribute('data-group'),'evidence');
+  await p.goto(base+'?theme=dark#posters/confirmation-bias');
   await heading.waitFor();
   await p.evaluate(()=>document.fonts.ready);
   for(const [width,height] of [[320,568],[768,1024],[1440,960]]){
@@ -59,6 +67,14 @@ const base='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       const links=[...sample.querySelectorAll('.history-links a')].map(a=>a.textContent);
       if(new Set(links).size!==links.length)bad.push(e.id+' duplicate history labels');
       if(!glance.querySelector('h2').offsetHeight)bad.push(e.id+' missing glance heading');
+      const routes=(selector,expected)=>{
+        const actual=[...sample.querySelectorAll(selector)].map(a=>a.hash);
+        if(actual.length!==expected.length||actual.some((href,i)=>href!==expected[i]))bad.push(e.slug+' '+selector+' routes');
+      };
+      const article='#posters/'+e.slug;
+      routes('.casebook .case',e.cases.map((_,i)=>article+'/case-'+(i+1)));
+      routes('.companions a',e.notes.map(n=>article+'/'+n.slug));
+      routes('.link-idea',window.essays[e.id].links.map(([id])=>'#posters/'+lookup[id].slug));
       for(const alternate of innerWidth>1040?[false,true]:[false]){
         cases.classList.toggle('other-scene',alternate);
         if(innerWidth>1040 && Math.abs(glance.getBoundingClientRect().bottom-cases.getBoundingClientRect().bottom)>1)
@@ -71,7 +87,7 @@ const base='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
         sample.innerHTML=window.printExample(e,i);
         const link=sample.querySelector('.scene-idea'),pic=sample.querySelector('.case-print img');
         if(sample.querySelector('h1').textContent!==title||sample.querySelector('.scene-copy>p').textContent!==story||
-            pic.alt!==alt||!pic.getAttribute('src')||link.hash!==pathFor(e))bad.push(e.id+' lost scene '+i);
+            pic.alt!==alt||!pic.getAttribute('src')||link.hash!==article)bad.push(e.id+' lost scene '+i);
         for(const node of sample.querySelectorAll('h1,h2,p,.scene-nav,.case,.scene-copy')){
           if(node.scrollWidth>node.clientWidth+2)bad.push(e.id+' '+node.className+' overflow');
         }

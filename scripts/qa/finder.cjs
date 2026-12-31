@@ -63,17 +63,21 @@ async function run(){
           const first=document.querySelector('.finder:not([hidden]) [role=option]');
           if(first?.hash!==href)bad.push([title,href,first?.hash]);
         }
+        // Public paths describe the title in print, regardless of the art key.
+        // Examples also reserves one path segment per family filter.
+        const paths=new Set(sections.map(g=>g.id));
+        const canonical=title=>title.normalize('NFKD').toLowerCase().replace(/[’'\p{M}]/gu,'').split(/[^a-z0-9]+/).filter(Boolean).join('-');
         for(const e of atlas){
-          check(e.name,'#posters/'+e.id);
-          e.cases.forEach(([title],i)=>check(title,'#posters/'+e.id+'/case-'+(i+1)));
+          if(!e.slug||e.slug!==canonical(e.name)||paths.has(e.slug))bad.push([e.name,canonical(e.name),e.slug]);
+          paths.add(e.slug);
+          check(e.name,'#posters/'+e.slug);
+          e.cases.forEach(([title],i)=>check(title,'#posters/'+e.slug+'/case-'+(i+1)));
         }
         for(const g of sections)check(g.family,'#'+g.id);
         const titles=count;
         for(const e of atlas){
-          for(const name of [...e.aliases,e.previousName].filter(Boolean)){
-            check(name,'#posters/'+e.id);
-          }
-          for(const n of e.notes)check(n.title,'#posters/'+e.id+'/'+n.slug);
+          for(const name of e.aliases)check(name,'#posters/'+e.slug);
+          for(const n of e.notes)check(n.title,'#posters/'+e.slug+'/'+canonical(n.title));
           for(const name of [...e.related,...e.terms,...(vocabulary[e.id].nearby||[])]){
             if(!searchResults(searchQuery(name)).includes(e))bad.push([name,e.id]);
           }
@@ -81,11 +85,11 @@ async function run(){
         return {count:titles,mismatches:bad,other:count-titles};
       });
       assert.equal(count,expectedTitles);
-      assert.ok(other>=60,'missing alternate or earlier names');
+      assert.ok(other>=60,'missing alternate names or field notes');
       assert.deepEqual(mismatches,[]);
     }
-    const swimmer='#posters/selection-into-a-program';
-    for(const query of ["Swimmer's Body Fallacy",'“swimmers   body-fallacy”','Swimer’s body illusion','Selection into a program']){
+    const swimmer='#posters/swimmers-body-illusion';
+    for(const query of ["Swimmer's Body Fallacy",'“swimmers   body-fallacy”','Swimer’s body illusion']){
       await q.fill(query);
       await open();
       assert.equal(await options.first().getAttribute('href'),swimmer,query);
@@ -104,7 +108,7 @@ async function run(){
     await p.locator('dialog[open]').waitFor({state:'hidden'});
     await q.fill('Action bias');
     await open();
-    assert.equal(await options.first().getAttribute('href'),'#posters/acting-and-standing-by/action-bias');
+    assert.equal(await options.first().getAttribute('href'),'#posters/omission-bias/action-bias');
     await activate(options.first());
     await p.locator('.field-note').waitFor();
     assert.equal(await p.locator('#dialog-title').textContent(),'Action bias');
@@ -154,7 +158,7 @@ async function run(){
     await q.fill('second opinion');
     await open();
     const top=options.first();
-    assert.equal(await top.getAttribute('href'),'#posters/confirmation/case-2');
+    assert.equal(await top.getAttribute('href'),'#posters/confirmation-bias/case-2');
     if(mobile)await activate(top);
     else {
       await p.keyboard.press('ArrowDown');
@@ -167,14 +171,14 @@ async function run(){
     }
     await p.waitForFunction(()=>document.activeElement?.textContent==='A second opinion');
     assert.ok(await p.locator('.case:last-child').isVisible());
-    assert.equal(await p.evaluate(()=>location.hash),'#posters/confirmation/case-2');
+    assert.equal(await p.evaluate(()=>location.hash),'#posters/confirmation-bias/case-2');
     await p.reload();
     await p.waitForFunction(()=>document.activeElement?.textContent==='A second opinion');
     await p.keyboard.press('Escape');
     await p.locator('dialog[open]').waitFor({state:'detached'});
     await q.fill('gambler’s');
     await open();
-    assert.equal(await options.first().getAttribute('href'),'#posters/gambler');
+    assert.equal(await options.first().getAttribute('href'),'#posters/gamblers-fallacy');
     await q.press('Escape');
     await closed();
     assert.equal(await q.inputValue(),'gambler’s');

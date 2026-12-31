@@ -16,7 +16,12 @@ const board=async(name,files,w=460,h=288,n=3)=>{
 };
 async function snap(route,tag=route.replace('/','-'),full=false){
  if(route==='map'&&tag!=='about')await page.goto('about:blank');
- await page.goto(url+'#'+route);await page.waitForFunction(r=>document.body.dataset.mode===r.split('/')[0]&&Boolean(document.querySelector('dialog[open]'))===(r.includes('/')&&!r.includes('/page-')),route);
+ await page.goto(url+'#'+route);
+ await page.waitForFunction(([view,slug])=>{
+   if(document.body.dataset.mode!==(view==='examples'?'life':view))return false;
+   const reader=document.querySelector('dialog[open]');
+   return slug?reader&&selected?.slug===slug:!reader;
+ },route.split('/'));
  if(route==='posters'){
    const toggle=page.getByRole('button',{name:tag==='directory'?'Index':'Gallery',exact:true});
    if(await toggle.count())await toggle.click();
@@ -34,15 +39,15 @@ async function snap(route,tag=route.replace('/','-'),full=false){
  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
  await page.screenshot({path:folder+tag+'.jpg',quality:89,fullPage:full,animations:'disabled'});
 }
-const views=['map','posters','life','attention','posters/inattentional-blindness'];
+const views=['map','posters','examples','attention','posters/inattentional-blindness'];
 for(const r of views)await snap(r);
-await snap('evidence');await snap('posters','directory');await snap('posters/confirmation');await snap('map','about');await page.keyboard.press('Escape');
-await board('survey',['map','evidence','directory','posters','life','attention','posters-inattentional-blindness','posters-confirmation','about']);
+await snap('evidence');await snap('posters','directory');await snap('posters/confirmation-bias');await snap('map','about');await page.keyboard.press('Escape');
+await board('survey',['map','evidence','directory','posters','examples','attention','posters-inattentional-blindness','posters-confirmation-bias','about']);
 console.log('Screens ready');
 for(const [width,height]of [[390,844],[820,1180]]){await page.setViewportSize({width,height});for(const r of views)await snap(r,width+'-'+r.replace('/','-'))}
 await page.setViewportSize({width:1440,height:900});
-const groups=await page.evaluate(()=>sections.map(g=>g.id)),articles=await page.evaluate(()=>atlas.map(e=>e.id));
-for(const r of [...groups,'posters','life'])await snap(r,'full-'+r,true);
+const groups=await page.evaluate(()=>sections.map(g=>g.id)),articles=await page.evaluate(()=>atlas.map(e=>e.slug));
+for(const r of [...groups,'posters','examples'])await snap(r,'full-'+r,true);
 for(const id of articles){
  await snap('posters/'+id,'read-'+id);
  await page.evaluate(()=>{const d=document.querySelector('dialog');d.querySelector('details').open=true;d.style.cssText='position:relative;inset:auto;max-height:none;height:auto;overflow:visible;margin:20px auto';});
@@ -53,7 +58,7 @@ await board('stories',articles.map(id=>'read-'+id),162,101,perFamily/2);
 await board('families',groups.map(r=>'full-'+r),360,270,3);
 // The collections have different row counts. Preserve both full scrolls and
 // line up their footers on the proof without cropping or stretching either.
-const [prints,scenes]=await Promise.all(['posters','life'].map(r=>
+const [prints,scenes]=await Promise.all(['posters','examples'].map(r=>
   sharp(folder+'full-'+r+'.jpg').resize({height:3000}).png().toBuffer({resolveWithObject:true})));
 await sharp({create:{width:prints.info.width+8+scenes.info.width,height:3000,channels:3,background:'#534b43'}})
   .composite([{input:prints.data,left:0,top:0},{input:scenes.data,left:prints.info.width+8,top:0}])

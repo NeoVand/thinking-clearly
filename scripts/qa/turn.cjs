@@ -46,7 +46,7 @@ fs.mkdirSync(folder,{recursive:true});
         await route.continue();
       });
       await p.route('**/art/folio/2.webp*',route=>route.abort());
-      const page=id=>p.waitForFunction(id=>selected?.id===id&&document.querySelector('dialog[open] h1')?.textContent===lookup[id].name,id);
+      const page=slug=>p.waitForFunction(slug=>selected?.slug===slug&&document.querySelector('dialog[open] h1')?.textContent===selected.name,slug);
       const clean=()=>p.waitForFunction(()=>!document.querySelector('[data-reader-turn],.ink-proof:not(.only-study)'));
       const read=()=>p.evaluate(()=>window.turns.splice(0));
       const after=async action=>{
@@ -55,14 +55,13 @@ fs.mkdirSync(folder,{recursive:true});
       };
       const snap=tag=>p.screenshot({path:folder+(safari?'webkit-':'')+(phone?'phone-':'desk-')+tag+'.jpg',quality:86});
       const click=el=>phone?el.tap():el.click();
-      const idea=p.locator('.broadside[href="#posters/confirmation"]');
+      const idea=p.locator('.broadside[href="#posters/confirmation-bias"]');
       const sheet=p.locator('dialog.detail');
       const t=base+(base.includes('?')?'&':'?')+'theme='+(phone?'dark':'light');
-      await p.goto(t+'#all',{waitUntil:'domcontentloaded'});
-      await p.waitForURL(t+'#posters');
+      await p.goto(t+'#posters',{waitUntil:'domcontentloaded'});
       await idea.locator('img:not([data-playing])').evaluate(el=>el.decode());
       await click(idea);
-      await page('confirmation');
+      await page('confirmation-bias');
       assert.equal(await sheet.locator('.bar,.paging').count(),0);
       assert.ok(await sheet.getByRole('button',{name:'Back to Posters'}).isVisible());
       if(phone)await sheet.locator('.margin-print img[data-playing]').waitFor();
@@ -98,14 +97,14 @@ fs.mkdirSync(folder,{recursive:true});
       }
       await after('page');
       await p.keyboard.press('ArrowLeft');
-      await page('confirmation');
+      await page('confirmation-bias');
       await after('page');
       await p.keyboard.press('Escape');
       await sheet.waitFor({state:'hidden'});
       await after('close');
       await clean();
       await click(idea);
-      await page('confirmation');
+      await page('confirmation-bias');
       await clean();
       const target=sheet.locator('.link-idea').first();
       await target.scrollIntoViewIfNeeded();
@@ -113,13 +112,13 @@ fs.mkdirSync(folder,{recursive:true});
         const image=document.querySelector('dialog[open] .link-idea img:not([data-playing])');
         return image?.complete&&image.naturalWidth>0;
       });
-      const id=await target.evaluate(a=>a.hash.split('/')[1]);
+      const slug=await target.evaluate(a=>a.hash.split('/')[1]);
       await read();
       await click(target);
-      await page(id);
+      await page(slug);
       await after('page');
       await p.goBack();
-      await page('confirmation');
+      await page('confirmation-bias');
       await clean();
       assert.ok(await target.evaluate(a=>a===document.activeElement));
       // Request reduced motion as soon as the next study is in place.
@@ -133,19 +132,19 @@ fs.mkdirSync(folder,{recursive:true});
       await clean();
       await read();
       await p.keyboard.press('ArrowLeft');
-      await page('confirmation');
+      await page('confirmation-bias');
       await p.keyboard.press('Escape');
       await sheet.waitFor({state:'hidden'});
       assert.deepEqual(await read(),[],'system motion preference should apply immediately');
       await p.emulateMedia({reducedMotion:'no-preference'});
-      await p.goto(t+'&direct#all/anchoring');
+      await p.goto(t+'&direct#posters/anchoring');
       await page('anchoring');
       assert.equal(new URL(p.url()).hash,'#posters/anchoring');
       assert.deepEqual((await read()).filter(t=>t!=='preview'),[],'a direct link should not animate from a blank page');
       // Two keys before the browser can capture a single frame must turn
       // exactly two pages, including on WebKit with a pending snapshot.
       const two=await p.evaluate(()=>{
-        const wanted=activeList[(activeList.indexOf(selected)+2)%activeList.length].id;
+        const wanted=activeList[(activeList.indexOf(selected)+2)%activeList.length].slug;
         for(let n=0;n<2;n++)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
         return wanted;
       });
@@ -157,7 +156,7 @@ fs.mkdirSync(folder,{recursive:true});
       await after('close');
       await clean();
       await p.getByRole('combobox',{name:'Search ideas or situations'}).fill('sunny apartment');
-      const choice=p.locator('.finder a[href="#posters/confirmation/case-1"]');
+      const choice=p.locator('.finder a[href="#posters/confirmation-bias/case-1"]');
       await choice.locator('img').evaluate(i=>i.decode());
       await click(choice);
       await p.waitForFunction(()=>selected?.id==='confirmation'&&
@@ -188,8 +187,8 @@ fs.mkdirSync(folder,{recursive:true});
         // A shared link renders the article before the playback script runs.
         await p.emulateMedia({reducedMotion:'no-preference'});
         portraitRequests=0;
-        await p.goto(t+'&shared#posters/confirmation');
-        await page('confirmation');
+        await p.goto(t+'&shared#posters/confirmation-bias');
+        await page('confirmation-bias');
         await sheet.locator('.margin-print img[data-playing]').waitFor();
         assert.equal(portraitRequests,0,'a direct phone link should not load the hidden portrait');
         await Promise.all([
@@ -203,6 +202,6 @@ fs.mkdirSync(folder,{recursive:true});
       await p.close();
     }
     assert.deepEqual(errors,[]);
-    console.log(safari?'WebKit':'Chrome','passed reader opening, slow and missing art, paging, closing, related ideas, redirects and reduced motion.');
+    console.log(safari?'WebKit':'Chrome','passed reader opening, slow and missing art, paging, closing, related ideas, direct links and reduced motion.');
   }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

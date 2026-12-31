@@ -221,7 +221,7 @@
     }
 
     for(const link of content.querySelectorAll('a.vignette')){
-      const entry = lookup[link.getAttribute('href').split('/')[1]];
+      const entry = readRoute(link.hash).entry;
       if(!round.has(entry)) round.set(entry,{entry,choices:options(entry)});
       const q = round.get(entry);
       current.push(q);

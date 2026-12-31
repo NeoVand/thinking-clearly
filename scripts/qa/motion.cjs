@@ -113,7 +113,7 @@ async function staticPrints(p) {
 
 async function normal(browser) {
   const p = await openMap(browser, 'no-preference');
-  const card = '.broadside[href="#posters/confirmation"]';
+  const card = '.broadside[href="#posters/confirmation-bias"]';
   await check('Map starts a print', async () => {
     await p.locator('html[data-motion="on"]').waitFor();
     assert.equal(await p.locator('[data-switch-motion], #motion').count(),0);
@@ -192,7 +192,7 @@ async function reduced(browser) {
     await staticPrints(p);
   });
   await check('Reduced motion preserves the die exercise', async () => {
-    await p.goto(base + '#chance/gambler');
+    await p.goto(base + '#chance/gamblers-fallacy');
     await p.locator('#roll').click();
     await p.locator('#roll:enabled').waitFor();
     assert.equal(await p.locator('.odds b').innerText(), '1 in 6');
@@ -301,7 +301,7 @@ async function touch(browser,width,height){
     await p.goto(base+'#posters',{waitUntil:'domcontentloaded',timeout:30000});
     await check(width+'px · touch gallery and article playback',async()=>{
       await playing(p,'.broadside img');
-      await p.locator('.broadside[href="#posters/confirmation"]').tap();
+      await p.locator('.broadside[href="#posters/confirmation-bias"]').tap();
       await playing(p,'dialog[open] .main-art');
       if(width<=680){
         const frame=await p.locator('dialog[open] .margin-print').boundingBox();
@@ -321,7 +321,7 @@ async function touch(browser,width,height){
       await playing(p,'.broadside img');
     });
     await check(width+'px · animate an example after scrolling',async()=>{
-      await p.locator('header a[href="#life"]').tap();
+      await p.locator('header a[href="#examples"]').tap();
       await p.locator('.vignette').last().scrollIntoViewIfNeeded();
       await playing(p,'.vignette img');
       await visibleImages(p);

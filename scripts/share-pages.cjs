@@ -11,14 +11,14 @@ const args=process.argv.slice(2);
 const root=path.resolve(args.find(a=>!a.startsWith('--'))||'reports/publish');
 const home='https://neovand.github.io/thinking-clearly/';
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const previewPath=e=>e.slug?e.id+'/'+e.slug:e.id;
+const previewPath=e=>e.noteSlug?e.slug+'/'+e.noteSlug:e.slug;
 const previewURL=e=>home+'ideas/'+previewPath(e)+'/';
 
 function landing(e){
   const url=previewURL(e),card=url+'card.jpg';
   const title=escape(e.name+' — Second Look'),line=escape(e.line);
   const alt=escape(e.name+'. '+e.alt);
-  const base=e.slug?'../../../':'../../';
+  const base=e.noteSlug?'../../../':'../../';
   const route=base+'#posters/'+previewPath(e);
   const definition=JSON.stringify({
     '@context':'https://schema.org','@type':'DefinedTerm',
@@ -122,7 +122,7 @@ async function paint(page,entry){
     const title=$('h1'),caption=$('p');
     $('header b').textContent=e.family;
     // Keep a hyphenated note label together, e.g. “Not-invented-here”.
-    title.textContent=e.slug?e.name.replaceAll('-','-\u2060'):e.name.replace('Will Rogers','Will\u00a0Rogers');
+    title.textContent=e.noteSlug?e.name.replaceAll('-','-\u2060'):e.name.replace('Will Rogers','Will\u00a0Rogers');
     caption.textContent=e.line;
     document.body.classList.toggle('vignette',e.id==='gambler');
     $('#print').src='art/'+e.image+'.webp';
@@ -146,30 +146,28 @@ async function paint(page,entry){
     await page.goto(pathToFileURL('edition/index.html').href);
     const {entries,logo}=await page.evaluate(()=>({
       logo:document.querySelector('#second-look-seal').outerHTML,
-      entries:atlas.map(({id,name,family,plate,line,idea,aliases,notes})=>{
+      entries:atlas.map(({id,slug,name,family,plate,line,idea,aliases,notes})=>{
         const whale=id==='inattentional-blindness',die=id==='gambler';
         const image=whale?'ornaments/whale':die?'press-map5':'folio/'+plate;
         const alt=whale?'A whale breaches beside a small lighthouse.':die?'A single ivory die.':window.folioArt[plate];
-        return {id,name,family,horizon:family.toLowerCase(),line,idea,alt,image,aliases,notes};
+        return {id,slug,name,family,horizon:family.toLowerCase(),line,idea,alt,image,aliases,notes};
       })
     }));
-    if(entries.length!==ideaCount||new Set(entries.map(e=>e.id)).size!==ideaCount||
+    if(entries.length!==ideaCount||new Set(entries.map(e=>e.slug)).size!==ideaCount||
        familyNames.some(name=>entries.filter(e=>e.family===name).length!==perFamily))throw Error('Incomplete atlas');
     // A note uses its parent’s engraving and horizon, but gets independent
     // lettering and metadata. Its search terms are not alternate names.
     const segment=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
     const previews=entries.flatMap(({notes,...e})=>{
-      if(!segment.test(e.id)||!e.alt||!Array.isArray(notes))throw Error('Invalid article '+e.name);
+      if(!e.slug||!segment.test(e.slug)||!e.alt||!Array.isArray(notes))throw Error('Invalid article '+e.name);
       const slugs=new Set();
       return [e,...notes.map(({slug,title,line,body})=>{
         if(!slug||!segment.test(slug)||slugs.has(slug)||!title||!line||!body)
-          throw Error('Invalid note '+e.id+'/'+slug);
+          throw Error('Invalid note '+e.slug+'/'+slug);
         slugs.add(slug);
-        return {...e,slug,name:title,line,idea:body,aliases:[]};
+        return {...e,noteSlug:slug,name:title,line,idea:body,aliases:[]};
       })];
     });
-    // The cover is a single lettered woodcut. Keep the original URL available
-    // to crawlers with older metadata while new shares use a fresh image URL.
     fs.mkdirSync(root,{recursive:true});
     const locations=[home,...previews.map(previewURL)];
     fs.writeFileSync(path.join(root,'sitemap.xml'),[
@@ -179,17 +177,15 @@ async function paint(page,entry){
       '</urlset>',''
     ].join('\n'));
     // One row per citation. Preserve the numbers readers see in each note.
-    const rows=await page.evaluate(home=>atlas.flatMap(({family,name,id})=>{
+    const rows=await page.evaluate(home=>atlas.flatMap(({family,name,id,slug})=>{
       const {title,sources}=window.studies[id];
       return sources.map(([credit,label,url],i)=>
-        [family,name,title,i+1,credit,label,url,home+'#posters/'+id+'/research']);
+        [family,name,title,i+1,credit,label,url,home+'#posters/'+slug+'/research']);
     }),home);
     rows.unshift(['Family','Idea','Research question','Reference','Credit','Study topic','Source URL','Research notes URL']);
     const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n');
     fs.writeFileSync(path.join(root,'Second-Look-sources.csv'),'\ufeff'+csv+'\r\n');
-    for(const file of ['whale.jpg','card.jpg']){
-      fs.copyFileSync('art/edition/share/whale.jpg',path.join(root,file));
-    }
+    fs.copyFileSync('art/edition/share/whale.jpg',path.join(root,'whale.jpg'));
     await page.setContent(template(logo));
     for(const e of previews){
       const dir=path.join(root,'ideas',previewPath(e));

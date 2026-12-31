@@ -157,7 +157,7 @@
  }
  #masthead header>nav svg.ink-mark>*{display:none}
  #masthead header>nav a[href="#posters"]{--seal:50%}
- #masthead header>nav a[href="#life"]{--seal:100%}
+ #masthead header>nav a[href="#examples"]{--seal:100%}
  #masthead header>nav a+a:before{
    content:"";position:absolute;left:0;top:52.5%;transform:translate(-50%,-50%);
    width:1px;height:39%;background:linear-gradient(transparent,#ffcf77 18% 82%,transparent)

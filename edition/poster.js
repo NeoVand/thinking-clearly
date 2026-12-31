@@ -184,7 +184,7 @@
     });
     if(guide){
       text('Back to poster',back,linkStart,1303,false,'#wall');
-      text('Try it online',online,912-measure('Try it online',online),1303,false,'#posters/'+e.id);
+      text('Try it online',online,912-measure('Try it online',online),1303,false,'#posters/'+e.slug);
     }else text(address,online,linkStart,1303);
     image('print-house/shore-'+group,18,1313,924,117);
     return {images,lines,bodySize};

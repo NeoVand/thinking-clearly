@@ -2,8 +2,8 @@ const main = document.querySelector('main');
 const dialog = document.querySelector('dialog');
 const masthead=document.getElementById('masthead');
 const header=masthead.querySelector('header');
-const modes = ['map','posters','life'];
-const views = ['Map','Posters','Examples'];
+const views = {map:'Map',posters:'Posters',life:'Examples'};
+const routes = {map:'map',posters:'posters',examples:'life'};
 // The single-file edition supplies an offline resolver for the same illustrations.
 // Keep each revised animation and its resting print on the same cache key.
 const asset = window.resolvePlate || (path=>{
@@ -45,14 +45,13 @@ const searchLeaf=`<svg class="crest" aria-hidden="true" viewBox="0 0 154 76">
 </svg>`;
 const familyLabel=family=>window.familyIcon(family)+family;
 for(const a of document.querySelectorAll('header nav a')){
-  a.insertAdjacentHTML('afterbegin',icon(a.hash.slice(1)));
+  a.insertAdjacentHTML('afterbegin',icon(routes[a.hash.slice(1)]));
 }
 for(const name of ['surprise','about']){
   document.getElementById(name).insertAdjacentHTML('afterbegin',icon(name));
 }
 let mode='', selected=null;
 let activeList=[], lastFocus=null;
-const slug=s=>s.toLowerCase().replaceAll('’','').replace(/[^a-z0-9]+/g,'-');
 const questions={
   Evidence:'What am I missing?',
   Influence:'Who swayed me?',
@@ -63,7 +62,8 @@ const questions={
 };
 function nameEntry(entry){
   const {title,aliases,related,terms,notes}=vocabulary[entry.id];
-  return {...entry,name:title||entry.name,previousName:title?entry.name:null,aliases,related,terms,notes};
+  const name=title||entry.name;
+  return {...entry,name,slug:slug(name),aliases,related,terms,notes};
 }
 const sections=sequence.map((lead,index)=>{
   const family=lead.family, id=slug(family);
@@ -76,9 +76,18 @@ const sections=sequence.map((lead,index)=>{
 const byGroup=Object.fromEntries(sections.map(group=>[group.id,group]));
 const atlas=sections.flatMap(group=>group.articles);
 const lookup=Object.fromEntries(atlas.map(e=>[e.id,e]));
-const label=()=>byGroup[mode]?.family||views[modes.indexOf(mode)];
-const wallSuffix=()=>mode==='life' && wallFamily() ? `/${wallFamily()}` : "";
-const pathFor=e=>`#${mode}/${e.id}${wallSuffix()}`;
+// Artwork and references use internal IDs. Reader-facing paths use the title.
+const bySlug=new Map(atlas.map(e=>[e.slug,e]));
+const label=()=>byGroup[mode]?.family||views[mode];
+function readRoute(hash=location.hash){
+  const [section,...parts]=hash.slice(1).split('/');
+  if(!Object.hasOwn(routes,section)&&!Object.hasOwn(byGroup,section))return {view:'map',filter:'',entry:null};
+  const view=routes[section]||section;
+  const filter=view==='life'&&Object.hasOwn(byGroup,parts[0])?parts.shift():'';
+  const [topic,part]=parts;
+  return {view,filter,entry:bySlug.get(topic)||null,part};
+}
+const pathFor=e=>backURL()+'/'+e.slug;
 const searchIcon=icon('search');
 const findButton=document.getElementById('find');
 findButton.innerHTML=searchIcon;
@@ -224,7 +233,6 @@ const searchEntries=atlas.map(e=>{
   });
   add('title',10,[e.name]);
   add('Also called',9.9,e.aliases);
-  if(e.previousName)add('Earlier title',9.8,[e.previousName]);
   for(const note of e.notes){
     add('Comparison',9.7,[note.title],note);
     add('Comparison',8.4,note.terms,note);
@@ -424,7 +432,7 @@ function drawSection(group){
     <a href="#${previous.id}" rel="prev">${icon('back')}${familyLabel(previous.family)}</a>
     <div>
       <a href="#posters">${icon('posters')}All posters</a>
-      <a href="#life/page-1/${id}">${icon('life')}${family} examples</a>
+      <a href="${wallURL(id)}">${icon('life')}${family} examples</a>
     </div>
     <a href="#${nextGroup.id}" rel="next">${familyLabel(nextGroup.family)} ${icon('next')}</a>
   </nav>
@@ -439,7 +447,7 @@ function drawGallery(){
  document.body.dataset.mode=mode;
  const group=byGroup[mode];
  activeList=group?group.articles:wall;
- document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+(group?'posters':mode)?'page':'false'));
+ document.querySelectorAll('header nav a').forEach(a=>a.setAttribute('aria-current',routes[a.hash.slice(1)]===(group?'posters':mode)?'page':'false'));
  if(group)drawSection(group);
  else if(mode==='map')drawMap();
  else if(mode==='posters')drawIndex();
@@ -507,19 +515,9 @@ function roll(button){
 const backURL=()=>mode==='life'?wallURL():'#'+mode;
 function render(immediate=false){
   if(!immediate&&window.turnReader?.(()=>render(true)))return;
-  // Preserve older shared stories, case links and saved positions on a wall.
-  let [route,id,filter]=location.hash.slice(1).split('/');
-  if(route==='all'){
-    route='posters';
-    history.replaceState(history.state,'',location.hash.replace(/^#all/,'#posters'));
-  }
-  if(route==='posters'&&Object.hasOwn(byGroup,filter)){
-    route=filter;
-    history.replaceState(history.state,'','#'+route+(id&&!/^page-1$/.test(id)?'/'+id:''));
-  }
-  const newMode=modes.includes(route)||Object.hasOwn(byGroup,route)?route:'map';
+  const {view:newMode,entry,part}=readRoute();
   const last=selected;
-  selected=Object.hasOwn(lookup,id)?lookup[id]:null;
+  selected=entry;
   const finishTurn=window.beginTurn?.(last,selected);
   clearTimeout(rollTimeout);
   rolls=[];
@@ -533,12 +531,12 @@ function render(immediate=false){
     paintWall();
     window.scrollTo(0,0);
   }
-  const scene=selected && location.hash.match(/\/case-([12])$/);
+  const scene=selected && part?.match(/^case-([12])$/);
   const example=scene?Number(scene[1])-1:-1;
-  const note=selected?.notes.find(n=>location.hash.endsWith('/'+n.slug));
+  const note=selected?.notes.find(n=>part===n.slug);
   const title=scene?selected.cases[example][0]:note?.title||selected?.name;
   document.title=title?title+' — Second Look':(mode==='map'?'Second Look — How we fool ourselves':label()+' — Second Look');
-  window.syncShare(note?{id:selected.id,name:note.title,line:note.line,noteSlug:note.slug}:selected,example);
+  window.syncShare(note?{slug:selected.slug,name:note.title,line:note.line,noteSlug:note.slug}:selected,example);
   window.syncPocket(!!selected);
   if(selected){
    if(!dialog.open)lastFocus=document.activeElement;
@@ -554,7 +552,7 @@ function render(immediate=false){
      link?.focus({preventScroll:true});
      if(bookmark.width===innerWidth)dialog.scrollTop=bookmark.scroll;
      else link?.scrollIntoView({block:'center'});
-   }else if(!scene&&location.hash.endsWith('/research')){
+   }else if(part==='research'){
      const details=dialog.querySelector('.folio-notes details');
      const summary=details.querySelector('summary');
      details.open=true;
@@ -583,7 +581,6 @@ function render(immediate=false){
     dialog.close();
     if(searchRequested&&mode==='posters')findIdeas();
     else if(last&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
-    else if(!last&&mode!=='map')restoreWall(id);
     searchRequested=false;
   }
   finishTurn?.();
@@ -653,7 +650,7 @@ window.addEventListener('keydown',ev=>{
  if(ev.key==='/'&&(!dialog.open||selected)){
    ev.preventDefault();
    findIdeas();
- }else if(!dialog.open&&/^[1-3]$/.test(ev.key))location.hash=modes[+ev.key-1];
+ }else if(!dialog.open&&/^[1-3]$/.test(ev.key))location.hash=Object.keys(routes)[+ev.key-1];
  else if(selected&&['ArrowRight','ArrowLeft'].includes(ev.key)){
    turnBy(ev.key==='ArrowRight'?1:-1);
  }
@@ -685,7 +682,7 @@ dialog.addEventListener('click',ev=>{
     return;
   }
   const turn=ev.target.closest('.read-on a:last-child');
-  if(turn?.hash.startsWith('#'+mode+'/')&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey){
+  if(turn?.hash.startsWith(backURL()+'/')&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey){
     ev.preventDefault();
     pageTo(turn.hash);
     return;

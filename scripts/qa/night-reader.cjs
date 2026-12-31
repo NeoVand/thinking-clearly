@@ -43,9 +43,9 @@ const url=home+'?theme=dark#posters/';
       const a=luminance(await css(selector,'color')),b=luminance(await css(background,'backgroundColor'));
       assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,'low contrast '+selector);
     };
-    const open=async id=>{
-      await p.goto(url+id);
-      await p.waitForFunction(id=>selected?.id===id&&document.querySelector('dialog[open] h1')?.textContent===lookup[id].name,id);
+    const open=async slug=>{
+      await p.goto(url+slug);
+      await p.waitForFunction(slug=>selected?.slug===slug&&document.querySelector('dialog[open] h1')?.textContent===selected.name,slug);
       await p.evaluate(()=>document.fonts.ready);
     };
     const noOverflow=async()=>{
@@ -59,7 +59,7 @@ const url=home+'?theme=dark#posters/';
       assert.ok(data.filter(n=>n>100).length>1200,'blank plate '+p.url());
     };
     await p.setViewportSize({width:1440,height:1100});
-    await open('confirmation');
+    await open('confirmation-bias');
     assert.equal(await css('.hero-plate','mixBlendMode'),'normal');
     assert.equal(await css('.full-plate','mixBlendMode'),'normal');
     assert.match(await css('.full-plate','maskImage'),/reader-impression/);
@@ -99,7 +99,7 @@ const url=home+'?theme=dark#posters/';
     ];
     for(const [width,height,id] of customExercises){
       await p.setViewportSize({width,height});
-      await open(id);
+      await open(await p.evaluate(id=>lookup[id].slug,id));
       const landscape=await css('.spread','backgroundImage','::after');
       assert.equal(landscape.includes('/phone/print-house/'),width<=680,id);
       assert.equal(await css('.spread','mixBlendMode','::after'),width<=680?'normal':'screen',id);
@@ -169,7 +169,7 @@ const url=home+'?theme=dark#posters/';
       assert.equal(count,ideaCount-customExercises.length);
     }
     await p.setViewportSize({width:390,height:844});
-    await open('gambler');
+    await open('gamblers-fallacy');
     await p.locator('#roll').click();
     await p.locator('#roll:enabled').waitFor();
     assert.match(await p.locator('.die-game .main-art').getAttribute('src'),/faces\/[1-6]\.webp/);
@@ -177,9 +177,9 @@ const url=home+'?theme=dark#posters/';
     await noOverflow();
     // Local previews need an embedded fallback for the browser's file: policy.
     const local=pathToFileURL('edition/index.html').href+'?theme=dark#posters/';
-    await p.goto(local+'planning');
+    await p.goto(local+'planning-fallacy');
     await visibleInk('.full-plate');
-    await p.goto(local+'gambler');
+    await p.goto(local+'gamblers-fallacy');
     await visibleInk('.die-game .main-art');
     assert.deepEqual(errors,[]);
     console.log(safari?'WebKit':'Chrome','verified night artwork, theme switching, all',ideaCount,'exercises, rolling die, notes, sharing and About.');

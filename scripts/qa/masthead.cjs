@@ -25,12 +25,12 @@ const home=process.env.EDITION_PORT?'http://127.0.0.1:'+process.env.EDITION_PORT
       const phone=width<=680;
       await p.waitForFunction(mobile=>document.querySelector('#phone-tools').contains(document.querySelector('#about'))===mobile,phone);
       const initial=await signature();
-      assert.deepEqual(initial.map(i=>i[0]),['#map','#posters','#life']);
+      assert.deepEqual(initial.map(i=>i[0]),['#map','#posters','#examples']);
       assert.ok(initial.every(i=>i[4]),'missing nav icons');
-      for(const view of ['posters','life','attention','attention/anchoring','map']){
+      for(const view of ['posters','examples','attention','attention/anchoring','map']){
         if(view.includes('/')||view==='attention')await p.goto(home+'#'+view);
         else await p.locator('header nav [href="#'+view+'"]').click();
-        await p.waitForFunction(view=>document.body.dataset.mode===view.split('/')[0]&&!!document.querySelector('dialog[open]')===view.includes('/'),view);
+        await p.waitForFunction(view=>document.body.dataset.mode===(view==='examples'?'life':view.split('/')[0])&&!!document.querySelector('dialog[open]')===view.includes('/'),view);
         if(phone){
           assert.equal(await p.locator('#share').isVisible(),view.includes('/'));
           await p.locator('#more').click();
@@ -63,7 +63,7 @@ const home=process.env.EDITION_PORT?'http://127.0.0.1:'+process.env.EDITION_PORT
     await p.waitForFunction(()=>document.activeElement.matches('input[type=search]'));
     await p.locator('input[type=search]').fill('sunk-cost');
     await p.keyboard.press('Enter');
-    await p.waitForURL(home+'#posters/sunk-cost');
+    await p.waitForURL(home+'#posters/sunk-cost-fallacy');
     await p.locator('#more').click();
     await p.locator('header nav [href="#map"]').click();
     await p.locator('.compass').waitFor();

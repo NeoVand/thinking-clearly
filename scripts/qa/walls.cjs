@@ -1,4 +1,4 @@
-// Check the continuous galleries, including filters and old bookmarks.
+// Check continuous galleries, including filters and direct links.
 const fs = require('node:fs'), path = require('node:path'), {pathToFileURL}=require('node:url');
 const assert = require('node:assert/strict');
 const {ideaCount,perFamily,familyNames}=require('./catalogue.cjs');
@@ -16,10 +16,11 @@ async function run(){
     const errors=new Set(), p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
     p.on('pageerror',e=>errors.add(e.message));
     p.setDefaultTimeout(5200);
-    for(const route of ['posters','life']){
+    for(const route of ['posters','examples']){
+      const examples=route==='examples';
       const home=url+'#'+route;
       await p.goto(home);
-      await p.waitForFunction(route=>document.body.dataset.mode===route,route);
+      await p.waitForFunction(mode=>document.body.dataset.mode===mode,examples?'life':route);
       const family=p.locator('.wall-topics [aria-current=true]'), cards=p.locator('.deck a');
       await family.waitFor();
       assert.equal(await cards.count(),ideaCount);
@@ -50,7 +51,7 @@ async function run(){
           if(innerWidth<=680 && controls.some(r=>r.height<44||r.width<44))bad.push('undersized phone control');
           document.querySelectorAll('.deck a').forEach((a,i)=>{
             all.add(a.hash);
-            const destination=pathFor(wall[i])+(mode==='life'?'/case-1':'');
+            const destination=(mode==='life'?'#examples/':'#posters/')+wall[i].slug+(mode==='life'?'/case-1':'');
             if(!a.clientHeight||a.hash!==destination)bad.push(a.hash+' missing or reordered');
             if(!a.querySelector('img')?.alt||a.innerHTML.includes('undefined'))bad.push(a.hash+' missing content');
             if(a.clientHeight<a.scrollHeight-1)bad.push(a.hash+' vertical overflow');
@@ -86,8 +87,8 @@ async function run(){
       await p.setViewportSize({width:1280,height:800});
       await sheet.waitFor({state:'detached'});
       await family.waitFor();
-      // Walk across an old page break, then open the idea at the very end.
-      const size=route==='life'?6:8;
+      // Walk across the gallery, then open the idea at the very end.
+      const size=examples?6:8;
       await cards.nth(size-1).press('ArrowRight');
       assert.ok(await cards.nth(size).evaluate(a=>a===document.activeElement));
       await p.keyboard.press('ArrowLeft');
@@ -104,24 +105,25 @@ async function run(){
         route+' should restore focus and scroll position');
       await p.locator('.wall-top').click();
       await p.waitForFunction(()=>scrollY===0&&document.activeElement===document.querySelector('main'));
-      await p.goto(home+'/page-3');
-      await p.waitForFunction(i=>document.querySelectorAll('.deck a')[i]===document.activeElement,2*size);
-      assert.equal(await cards.count(),ideaCount);
-      assert.ok(await cards.nth(2*size).evaluate(a=>{
-        const r=a.getBoundingClientRect();
-        return r.top>=0&&r.bottom<=innerHeight;
-      }),route+' bookmark should reveal its card');
       for(const [id,count] of await p.evaluate(()=>sections.map(g=>[g.id,g.articles.length]))){
         assert.equal(count,perFamily,id+' idea count');
         await p.locator('.wall-topics [data-group="'+id+'"]').click();
         await p.waitForFunction(id=>activeList===byGroup[id].articles,id);
         assert.equal(await cards.count(),count);
         if(route==='posters')assert.equal(await p.locator('.family-title span').last().textContent(),count+' ideas');
-        const filtered=route==='life'?home+'/page-1/'+id:url+'#'+id;
+        const filtered=examples?home+'/'+id:url+'#'+id;
         assert.equal(p.url(),filtered);
+        const {slug,title}=await p.evaluate(examples=>{
+          const e=activeList.at(-1);
+          return {slug:e.slug,title:examples?e.cases[0][0]:e.name};
+        },examples);
+        const direct=filtered+'/'+slug+(examples?'/case-1':'');
         await cards.last().click();
         await p.locator('dialog[open]').waitFor();
-        assert.equal(await p.evaluate(()=>selected.family===byGroup[wallFamily()||mode].family),true);
+        assert.equal(p.url(),direct);
+        await p.reload();
+        assert.equal(await p.locator('dialog[open] h1').textContent(),title);
+        assert.equal(await p.evaluate(id=>selected.family===byGroup[id].family,id),true);
         await p.keyboard.press('Escape');
         assert.equal(p.url(),filtered);
         await p.reload();
@@ -132,7 +134,7 @@ async function run(){
       }
     }
     if(errors.size)throw Error([...errors].join('\n'));
-    console.log(safari?'WebKit':'Chrome','passed all',ideaCount,'posters,',ideaCount,'examples,',2*familyNames.length,'filters, bookmarks and',sizes.length,'viewport widths.');
+    console.log(safari?'WebKit':'Chrome','passed all',ideaCount,'posters,',ideaCount,'examples,',2*familyNames.length,'filters, direct links and',sizes.length,'viewport widths.');
   }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

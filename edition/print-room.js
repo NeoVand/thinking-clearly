@@ -462,7 +462,7 @@
     print.onclick=()=>window.print();
     if(download)download.onclick=()=>{
       const sheet=easel.querySelector('.print-original');
-      const filename=full?'Second-Look.png':'second-look-'+entries[position].id+'.png';
+      const filename=full?'Second-Look.png':'second-look-'+entries[position].slug+'.png';
       download.disabled=true;
       function finish(blob){
         if(sheet.isConnected&&!pending){

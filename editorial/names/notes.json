@@ -1,7 +1,6 @@
 {
   "acting-and-standing-by": [
     {
-      "slug": "action-bias",
       "title": "Action bias",
       "line": "Doing something can feel more responsible than waiting, even when waiting is the better bet.",
       "body": "A coach changes the lineup after a single loss. Asked what went wrong, she says, “I couldn’t just sit there.” The pressure to look useful can push us to act. Omission bias pulls the other way when we fear blame for intervening.",
@@ -10,7 +9,6 @@
   ],
   "causal-shortcuts": [
     {
-      "slug": "single-cause",
       "title": "Single-cause fallacy",
       "line": "A real cause can still be only part of the explanation.",
       "body": "The café adds outdoor tables and sells twenty more lemonades a day. Down the street, a takeaway sells twelve more too. The tables might help. So might the heat. The second café gives you a reason to question how much credit the tables deserve.",
@@ -19,7 +17,6 @@
   ],
   "associations-and-contagion": [
     {
-      "slug": "association",
       "title": "Evaluative conditioning",
       "line": "A feeling about one thing can rub off on another when they repeatedly appear together.",
       "body": "A café plays your favorite song in every ad. Soon the sight of its cup makes you smile. The cup never belonged to the singer. Pairing the two was enough. Magical contagion is the different intuition that actual contact leaves something behind.",
@@ -28,7 +25,6 @@
   ],
   "clusters-and-coincidences": [
     {
-      "slug": "clustering-illusion",
       "title": "Clustering illusion",
       "line": "A streak can look like a pattern with a cause, even when chance alone could easily produce it.",
       "body": "A playlist shuffles three songs by one artist into a row. You suspect a broken shuffle. But a random order allows neighbors. A player that always separates songs by the same artist has to enforce a rule to get that result.",
@@ -37,7 +33,6 @@
   ],
   "fluent-explanations": [
     {
-      "slug": "borrowed-expertise",
       "title": "Borrowed expertise",
       "line": "Someone who can repeat a good explanation may struggle to use it in a new situation.",
       "body": "A presenter walks through a perfect sales forecast. A shop owner asks how a week of closures would change the figures. The presenter starts the slides again. An unfamiliar example can reveal whether someone understands the method or remembers the script.",
@@ -46,7 +41,6 @@
   ],
   "empty-reasons": [
     {
-      "slug": "empty-jargon",
       "title": "Empty jargon",
       "line": "Grand language can make a claim sound precise while leaving its meaning unsettled.",
       "body": "“Our platform unlocks transformative value.” One buyer hears lower costs. Another hears quicker deliveries. They agree only until someone asks which number should change. Unlike a circular argument, this claim hasn’t said enough to go round in a circle.",
@@ -55,14 +49,12 @@
   ],
   "opportunity-cost": [
     {
-      "slug": "alternative-blindness",
       "title": "Alternative blindness",
       "line": "We can spend so long weighing two options that we miss a third.",
       "body": "Buy the projector or cancel film night? The library lends one for free. You can calculate the costs of the first two choices perfectly and still miss the best one if neither column in your comparison says “borrow.”",
       "terms": ["False dilemma", "False dichotomy", "Either or fallacy", "Overlooked alternatives"]
     },
     {
-      "slug": "volunteering",
       "title": "The value of a volunteer’s time",
       "line": "The most useful way to help depends on what the group needs and what you can offer instead.",
       "body": "A shelter needs both a fence painted and a jammed booking system fixed. Its only volunteer programmer picks up a brush. Before changing jobs, she asks who else can do each task. Money, companionship and the chance to learn can matter too.",
@@ -71,7 +63,6 @@
   ],
   "in-group-favoritism": [
     {
-      "slug": "not-invented-here",
       "title": "Not-invented-here syndrome",
       "line": "We can discount a useful idea simply because another team came up with it.",
       "body": "Your team rejects a checklist from another office as too fussy. A month later a colleague proposes almost the same list and everyone likes it. Compare the two versions without the department names. Which differences still matter?",
@@ -80,7 +71,6 @@
   ],
   "outcome-bias": [
     {
-      "slug": "alternative-outcomes",
       "title": "Alternative outcomes",
       "line": "Judge a decision against the range of things that could have happened when it was made.",
       "body": "A host orders food for eighty guests despite a hundred firm replies. A train cancellation keeps twenty people away. Dinner goes perfectly. Replay that choice on a night when the trains run on time and you can see the risk the host took.",
@@ -89,7 +79,6 @@
   ],
   "sampling-bias": [
     {
-      "slug": "length-bias",
       "title": "Length-biased sampling",
       "line": "A snapshot is more likely to catch things that last a long time.",
       "body": "Stop by a reading room at noon. A reader who stays four hours has more chances to be counted than one who stays ten minutes. To estimate a typical visit, sample people as they arrive and record when they leave.",
@@ -98,7 +87,6 @@
   ],
   "luck-and-skill": [
     {
-      "slug": "beginners-luck",
       "title": "Beginner’s luck",
       "line": "An early win can convince us we have a talent before we know how often we can repeat it.",
       "body": "Your first photo wins a local contest. Now you’re pricing studio space. The win is evidence that one picture impressed the judges. Several more shoots, including the ones you would rather forget, will tell you more about making a living at it.",
@@ -107,7 +95,6 @@
   ],
   "expectations": [
     {
-      "slug": "expectation-effect",
       "title": "Expectation effect",
       "line": "A label can change how we experience something even when the thing itself stays the same.",
       "body": "A tasting host pours the same tea into two cups and calls one a rare harvest. You notice a finer aroma in that cup. In a self-fulfilling prophecy, your expectations can change another person’s behavior. Here the tea never changes.",
@@ -116,7 +103,6 @@
   ],
   "novelty": [
     {
-      "slug": "novelty-bias",
       "title": "Novelty bias",
       "line": "It is easy to mistake the excitement of a new tool for evidence that it will replace an old one.",
       "body": "At a trade show, everyone tries the digital sketchpad. The pencils sit untouched. To decide what to stock next year, look at what the artists still reach for six months after the demonstration.",
@@ -125,7 +111,6 @@
   ],
   "first-and-last-impressions": [
     {
-      "slug": "primacy-in-impressions",
       "title": "Primacy in first impressions",
       "line": "The first thing you learn about someone can color how you interpret what comes next.",
       "body": "Meet a “careful” colleague and a long pause might sound thoughtful. Meet a “hesitant” one and the same pause might seem indecisive. You could remember every word of both introductions. The difference lies in what the pause means to you.",
@@ -134,7 +119,6 @@
   ],
   "rare-shocks": [
     {
-      "slug": "black-swan",
       "title": "Black swan",
       "line": "Some events with enormous consequences fall outside the possibilities we thought to consider.",
       "body": "A theater has plans for a broken spotlight, a sick actor and a power cut. Then a discovery under the stage turns the whole building into an archaeological site. Afterward, everyone remembers a clue. Beforehand, nobody put the possibility on the list.",
@@ -143,7 +127,6 @@
   ],
   "news-as-a-sample": [
     {
-      "slug": "news-illusion",
       "title": "News illusion",
       "line": "Keeping up with every development can feel like gaining useful knowledge.",
       "body": "You read twenty updates about a rail strike. The one piece of information you need is whether your train will run. Count how many updates changed your plans. A city reporter covering the same strike would have a different answer.",

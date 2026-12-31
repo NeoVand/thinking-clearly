@@ -1,8 +1,8 @@
 # How the name index works
 
-Each of the six family files is keyed by the original story ID. Those IDs keep working when the displayed name changes. Run `node scripts/assemble.cjs` after editing the index.
+Each family file uses the story ID to connect the text, citations and artwork. Public links and print filenames use the published title. Updating a title changes its URL. Run `node scripts/assemble.cjs` after editing the index.
 
-* **title** replaces the heading only. The old wording remains searchable.
+* **title** sets the published name. Put other established names in **aliases** and useful everyday descriptions in **terms**.
 * **aliases** are other names for substantially the same idea. These appear under the title, in the index, in the print edition and in the metadata on shared links. Avoid inventing a second name for symmetry.
 * **related** terms sit in the research notes. A mechanism, experiment, opposite effect or special case can help a reader find an entry without being its synonym.
 * **terms** capture everyday situations. They are search cues, never printed as formal names.
@@ -12,7 +12,7 @@ The reading paths are editorial associations for queries, including bibliographi
 
 ## Field notes
 
-These short companion essays have their own stable slugs, permalinks, and sharing cards. Use them when folding a concept into an existing label would erase an important distinction. The situations are fictional. The following references help distinguish some easily confused mechanisms.
+Each short companion essay has its own sharing card and a link under its parent. The build derives the last part of the URL from the note’s title. Use them when folding a concept into an existing label would erase an important distinction. The situations are fictional. The following references help distinguish some easily confused mechanisms.
 
 * [Bar-Eli and colleagues on action bias](https://www.sciencedirect.com/science/article/pii/S0167487006001048) distinguishes the pressure to act from a reluctance to intervene.
 * [Hofmann and colleagues on evaluative conditioning](https://pubmed.ncbi.nlm.nih.gov/20438144/) discusses pairing, which need not involve any physical contact.

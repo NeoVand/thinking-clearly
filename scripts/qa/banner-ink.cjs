@@ -29,7 +29,7 @@ const routes=['posters','life',...familyNames.map(s=>s.toLowerCase())];
         await page.addStyleTag({content:'.intro h1{background:'+(light?'white':'black')+'!important}.scrollwork{visibility:hidden}'});
         for(const route of routes){
           const plate=route+(small?'-small':'')+(light?'-day':'-night')+'.webp';
-          await page.evaluate(id=>location.hash=id,route);
+          await page.evaluate(id=>location.hash=id,route==='life'?'examples':route);
           const scene=page.locator('body[data-mode="'+route+'"] .intro h1 img.scene');
           await page.waitForFunction(id=>{
             const img=document.querySelector('body[data-mode="'+id+'"] .intro h1 img.scene:not([data-waiting])');

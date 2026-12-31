@@ -21,7 +21,11 @@ async function run(){
  p.setDefaultTimeout(5000);
  const goto=async(href)=>{
    await p.goto(base+'#'+href,{waitUntil:'domcontentloaded'});
-   await p.waitForFunction(s=>document.body.dataset.mode===s.split('/')[0]&&Boolean(document.querySelector('dialog[open]'))===(s.includes('/')&&!s.includes('/page-')),href);
+   await p.waitForFunction(([route,slug])=>{
+     if(document.body.dataset.mode!==(route==='examples'?'life':route))return false;
+     const reader=document.querySelector('dialog[open]');
+     return slug?reader&&selected?.slug===slug:!reader;
+   },href.split('/'));
    await p.evaluate(()=>document.fonts.ready);
  };
  const snap=async(tag)=>{if(offline)return;
@@ -61,11 +65,11 @@ async function run(){
   expect(await p.locator('.door').count()===familyNames.length,label,'map incomplete');
   if(width>=320&&height>=568)expect(await p.evaluate(()=>[...document.querySelectorAll('.legend')].every(e=>e.getBoundingClientRect().bottom<=innerHeight+5)),label,'last family below fold');
   if(keep)await snap(label+'-map');
-  for(let route of ['attention','posters','life','evidence/confirmation','chance/gambler','posters/inattentional-blindness']){
+  for(let route of ['attention','posters','examples','evidence/confirmation-bias','chance/gamblers-fallacy','posters/inattentional-blindness']){
     await goto(route);
     await check(label+' '+route);
     if(keep)await snap(label+'-'+route.replace('/','-'));
-    if(route==='posters'||route==='life'){
+    if(route==='posters'||route==='examples'){
       const ids=await p.locator('.deck a').evaluateAll(a=>a.map(x=>x.hash));
       expect(ids.length===ideaCount&&new Set(ids).size===ideaCount,label,route,'incomplete collection');
     }
@@ -80,7 +84,7 @@ async function run(){
   }
   if(quick)continue;
   if([1440,768,390,320].includes(width)||offline){
-    await goto('posters/confirmation');
+    await goto('posters/confirmation-bias');
     const issues=await p.evaluate(async isWebKit=>{
       const result=[],names=new Set();
       const sheet=document.querySelector('dialog');
@@ -105,7 +109,7 @@ async function run(){
         if(!sheet.querySelector('.suggestions')?.getAttribute('aria-label')||!scene||scene.naturalWidth<1000||!sheet.querySelector('.history-object img')?.naturalWidth||
           !sheet.querySelector('.comparison img')?.naturalWidth||sheet.querySelectorAll('.comparison p').length!==2||
           links.length!==3||links.some(link=>link.querySelector('img')?.src!==scene.src||
-          !link.querySelector('p')?.textContent||link.querySelector('h3')?.textContent.trim()!==lookup[link.hash.split('/')[1]]?.name)
+          !link.querySelector('p')?.textContent||link.querySelector('h3')?.textContent.trim()!==atlas.find(e=>e.slug===link.hash.split('/')[1])?.name)
           ||!sheet.querySelector('.lessons .quill')||!sheet.querySelector('.lessons .rose'))result.push('reading links or icons '+title);
         if(stories.length!==3||stories.some(p=>!p.alt||p.naturalWidth<100)||sheet.querySelectorAll('.case').length!==2||!details.querySelector('a[href^="https://"]'))result.push('assets '+title);
         if(sheet.scrollWidth>sheet.clientWidth+2||[...sheet.querySelectorAll('h1,h2,h3,p,.bar,.experiment,.read-on')].some(e=>e.scrollWidth>e.clientWidth+2))result.push('overflow '+title);
@@ -137,7 +141,7 @@ async function run(){
         // WebKit rate limits repeated navigation. Use the rendered article template
         // to inspect every layout there and exercise real paging separately.
         if(isWebKit){
-          const nextEntry=lookup[next.hash.split('/')[1]];
+          const nextEntry=atlas.find(e=>e.slug===next.hash.split('/')[1]);
           openSheet(study(nextEntry));
           window.experiments.mount(sheet,nextEntry.id);
         }else{
@@ -153,7 +157,7 @@ async function run(){
     expect(!issues.result.length,label,issues.result.join(', '));
   }
   if([390,1440].includes(width)){
-    for(const path of ['posters','life']){
+    for(const path of ['posters','examples']){
       await goto(path);
       // Try real scroll jumps first. Only then fetch every remaining print to
       // verify its file in both the served and the self-contained edition.
@@ -183,7 +187,7 @@ async function run(){
  // At the first three-column width the definition has the least room.
  // A split inside a word still fits the box, so an overflow check misses it.
  await p.setViewportSize({width:1041,height:860});
- await goto('posters/reconstructed-memory');
+ await goto('posters/reconstructive-memory');
  const split=await p.locator('#dialog-title').evaluate(title=>{
    const range=document.createRange();
    for(const m of title.textContent.matchAll(/[A-Za-z]+/g)){
@@ -207,20 +211,20 @@ async function run(){
  expect(await q.inputValue()==='camera','lost search');
  await p.locator('.clear').click();
  expect(await p.locator('.broadside').count()===ideaCount,'search reset');
- for(const id of ['confirmation','social-proof','sunk-cost','anchoring','planning']){
-   await goto('posters/'+id);
+ for(const slug of ['confirmation-bias','social-proof','sunk-cost-fallacy','anchoring','planning-fallacy']){
+   await goto('posters/'+slug);
    const activity=p.locator('.experiment');
    await p.locator('.jump').click();
-   expect(await activity.evaluate(el=>el.contains(document.activeElement)),id,'jump focus');
+   expect(await activity.evaluate(el=>el.contains(document.activeElement)),slug,'jump focus');
    const feedback=activity.locator('.exp-answer');
    const before=await feedback.innerText();
-   if(id==='sunk-cost')await activity.locator('input').press('ArrowRight');
+   if(slug==='sunk-cost-fallacy')await activity.locator('input').press('ArrowRight');
    else await activity.locator('button').first().click();
-   expect(await feedback.innerText()!==before,id,'no feedback');
-   await check(id+' active');
-   await snap(id+'-active');
+   expect(await feedback.innerText()!==before,slug,'no feedback');
+   await check(slug+' active');
+   await snap(slug+'-active');
  }
- await goto('posters/confirmation');
+ await goto('posters/confirmation-bias');
  await p.evaluate(()=>{
    const surface=document.querySelector('.spread');
    surface.dispatchEvent(Object.assign(new Event('touchstart',{bubbles:true}),{touches:[{clientX:286,clientY:420}]}));
@@ -229,7 +233,7 @@ async function run(){
  expect(await p.locator('#dialog-title').innerText()==='Social proof','swipe forward');
  await p.keyboard.press('ArrowLeft');
  expect(await p.locator('#dialog-title').innerText()==='Confirmation bias','arrow return');
- await goto('chance/gambler');
+ await goto('chance/gamblers-fallacy');
  await p.locator('#roll').click();
  expect(await p.locator('#roll').innerText()==='Roll again','reduced motion');
  await p.emulateMedia({reducedMotion:'no-preference'});

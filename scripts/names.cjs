@@ -1,10 +1,11 @@
-// Titles are editorial choices. Stable IDs identify the artwork, the sources
-// and every public URL, even if an earlier title is no longer on the page.
+// Private editorial keys tie together text and artwork. Published paths follow
+// the names readers see, for both full entries and shorter notes.
 const fs=require('node:fs');
 const {familyNames,perFamily}=require('./qa/catalogue.cjs');
 const {strict:assert}=require('node:assert');
 const catalogue={}, owners=new Map();
 const notes=require('../editorial/names/notes.json');
+const slug=s=>s.normalize('NFKD').toLowerCase().replace(/[’'\p{M}]/gu,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 for(const family of familyNames){
   const file=family.toLowerCase()+'.json';
   const expected=Object.keys(require('../editorial/essays/'+file));
@@ -29,10 +30,13 @@ for(const family of familyNames){
 for(const [id,entries] of Object.entries(notes)){
   assert(Object.hasOwn(catalogue,id),id);
   const keys=new Set();
-  for(const {slug,title,line,body,terms} of entries){
-    assert(/^[a-z][a-z-]+$/.test(slug)&&!keys.has(slug)&&slug!=='research',id);
+  for(const note of entries){
+    const {title,line,body,terms}=note;
+    const path=slug(title);
+    assert(/^[a-z][a-z-]+$/.test(path)&&!keys.has(path)&&path!=='research',id);
     assert(title&&line&&body&&Array.isArray(terms),id);
-    keys.add(slug);
+    keys.add(path);
+    note.slug=path;
   }
 }
 // A route from a familiar expression to a relevant essay is not an alias.
@@ -47,6 +51,7 @@ const readings=require('../editorial/names/reading-paths.json').map(({lookups,ma
   return {lookups,ideas};
 }).filter(({lookups})=>lookups.length);
 fs.writeFileSync('edition/names.js','// Generated from editorial/names by scripts/names.cjs\n'+
+  'const slug = '+slug.toString()+';\n'+
   'const vocabulary = '+JSON.stringify(catalogue,null,2)+';\n'+
   'const readingPaths = '+JSON.stringify(readings)+';\n');
 console.log('Indexed names for',Object.keys(catalogue).length,'ideas.');

@@ -15,14 +15,14 @@ const base=process.env.EDITION_URL||pathToFileURL('edition/index.html').href;
     const errors=[];
     p.on('pageerror',e=>errors.push(e.message));
     p.setDefaultTimeout(process.env.EDITION_URL?22000:5000);
-    const selectedIdea=async(id)=>{
-      await p.waitForFunction(id=>selected?.id===id&&document.querySelector('dialog[open] h1')?.textContent===lookup[id].name,id);
+    const selectedIdea=async(slug)=>{
+      await p.waitForFunction(slug=>selected?.slug===slug&&document.querySelector('dialog[open] h1')?.textContent===selected.name,slug);
       await p.evaluate(()=>document.fonts.ready);
     };
     // Intercept clipboard writes in the test page only.
     await p.setViewportSize({width:390,height:844});
-    await p.goto(base+'#posters/confirmation/research');
-    await selectedIdea('confirmation');
+    await p.goto(base+'#posters/confirmation-bias/research');
+    await selectedIdea('confirmation-bias');
     const article=p.locator('.folio-notes details[open]');
     assert.ok(await article.locator('summary').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<8));
     await p.goto(base+'#posters/denominator-neglect/research');
@@ -44,11 +44,11 @@ const base=process.env.EDITION_URL||pathToFileURL('edition/index.html').href;
     await p.locator('dialog[open]').waitFor({state:'hidden'});
     for(const [width,height] of [[1440,900],[820,1060],[390,844],[320,568]]){
       await p.setViewportSize({width,height});
-      for(const start of ['all','value','life','posters']){
-        await p.goto(base+'#'+start+'/sunk-cost'+(['life','posters'].includes(start)?'/value':''));
-        await selectedIdea('sunk-cost');
+      for(const start of ['posters','value','examples','examples/value']){
+        await p.goto(base+'#'+start+'/sunk-cost-fallacy');
+        await selectedIdea('sunk-cost-fallacy');
         const sheet=p.locator('dialog:not(.object-view)');
-        if(start==='all'){
+        if(start==='posters'){
           const opener=sheet.locator('.history-object');
           await opener.focus();
           await p.keyboard.press('Enter');
@@ -65,22 +65,25 @@ const base=process.env.EDITION_URL||pathToFileURL('edition/index.html').href;
         if(width>1040)await sheet.locator('.turn-scene').click();
         await sheet.locator('summary').click();
         const target=sheet.locator('.link-idea').last();
-        const id=await target.evaluate(a=>a.hash.split('/')[1]);
+        const slug=await target.evaluate(a=>a.hash.split('/').at(-1));
+        const name=await target.locator('h3').textContent();
         await target.focus();
         await target.scrollIntoViewIfNeeded();
         const top=await sheet.evaluate(d=>d.scrollTop);
         await p.keyboard.press('Enter');
-        await selectedIdea(id);
+        await selectedIdea(slug);
+        assert.equal(await sheet.locator('h1').textContent(),name);
         assert.equal(await sheet.evaluate(d=>d.scrollTop),0);
         await p.goBack();
-        await selectedIdea('sunk-cost');
+        await selectedIdea('sunk-cost-fallacy');
         assert.ok(await sheet.evaluate(d=>d.querySelector('details').open));
         assert.ok(await target.evaluate(a=>document.activeElement===a));
         assert.ok(Math.abs(await sheet.evaluate(d=>d.scrollTop)-top)<3,'back position '+width+' from '+start);
         if(width>1040)assert.equal(await sheet.locator('.turn-scene span').textContent(),'2 / 2');
         await p.keyboard.press('Escape');
         await sheet.waitFor({state:'hidden'});
-        if(start==='life'||start==='posters')assert.equal(await p.locator('.wall-topics [aria-current=true]').getAttribute('data-group'),'value');
+        assert.equal(p.url(),base+'#'+start);
+        if(start==='examples/value'||start==='value')assert.equal(await p.locator('.wall-topics [aria-current=true]').getAttribute('data-group'),'value');
       }
     }
     assert.deepEqual(errors,[]);

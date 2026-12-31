@@ -30,7 +30,7 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       assert.equal(await p.locator('#theme').count(),1);
     }
     const open=async route=>{
-      await p.evaluate(hash=>location.hash=hash,route);
+      await p.evaluate(hash=>location.hash=hash,route==='life'?'examples':route);
       await p.waitForFunction(r=>document.body.dataset.mode===r&&!document.documentElement.classList.contains('changing-scene'),route);
     };
     const titleBounds=new Map();
@@ -103,7 +103,7 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     const gate=new Promise(resolve=>{release=resolve});
     await p.route('**/art/press-0.webp*',async r=>{await gate;await r.continue()},{times:1});
     await open('posters');
-    const first=p.locator('.broadside[href="#posters/confirmation"]');
+    const first=p.locator('.broadside[href="#posters/confirmation-bias"]');
     const print=first.locator('img:not([data-playing])');
     await first.locator('.at-press').waitFor();
     const before=await print.boundingBox();
@@ -129,7 +129,7 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     await p.emulateMedia({reducedMotion:'no-preference'});
     await p.locator('html[data-motion=on]').waitFor();
     await p.evaluate(async()=>{
-      for(const hash of ['life','posters','map','chance','evidence']){
+      for(const hash of ['examples','posters','map','chance','evidence']){
         location.hash=hash;
         await new Promise(requestAnimationFrame);
       }

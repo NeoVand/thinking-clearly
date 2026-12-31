@@ -31,8 +31,9 @@ async function run(){
         const path=e.id==='inattentional-blindness'?'ornaments/whale':'folio/'+e.plate;
         if(!print.images.some(m=>m.path===path&&m.h>550&&m.alt)||
            !e.cases.every(c=>print.images.some(m=>m.alt===c[2]&&m.mask)))bad.push(e.id+' cuts');
-        if(!book.lines.some(l=>l.href==='#posters/'+e.id)||
-           book.lines.filter(l=>l.href.startsWith('#item-')).length!==3)bad.push(e.id+' links');
+        const related=book.lines.filter(l=>l.href.startsWith('#item-'));
+        if(!book.lines.some(l=>l.href==='#posters/'+e.slug)||related.length!==3||
+           related.some(l=>lookup[l.href.slice(6)]?.name!==l.s))bad.push(e.id+' links');
         for(const page of [book,print]){
           const boxes=page.images.map(m=>({x:m.x+3,y:m.y+4,r:m.x+m.w-3,b:m.y+m.h-4}));
           for(const {s,t,x,y} of page.lines){
@@ -76,7 +77,7 @@ async function run(){
     assert.equal(await buttons.count(),ideaCount);
     const description=await viewer.getByRole('img').getAttribute('aria-label');
     for(const part of await p.evaluate(()=>[wall[0].name,wall[0].thought,wall[0].idea]))assert.ok(description.includes(part));
-    await save(viewer,'second-look-confirmation.png',2400,3600);
+    await save(viewer,'second-look-confirmation-bias.png',2400,3600);
     await p.keyboard.press('ArrowLeft');
     await ready();
     assert.equal(await viewer.locator('.print-count').textContent(),ideaCount+' of '+ideaCount);

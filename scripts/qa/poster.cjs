@@ -52,7 +52,7 @@ const stylesheet=`
    const cut=(path,alt='')=>'<img src="art/'+path+'.webp" alt="'+escapeText(alt)+'">';
    const story=e=>{
      const art=e.id==='inattentional-blindness'?'A whale breaches beside a small lighthouse.':window.folioArt[e.plate]||e.art;
-     return `<a href="${home}#posters/${e.id}"><figure>${cut(window.posterPortrait(e),art)}
+     return `<a href="${home}#posters/${e.slug}"><figure>${cut(window.posterPortrait(e),art)}
         <figcaption><h3>${escapeText(e.name)}</h3><p>${escapeText(e.line)}</p></figcaption></figure></a>`;
    };
    const chapter=(g,i)=>{

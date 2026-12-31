@@ -71,7 +71,7 @@
     transition?.skipTransition();
     const next=location.hash.slice(1)||'map';
     if(!canMove()||!document.startViewTransition||covered()||next.includes('/')||
-       next===document.body.dataset.mode||root.classList.contains('eclipse')){
+       readRoute().view===document.body.dataset.mode||root.classList.contains('eclipse')){
       render();
       return;
     }

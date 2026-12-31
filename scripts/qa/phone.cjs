@@ -18,7 +18,7 @@ const sizes=[[365,640],[640,365],[320,568],[568,320],[375,667],[390,844],[844,39
     const issues=await p.locator('header nav').evaluate(async(nav,{active,binding,bottom})=>{
       const errors=[],frame=getComputedStyle(nav,'::before'),fixed=getComputedStyle(nav).position==='fixed';
       const links=[...nav.querySelectorAll('a')];
-      if(links.map(a=>a.hash).join()!=='#map,#posters,#life')errors.push('destinations');
+      if(links.map(a=>a.hash).join()!=='#map,#posters,#examples')errors.push('destinations');
       const current=links.filter(a=>a.matches('[aria-current="page"]'));
       if(active && (current.length!==1||current[0].hash!=='#'+active))errors.push('current tab');
       if(!binding){
@@ -113,16 +113,16 @@ const sizes=[[365,640],[640,365],[320,568],[568,320],[375,667],[390,844],[844,39
   assert.ok(await p.locator('#share').isVisible());
   await p.locator('#more').tap();
   await checkNav(null,null);
-  await p.locator('#phone-tools nav [href="#life"]').tap();
+  await p.locator('#phone-tools nav [href="#examples"]').tap();
   await p.locator('.vignette').first().waitFor();
-  await checkNav('life','day');
+  await checkNav('examples','day');
   await p.locator('header nav [href="#posters"]').tap();
   await p.locator('.broadside').first().waitFor();
   await checkNav('posters','day');
-  await p.locator('header nav [href="#life"]').tap();
+  await p.locator('header nav [href="#examples"]').tap();
   await p.locator('.vignette').first().waitFor();
   await p.evaluate(()=>window.scrollBy(0,900));
-  await checkNav('life','day');
+  await checkNav('examples','day');
   await p.locator('header nav [href="#map"]').tap();
   await p.locator('.compass').waitFor();
   await checkNav('map','day');
