@@ -184,6 +184,22 @@ fs.mkdirSync(folder,{recursive:true});
       await p.keyboard.press('Escape');
       await sheet.waitFor({state:'hidden'});
       assert.deepEqual(await read(),[],'reduced motion on direct visit, page turn and close');
+      if(phone){
+        // A shared link renders the article before the playback script runs.
+        await p.emulateMedia({reducedMotion:'no-preference'});
+        portraitRequests=0;
+        await p.goto(t+'&shared#posters/confirmation');
+        await page('confirmation');
+        await sheet.locator('.margin-print img[data-playing]').waitFor();
+        assert.equal(portraitRequests,0,'a direct phone link should not load the hidden portrait');
+        await Promise.all([
+          p.waitForResponse('**/art/folio/0.webp*'),
+          p.setViewportSize({width:844,height:390})
+        ]);
+        await sheet.locator('.full-plate').waitFor();
+        await clean();
+        assert.equal(await sheet.locator('.only-study').count(),0,'rotation should reveal the full portrait');
+      }
       await p.close();
     }
     assert.deepEqual(errors,[]);

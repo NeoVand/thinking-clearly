@@ -16,17 +16,17 @@
  [data-theme=dark] .wall .print-mark{color:var(--chalk)}
 }
 .intro h1{
-  width:100%;aspect-ratio:1774/441;display:grid;align-items:center;
+  width:100%;aspect-ratio:21/4;display:grid;align-items:center;
   position:relative;font:italic 750 8.8cqw/1 var(--reading);text-align:center;
 }
 .intro h1 span{position:absolute;left:0;right:0;opacity:0}
 .intro h1:has([data-waiting]) span{opacity:1}
 .intro .scene{width:100%;height:100%;position:absolute;inset:0}
-.intro{margin:clamp(10px,.85cqw,17px) auto 0}
-.voyage{position:relative}
-.voyage .scrollwork{position:absolute;display:grid;place-items:center;width:100%;left:0;bottom:1.1cqw}
+.intro{margin:0 auto}
+.voyage{position:relative;padding-bottom:max(6px,58px - 4cqw)}
+.voyage .scrollwork{position:absolute;display:grid;place-items:center;width:100%;left:0;bottom:.6cqw}
 .voyage .search{
-  width:49.5cqw;height:clamp(50px,4.78cqw,95px);
+  width:43cqw;height:clamp(48px,4.1cqw,80px);
   border:1.6px solid var(--ink);
   box-shadow:0 0 0 .24cqw var(--paper),0 0 0 .36cqw #a26614,0 0 0 .51cqw #f6c76c,0 0 0 .65cqw #27160c;
   gap:1.24cqw;padding:.28cqw .43cqw .28cqw 1.56cqw;
@@ -34,26 +34,26 @@
 [data-theme=dark] .index .voyage .search{
   box-shadow:0 0 0 .26cqw #081624,0 0 0 .41cqw #e3a248,0 0 0 .54cqw #26170b;
 }
-.voyage .search input{font-size:clamp(19px,1.98cqw,39px)}
+.voyage .search input{font-size:clamp(19px,1.66cqw,31px)}
 .voyage .search>.ink-mark{width:clamp(20px,2.2cqw,43px);height:auto}
 .voyage .search .submit{width:max(40px,3.6cqw)}
 .voyage .search .clear{font-size:max(16px,1.32cqw)}
 /* Gilded leaf terminals to either side of the search. */
 .scrollwork .crest{
-  position:absolute;top:50%;width:11.5cqw;height:auto;right:74.2%;transform:translateY(-45%);
+  position:absolute;top:50%;width:8.5cqw;height:auto;right:71%;transform:translateY(-45%);
   fill:#ffcd5a;stroke:#452412;stroke-width:1.35;overflow:visible;pointer-events:none
 }
-.scrollwork .crest+svg{left:74.2%;right:auto;transform:translateY(-45%) scaleX(-1)}
+.scrollwork .crest+svg{left:71%;right:auto;transform:translateY(-45%) scaleX(-1)}
 .voyage:focus-within .crest{fill:#ffde86}
 @media(max-width:970px){
-  .voyage{padding-bottom:12px}
+  .voyage{padding-bottom:27px}
   .voyage .search{width:56cqw;gap:12px;padding:4px 5px 4px 14px}
   .scrollwork svg.crest{right:77%;width:10cqw}
   .scrollwork .crest+svg{left:77%}
 }
 @media(max-width:695px){
-  .intro h1{aspect-ratio:2.30;font-size:14cqw}
-  .voyage{padding-bottom:34px}
+  .intro h1{aspect-ratio:40/19;font-size:14cqw}
+  .voyage{padding-bottom:clamp(31px,54px - 4cqw,41px)}
   .voyage .scrollwork{bottom:5px}
   .scrollwork .crest{display:none}
   .voyage .search{
@@ -161,12 +161,6 @@
 /* All gallery headings use the same page width, without rectangular frames. */
 @media screen and (min-width:1151px) and (min-aspect-ratio:29/20){
   .wall .deck .broadside .impression .quote{min-height:44cqi}
-}
-@media screen and (min-width:1981px){
-  .intro .scene{
-    --sides:linear-gradient(90deg,transparent,#000 3.2% 96.8%,transparent);
-    mask-image:var(--sides);
-  }
 }
 /* Let the grain show through the unprinted edges. */
 .index #shelf .cuts{
@@ -375,19 +369,4 @@ html:not([data-local-files]) .wall .broadside .impression{
 }
 @media print{
   .chapter-turn{display:none}
-}
-
-/* Let the Posters engraving keep its original sky, octopus and ship.
-   Carve the bottom of its unbroken sea into individual ripples. */
-.voyage .intro .scene{
- mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 300' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1200V280C1167 275 1154 306 1102 285C1036 257 1025 303 967 288S903 278 867 287S796 300 746 282S649 294 611 291S531 273 491 286S417 297 373 284S308 278 277 289S211 293 169 285S139 272 71 289Q36 300 0 284Z'/%3E%3Cpath d='M0 287Q31 306 82 288Q38 309 0 289ZM86 287Q122 273 153 285Q121 277 86 287ZM146 285Q206 308 249 296Q206 304 146 285ZM252 296C304 286 321 267 374 289C326 274 304 289 252 296ZM256 298L282 292L272 296ZM374 287Q428 306 475 294Q421 302 374 287ZM463 295C505 282 531 274 575 290C536 279 505 286 463 295ZM551 287Q628 309 663 288Q625 300 551 287ZM675 287Q716 272 751 287Q714 276 675 287ZM753 288Q795 307 854 294Q789 303 753 288ZM811 297C875 297 895 270 946 289C897 276 879 300 811 297ZM924 285Q995 309 1035 289Q990 300 924 285ZM1005 296C1027 293 1063 266 1102 290Q1073 272 1017 296ZM1099 287Q1139 309 1190 285Q1136 302 1099 287Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat,var(--sides,linear-gradient(black,black));
- mask-composite:intersect;
-}
-/* The original café plate is a wider panorama than the chapter engravings. */
-@media(min-width:696px){
- [data-mode=life] .intro h1{aspect-ratio:5}
-}
-[data-mode=life] .intro .scene{
- mask-image:linear-gradient(transparent,#000 5% 90%,transparent),var(--sides,linear-gradient(#000,#000));
- mask-composite:intersect;
 }

@@ -39,6 +39,7 @@ jobs:
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:4179/ -o /dev/null
           node scripts/qa/devices.cjs --quick
           node scripts/qa/families.cjs
+          node scripts/qa/banner-ink.cjs
           node scripts/qa/marks-motion.cjs
           node scripts/qa/gaze.cjs
           node scripts/qa/walls.cjs

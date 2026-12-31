@@ -23,7 +23,7 @@ const stylesheet=`
  h1{margin-top:13px;font:italic 750 37px/1.05 News,Georgia;letter-spacing:-.016em;color:var(--red)}
  section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:18px 23px;flex:1;min-height:0;margin:12px 0}
  main{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
- .heading h2 img{width:100%;height:173px}
+ .heading h2 img{width:100%;height:138px}
  .heading p{justify-content:center;font:italic 750 27px/1.1 News,Georgia;color:var(--red);letter-spacing:-.02em;gap:17px;margin:4px 0 6px}
  .heading p img{width:24%;height:26px}
  .heading p img:first-child{transform:scaleX(-1)}

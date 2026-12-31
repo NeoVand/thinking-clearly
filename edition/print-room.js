@@ -113,7 +113,7 @@
     c.canvas.chapters.push({x:x/4800,y:(y+1320)/6000,w:1574/4800,h:2660/6000});
     c.save();
     c.globalCompositeOperation='multiply';
-    c.drawImage(banner,x-652,y,1304,1304*banner.naturalHeight/banner.naturalWidth);
+    c.drawImage(banner,x-752,y+20,1504,1504*banner.naturalHeight/banner.naturalWidth);
     type(c,'italic 765 * News',58,-.015);
     c.fillStyle=red;
     c.fillText(g.prompt,x,y+379);

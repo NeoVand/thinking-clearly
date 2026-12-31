@@ -6,7 +6,7 @@ const modes = ['map','posters','life'];
 const views = ['Map','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
 // Keep each revised animation and its resting print on the same cache key.
-const asset = window.resolvePlate || (path=>path+'?edition='+(path.startsWith('art/frontispieces/')?14:/(?:night[013]|confirmation)\.(gif|webp)$/.test(path)?7:6));
+const asset = window.resolvePlate || (path=>path+'?edition='+(path.startsWith('art/frontispieces/')?15:/(?:night[013]|confirmation)\.(gif|webp)$/.test(path)?7:6));
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');

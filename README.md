@@ -74,7 +74,7 @@ npm run review
 
 ## Artwork
 
-The six chapters, Posters and Examples use [32 illustrated headings](edition/art/frontispieces/). Each has a wide and a compact composition in daylight and at night. The [three design studies and image generation prompts](art/edition/frontispieces/) trace the route from screenshots of the earlier site to the original lettering and scenery. The [second set of illustration prompts](art/edition/bestiary/) covers the illustrated characters. The [Posters lettering](art/edition/press/) keeps the octopus and ship from the original gallery.
+The six chapters, Posters and Examples use [32 illustrated headings](edition/art/frontispieces/). Each has a wide and a compact composition in daylight and at night. The [three design studies and image generation prompts](art/edition/frontispieces/) trace the route from screenshots of the earlier site to the original lettering and scenery. The [second set of illustration prompts](art/edition/bestiary/) covers the illustrated characters. The [new engraving prompts](art/edition/harbour/) cover the figures, the sea and the harbor. On wide screens the figures flank the original lettering, with generous space for the phrases underneath. The phone versions place the lettering above the drawings. Both editions have open ink edges so the paper shows through.
 
 The [editorial review](editorial/review) records historical sources, numerical checks and revisions for all six families. The [reading room artwork](art/edition/reading-room) includes the prompts for the six small engravings beside History and the carved edge on the example illustrations.
 

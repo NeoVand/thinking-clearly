@@ -176,6 +176,9 @@
   }
 
   window.beginTurn=(last,next)=>{
+    // A direct visit draws the article before motion.js starts. Choose the
+    // visible print before layout can request the hidden portrait.
+    root.dataset.motion ??= quiet.matches?'off':'on';
     waiting?.disconnect();
     waiting=null;
     if(next)return ()=>develop(sheet.querySelector('.full-plate'),next);
