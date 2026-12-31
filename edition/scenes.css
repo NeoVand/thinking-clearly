@@ -1,11 +1,6 @@
 /* Marginal history with a short path back to the original sources. */
 .folio .second .lessons{display:block;border:none}
 .folio .lessons h2{white-space:nowrap}
-.history-cut{
-  display:block;width:44%;aspect-ratio:2.23;margin-left:auto;
-  background:var(--history-cut) center / contain no-repeat;
-}
-html[data-theme=light] .history-cut{mix-blend-mode:multiply}
 .folio .lessons h2 .quill{width:1em;height:1em}
 .folio .lesson .history-links{margin-top:.32em;column-gap:.85em}
 .history-links a{text-underline-offset:.19em;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
@@ -62,7 +57,6 @@ html[data-theme=light] .history-cut{mix-blend-mode:multiply}
    display:grid;align-items:center;grid-template-columns:1fr 2.6fr;gap:1cqw 4cqw
  }
  .folio .second .lessons h2{grid-column:1;margin:0;flex-wrap:wrap;justify-content:center}
- .history-cut{order:-1;width:100%;height:8.4cqw;margin:0}
  .folio .casebook .case{display:flow-root}
  .folio .casebook .case-print{float:left;width:43%;margin:.3em .9em .3em 0}
  .casebook .case-text{padding:0}

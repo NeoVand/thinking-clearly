@@ -500,6 +500,10 @@ const stories = {
     "history": "In 1942, psychologist Abraham Luchins asked people to measure water using jars of different sizes. After several puzzles that called for the same calculation, many went on using it even when a shorter solution was available.",
     "historySources": [
       [
+        "Luchins (1942), how a familiar method can get in the way",
+        "https://doi.org/10.1037/h0093502"
+      ],
+      [
         "British Journal of General Practice, Luchins and the water jars",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC6774710/"
       ]
@@ -1481,7 +1485,7 @@ const stories = {
       [
         "The pumpkin sort",
         "An eight-pound pumpkin is the smallest in the heavyweight basket. You move it to the lightweight basket, where it’s the biggest. The average weight in each basket rises. The total weight of the harvest stays the same.",
-        "Two pumpkins start the same size. One swells until it dwarfs the other."
+        "The smallest pumpkin in a basket of large ones moves to the other basket, where it’s the biggest."
       ]
     ],
     "action": "When both groups seem to improve, check who moved. Compare that person’s score with each group’s original average. Recalculate the averages with everyone back in their original groups.",
@@ -1495,6 +1499,10 @@ const stories = {
     ],
     "history": "A joke attributed to humorist Will Rogers claimed that people moving from Oklahoma to California raised the average intelligence of both states. In 1985 Alvan Feinstein and colleagues borrowed his name for a similar puzzle they found in cancer statistics.",
     "historySources": [
+      [
+        "Feinstein, Sosin & Wells (1985), the Will Rogers phenomenon",
+        "https://pubmed.ncbi.nlm.nih.gov/4000199/"
+      ],
       [
         "Sormani (2009), the story behind the name",
         "https://pubmed.ncbi.nlm.nih.gov/20106348/"
@@ -1579,6 +1587,10 @@ const stories = {
     ],
     "history": "In an 1877 lecture, Francis Galton described growing sweet peas from unusually large and small seeds. The next generation tended to be less extreme in size. In 1886 he used the word “regression” for a similar pattern in the heights of parents and children.",
     "historySources": [
+      [
+        "Galton (1877), the sweet pea experiment",
+        "https://pdf.galton.org/essays/1870-1879/galton-1877-roy-soc-typical-laws-heredity.pdf#page=9"
+      ],
       [
         "Galton (1886), regression in seed sizes and family heights",
         "https://pdf.galton.org/essays/1880-1889/galton-1886-jaigi-regression-stature.pdf"
@@ -2892,7 +2904,7 @@ const stories = {
       [
         "A paper souvenir",
         "You keep concert tickets on your phone. At checkout, the box for a printed souvenir is already checked. You leave it alone and end up paying for a paper ticket and postage you never intended to buy.",
-        "Three tickets printed with mountain scenery spread apart."
+        "A checked box on a printer sends a paper concert ticket curling out of the slot."
       ],
       [
         "A generous gesture",
@@ -3021,7 +3033,7 @@ const stories = {
       [
         "The lily pond",
         "Lily pads cover an eighth of the pond. Their coverage doubles each week, so you book a gardener for next month. After one week they cover a quarter of the pond. After two they cover half. By the third week the pond is full.",
-        "A red water lily opens on a floating green pad."
+        "New lily pads grow around a red water lily until almost no water is visible."
       ]
     ],
     "action": "Write down the current amount. For each period, apply the growth rate to the latest total. If it doubles, multiply by two each time. For 10% growth, multiply by 1.1.",
@@ -3448,12 +3460,12 @@ const stories = {
       [
         "The family canoe",
         "At every reunion your brother tells the story of the red canoe. You can picture the red paint peeling off the bow. Then someone brings out a photo from that trip. There’s the peeling paint, but the canoe is yellow.",
-        "A paddler steers a yellow canoe through the waves."
+        "The canoe in a memory changes from yellow to red. A photograph shows the yellow boat."
       ],
       [
         "A helpful witness",
         "A bicycle disappears outside the library. Another witness mentions a wicker basket. Soon you’re describing the weave to the owner as if you’d seen it that morning. She tells you she left the basket at home.",
-        "Flowers bloom in a wicker basket on a red bicycle."
+        "A basket appears in a thought bubble and then on the bicycle. A photograph shows the bare handlebars."
       ]
     ],
     "action": "Write down your own account before comparing notes. When you add a detail later, record who supplied it so you can tell what you saw from what you heard.",
@@ -3496,7 +3508,7 @@ const stories = {
       [
         "Tea for two",
         "In a murder mystery, the duchess pours tea from a red pot. The camera cuts to the butler. When it cuts back, she’s pouring from a blue pot. You watched her both times, but you only notice the switch when someone rewinds the scene.",
-        "Steam lifts the lid of a red teapot as the pot turns blue."
+        "A red teapot steams. The camera cuts to the butler. When it returns, the pot is blue."
       ],
       [
         "The last proof",
@@ -3510,7 +3522,7 @@ const stories = {
     "sources": [
       [
         "Rensink, O’Regan & Clark (1997), spotting changes between pictures",
-        "https://cim.mcgill.ca/~clark/vmrl/web-content/papers/jjclark_psych_sci_1997.pdf#page=1"
+        "https://www2.psych.ubc.ca/~rensink/publications/download/PsychSci97-RR.pdf"
       ],
       [
         "Simons & Levin (1998), swapping strangers mid-conversation",
@@ -3522,6 +3534,10 @@ const stories = {
       [
         "McConkie & Zola (1979), changes during reading",
         "https://experts.illinois.edu/en/publications/is-visual-information-integrated-across-successive-fixations-in-r/"
+      ],
+      [
+        "Rensink, O’Regan & Clark (1997), spotting changes between pictures",
+        "https://www2.psych.ubc.ca/~rensink/publications/download/PsychSci97-RR.pdf"
       ]
     ],
     "plate": "p81",
@@ -3808,7 +3824,7 @@ const stories = {
       [
         "One blind draw",
         "You win a dollar if you draw a red jelly bean with your eyes closed. One bowl has a single red bean in ten. A bigger bowl has seven in a hundred. All that red looks tempting, but the small bowl gives you a 10% chance against 7%.",
-        "A red jelly bean jumps between a big bowl and a small one."
+        "A magnifying glass moves over two bowls of beans, one with seven winners in a hundred and one with one in ten."
       ],
       [
         "The lucky drum",
@@ -3875,6 +3891,10 @@ const stories = {
     ],
     "history": "Karl Pearson discussed a reversal like this in 1899, and George Udny Yule examined the problem in 1903. The paradox took Edward Simpson’s name after his 1951 paper asked how to interpret comparisons when groups are combined.",
     "historySources": [
+      [
+        "Simpson (1951), interpreting comparisons in tables",
+        "https://doi.org/10.1111/j.2517-6161.1951.tb00088.x"
+      ],
       [
         "Stanford Encyclopedia of Philosophy, when comparisons reverse",
         "https://plato.stanford.edu/entries/paradox-simpson/"

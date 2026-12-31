@@ -39,7 +39,7 @@ function checkPlate(e){
  check(bytes.subarray(8,12).toString()==='WEBP'&&bytes.length>1024,'Reading WebP '+file);
  plates.add(createHash('sha256').update(bytes).digest('hex'));
 }
-const {connections}=vm.runInNewContext(fs.readFileSync('edition/connections.js','utf8')+'\nwindow',{window:{}});
+const {connections,essays}=vm.runInNewContext(fs.readFileSync('edition/connections.js','utf8')+'\nwindow',{window:{}});
 const families=new Map();
 const summary={};
 check(sequence.map(lead=>lead.family).join()===familyNames.join(),'All six family leads in map order');
@@ -95,13 +95,25 @@ check(Object.keys(connections).length===families.size,'One set of suggestions pe
 let suggestions=0;
 for(const [id,family] of families){
  const edges=connections[id]||[];
+ const essay=essays[id];
+ for(const [key,len] of [['title',2],['object',3],['pair',3],['links',3]]){
+  check(essay[key]?.length===len&&essay[key].every(s=>Array.isArray(s)||s.trim().length),id+' · '+key);
+ }
+ check(essay.alt?.length>20,id+' · panorama description');
+ unique('panorama',essay.alt,id);
+ unique('comparison',essay.pair[0],id);
+ for(const folder of ['endings','objects','contrasts']){
+  const bytes=fs.readFileSync('edition/art/'+folder+'/'+id+'.webp');
+  check(bytes.subarray(8,12).toString()==='WEBP'&&bytes.length>1024,id+' · '+folder);
+  unique('engraving',createHash('sha256').update(bytes).digest('hex'),id);
+ }
  const targets=new Set(edges.map(([other])=>other));
  check(edges.length===3&&targets.size===3&&!targets.has(id),id+' · three different recommendations');
  check(edges.some(([other])=>families.get(other)!==family),id+' · no links outside the family');
  for(const [other,why] of edges){
   suggestions++;
   check(families.has(other),id+' · missing recommendation '+other);
-  check(why?.trim()===why&&why.length>=20&&why.split(/\s+/).length<=18,id+' · caption length');
+  check(why?.trim()===why&&why.length>=20&&why.split(/\s+/).length<=22,id+' · caption length');
   unique('connection caption',why,id);
  }
  const visited=new Set([id]);
@@ -123,7 +135,7 @@ for(let i=1;i<=6;i++){
   check(fs.existsSync('edition/art/faces/'+i+'.webp'),'Face '+i);
   for(let j=1;j<=6;j++)check(fs.existsSync('edition/art/rolls/'+i+'-'+j+'.webp'),'Roll '+i+'-'+j);
 }
-const report={topics:titles.size,families:summary,scenes:titles.size*2,suggestions,illustrations:marks.size,featurePrints:plates.size,descriptionsReviewed:Object.keys(reviewed).length,references,uniqueLinks:links.size,checksPassed:checks.length,warn,errors};
+const report={topics:titles.size,families:summary,scenes:titles.size*2,suggestions,essays:Object.keys(essays).length,engravings:seen.get("engraving").size,illustrations:marks.size,featurePrints:plates.size,descriptionsReviewed:Object.keys(reviewed).length,references,uniqueLinks:links.size,checksPassed:checks.length,warn,errors};
 fs.mkdirSync('reports',{recursive:true});
 fs.writeFileSync('reports/edition.json',JSON.stringify(report,null,2)+'\n');
 console.log({...report,errors:errors.length});

@@ -9,37 +9,91 @@
     `--dusk-horizon:${printURL('print-house/night-'+index)};`+
     `--pocket-shore:${printURL('phone/print-house/shore-'+index)};`+
     `--pocket-night:${printURL('phone/print-house/night-'+index)};`+
-    `--tailpiece:${printURL('print-house/ornament-'+index)};`+
-    `--history-cut:${printURL('readings/history-'+index)};`;
+    `--tailpiece:${printURL('print-house/ornament-'+index)};`;
   // Matte-free mobile prints stay transparent when a phone puts the
   // scrolling reader on a separate compositing layer. The original URLs
   // remain the desktop sources and the portable edition uses blob URLs.
   const pocket = (key,day,night) =>
     `--day-${key}:${printURL('phone/atelier/'+day)};--dusk-${key}:${printURL('phone/nocturne/'+night)};`;
   const spot = name=>{
-    const night = name==='swift' ? 'reader-swallow' : 'reader-'+name;
+    const night = 'reader-'+name;
     return `<img class="spot ${name}" src="${etching(name)}" style="${pocket('spot',name,night)}" alt="" aria-hidden="true">`;
   };
   const row = (symbol,title,text)=>`<div class="observation"><dt>${symbol}${title}</dt><dd>${escapeText(text)}</dd></div>`;
 
   function also(e) {
-    const prints = window.connections[e.id].map(([id,why])=>{
+    const {title,links,alt}=window.essays[e.id];
+    // The three crops share a single request. Each follows its own caption
+    // when the reader reflows from a panorama into a narrow column.
+    const src=asset('art/endings/'+e.id+'.webp');
+    const prints=links.map(([id,stage,caption],i)=>{
       const target=lookup[id];
-      // A linked idea may be outside the current chapter or filtered wall.
       const href=mode==='posters'||activeList.includes(target)?pathFor(target):'#'+slug(target.family)+'/'+id;
-      return `<a class="link-idea" href="${href}">
-        <div class="link-print">${img(target.plate,target.art,'thumbnail')}</div>
+      return `<a class="link-idea" href="${href}" aria-labelledby="link-title-${i}" aria-describedby="link-note-${i}">
+        <div class="story-third"><img src="${src}" alt="" width="1086" height="362" loading="lazy" decoding="async"></div>
         <div class="link-copy">
-          <span class="link-family">${familyLabel(target.family)}</span>
-          <h3>${escapeText(target.name)} ${icon('next')}</h3>
-          <p>${escapeText(why)}</p>
+          <span class="moment">${escapeText(stage)}</span>
+          <h3 id="link-title-${i}">${escapeText(target.name)}</h3>
+          <p id="link-note-${i}">${escapeText(caption)}</p>
         </div>
       </a>`;
     }).join('');
     return `<section class="related" aria-labelledby="related-title">
-      <h2 id="related-title">${spot('swift')}See also${spot('swift')}</h2>
-      <div class="suggestions">${prints}</div>
+      <span class="related-kicker">See also</span>
+      <h2 id="related-title">${escapeText(title[0])} <i>${escapeText(title[1])}</i></h2>
+      <div class="suggestions" role="group" aria-label="${escapeText(alt)}">${prints}</div>
     </section>`;
+  }
+
+  function comparison(e){
+    const [question,trap,exception]=window.essays[e.id].pair;
+    return `<section class="comparison" aria-labelledby="comparison-question">
+      <div class="comparison-topic">
+        <img src="${asset('art/contrasts/'+e.id+'.webp')}" alt="" width="298" height="298" loading="lazy" decoding="async">
+        <h2 id="comparison-question">${escapeText(question)}</h2>
+      </div>
+      <div><h3>The trap</h3><p>${escapeText(trap)}</p></div>
+      <div><h3>But sometimes…</h3><p>${escapeText(exception)}</p></div>
+    </section>`;
+  }
+
+  function historyObject(e){
+    const [,title]=window.essays[e.id].object;
+    return `<button type="button" class="history-object" aria-haspopup="dialog"
+      aria-label="View illustration, ${escapeText(title)}" title="${escapeText(title)}">
+      <img width="298" height="298" alt="" class="object-ink" src="${asset('art/objects/'+e.id+'.webp')}">
+      ${icon('search')}
+    </button>`;
+  }
+
+  function studyObject(e){
+    const [year,title,caption]=window.essays[e.id].object;
+    // Put the work depicted here ahead of other milestones in the same history.
+    const sources=[...e.historySources].sort(([a],[b])=>Number(b.includes(year))-Number(a.includes(year)));
+    const view=document.createElement('dialog');
+    view.className='object-view';
+    view.setAttribute('aria-labelledby','object-caption');
+    view.innerHTML=`<button type="button" aria-label="Close illustration" autofocus>${icon('close')}</button>
+      <img width="298" height="298" src="${asset('art/objects/'+e.id+'.webp')}" alt="">
+      <div class="object-label">Illustrated history · ${escapeText(year)}</div>
+      <h2 id="object-caption">${escapeText(title)}</h2>
+      <p>${escapeText(caption)}</p>
+      <div class="object-references">${sources.map(([name,url])=>
+        `<a href="${escapeText(url)}" target="_blank" rel="noreferrer">${escapeText(name)} ${icon('up')}</a>`).join('')}</div>`;
+    document.body.append(view);
+    const close=()=>view.close();
+    view.querySelector('button').addEventListener('click',close);
+    view.addEventListener('click',event=>{
+      if(event.target!==view)return;
+      const r=view.getBoundingClientRect();
+      if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();
+    });
+    window.addEventListener('hashchange',close,{once:true});
+    view.addEventListener('close',()=>{
+      window.removeEventListener('hashchange',close);
+      view.remove();
+    },{once:true});
+    view.showModal();
   }
 
   function notes(e) {
@@ -157,7 +211,7 @@
         </section>
         <aside class="second">
           <section class="lessons">
-            <h2>${spot('quill')}History<span class="history-cut" aria-hidden="true"></span></h2>
+            <h2>${spot('quill')}History${historyObject(e)}</h2>
             <div class="lesson">
               <p>${escapeText(e.history)}</p>
               <div class="history-links">${historyLinks(e)}</div>
@@ -168,6 +222,7 @@
         </aside>
       </div>
       ${experiment}
+      ${comparison(e)}
       ${notes(e)}
       ${also(e)}
       <footer class="read-on">
@@ -178,6 +233,7 @@
   };
 
   document.querySelector('dialog').addEventListener('click',event=>{
+    if(event.target.closest('.history-object'))return studyObject(selected);
     if(event.target.closest('.turn-page')){
       turnBy(1);
       return;

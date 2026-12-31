@@ -1,0 +1,129 @@
+/* The object shares the space already set aside for the chapter ornament.
+   Its enlarged view has its own focus and scroll position. */
+.history-object {
+  margin-inline-start:auto;position:relative;display:grid;place-items:center;
+  width:38%;max-width:146px;height:clamp(66px,6.35cqw,119px);
+  flex:none;cursor:zoom-in;
+}
+.history-object img { position:absolute;width:100%;height:100%;object-fit:contain }
+.history-object svg {
+  position:absolute;bottom:0;right:0;width:clamp(17px,1.24cqw,24px);height:auto;
+  color:var(--accent);
+}
+.history-object:is(:hover,:focus-visible) svg { color:var(--lake) }
+.object-view {
+  background:var(--paper) var(--grain) center / 620px auto;
+  background-blend-mode:multiply;width:min(92vw,560px);
+  max-height:90dvh;text-align:center;padding:28px clamp(21px,5vw,48px);
+  border-radius:5px;
+}
+.object-view::backdrop { background:rgba(7,16,23,.68) }
+.object-view>button { position:absolute;top:7px;right:7px;width:46px;height:46px;display:grid;place-items:center }
+.object-view>button svg { width:20px;height:20px }
+.object-view>img { display:block;width:min(60%,250px,33dvh);height:auto;margin:0 auto 16px }
+.object-label,.comparison h3,.moment,.related-kicker {
+  color:var(--accent);font:800 clamp(17px,1.58cqw,27px)/1.1 var(--caps);letter-spacing:.045em
+}
+.object-label {font-size:18px}
+.object-view h2 {font-size:clamp(30px,6vw,42px);margin:.2em 0 .28em;text-wrap:balance}
+.object-view p {font:460 clamp(19px,3.4vw,22px)/1.31 var(--reading);text-wrap:pretty}
+.object-references {margin-top:16px}
+.object-references a {font:610 15px/1.4 DM,sans-serif;display:block;color:var(--lake);padding:9px 0;text-wrap:balance}
+.object-references a:hover {text-decoration:underline}
+.object-references svg {width:1em;height:1em;vertical-align:middle}
+@media(min-width:681px) and (max-width:1040px) {
+  .history-object {order:-1;margin:auto;width:90%;height:13cqw}
+}
+@media(max-width:680px){
+  .history-object {height:clamp(70px,21cqw,96px)}
+}
+html[data-theme=light] :is(.history-object,.object-view>img,.comparison-topic img,.story-third) {mix-blend-mode:multiply}
+html[data-theme=dark] :is(.object-ink,.object-view>img,.comparison-topic img,.story-third img) {filter:brightness(.93) saturate(.94)}
+
+/* One change in the circumstances, two different judgments. */
+.comparison {
+  margin-inline:var(--folio-side);padding-block:clamp(24px,2.5cqw,46px);
+  display:grid;grid-template-columns:1.15fr 1fr 1fr;align-items:baseline;
+  gap:3.1cqw;border-bottom:1px solid var(--rule-color);
+}
+.comparison-topic {display:flex;align-items:center;gap:5%;align-self:center}
+.comparison-topic img {width:34%;height:auto;flex:none}
+.comparison-topic h2 {font:italic 700 clamp(23px,2.02cqw,39px)/1.1 var(--display);letter-spacing:-.045em;text-wrap:pretty}
+.comparison h3 {font-size:clamp(19px,1.61cqw,31px);margin:0 0 .25em}
+.comparison>div:last-child h3 {color:var(--lake)}
+.comparison p {font:450 clamp(18px,1.49cqw,28px)/1.27 var(--reading);letter-spacing:-.012em;text-wrap:pretty}
+@media (max-width:1040px) {
+  .comparison {grid-template-columns:1fr 1fr;gap:18px 5cqw}
+  .comparison-topic {grid-column:1/-1;gap:4%;justify-content:center}
+  .comparison-topic img {width:13%}
+  .comparison-topic h2 {font-size:clamp(24px,3.5cqw,33px);max-width:28ch}
+}
+@media (max-width:620px) {
+  .comparison {grid-template-columns:1fr;gap:16px}
+  .comparison-topic img {width:26%}
+  .comparison-topic h2 {font-size:clamp(23px,6.18cqw,31px)}
+  .comparison h3 {font-size:21px}
+  .comparison p {font-size:clamp(18px,4.6cqw,22px)}
+}
+
+/* A single three-part scene, read from left to right. */
+.related {
+  max-width:1600px;margin:auto;padding:clamp(28px,3.2cqw,58px) 0 clamp(34px,3.7cqw,72px);
+  width:95%;text-align:center;container-type:inline-size
+}
+.related-kicker {
+  display:flex;align-items:center;justify-content:center;gap:.7em;
+  text-transform:uppercase;letter-spacing:.13em;font-size:clamp(14px,1.37cqw,22px)
+}
+.related-kicker:before,.related-kicker:after {
+  content:"";width:3.7em;height:2px;background:currentColor;
+  clip-path:polygon(0 45%,88% 0,100% 45%,88% 100%,0 60%)
+}
+.related-kicker:after {transform:scaleX(-1)}
+.related h2 {
+  font:670 clamp(35px,4.3cqw,69px)/1.05 var(--display);letter-spacing:-.053em;
+  margin:.15em auto .39em;max-width:95%;text-wrap:balance;
+}
+.related h2 i {font-weight:700}
+.suggestions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.link-idea {display:block;min-width:0;position:relative}
+.story-third {width:100%;aspect-ratio:1;overflow:hidden}
+.story-third img {display:block;max-width:none;width:300%;height:100%}
+.link-idea:nth-child(2) img {margin-left:-100%}
+.link-idea:nth-child(3) img {margin-left:-200%}
+.link-copy {padding:1.25cqw 1.42cqw 0}
+.link-idea h3 {
+  font:685 2.29cqw/1.1 var(--display);letter-spacing:-.048em;text-wrap:balance;
+  margin:.19em 0 .32em;transition:color .18s ease
+}
+.link-idea:is(:hover,:focus-visible) h3 {
+  color:var(--accent);text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.14em
+}
+.link-idea p {
+  font:440 clamp(17px,1.69cqw,27px)/1.23 var(--reading);text-wrap:pretty;
+  letter-spacing:-.014em;max-width:31ch;margin:auto
+}
+@media(max-width:850px){
+  .related {width:91%;max-width:610px}
+  .related h2 {font-size:clamp(30px,8.5cqw,46px);line-height:1.03;margin:.25em auto .68em}
+  .related h2 i {display:block}
+  .suggestions {grid-template-columns:1fr;row-gap:clamp(23px,6.2cqw,34px)}
+  .link-idea {display:grid;grid-template-columns:38% minmax(0,1fr);gap:3.2%;align-items:center;text-align:left}
+  .link-idea:nth-child(2) {grid-template-columns:minmax(0,1fr) 38%;padding-left:1.4%}
+  .story-third {mask-image:linear-gradient(to right,black 74%,transparent)}
+  .link-idea:nth-child(2) .story-third {grid-column:2;grid-row:1;mask-image:linear-gradient(to right,transparent,black 19% 81%,transparent)}
+  .link-idea:nth-child(3) .story-third {mask-image:linear-gradient(to left,black 74%,transparent)}
+  .link-copy {min-width:0;padding:0}
+  .link-idea h3 {font-size:clamp(20px,5.6cqw,30px);line-height:1.06;overflow-wrap:anywhere}
+  .link-idea p {max-width:none;font-size:clamp(17px,4.62cqw,22px);margin:0}
+  .moment {font-size:clamp(15px,4.35cqw,19px)}
+}
+@media(max-width:365px){
+  .link-idea {grid-template-columns:30% minmax(0,1fr)}
+  .link-idea:nth-child(2) {grid-template-columns:minmax(0,1fr) 30%}
+}
+@media(prefers-reduced-motion:reduce){.link-idea h3{transition:none}}
+@media print{
+  .history-object svg {display:none}
+  .comparison {break-inside:avoid}
+}

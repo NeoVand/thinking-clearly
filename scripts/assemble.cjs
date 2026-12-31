@@ -11,3 +11,5 @@ const contents=Object.fromEntries(plates.map(({title,part,cover},i)=>{
 }));
 fs.writeFileSync('edition/stories.js','// Generated from editorial/ by scripts/assemble.cjs\nconst stories = '+JSON.stringify(contents,null,2)+';\n');
 console.log('Compiled',plates.length,'stories with',Object.keys(alts).length,'reviewed illustration descriptions.');
+
+require('./essays.cjs');

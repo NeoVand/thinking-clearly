@@ -234,10 +234,6 @@
     text-wrap:pretty;
   }
   .folio .citations a+a { border-top:1px solid var(--rule-color) }
-  .folio .related { max-width:none;padding-block:7cqw 0 }
-  .folio .link-idea h3 { font-size:clamp(21px,5.7cqw,29px) }
-  .folio .link-idea h3 .ink-mark { display:none }
-  .folio .link-idea p { line-height:1.25;font-size:clamp(17px,4.45cqw,21px) }
   .folio .read-on {
     gap:2cqw;
     border-color:var(--rule-color);

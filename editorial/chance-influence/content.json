@@ -200,6 +200,10 @@
     "history": "A joke attributed to humorist Will Rogers claimed that people moving from Oklahoma to California raised the average intelligence of both states. In 1985 Alvan Feinstein and colleagues borrowed his name for a similar puzzle they found in cancer statistics.",
     "historySources": [
       [
+        "Feinstein, Sosin & Wells (1985), the Will Rogers phenomenon",
+        "https://pubmed.ncbi.nlm.nih.gov/4000199/"
+      ],
+      [
         "Sormani (2009), the story behind the name",
         "https://pubmed.ncbi.nlm.nih.gov/20106348/"
       ]
@@ -269,6 +273,10 @@
     ],
     "history": "In an 1877 lecture, Francis Galton described growing sweet peas from unusually large and small seeds. The next generation tended to be less extreme in size. In 1886 he used the word “regression” for a similar pattern in the heights of parents and children.",
     "historySources": [
+      [
+        "Galton (1877), the sweet pea experiment",
+        "https://pdf.galton.org/essays/1870-1879/galton-1877-roy-soc-typical-laws-heredity.pdf#page=9"
+      ],
       [
         "Galton (1886), regression in seed sizes and family heights",
         "https://pdf.galton.org/essays/1880-1889/galton-1886-jaigi-regression-stature.pdf"

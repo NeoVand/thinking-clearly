@@ -14,7 +14,7 @@
   }
   function registerInk(){
     const focus=document.activeElement?.closest('.case,.link-idea');
-    const image=focus?.querySelector('.case-print,.link-print')||sheet.querySelector('.hero-plate');
+    const image=focus?.querySelector('.case-print,.story-third')||sheet.querySelector('.hero-plate');
     if(!image)return;
     const box=image.getBoundingClientRect();
     if(!box.width||box.bottom<0||box.top>=innerHeight)return;

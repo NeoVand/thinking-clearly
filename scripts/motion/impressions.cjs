@@ -3,7 +3,7 @@
 const {sharp}=require('./stage.cjs');
 const ids=[15,19,18,21,24,26,25,28,27,47,52,54,55,1,16,8,7,62,67,64,68,69,70,75,77,80,31,30,29,34,38,36,40,81,82,83,84,85,86,87,88,89].map(i=>'p'+i);
 const maps=Array.from({length:6},(_,i)=>'map'+i);
-const revised=new Set([...ids,...maps]);
+const revised=new Set([...ids,...maps,'s134','s141','s160','s161','s162']);
 const source='art/edition/impressions/';
 // The opening pose, extremes and holds are selected on the contact sheet.
 // A return follows adjacent drawings unless the artist finished a full cycle.
@@ -19,6 +19,13 @@ const direction={
   p81:{start:3},p82:{start:2},p83:{start:0,to:12},
   p84:{start:5,to:13},p85:{start:12},p86:{start:2},
   p87:{start:3},p88:{start:0,to:14},p89:{start:2},
+  // The printer feeds forwards only. Hold the filled pond and the
+  // corrected photograph long enough to absorb the final distinction.
+  s134:{loop:true,start:6},
+  s141:{loop:true,path:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,15,15,15,15]},
+  s160:{loop:true,path:[0,1,2,3,4,5,6,7,8,9,10,11,11,11,12,13,14,15,15,15,15]},
+  s161:{loop:true,path:[0,1,2,3,4,5,6,7,8,9,10,11,11,12,13,14,15,15,15]},
+  s162:{loop:true,path:[0,1,2,3,4,4,5,6,7,7,8,9,10,11,11,12,13,14,15,15]},
   map1:{to:11},map3:{start:3}
 };
 function order({from=0,to=15,loop=false,start=from,skip=[],path}={}){

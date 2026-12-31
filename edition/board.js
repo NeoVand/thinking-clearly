@@ -6,7 +6,7 @@ const modes = ['map','posters','life'];
 const views = ['Map','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
 // Keep each revised animation and its resting print on the same cache key.
-const asset = window.resolvePlate || (path=>path+'?edition='+(path.startsWith('art/frontispieces/')?15:/(?:night[013]|confirmation)\.(gif|webp)$/.test(path)?7:6));
+const asset = window.resolvePlate || (path=>path+'?edition='+(/\/(?:s69|s134|s141|s160|s161|s162|s176)\.(?:gif|webp)$/.test(path)?8:path.startsWith('art/frontispieces/')?15:/(?:night[013]|confirmation)\.(gif|webp)$/.test(path)?7:6));
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');
@@ -27,7 +27,7 @@ for(const name of ['sprig','foot']){
  document.documentElement.style.setProperty('--'+name,'url("'+etching(name)+'")');
 }
 const nightPrint=name=>asset('art/nocturne/'+name+'.webp');
-for(const [name,key] of Object.entries({impression:'reader-impression',swallow:'reader-swallow',cat:'reader-cat',coast:'coast'})){
+for(const [name,key] of Object.entries({impression:'reader-impression',cat:'reader-cat',coast:'coast'})){
   document.documentElement.style.setProperty('--night-'+name,'url("'+nightPrint(key)+'")');
 }
 const icon=window.inkIcon;
@@ -508,7 +508,7 @@ document.getElementById('about').addEventListener('click',()=>{
  guide.showModal();
 });
 window.addEventListener('keydown',ev=>{
- if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.matches('input,select')||ev.target.closest('dialog.about'))return;
+ if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.target.matches('input,select')||ev.target.closest('dialog.about,dialog.object-view'))return;
  if(ev.key==='/'&&(!dialog.open||selected)){
    ev.preventDefault();
    findIdeas();
@@ -561,7 +561,7 @@ dialog.addEventListener('click',ev=>{
 let startTouch;
 window.addEventListener('touchstart',ev=>{
  const touch=ev.touches[0];
- startTouch=ev.touches.length===1&&!ev.target.closest('input,select,button,summary,dialog.about,.share-options,.finder')&&touch.clientX>24&&touch.clientX<innerWidth-24?touch:null;
+ startTouch=ev.touches.length===1&&!ev.target.closest('input,select,button,summary,dialog.about,dialog.object-view,.share-options,.finder')&&touch.clientX>24&&touch.clientX<innerWidth-24?touch:null;
 },{passive:true});
 window.addEventListener('touchend',ev=>{
  if(!startTouch)return;

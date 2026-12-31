@@ -1,0 +1,482 @@
+{
+  "anchoring": {
+    "title": [
+      "At the camera",
+      "auction"
+    ],
+    "links": [
+      [
+        "contrast-effect",
+        "In the window",
+        "After the $2,000 professional camera, even the $800 model beside it looks cheap."
+      ],
+      [
+        "winners-curse",
+        "Under the hammer",
+        "You win by $200. Every other dealer put the camera’s resale value below your bid."
+      ],
+      [
+        "default-effect",
+        "On the bill",
+        "You pay extra for a leather case because the auction house had already ticked the box."
+      ]
+    ],
+    "alt": "Two cameras in a window, a red camera under the auctioneer’s gavel and a leather case with coins.",
+    "pair": [
+      "Is $650 a fair price for this camera?",
+      "The seller asked $800. Getting $150 off feels like a victory until you find the same camera for $480 elsewhere.",
+      "Three cameras with the same lens and similar wear recently sold for $650. Those sales tell you what buyers actually paid."
+    ],
+    "art": "Used-camera auction. A pair of different-sized cameras in a chic shop window, big expensive camera beside a smaller one | a single coveted vintage rangefinder with vivid RED leather beside large wooden auctioneer's gavel, auction queue behind | a gleaming camera lens and beautiful velvet and leather camera case on a receipt beside stacked gold coins."
+  },
+  "contrast-effect": {
+    "title": [
+      "The day the sofa",
+      "moved in"
+    ],
+    "links": [
+      [
+        "decoy-effect",
+        "On the tour",
+        "A smaller flat at the same rent makes the big one look irresistible. You abandon the cheaper studio."
+      ],
+      [
+        "planning",
+        "On the stairs",
+        "You allow an hour for the move. Last time, getting the sofa up the stairs took that long."
+      ],
+      [
+        "hedonic-adaptation",
+        "A month later",
+        "You invite friends over to admire the huge living room. A month later it’s where you fold laundry."
+      ]
+    ],
+    "alt": "An apartment building, movers carrying a red sofa and the same sofa covered in laundry.",
+    "pair": [
+      "Should the baker sweeten the lemon tart?",
+      "You taste it right after a spoonful of caramel. Once you rinse your mouth, the tart tastes just right.",
+      "Every guest will get a spoonful of caramel followed by the tart. What matters is how the two taste together."
+    ],
+    "art": "Moving apartments. A grand, tall golden apartment building in the city | packing crates, long slim floor lamp and overstuffed red upholstered sofa being moved | that red sofa arranged in cozy teal living room, laundry casually heaped upon it, sunshine gradually turning to evening."
+  },
+  "framing": {
+    "title": [
+      "Will the roses",
+      "beat the bride?"
+    ],
+    "links": [
+      [
+        "cherry-picking",
+        "The sales pitch",
+        "The courier shows you its punctuality record for sunny Saturdays. You’re getting married in the rainy season."
+      ],
+      [
+        "misleading-averages",
+        "The small print",
+        "The average delay is ten minutes. Nine bouquets arrived on time. One was a hundred minutes late."
+      ],
+      [
+        "outcome-bias",
+        "Down the aisle",
+        "Your bouquet arrives just in time. You decide your partner was silly to suggest a backup."
+      ]
+    ],
+    "alt": "A van full of roses, a pocket watch beside parcels and a bride with a red bouquet.",
+    "pair": [
+      "How bad is a 5% chance of delay?",
+      "Hearing “five late deliveries in a hundred” makes you reject the same courier you liked at “95% on time.”",
+      "The flowers must be there before the ceremony. Paying for earlier delivery could make sense even if the risk is small."
+    ],
+    "art": "Wedding deliveries. A handsome red flower delivery van driving down a sunny lane, roses in the back | parcels and flowers beneath a LARGE pocket watch, a pair of dark clouds above | beautiful smiling dark-haired bride in ivory veil with an enormous scarlet bouquet at her outdoor wedding, petals blowing in the air."
+  },
+  "first-and-last-impressions": {
+    "title": [
+      "What sold you",
+      "the perfume?"
+    ],
+    "links": [
+      [
+        "halo-effect",
+        "The campaign",
+        "The actress in the ad has exquisite taste in clothes. You assume she knows a fine perfume, too."
+      ],
+      [
+        "associations-and-contagion",
+        "The first spray",
+        "One whiff takes you back to your grandmother’s rose garden. You’re already fond of this perfume."
+      ],
+      [
+        "decision-fatigue",
+        "Bottle number six",
+        "You’ve spent all afternoon choosing gifts. You buy the bottle nearest the till just to finish."
+      ]
+    ],
+    "alt": "A film star presenting perfume, roses over a garden gate and three crystal bottles.",
+    "pair": [
+      "Does the order of the interviews matter?",
+      "You remember the first candidate’s handshake and the last one’s joke. Who spotted the budget error in the middle?",
+      "Everyone tackled the same budget problem. You wrote down each result before the next interview. The first candidate really did catch the most errors."
+    ],
+    "art": "Scent counter. A glamorous 1950s film actress promoting a golden bottle of perfume | a beautiful old garden of red roses and white lilies rambling over a wrought iron gate | a seductive cluster of three cut crystal perfume bottles in different sizes gleaming on velvet, one scarlet."
+  },
+  "salience": {
+    "title": [
+      "The trouble with",
+      "the tea set"
+    ],
+    "links": [
+      [
+        "base-rate-neglect",
+        "At the stall",
+        "Those gilt rims look antique. You forget that almost all the cups at this market are modern replicas."
+      ],
+      [
+        "anchoring",
+        "The first offer",
+        "The stallholder asks $90. You offer $75 before looking up what a set like this usually costs."
+      ],
+      [
+        "sunk-cost",
+        "Back home",
+        "A replacement cup costs more than another set. You order one anyway because you’ve already paid for these."
+      ]
+    ],
+    "alt": "A crowd at a market stall, rose-patterned china and the price of replacing a damaged cup.",
+    "pair": [
+      "Should a single complaint come first?",
+      "One angry video about the logo gets everyone’s attention. Forty people still need refunds for duplicate charges.",
+      "The video shows a kettle catching fire. Checking whether the rest of the batch is safe can take priority."
+    ],
+    "art": "Flea market. Several customers clustered excitedly around an antique tea stall with striped awning | Stack of elaborately patterned ivory and blue teacups and saucers with a red rose on top cup and a blank swinging price tag | same red rose pattern chipped cup and shiny coins on table with old glue pot."
+  },
+  "inattentional-blindness": {
+    "title": [
+      "A night at",
+      "the recital"
+    ],
+    "links": [
+      [
+        "unfinished-tasks",
+        "In the audience",
+        "You put your phone away, but you’re still composing the last line of an unfinished email."
+      ],
+      [
+        "change-blindness",
+        "After the blackout",
+        "When the lights return, her blue ribbon is red. You watched both scenes and missed the switch."
+      ],
+      [
+        "peak-end-rule",
+        "The curtain call",
+        "A dazzling leap and a triumphant bow are what you remember. The long, slow middle slips away."
+      ]
+    ],
+    "alt": "A distracted audience member, a dancer with a red ribbon and flowers at the curtain call.",
+    "pair": [
+      "Can you trust the person who counted every turn?",
+      "Asked whether a dog crossed the stage, the parent says no. Counting the turns left little attention for anything else.",
+      "Asked whether the dancer managed eight turns, that same parent may be your best witness. That’s exactly what they watched."
+    ],
+    "art": "Dance recital. Pensive worried father in audience in closeup, checking a small phone | a ballerina in white tutu with a big red bow in her hair twirling on stage, vibrant folding curtains | bowing ballerina clutching flowers, cheering audience tossing roses."
+  },
+  "missing-signals": {
+    "title": [
+      "All quiet at",
+      "the pottery shop"
+    ],
+    "links": [
+      [
+        "salience",
+        "A broken jug",
+        "One spectacular photo of broken pottery gets a meeting. A dozen reports of missing orders sit unread."
+      ],
+      [
+        "sampling-bias",
+        "The follow-up",
+        "You ask shoppers at the counter about delivery. People who order exclusively online never get a vote."
+      ],
+      [
+        "limits-of-induction",
+        "The new website",
+        "The contact form worked for years. You assume it still does after the switch to a new server."
+      ]
+    ],
+    "alt": "A broken pot in a parcel, regulars at a pottery shop and a computer showing an envelope.",
+    "pair": [
+      "Do fewer complaints mean happier customers?",
+      "Orders are steady, but even routine delivery questions have stopped. A test message through your contact form never arrives.",
+      "Orders are steady, questions still come through and fewer parcels arrive broken. Now the drop in complaints fits the other evidence."
+    ],
+    "art": "Mail order shop. A dramatic torn-open parcel spilling broken red pottery | group of loyal older shoppers outside tiny corner ceramics shop | big closeup computer laptop showing envelope pictogram, its cable unplugged, red background."
+  },
+  "availability-heuristic": {
+    "title": [
+      "The long walk",
+      "home"
+    ],
+    "links": [
+      [
+        "clusters-and-coincidences",
+        "On the pass",
+        "Two club members snapped chains on their birthdays. How many birthdays and breakdowns did you check?"
+      ],
+      [
+        "opportunity-cost",
+        "In the saddlebag",
+        "Packing the spare chain means leaving your puncture kit behind. Which would you rather have miles from home?"
+      ],
+      [
+        "hindsight-bias",
+        "At the roadside",
+        "Pushing the bike home on a flat, you’re sure you knew all along which tool you’d need."
+      ]
+    ],
+    "alt": "A cyclist under gathering clouds, a spare chain in a red bag and a rider walking home.",
+    "pair": [
+      "When is memory a decent guide to repairs?",
+      "You remember pushing the bike six miles after a broken chain. The five flats you fixed in minutes barely register.",
+      "You’ve kept track of every repair and can recall the quick ones as well as the disasters. Your estimate matches the log."
+    ],
+    "art": "Bicycle tour. A cyclist pedaling along sunny mountain road toward storm clouds | Open red bicycle pannier full of heavy steel chain and tools, prominent links | exhausted cyclist wearing a red jacket pushing his bike with flat tire along dark rainy mountain road."
+  },
+  "the-identifiable-victim": {
+    "title": [
+      "At Pickle’s",
+      "shelter"
+    ],
+    "links": [
+      [
+        "salience",
+        "At the gate",
+        "A big red arrow points to Pickle’s appeal. You walk past the list of animals needing care."
+      ],
+      [
+        "affect-heuristic",
+        "In the clinic",
+        "Pickle licks your chin. Suddenly you’re sure he’d be safe around your cat. Nobody’s tested that yet."
+      ],
+      [
+        "opportunity-cost",
+        "At the kennels",
+        "Your gift buys a special bed for Pickle or blankets for three other pups. Which would you fund?"
+      ]
+    ],
+    "alt": "A puppy’s poster, a vet cuddling the puppy and three more puppies looking out from their kennels.",
+    "pair": [
+      "Should a picture change who gets a coat?",
+      "Four families report the same need. You move one to the front because you can picture the boy’s face.",
+      "The form says his sleeves are short. The photo shows they end at his elbows. Now you know just how badly he needs a replacement."
+    ],
+    "art": "Animal rescue. A big bright scarlet painted arrow on a poster of an adorable shaggy tan puppy with a bandaged paw | kindly smiling veterinarian in teal with a stethoscope cuddling that puppy | three other hopeful little pups behind kennel railings with food bowls, red blanket."
+  },
+  "news-as-a-sample": {
+    "title": [
+      "The violinist",
+      "who missed his train"
+    ],
+    "links": [
+      [
+        "sampling-bias",
+        "On the platform",
+        "The railway surveys passengers on board. The violinist left behind on the platform won’t appear in the results."
+      ],
+      [
+        "availability-heuristic",
+        "In the paper",
+        "You’ve read his story so often that missed trains seem common. You can’t recall a single uneventful commute."
+      ],
+      [
+        "the-identifiable-victim",
+        "At the concert",
+        "Hearing him play, you offer to cover his taxi fare. A fund for stranded passengers left you cold."
+      ]
+    ],
+    "alt": "A musician left behind at the station, a train on the front page and a violinist in concert.",
+    "pair": [
+      "Can the headlines tell the railway what to fix?",
+      "Cancellations make the front page. Routine ten-minute delays cost passengers more time over the month but barely get a mention.",
+      "The railway wants to understand the sudden rush of calls about cancellations. Reading what passengers saw in the paper could explain it."
+    ],
+    "art": "Railway delay. A stranded young fiddler with a violin case waiting on a small station platform under a red signal as train recedes | an old broadsheet newspaper with bold engraved image of a stalled train, columns only as fine texture, folded on seat | a young violinist boy plays at a grand concert in black tie, a spotlit bow."
+  },
+  "novelty": {
+    "title": [
+      "A cake with",
+      "all the extras"
+    ],
+    "links": [
+      [
+        "information-bias",
+        "At the scales",
+        "You save the weight of every spoonful to your phone. You use the same recipe every time."
+      ],
+      [
+        "present-bias",
+        "At the counter",
+        "Yesterday you planned to wash up before dessert. Now that the frosting is on, the dishes can wait."
+      ],
+      [
+        "hedonic-adaptation",
+        "By the third cake",
+        "Once, watching your recipe appear on screen was half the fun. Now the scales live on a shelf."
+      ]
+    ],
+    "alt": "A scale and a phone, a lemon cake amid dirty dishes and a notebook on a sack of flour.",
+    "pair": [
+      "Is the fancy watering can worth it?",
+      "You try seven spray settings in the shop. Your one fern gets its water from a saucer.",
+      "You’re choosing an afternoon activity for a gardening club. Trying out all seven settings together is the point."
+    ],
+    "art": "Kitchen gadgets. Crimson mechanical kitchen scales weighing a bowl of flour, phone beside them | half-finished lemon cake draped in soft swirls of frosting on a cake stand, many unwashed pots and wooden spoons in background | beautiful notebook with a pencil on a flour sack, scale half hidden on dusty upper shelf."
+  },
+  "affect-heuristic": {
+    "title": [
+      "Beneath",
+      "the apple trees"
+    ],
+    "links": [
+      [
+        "confirmation",
+        "The orchard",
+        "You’ve decided to buy. You reread the glowing review of the cottage and dismiss two warnings about damp."
+      ],
+      [
+        "probability-neglect",
+        "The crack",
+        "The inspector lowers the estimated risk of collapse from 10% to 0.01%. You’re exactly as frightened."
+      ],
+      [
+        "halo-effect",
+        "The keys",
+        "The agent has impeccable manners. Somehow you’re ready to trust his judgment about the foundations, too."
+      ]
+    ],
+    "alt": "A cottage behind apple trees, a crack above the door and a smiling agent with keys.",
+    "pair": [
+      "Should the orchard change your offer?",
+      "A crack like this made you request an inspection yesterday. Today you’re in love with the trees and ready to skip it.",
+      "You get the same inspection you’d ask for elsewhere. You still bid more because you’ll enjoy the orchard every summer."
+    ],
+    "art": "House hunting. Sunlit golden cottage in lush apple orchard, generous red apples in foreground | large jagged black crack in the plaster over a teal front door | distinguished smiling estate agent in a red bowtie, brass keys in foreground, branches full of apples."
+  },
+  "the-professional-lens": {
+    "title": [
+      "Which way",
+      "to the entrance?"
+    ],
+    "links": [
+      [
+        "inattentional-blindness",
+        "On the pavement",
+        "You study the shape of the arrow so closely that you miss visitors turning back at the hedge."
+      ],
+      [
+        "authority-bias",
+        "The consultation",
+        "A famous architect recommends a new entrance. Everyone agrees before asking anyone where they got lost."
+      ],
+      [
+        "transfer-of-learning",
+        "In the garden",
+        "You tested shop signs from across the road. At the garden gate you forget that simple check."
+      ]
+    ],
+    "alt": "An arrow hidden by leaves, an architect with plans and a newly trimmed garden entrance.",
+    "pair": [
+      "When does the sign really need a redesign?",
+      "You start drawing a bigger arrow. A visitor shows you that the hedge hides the entire sign from the pavement.",
+      "Every visitor can see the arrow. It points straight at the loading dock. This time, go ahead and redraw it."
+    ],
+    "art": "Finding the entrance. Red wayfinding arrow hidden behind dense green hedge | distinguished confident architect in dark suit with rolled building plans speaking | beautifully trimmed hedge with big scarlet arrow sign pointing toward a sunlit entrance, open garden shears in foreground."
+  },
+  "when-to-slow-down": {
+    "title": [
+      "The last item",
+      "on the shopping list"
+    ],
+    "links": [
+      [
+        "decision-fatigue",
+        "A full basket",
+        "After choosing food for twenty guests, you’re ready to grab the first bottle of oil you see."
+      ],
+      [
+        "the-professional-lens",
+        "On the shelf",
+        "You design labels. You spend five minutes inspecting the print on each bottle before thinking to compare prices."
+      ],
+      [
+        "transfer-of-learning",
+        "At the till",
+        "You always compare coffee by the pound. A friend suggests comparing the oils by the liter."
+      ]
+    ],
+    "alt": "A tired shopper, a row of ornate oil bottles and two sizes of bottle beside coins.",
+    "pair": [
+      "Should you think about every finger?",
+      "At your audition you start directing each finger through a chord you know by heart. You lose your place.",
+      "You’re learning that chord for the first time. Placing each finger slowly lets you hear which note is wrong."
+    ],
+    "art": "Food shopping. An exhausted shopper with full grocery basket in an old market aisle | rows of golden olive oil bottles, labels showing only olive sprigs, expensive ornate bottles interspersed with plain | a pair of plain olive oil bottles, one half size, olive sprig with shining olives and some loose change."
+  },
+  "decision-fatigue": {
+    "title": [
+      "Before you order",
+      "the oven"
+    ],
+    "links": [
+      [
+        "choice-overload",
+        "The fittings",
+        "Even first thing in the morning, fifty nearly identical brass taps send you home without choosing one."
+      ],
+      [
+        "default-effect",
+        "The plan",
+        "You keep the oven drawn into the kitchen plan. The designer picked it simply to fill the gap."
+      ],
+      [
+        "when-to-slow-down",
+        "Sunday lunch",
+        "A quick check could have saved Sunday lunch. Your roasting pan is wider than the oven."
+      ]
+    ],
+    "alt": "An array of taps and tiles, a kitchen plan and a roasting pan protruding from an oven.",
+    "pair": [
+      "Is the first choice good enough?",
+      "You spend the day choosing tiles. At closing time you order the first fridge you see without checking whether it fits the alcove.",
+      "Two handles fit the drawer, cost the same and feel equally good. You pick the first and save your attention for the oven."
+    ],
+    "art": "Kitchen renovation. A selection of stunning brass taps and colorful tiles spread out like a fan | architect's drawing of a kitchen showing a big stove, rolled edges, pencil beside | a red oven with an open door, large black roasting pan protruding from it, grand golden roast chicken."
+  },
+  "change-blindness": {
+    "title": [
+      "Tea with",
+      "the duchess"
+    ],
+    "links": [
+      [
+        "inattentional-blindness",
+        "The first pour",
+        "You watch the duchess fill her cup so intently that you miss a shadowy figure in the doorway."
+      ],
+      [
+        "missing-signals",
+        "The butler",
+        "The butler brings tea at the sound of a bell. Today he arrives uninvited. Nobody notices the silence."
+      ],
+      [
+        "reconstructed-memory",
+        "The replay",
+        "Your friend keeps mentioning the blue pot. By morning you remember it as blue in both shots."
+      ]
+    ],
+    "alt": "A duchess with a red teapot, a nervous butler and a replay showing a blue pot.",
+    "pair": [
+      "Did you miss the object or the change?",
+      "You see the teapot twice. Only when the director puts the shots side by side do you see that its color changed.",
+      "You never saw the butler at all because you were watching the duchess pour. You can miss him even in one uninterrupted take."
+    ],
+    "art": "Detective film. Grand duchess in pearls pouring tea from a brilliant scarlet teapot | an anxious butler in tuxedo in a broad doorway holding a silver tray and a gloved hand behind back | old projector playing a scene of the same glamorous silver haired duchess with a royal BLUE teapot."
+  }
+}

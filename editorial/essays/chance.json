@@ -1,0 +1,482 @@
+{
+  "gambler": {
+    "title": [
+      "The second bet",
+      "at the fair"
+    ],
+    "links": [
+      [
+        "illusion-of-control",
+        "At the booth",
+        "You stir the balls clockwise before drawing. You’re sure that little trick helps you find the red one blindfolded."
+      ],
+      [
+        "house-money-effect",
+        "The win",
+        "You wouldn’t have risked ten of your own tokens. You just won ten and suddenly they feel free."
+      ],
+      [
+        "probability-neglect",
+        "The prize wheel",
+        "You picture spending the jackpot. You’d stake just as much if the wheel had twice as many losing sections."
+      ]
+    ],
+    "alt": "A fairground prize bowl, a player with the winning red ball and a wheel of fortune.",
+    "pair": [
+      "Do four blue draws make red more likely?",
+      "After four blues, red feels overdue. But each ball goes back in the bowl. There’s still just one red among six.",
+      "This time the players keep the four blue balls. One red and one blue remain. A fair draw now gives red one chance in two."
+    ],
+    "art": "fairground bowl | winning player | spinning prize wheel"
+  },
+  "base-rate-neglect": {
+    "title": [
+      "A violin case",
+      "on the morning boat"
+    ],
+    "links": [
+      [
+        "availability-heuristic",
+        "All aboard",
+        "You met a concert violinist on this ferry once. You can picture her so clearly that touring musicians seem common here."
+      ],
+      [
+        "conjunction-fallacy",
+        "A guess",
+        "You rate “plays at home and gives lessons” more likely than “plays at home,” which already includes teachers."
+      ],
+      [
+        "denominator-neglect",
+        "At the concert",
+        "Six players here came from one school, only two from another. Which school sent more students to audition?"
+      ]
+    ],
+    "alt": "A violin case at the docks, a musician playing at home and a concert orchestra.",
+    "pair": [
+      "Is she playing in tonight’s concert?",
+      "The violin case makes you think so. But on this ferry, students and amateurs carrying violins far outnumber tonight’s performers.",
+      "You recognize her from tonight’s concert program. A match that specific gives you a much better reason to think she’s performing."
+    ],
+    "art": "violin case at ferry | violinist at home | orchestra on stage"
+  },
+  "probability-neglect": {
+    "title": [
+      "Driving home",
+      "in the raffle prize"
+    ],
+    "links": [
+      [
+        "affect-heuristic",
+        "The test drive",
+        "You fall for the red convertible. Somehow the gamble of buying a fistful of tickets feels safer too."
+      ],
+      [
+        "denominator-neglect",
+        "Two draws",
+        "The big draw offers ten times as many cars. It also sells a hundred times as many tickets."
+      ],
+      [
+        "ambiguity-aversion",
+        "A third booth",
+        "Another draw offers the same car but lists no odds. You prefer the known odds without asking about ticket sales."
+      ]
+    ],
+    "alt": "A red convertible, two raffle drums of different sizes and a ticket seller at a striped booth.",
+    "pair": [
+      "Is a $20 crate still worth buying?",
+      "The courier revises the chance of breaking the vase from one in ten to one in ten thousand. You’re picturing the shards and barely register the change.",
+      "You understand how small the risk is. Your grandmother made that vase, and you’d happily spend $20 to make even that small risk smaller."
+    ],
+    "art": "scarlet convertible | two raffle drums | ticket stall"
+  },
+  "conjunction-fallacy": {
+    "title": [
+      "The cottage",
+      "we picked out for her"
+    ],
+    "links": [
+      [
+        "narrative-bias",
+        "The family album",
+        "Your cousin loved collecting shells as a child. Buying a seaside cottage seems like the natural ending to her story."
+      ],
+      [
+        "the-forer-effect",
+        "The listing",
+        "“You enjoy company but need time alone.” The agent seems to know your cousin. The same line appears in every listing."
+      ],
+      [
+        "base-rate-neglect",
+        "The local map",
+        "You still expect her to buy by the sea. Only two of the hundred cottages she can afford are on the coast."
+      ]
+    ],
+    "alt": "Seashells on a family album, a cottage above the shore and a valley full of houses.",
+    "pair": [
+      "Could a seaside cottage be the likelier purchase?",
+      "You put the chance of buying a seaside cottage at 60% and any cottage at 40%. Every seaside cottage already counts in that second group.",
+      "You put a seaside cottage at 60% and an inland one at 40%. If she’ll buy exactly one cottage, those figures can fit together."
+    ],
+    "art": "album with shells | seaside cottage | inland houses"
+  },
+  "small-samples": {
+    "title": [
+      "Two saves",
+      "and a perfect record"
+    ],
+    "links": [
+      [
+        "selection-into-a-program",
+        "At tryouts",
+        "The academy takes only the best keepers. Its graduates’ records alone can’t tell you what the coaching added."
+      ],
+      [
+        "regression-to-the-mean",
+        "In goal",
+        "You pick the keeper with a perfect first week. Even with the same skill, she’s unlikely to keep saving every shot."
+      ],
+      [
+        "overconfidence",
+        "On the clipboard",
+        "After two saves, the coach is almost certain she’ll stop between 85 and 90 of the next hundred shots."
+      ]
+    ],
+    "alt": "A line of players at tryouts, a goalkeeper diving to catch the ball and a coach with a clipboard.",
+    "pair": [
+      "What can two seedlings tell you?",
+      "Both seeds sprouted in the new compost. Two successes give you very little to go on if you want to predict the next hundred.",
+      "You only wanted to know whether anything could grow in that compost. Even one sprout settles that question."
+    ],
+    "art": "football tryouts | keeper making a save | coach at pitch"
+  },
+  "misleading-averages": {
+    "title": [
+      "What did the neighbors",
+      "give last year?"
+    ],
+    "links": [
+      [
+        "framing",
+        "The collection",
+        "“Most gave $10” and “the average was $100” both describe last year’s gifts. Which appeal would get you to give more?"
+      ],
+      [
+        "anchoring",
+        "The big donor",
+        "The organizer mentions a $910 gift first. Suddenly the $50 you planned to give seems small."
+      ],
+      [
+        "limits-of-induction",
+        "Next year’s party",
+        "You order food for another $1,000 party on the strength of last year’s gifts. The big donor has moved away."
+      ]
+    ],
+    "alt": "Small contributions in a jar, a donor with a bag of gold and a neighborhood party.",
+    "pair": [
+      "Is $100 the right figure for the invitation?",
+      "Nine neighbors gave $10 each and one gave $910. Asking everyone to match the $100 average would mean ten times the usual gift.",
+      "You need to pay the caterer. Ten gifts averaging $100 leave you exactly $1,000 to spend, however the contributions were split."
+    ],
+    "art": "jar of coins | donor with gold | neighborhood party"
+  },
+  "the-will-rogers-phenomenon": {
+    "title": [
+      "How to win",
+      "without growing an ounce"
+    ],
+    "links": [
+      [
+        "misleading-averages",
+        "The harvest",
+        "One giant pumpkin pulls the average weight up to thirty pounds. Most of the pumpkins weigh under ten."
+      ],
+      [
+        "misaligned-incentives",
+        "The weigh-in",
+        "The fair rewards growers for raising both basket averages. One clever grower moves a single pumpkin and collects the prize."
+      ],
+      [
+        "outcome-bias",
+        "The ribbon",
+        "The judges praise the grower’s new fertilizer. The pumpkins weighed exactly the same before he rearranged them."
+      ]
+    ],
+    "alt": "Large pumpkins, one pumpkin on a brass scale and a prize ribbon beside a basket of smaller ones.",
+    "pair": [
+      "Are both running teams getting faster?",
+      "The slowest racer joins the beginners as their fastest runner. Both teams’ average speeds rise. Nobody has shaved a second off a race time.",
+      "A month later, the same runners beat their own times on the same course. Now there’s evidence of improvement beyond the roster change."
+    ],
+    "art": "heavy pumpkins | pumpkin on scales | lightweight pumpkins with ribbon"
+  },
+  "clusters-and-coincidences": {
+    "title": [
+      "The record shop",
+      "that read your mind"
+    ],
+    "links": [
+      [
+        "availability-heuristic",
+        "On the doorstep",
+        "You walk in humming the song that’s playing. That visit comes to mind so easily you think it happens all the time."
+      ],
+      [
+        "luck-and-skill",
+        "At the turntable",
+        "The owner played hundreds of records this month. One perfect match convinces you he can predict his customers’ tastes."
+      ],
+      [
+        "narrative-bias",
+        "Talking it over",
+        "The owner remembers your red scarf. Soon you’re sure he saw you coming and chose the song for you."
+      ]
+    ],
+    "alt": "A passerby humming, a record on a turntable and the smiling shopkeeper behind the counter.",
+    "pair": [
+      "How surprising is a shared birthday?",
+      "Three guests at a wedding of 200 share a birthday. You’d have been just as impressed by any trio on any date.",
+      "You named those three guests and their shared date before anyone arrived. That leaves chance far fewer ways to get it right."
+    ],
+    "art": "passerby whistling | vinyl on turntable | shop owner"
+  },
+  "regression-to-the-mean": {
+    "title": [
+      "The café",
+      "with the yellow door"
+    ],
+    "links": [
+      [
+        "gambler",
+        "A quiet Saturday",
+        "On a slow morning the regulars flip for the bill. After five losses, one insists the next toss must favor him."
+      ],
+      [
+        "causal-shortcuts",
+        "A fresh coat",
+        "You paint the door yellow and sales rise. The train station down the street reopened that same morning."
+      ],
+      [
+        "outcome-bias",
+        "A full house",
+        "A consultant recommended yellow without visiting the café or checking sales. One busy Saturday convinces you his advice was sound."
+      ]
+    ],
+    "alt": "Empty tables by a blue door, a brush loaded with yellow paint and a busy café with a yellow door.",
+    "pair": [
+      "Is the café likely to stay this busy?",
+      "Sales jumped after the quietest Saturday in years. Trade has often returned to normal after a bad week, even when you changed nothing.",
+      "The new station sends commuters past your door every morning. Traffic has changed, so last year’s average may be a poor guide."
+    ],
+    "art": "empty café | bright yellow paint | crowded café by station"
+  },
+  "luck-and-skill": {
+    "title": [
+      "One perfect frame",
+      "of a kingfisher"
+    ],
+    "links": [
+      [
+        "survivorship-bias",
+        "By the river",
+        "Every prizewinner arrived before dawn. How many photographers got up just as early and came home empty-handed?"
+      ],
+      [
+        "small-samples",
+        "The dive",
+        "Both times you visited the river, a bird dived at six. You promise the next group a six o’clock dive."
+      ],
+      [
+        "status-and-envy",
+        "The prize",
+        "You celebrate a friend’s award for portraits. When she wins in your own wildlife category, you start looking for faults."
+      ]
+    ],
+    "alt": "A camera beside a river, a kingfisher diving and a stack of photographs beside a trophy.",
+    "pair": [
+      "Can one photograph settle the question?",
+      "You want to know how reliably the photographer catches the instant a bird dives. Her best frame could be one in ten or one in ten thousand.",
+      "You need a photograph for a particular cover. One frame with the bird in focus and room for your title can settle that."
+    ],
+    "art": "riverbank camera | diving kingfisher | prints and prize"
+  },
+  "illusion-of-control": {
+    "title": [
+      "Two taps",
+      "for a red gumball"
+    ],
+    "links": [
+      [
+        "associations-and-contagion",
+        "At the machine",
+        "The town champion played here last week. You hope some of her luck rubbed off on the coin she left behind."
+      ],
+      [
+        "gambler",
+        "Three turns later",
+        "After three misses you feel red is due. Each turn starts with the same mix, freshly shuffled."
+      ],
+      [
+        "house-money-effect",
+        "At the next stall",
+        "You win five dollars at the fair. You risk the lot trying for a bear you’d never spend five dollars chasing."
+      ]
+    ],
+    "alt": "A gumball machine, a red sweet among other colors and prizes at the next stall.",
+    "pair": [
+      "Can you improve your chances in a raffle?",
+      "You won last year with a ticket from the middle of the stack. Asking for another from the middle changes nothing in a fair draw.",
+      "You can choose between two fair draws, each with one prize. One ticket among 50 has ten times the chance of one among 500."
+    ],
+    "art": "glass gumball machine | scattered candy | teddy bear at fair"
+  },
+  "outcome-bias": {
+    "title": [
+      "The wedding pictures",
+      "that nearly vanished"
+    ],
+    "links": [
+      [
+        "rare-shocks",
+        "Behind the lens",
+        "You save a minute after each wedding by skipping the backup check. One failed transfer could cost a couple every photograph."
+      ],
+      [
+        "acting-and-standing-by",
+        "After the ceremony",
+        "You blame a photographer more for deleting pictures than for letting them expire. Both losses were equally easy to prevent."
+      ],
+      [
+        "hindsight-bias",
+        "After the scare",
+        "When the backup opens, you say you knew it would work. Your message a minute earlier said, “Please let this open.”"
+      ]
+    ],
+    "alt": "A wedding photographer, the newlyweds and a stack of pictures beside a memory card and laptop.",
+    "pair": [
+      "What can one successful backup tell you?",
+      "You skipped the backup check and got every picture back. That lucky outcome tells you little about whether skipping the check was sensible.",
+      "You opened the backup and checked every picture before clearing the card. This time the successful transfer was evidence you had when you made the choice."
+    ],
+    "art": "camera operator | wedding couple | photographs and laptop"
+  },
+  "ambiguity-aversion": {
+    "title": [
+      "A picnic hamper",
+      "or a weekend away?"
+    ],
+    "links": [
+      [
+        "information-bias",
+        "The hamper",
+        "You ask which jam comes in the basket. Either answer would leave you wanting the trip just as much."
+      ],
+      [
+        "probability-neglect",
+        "The island",
+        "You imagine sailing in that blue bay. Even when the organizer adds another thousand tickets, you hardly reconsider your chances."
+      ],
+      [
+        "anticipated-regret",
+        "The decision",
+        "You choose the hamper draw. Losing there would be easier to explain after telling everyone how sensible it was."
+      ]
+    ],
+    "alt": "A picnic hamper, a sunny bay with a sailboat and a raffle seller beside a brass drum.",
+    "pair": [
+      "Is the raffle with published odds a safer bet?",
+      "Both draws offer the same prize. You pick one chance in fifty because the other draw lists no count. It might have only ten tickets.",
+      "You ask both organizers. One shows you the ticket book. The other hides it and changes the subject. That gives you a reason to doubt the draw."
+    ],
+    "art": "picnic basket | sunny bay with sailboat | raffle stall"
+  },
+  "rare-shocks": {
+    "title": [
+      "The basement",
+      "that never flooded"
+    ],
+    "links": [
+      [
+        "limits-of-induction",
+        "Five dry years",
+        "You put every instrument under the same old pipes. They’ve never leaked before, so you’re sure they never will."
+      ],
+      [
+        "news-as-a-sample",
+        "The burst pipe",
+        "A dramatic photograph makes the front page. You start treating floods as common without knowing how many basements stayed dry."
+      ],
+      [
+        "misleading-averages",
+        "The repair bill",
+        "The band averages $500 in repairs a year. Four years cost nothing. The fifth brought a single $2,500 bill."
+      ]
+    ],
+    "alt": "Instruments beneath pipes, a flooded basement and a repairer at a workbench.",
+    "pair": [
+      "Should the caterer make two trips?",
+      "Carrying all twelve matching plates at once saves a minute. One stumble could wipe out the entire irreplaceable set. Two trips limit the loss per spill.",
+      "The plates are inexpensive and spares are already on hand. Replacing a full tray would be annoying, but the event could carry on."
+    ],
+    "art": "instruments under plumbing | burst pipe and flood | repair workshop"
+  },
+  "denominator-neglect": {
+    "title": [
+      "The odds",
+      "in the candy bowl"
+    ],
+    "links": [
+      [
+        "small-samples",
+        "Two bowls",
+        "The first two players both win from the large bowl. Two draws tell you very little about how often red comes up."
+      ],
+      [
+        "salience",
+        "A flash of red",
+        "The bright red beans catch your eye. You barely notice how many other colors surround them."
+      ],
+      [
+        "framing",
+        "For a dollar",
+        "The seller says you have a ten percent chance of winning. Would you still play if she said nine in ten lose?"
+      ]
+    ],
+    "alt": "Two bowls of candy, red jelly beans among white ones and a prize coin at the stall.",
+    "pair": [
+      "Which raffle drum should you choose?",
+      "One drum has two winners in 50 tickets. The other has ten in 500. For a single draw, the small drum gives twice the chance.",
+      "The organizer offers you every ticket from one drum. The prizes are identical. This time take all ten winners from the big one."
+    ],
+    "art": "bowls and sweets | bright red beans | winning coin at booth"
+  },
+  "simpsons-paradox": {
+    "title": [
+      "The fastest courier",
+      "on either route"
+    ],
+    "links": [
+      [
+        "selection-into-a-program",
+        "Uphill",
+        "Only the strongest riders qualify for hill training. Their speed afterward can’t tell you how much the training helped."
+      ],
+      [
+        "causal-shortcuts",
+        "On the flat",
+        "The rider in teal delivers more parcels on time. Before crediting the new bicycle, check who gets the flat routes."
+      ],
+      [
+        "misaligned-incentives",
+        "Back at the depot",
+        "A bonus goes to whoever has the best overall rate. Now every rider wants the flat route."
+      ]
+    ],
+    "alt": "A courier climbing a steep street, another on a flat river road and a parcel depot with a clock.",
+    "pair": [
+      "Who should take the next hill delivery?",
+      "Ray delivered 36 of 50 parcels on time, Jo only 29. But Ray rode mostly flat roads. On the hills, Jo led 50% to 40%.",
+      "For last week’s customer report, the totals are exactly what you want. Ray delivered seven more parcels on time."
+    ],
+    "art": "courier climbing hill | courier on river road | parcel depot"
+  }
+}

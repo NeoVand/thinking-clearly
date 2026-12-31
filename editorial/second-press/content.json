@@ -21,7 +21,7 @@
     "sources": [
       [
         "Rensink, O’Regan & Clark (1997), spotting changes between pictures",
-        "https://cim.mcgill.ca/~clark/vmrl/web-content/papers/jjclark_psych_sci_1997.pdf#page=1"
+        "https://www2.psych.ubc.ca/~rensink/publications/download/PsychSci97-RR.pdf"
       ],
       [
         "Simons & Levin (1998), swapping strangers mid-conversation",
@@ -33,6 +33,10 @@
       [
         "McConkie & Zola (1979), changes during reading",
         "https://experts.illinois.edu/en/publications/is-visual-information-integrated-across-successive-fixations-in-r/"
+      ],
+      [
+        "Rensink, O’Regan & Clark (1997), spotting changes between pictures",
+        "https://www2.psych.ubc.ca/~rensink/publications/download/PsychSci97-RR.pdf"
       ]
     ]
   },
@@ -330,6 +334,10 @@
     ],
     "history": "Karl Pearson discussed a reversal like this in 1899, and George Udny Yule examined the problem in 1903. The paradox took Edward Simpson’s name after his 1951 paper asked how to interpret comparisons when groups are combined.",
     "historySources": [
+      [
+        "Simpson (1951), interpreting comparisons in tables",
+        "https://doi.org/10.1111/j.2517-6161.1951.tb00088.x"
+      ],
       [
         "Stanford Encyclopedia of Philosophy, when comparisons reverse",
         "https://plato.stanford.edu/entries/paradox-simpson/"

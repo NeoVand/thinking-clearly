@@ -1,0 +1,482 @@
+{
+  "sunk-cost": {
+    "title": [
+      "The bike that",
+      "owns your weekends"
+    ],
+    "links": [
+      [
+        "effort-justification",
+        "In the garage",
+        "You rebuilt the bike yourself. After all that work, you insist it rides better than the shop model."
+      ],
+      [
+        "planning",
+        "One last repair",
+        "You promise to be ready in twenty minutes. The last three repairs each took half a day."
+      ],
+      [
+        "opportunity-cost",
+        "At sunset",
+        "Friends send photos from the hilltop. The real price of fixing the bike today was missing the ride."
+      ]
+    ],
+    "alt": "A red bicycle, a repair bench covered in tools and two cyclists riding into the sunset.",
+    "pair": [
+      "Is another repair worth it?",
+      "You choose a $180 repair over a better bike for $140 because you already spent $300 on the old one.",
+      "This time the repair costs $25 and buys another year of riding. You can still get that benefit, whatever previous repairs cost."
+    ],
+    "art": "Repairing a bicycle. Large glorious scarlet bicycle up against a garage wall with tools around | tire off wheel, workshop bench with tools on a scattering of calendars and torn pages | last rays of golden sunset over two cyclists riding away in the hills on a winding path."
+  },
+  "effort-justification": {
+    "title": [
+      "The Sunday",
+      "croissants"
+    ],
+    "links": [
+      [
+        "sunk-cost",
+        "At the counter",
+        "You forgot the yeast. You keep folding the dough anyway because you’ve already put two hours into it."
+      ],
+      [
+        "cognitive-dissonance",
+        "By the oven",
+        "You pride yourself on flaky pastry. When the croissants come out flat, you decide flakiness is overrated."
+      ],
+      [
+        "the-limits-of-introspection",
+        "At breakfast",
+        "You say it’s the butter you prefer. Swap the labels and you still pick the plate marked homemade."
+      ]
+    ],
+    "alt": "A rolling pin and dough, a baker watching the oven and two batches of croissants.",
+    "pair": [
+      "Was the long climb worth it?",
+      "You insist the hike ends in a better view than the drive. Both routes end at the very same lookout.",
+      "The view is identical, but the walk takes you past a waterfall. That’s what you want your friend to experience."
+    ],
+    "art": "Baking croissants. Golden rolling pin and flour-covered dough in layers on a kitchen table | an exhausted baker looking through a lit oven window as pastry rises | flat dense croissants on a plate beside a fluffy airy bakery croissant, breakfast coffee at the edge."
+  },
+  "cognitive-dissonance": {
+    "title": [
+      "The promise",
+      "in the coffee queue"
+    ],
+    "links": [
+      [
+        "missing-signals",
+        "Leaving home",
+        "Usually your steel mug knocks against your keys. Today you leave home without noticing the silence."
+      ],
+      [
+        "social-proof",
+        "At the café",
+        "The whole queue takes paper cups. You assume everyone’s checked that the office can recycle them."
+      ],
+      [
+        "confirmation",
+        "In the office",
+        "You find one article defending paper cups and stop reading before you reach the objections."
+      ]
+    ],
+    "alt": "A reusable mug left by the keys, stacks of paper cups and a wastebasket in the office.",
+    "pair": [
+      "What changed your mind about the noise?",
+      "You’ve just signed a lease above a jazz bar. You announce you love falling asleep to saxophones. You haven’t slept there yet.",
+      "You stay a weekend and discover the bedroom faces a quiet courtyard. Two good nights give you a reason to reconsider."
+    ],
+    "art": "Daily coffee. A reusable scarlet travel mug abandoned beside a set of keys in the hallway | a cafe counter stacked with white paper coffee cups | an overflowing office wastebasket full of discarded paper coffee cups beside a roll of newspaper."
+  },
+  "endowment-effect": {
+    "title": [
+      "The price",
+      "of a front-row seat"
+    ],
+    "links": [
+      [
+        "associations-and-contagion",
+        "The ticket",
+        "A signed ticket seems worth twice as much when you learn the guitarist carried it in her pocket."
+      ],
+      [
+        "anchoring",
+        "Outside the club",
+        "Someone offers $80. Now you won’t consider $60, even though you thought $40 was generous a minute ago."
+      ],
+      [
+        "loss-aversion",
+        "As the lights dim",
+        "Winning a ticket made you smile for a minute. Losing it would spoil your whole evening."
+      ]
+    ],
+    "alt": "A star on a concert ticket, money beside a guitar case and a guitarist in the spotlight.",
+    "pair": [
+      "What makes your cactus worth keeping?",
+      "You preferred the lunch voucher until you won the cactus. Now your colleague offers to swap and you say no.",
+      "Your cactus grew from a cutting your grandmother gave you. The shop sells the same variety, but it can’t replace that connection."
+    ],
+    "art": "Concert ticket. A gold star on a special scarlet and gold paper concert ticket | a trail of coins and bills lying on a black guitar case in the light from a glamorous nightclub | a confident black woman with a shining electric guitar on stage, audience cheering."
+  },
+  "loss-aversion": {
+    "title": [
+      "Ten minutes",
+      "on the tennis court"
+    ],
+    "links": [
+      [
+        "framing",
+        "On court",
+        "You reject “ten minutes less than an hour” but accept “fifty minutes of play.” Same price, same slot."
+      ],
+      [
+        "endowment-effect",
+        "At the clubhouse",
+        "You’d pay $5 for a spare court slot. Once it’s yours, you turn down $10 for it."
+      ],
+      [
+        "groupthink",
+        "The vote",
+        "Nobody questions the new timetable. Three members privately hate it, but each thinks everyone else is happy."
+      ]
+    ],
+    "alt": "A ball against a racket, a tennis bag at the club and members voting.",
+    "pair": [
+      "Are ten minutes gained and ten lost really equal?",
+      "You rarely play more than forty minutes. Even so, losing ten minutes upsets you far more than gaining ten would please you.",
+      "You need the whole hour to finish a match. An extra ten minutes would go unused. Losing ten would cut the game short."
+    ],
+    "art": "Tennis club. Tennis ball striking a taut racket on a sunlit court | a scarlet tennis bag and a stack of tennis balls near club entrance with membership papers | members of the tennis club with arms raised to vote at a meeting, brick clubhouse."
+  },
+  "scarcity": {
+    "title": [
+      "Down to",
+      "the last doughnut"
+    ],
+    "links": [
+      [
+        "social-proof",
+        "At the counter",
+        "A crowd forms around one tray. You assume those doughnuts taste best. The crowd is waiting for coffee."
+      ],
+      [
+        "novelty",
+        "A new flavor",
+        "You’ve never liked coconut. Today it’s the bakery’s brand-new flavor and suddenly you’d like a bite."
+      ],
+      [
+        "keeping-options-open",
+        "One left",
+        "You pay the baker to hold the last one until lunch. You’ve already packed your favorite dessert."
+      ]
+    ],
+    "alt": "A crowd at a bakery, an iced doughnut on a stand and a last doughnut on a tray.",
+    "pair": [
+      "Should you buy the last green jacket?",
+      "You put it back because the sleeves stop above your wrists. Then the clerk says it’s the last one and you reconsider.",
+      "The jacket fits, you already picked it out and you leave tomorrow. If someone else buys it, there’s no time to order another."
+    ],
+    "art": "Bakery stall. A group of cheerful coworkers gathered gazing at the bakery counter | a striking bright new scarlet frosted coconut donut with white sprinkles on an elevated cake stand | one final lonely white coconut donut on almost empty tray with crumbs, loose coffee and gold coins."
+  },
+  "winners-curse": {
+    "title": [
+      "Who gets",
+      "the roofing job?"
+    ],
+    "links": [
+      [
+        "ambiguity-aversion",
+        "The inspection",
+        "One roofer declines to bid. He prefers jobs where he can see how many beams need replacing."
+      ],
+      [
+        "overconfidence",
+        "The estimate",
+        "Your partner allows two to five days. Before lifting a tile, you’re certain three will be enough."
+      ],
+      [
+        "strategic-misrepresentation",
+        "The bid",
+        "A rival spots the rot but leaves new beams off the quote, planning to bill for them later."
+      ]
+    ],
+    "alt": "A cabin roof, a contractor’s estimate and damaged timber under the tiles.",
+    "pair": [
+      "Is the lowest quote a mistake?",
+      "You bid far below the other roofers because you assumed the hidden beams were sound. Everyone else allowed for repairs.",
+      "You checked the beams, counted the replacements and already have suitable timber left over. You can do the same work for less."
+    ],
+    "art": "Roofing contract. A weathered cabin in the woods under clouds, a ladder propped against the roof | contractor in red shirt studying blueprints with pencil tucked behind ear | rotten exposed roof beams, spilled nailbox and hammer, rain beyond."
+  },
+  "house-money-effect": {
+    "title": [
+      "One more round",
+      "of trivia"
+    ],
+    "links": [
+      [
+        "loss-aversion",
+        "The prize",
+        "A possible $10 bonus barely interested you. A $10 deduction from your winnings brings loud protests."
+      ],
+      [
+        "exponential-growth",
+        "The challenge",
+        "Double or nothing. Three wins turn $60 into $120, then $240, then $480. One loss wipes it out."
+      ],
+      [
+        "opportunity-cost",
+        "At the bar",
+        "Cash out now and buy the team dinner. Play again and you risk that meal."
+      ]
+    ],
+    "alt": "A quiz prize, teammates weighing a challenge and a meal waiting at the pub.",
+    "pair": [
+      "Does the prize change what you can afford?",
+      "You’d never risk $60 of your pay on a rematch. You risk the prize because it feels like somebody else’s money.",
+      "After bills, you had nothing left for entertainment. Now you have $60 to spare. You’d spend it the same way if you’d saved it."
+    ],
+    "art": "Quiz night in the pub. Friends in pub and golden trophy, closeup of prize coins on the bar | friends crowd around a young woman who is hesitant to answer a question | lone unclaimed prize and untouched evening meal by a window at night."
+  },
+  "opportunity-cost": {
+    "title": [
+      "A trumpet",
+      "and four lessons"
+    ],
+    "links": [
+      [
+        "first-and-last-impressions",
+        "The tryout",
+        "You remember the first trumpet and the last. Which of the four in between was comfortable to hold?"
+      ],
+      [
+        "reciprocity",
+        "At the counter",
+        "The dealer fits a mouthpiece for free. Walking out without buying anything suddenly feels rude."
+      ],
+      [
+        "zero-price-effect",
+        "In the studio",
+        "Two teachers cut their fees by $10. You switch to the one whose introductory lesson is now free."
+      ]
+    ],
+    "alt": "Trumpets in a music shop, a helpful dealer and a lesson in progress.",
+    "pair": [
+      "Would the new trumpet be worth four lessons?",
+      "Both trumpets play equally well. You pay $120 more for the shiny one and discover you’ve spent the money set aside for lessons.",
+      "The new trumpet is much easier for you to hold. You decide that playing comfortably every day is worth giving up four lessons."
+    ],
+    "art": "Musical instruments. Gleaming golden trumpet on velvet in shop window, a second used trumpet below | genial music store dealer in red apron smiling and offering a trumpet mouthpiece | professional music teacher listening as a young adult trumpet player performs, music stand."
+  },
+  "keeping-options-open": {
+    "title": [
+      "Two venues,",
+      "one wedding"
+    ],
+    "links": [
+      [
+        "scarcity",
+        "The garden",
+        "When the last June date is about to go, even the garden you’d ruled out starts looking perfect."
+      ],
+      [
+        "anticipated-regret",
+        "The ballroom",
+        "You imagine rain and years of wishing you’d kept the ballroom. You forget the garden has a pavilion."
+      ],
+      [
+        "unfinished-tasks",
+        "Every evening",
+        "Until you settle the booking, you keep thinking about those two venues, even over dinner with friends."
+      ]
+    ],
+    "alt": "A garden pavilion, a hotel ballroom and a distracted bride with a phone.",
+    "pair": [
+      "Is the backup booking worth another payment?",
+      "The garden has a covered pavilion. You both prefer it to the ballroom even in heavy rain, yet you keep paying for both.",
+      "The city decides on your garden permit this Friday. A small fee holds the ballroom until you know whether you’ll need it."
+    ],
+    "art": "Garden wedding backup. A beautiful garden pavilion overlooking an orchard, elegant ornamental gate at front | a deserted hotel ballroom with chandelier and polished floor | distracted bride-to-be staring pensively at a phone next to wedding flowers."
+  },
+  "choice-overload": {
+    "title": [
+      "How many shades",
+      "of white?"
+    ],
+    "links": [
+      [
+        "decision-fatigue",
+        "An hour in",
+        "After choosing handles, hinges and worktops, you grab the nearest paint without checking whether it wipes clean."
+      ],
+      [
+        "decoy-effect",
+        "Three tins",
+        "Small costs $12, large costs $25. Add a medium at $25 and suddenly you want the large."
+      ],
+      [
+        "default-effect",
+        "The first coat",
+        "Your decorator’s order form already says ivory. You leave it alone even though you’d picked pure white."
+      ]
+    ],
+    "alt": "Shoppers facing shelves of paint, three tins and the freshly painted kitchen.",
+    "pair": [
+      "Would a bigger paint range help?",
+      "You need washable paint, but the forty shades of white keep you comparing colors. You leave with samples and no paint.",
+      "You’re touching up a wall and know the exact shade. The shop with forty whites is the only one that carries it."
+    ],
+    "art": "Paint store. Weary young couple standing in front of a wall filled with cans of paint | a trio of white paint cans of differing sizes with red handles in foreground, shade cards | pristine kitchen with an open paint can, brush and splatters of cream paint on crimson countertop."
+  },
+  "default-effect": {
+    "title": [
+      "Passing the hat",
+      "at work"
+    ],
+    "links": [
+      [
+        "anchoring",
+        "The suggestion",
+        "You meant to give $10. After seeing a suggested $30 on the collection page, you enter $20."
+      ],
+      [
+        "social-proof",
+        "The collection",
+        "Everyone gives $20 because the first colleague did. He thought it was the minimum."
+      ],
+      [
+        "acting-and-standing-by",
+        "The leftover cash",
+        "You’d never take extra cash from the pot. Keeping too much change from the organizer feels easier."
+      ]
+    ],
+    "alt": "Coins and a card, colleagues gathering at a desk and a red bow on a birthday gift.",
+    "pair": [
+      "Should you accept the suggested $20?",
+      "You planned to give $10. The form already says $20 and you assume somebody must have worked it out.",
+      "Ten colleagues agreed to split a $200 gift equally. The form shows exactly the amount you agreed to pay."
+    ],
+    "art": "Group birthday gift. A handful of gold coins and paper bills next to a tiny birthday card | coworkers gathering around the office table | a large birthday present with a crimson satin bow beneath confetti, a small basket of spare coins."
+  },
+  "anticipated-regret": {
+    "title": [
+      "An extra",
+      "watermelon"
+    ],
+    "links": [
+      [
+        "keeping-options-open",
+        "At the market",
+        "You need one melon. You buy two to postpone deciding which to serve until you get home."
+      ],
+      [
+        "hindsight-bias",
+        "In the fridge",
+        "Once you see both melons are ripe, you’re sure it was obvious from the color of the skins."
+      ],
+      [
+        "impact-bias",
+        "At the picnic",
+        "You thought a bland melon would spoil everyone’s afternoon. A minute later, the children are busy spitting seeds."
+      ]
+    ],
+    "alt": "A watermelon stall, two melons in a crowded fridge and a family picnic.",
+    "pair": [
+      "Do you really need a spare melon?",
+      "You buy two because you can already imagine regretting the first. You never picture carrying home a whole spare melon.",
+      "You promised dessert for thirty guests. If one melon is spoiled, the nearest shop is an hour away. A spare could save the trip."
+    ],
+    "art": "Picnic fruit. Market stall of beautiful green striped watermelons | two huge watermelons crammed into an open refrigerator, red jug | a cheerful family eating red watermelon slices on a checkered blanket beneath a spreading tree."
+  },
+  "acting-and-standing-by": {
+    "title": [
+      "The picnic",
+      "committee"
+    ],
+    "links": [
+      [
+        "anticipated-regret",
+        "Clouds gather",
+        "You imagine the sun coming out and everyone wishing you’d stayed outdoors. You stop checking the forecast."
+      ],
+      [
+        "groupthink",
+        "Around the table",
+        "Each organizer wants to move inside. Nobody says so because everyone else seems happy to stay."
+      ],
+      [
+        "outcome-bias",
+        "A lucky break",
+        "The sun comes out. Everyone praises the committee for ignoring the forecast. The storm missed by a mile."
+      ]
+    ],
+    "alt": "A storm brewing above the picnic, a discussion at the table and a sunny break in the clouds.",
+    "pair": [
+      "Should you leave the plant in its pot?",
+      "Water pours through a crack. You know how to repot the plant but worry you’ll be blamed if it dies afterward.",
+      "The plant is recovering and fresh roots are growing through the holes in the pot. Moving it now could tear them."
+    ],
+    "art": "Rainy picnic. Dark thunderclouds sweep over golden meadow with wicker picnic basket | adults debating around wooden picnic table under trees | single red umbrella opening in a sudden patch of bright sunshine, picnic laid out in park."
+  },
+  "decoy-effect": {
+    "title": [
+      "A little longer",
+      "at sea"
+    ],
+    "links": [
+      [
+        "contrast-effect",
+        "On the dock",
+        "Fresh from a tour of a luxury yacht, you decide the roomy boat you liked yesterday looks cramped."
+      ],
+      [
+        "anchoring",
+        "At the rental desk",
+        "Hearing $300 for a charter, you raise your offer for a dinghy. Only the charter includes a crew."
+      ],
+      [
+        "planning",
+        "On the water",
+        "You allow twenty minutes to sail back. You’ve forgotten how long it took against the wind last time."
+      ]
+    ],
+    "alt": "A luxury yacht, a row of rental boats and a sailor checking the time.",
+    "pair": [
+      "Is the ninety-minute rental a bad deal?",
+      "Ninety minutes and two hours both cost $50. The shorter trip makes two hours look irresistible, although one hour for $30 was plenty.",
+      "The ninety-minute trip includes a sailing lesson. If you need instruction, it offers something the longer rental doesn’t."
+    ],
+    "art": "Sailboat rental. Tall luxury yacht in the marina | row of different sailing dinghies for hire with scarlet and golden sails at the quay | young dark-haired sailor looking at his watch aboard beautiful tiny sailboat at sunset."
+  },
+  "zero-price-effect": {
+    "title": [
+      "A taste",
+      "of chocolate"
+    ],
+    "links": [
+      [
+        "reciprocity",
+        "The sample",
+        "The shopkeeper offers a truffle. You weren’t planning to buy anything, but walking away empty-handed now feels rude."
+      ],
+      [
+        "decoy-effect",
+        "The display",
+        "You want the smallest truffle. Seeing that medium and large cost the same, you reach for the largest."
+      ],
+      [
+        "opportunity-cost",
+        "Next door",
+        "You leave with the giant truffle. There goes the money you’d put aside for flowers."
+      ]
+    ],
+    "alt": "A shopkeeper offering a taste, chocolates in a red box and a shopper passing a flower stall.",
+    "pair": [
+      "Is the free airport shuttle worth the wait?",
+      "You’d happily pay $2 extra to save forty minutes. Both fares fall by a dollar. Now you wait because the shuttle is free.",
+      "Paying for the faster bus requires a transit card and there’s a long queue to get one. The shuttle takes you straight aboard."
+    ],
+    "art": "Chocolate shop. A smiling woman offering a sample on a silver tray | three dark chocolate truffles from tiny to huge wrapped in golden foil in a red velvet box | shopper walking home carrying a red bag past a florist selling gorgeous roses."
+  }
+}

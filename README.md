@@ -39,7 +39,7 @@ Follow any family from the map, search or gallery. On either wall, focus a card 
 
 Press **/** to search by idea, family, situation or a name from the history notes. Try “camera” or “second opinion”. Pick an illustrated result with the arrow keys and Enter. Escape closes suggestions. In a story, use arrow keys or swipe to turn pages. On a wide screen, use the arrow beside **In real life** to switch between the two stories. Smaller screens show both. Tap either scene to enlarge it. **Try it yourself** opens a hands-on exercise or a short decision. The practical step appears after your first response.
 
-Below Research notes, **See also** connects each article to three other stories. Follow a link and use your browser’s Back button to return to the same place. **Share** gives each idea a stable public link, such as [Sunk cost fallacy](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/), with a [large illustrated preview](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/card.jpg).
+Open the little illustration beside **History** to examine an object and follow its sources. **But sometimes…** changes a detail to show when the same choice could make sense. Below Research notes, **See also** tells one story in three linked scenes. The landscape separates into three illustrations on a phone. Follow a link and use your browser’s Back button to return to the same place. **Share** gives each idea a stable public link, such as [Sunk cost fallacy](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/), with a [large illustrated preview](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/card.jpg).
 
 Prints animate one at a time. On phones the main illustration plays as the article opens. The die waits for you to roll it. In the galleries a touch screen gives priority to the visible print closest to the center. Hover or focus a print to replay it with a mouse or keyboard. Playback pauses when the page is hidden. With reduced motion enabled the phone shows the still portrait instead.
 
@@ -85,6 +85,8 @@ The [reading edition](art/edition/folio) and prints share 95 portraits. [Gambler
 [![Six animated prints from Second Look](docs/second-look.gif)](https://neovand.github.io/thinking-clearly/)
 
 The 306 films include 96 main prints, 192 scene drawings, six wide index banners and twelve Map illustrations split between daylight and night. The [original sheets](art/edition/film) and [new sheets](art/edition/impressions) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) and [new sequences](scripts/motion/impressions.cjs) set each print’s resting pose and timing. The player keeps the still in place and starts each animation with its own clock, including repeat hovers. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The [Map die](scripts/motion/map-die.cjs) renders a tumbling 3D solid with fixed pips. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
+
+The [motion review](editorial/review/motion.md) covers seven revised sequences and records the scenes to revisit.
 
 - Use `npm run animate` with FFmpeg on your PATH to rebuild the revised GIFs and their stills, inspect motion frames and update the README preview.
 - Use `node scripts/motion/render.cjs p4 s82` to render just the lighthouse and leaking pipe. Run `node scripts/motion/proof.cjs` for contact sheets in `reports/animation/`.

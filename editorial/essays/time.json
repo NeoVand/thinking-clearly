@@ -1,0 +1,482 @@
+{
+  "planning": {
+    "title": [
+      "A coat of paint",
+      "before lunch"
+    ],
+    "links": [
+      [
+        "misleading-averages",
+        "At the shop",
+        "The average drying time across all the paints is two hours. Your particular shade of red takes six."
+      ],
+      [
+        "strategic-misrepresentation",
+        "On the ladder",
+        "The painter knew the red would need two coats. He quoted for one to win the job."
+      ],
+      [
+        "overconfidence",
+        "At noon",
+        "One wall is still bare. You promise the room will be ready between twelve thirty and twelve forty."
+      ]
+    ],
+    "alt": "A fan of paint samples, a painter at work and a lunchtime clock beside a bowl of soup.",
+    "pair": [
+      "Can this episode really take half the time to edit?",
+      "You budget for cutting pauses. Checking names and replacing noisy recordings took half a day on every previous episode.",
+      "A second editor has already checked the names and replaced the bad audio. You can take those hours off your estimate."
+    ],
+    "art": "paint samples in store | painter on ladder | clock and soup"
+  },
+  "exponential-growth": {
+    "title": [
+      "How long",
+      "until the lilies take over?"
+    ],
+    "links": [
+      [
+        "limits-of-induction",
+        "First bloom",
+        "The lilies stopped spreading in June last year. That was when the gardener started thinning them."
+      ],
+      [
+        "planning",
+        "Clearing day",
+        "You allow an hour to pull the lilies. Last time, hauling the wet leaves away took another three."
+      ],
+      [
+        "rare-shocks",
+        "Under the surface",
+        "Every fish relies on one pump for oxygen. A single long power cut could kill them all."
+      ]
+    ],
+    "alt": "Red water lilies, a gardener carrying the wet pile away and fish under a mat of leaves.",
+    "pair": [
+      "How long will the empty space on your drive last?",
+      "Your archive fills a quarter of the drive. You figure you have three more years. But it doubles every year, so you have two.",
+      "Your camera adds the same amount every year, a quarter of the drive. With one quarter full, you have three years left."
+    ],
+    "art": "blooming water lilies | gardener and wheelbarrow | fish beneath lily pads"
+  },
+  "present-bias": {
+    "title": [
+      "One truffle now,",
+      "two tomorrow"
+    ],
+    "links": [
+      [
+        "social-proof",
+        "At the door",
+        "You pick the chocolate shop with the longest line. The people ahead of you are one family collecting a single order."
+      ],
+      [
+        "novelty",
+        "In the box",
+        "You reach for the new flavor first. You’ve tried all the others, and that alone makes this one tempting."
+      ],
+      [
+        "projection-bias",
+        "After a taste",
+        "You’re hungry enough for a dozen now. You order that many for yourself after tomorrow’s three-course dinner."
+      ]
+    ],
+    "alt": "A shop queue, a box of chocolate truffles and a woman tasting one.",
+    "pair": [
+      "Is it worth trading two days off for one today?",
+      "You chose two Fridays next month. Nothing has changed except that the single Friday is here, and the hammock looks inviting.",
+      "Your sister’s flight lands this morning. The one day off lets you meet her at the airport. Neither Friday next month can do that."
+    ],
+    "art": "queue outside chocolate shop | box of truffles | woman tasting chocolate"
+  },
+  "procrastination": {
+    "title": [
+      "The apology",
+      "that took all day"
+    ],
+    "links": [
+      [
+        "attribution-error",
+        "The complaint",
+        "You blame the courier for rough handling. Then you notice how little padding your shop put around the teapot."
+      ],
+      [
+        "information-bias",
+        "The fifth draft",
+        "You read another guide to apology letters. You already know what broke, who packed it and what you can offer."
+      ],
+      [
+        "present-bias",
+        "On the phone",
+        "You chose ten minutes on the phone today over an hour tomorrow. Now it’s time to dial. Tomorrow looks better."
+      ]
+    ],
+    "alt": "A broken teapot, discarded drafts of a letter and a shopkeeper on the phone beside a replacement.",
+    "pair": [
+      "Should you wait until noon to reply?",
+      "Closing the email gives you a moment’s relief. By noon you’ll still owe an apology, and the customer will have missed the delivery window.",
+      "The courier will confirm the replacement date at noon. The customer has asked for one message with the final details."
+    ],
+    "art": "broken red teapot | crumpled letters on a desk | shopkeeper on phone beside replacement"
+  },
+  "unfinished-tasks": {
+    "title": [
+      "A suitcase",
+      "in the soprano section"
+    ],
+    "links": [
+      [
+        "procrastination",
+        "Before rehearsal",
+        "You hate packing. You leave it until after choir even though you’ll have to catch the last train."
+      ],
+      [
+        "inattentional-blindness",
+        "The first verse",
+        "You’re so busy counting socks in your head that you miss a late singer walking across the stage."
+      ],
+      [
+        "attribution-error",
+        "The missed cue",
+        "The conductor decides you never pay attention. He has no idea you’re leaving town straight after rehearsal."
+      ]
+    ],
+    "alt": "An open suitcase, a choir singing and the conductor raising his baton.",
+    "pair": [
+      "Is it useful to remember the missing chair?",
+      "Dinner is tomorrow. You count nine guests and eight chairs all through the film. You miss the clue that solves the mystery.",
+      "The neighbor who offered you a spare is heading out. Remembering the chair now gives you a chance to borrow it."
+    ],
+    "art": "open suitcase | choir in vaulted hall | conductor lifts baton"
+  },
+  "overconfidence": {
+    "title": [
+      "The kitchen alone",
+      "took twelve boxes"
+    ],
+    "links": [
+      [
+        "endowment-effect",
+        "At the cupboard",
+        "You’d never pay $40 for that chipped teapot. But you’ve owned it for years and won’t accept $40 for it."
+      ],
+      [
+        "forecast-quality",
+        "In the hallway",
+        "On each move, compare your box estimate with the actual count. Would repeating last time’s count have been closer?"
+      ],
+      [
+        "winners-curse",
+        "The winning bid",
+        "Several movers bid for the job. The one who underestimated the load most wins, then pays for a second trip."
+      ]
+    ],
+    "alt": "A crowded china cupboard, a mountain of boxes and a moving van piled high.",
+    "pair": [
+      "Can you predict the number of boxes that closely?",
+      "You’re almost certain the kitchen will take nine to eleven boxes. You’ve gone over eleven on each of your last three moves.",
+      "You’re packing the same set of dishes into the same padded cases you used last week. You know exactly how many fit."
+    ],
+    "art": "china cupboard | huge pile of moving boxes | overfull red moving van"
+  },
+  "forecast-quality": {
+    "title": [
+      "A fine day",
+      "for a wedding?"
+    ],
+    "links": [
+      [
+        "untestable-promises",
+        "The forecast",
+        "Your neighbor promises “interesting weather.” What could the sky possibly do that would prove him wrong?"
+      ],
+      [
+        "luck-and-skill",
+        "The shower",
+        "Twenty guests guessed when the rain would start. One got the minute right. You put her in charge of forecasts."
+      ],
+      [
+        "cherry-picking",
+        "The sales pitch",
+        "The tent company shows you every wedding where it predicted rain correctly. You never see the tents that stayed dry."
+      ]
+    ],
+    "alt": "Storm clouds over a weather vane, newlyweds under a red umbrella and a sunny wedding tent.",
+    "pair": [
+      "Which forecast would you use to book the tent?",
+      "A forecaster gets 26 of 30 days right. It was dry on 28. Always predicting dry weather would have scored better.",
+      "The forecaster caught both storms but raised four false alarms. If two soaked weddings cost more than six tent rentals, the warnings may be worth it."
+    ],
+    "art": "weathervane and storm | couple under umbrella | wedding tent in sunshine"
+  },
+  "limits-of-induction": {
+    "title": [
+      "No room",
+      "on the eight o’clock ferry"
+    ],
+    "links": [
+      [
+        "rare-shocks",
+        "The closure",
+        "The city saved money by retiring its spare ferry. One bridge closure now leaves thousands without a ride."
+      ],
+      [
+        "causal-shortcuts",
+        "At the pier",
+        "The queue grew the day a coffee cart arrived. Did the cart attract them, or did the vendor expect a crowd?"
+      ],
+      [
+        "misleading-averages",
+        "Casting off",
+        "The ferry runs half empty on average. Try telling that to the commuters left on the dock at eight."
+      ]
+    ],
+    "alt": "A bridge undergoing repairs, a queue on the pier and the passenger ferry sailing away.",
+    "pair": [
+      "Will the sprinklers come on this Sunday?",
+      "Every Sunday at six, the garden gets watered. The man who turns the tap is in the car with you, leaving for vacation.",
+      "A timer turns the water on. You’ve checked the schedule and tested the supply. Last Sunday is a reasonable guide to this one."
+    ],
+    "art": "bridge repairs | crowded ferry dock | red passenger ferry"
+  },
+  "hedonic-adaptation": {
+    "title": [
+      "The first ride",
+      "on a brand-new bicycle"
+    ],
+    "links": [
+      [
+        "novelty",
+        "In the window",
+        "Your old bike has the same gears and weighs less. The red one has one advantage. It’s new."
+      ],
+      [
+        "impact-bias",
+        "The ride home",
+        "You take the long way home, sure the ride to work will feel this good every morning for years."
+      ],
+      [
+        "status-and-envy",
+        "A month later",
+        "You’ve always been the club’s fastest rider. When a friend beats you on her new bike, you credit only the bike."
+      ]
+    ],
+    "alt": "A bicycle in a shop window, a delighted rider in a red scarf and a friend on a yellow racing bike.",
+    "pair": [
+      "Was the extra rent worth it?",
+      "You paid for a sunset view. By August, the sky can turn pink while you do the crossword without looking up.",
+      "You paid for a balcony where your daughter can grow tomatoes. You still eat out there together most evenings."
+    ],
+    "art": "bicycle in shop window | man riding a red bike | friend riding a yellow bike"
+  },
+  "expectations": {
+    "title": [
+      "Who gets",
+      "to pick the next song?"
+    ],
+    "links": [
+      [
+        "confirmation",
+        "The new drummer",
+        "You’re sure she’s shy. You remember the quiet hello and forget she made the whole band laugh."
+      ],
+      [
+        "attribution-error",
+        "At rehearsal",
+        "The guitarists talk over her every suggestion. You conclude she lacks the confidence to lead the band."
+      ],
+      [
+        "missing-signals",
+        "After the show",
+        "No one complains about the set list. Has anyone told the new members where to send suggestions?"
+      ]
+    ],
+    "alt": "The new drummer laughing, three musicians talking and an unattended microphone beside the drumsticks.",
+    "pair": [
+      "Should you skip the drummer’s turn?",
+      "You assume she’s shy, so you never ask what she’d like to play. Her silence seems to prove your hunch.",
+      "She’s asked to listen this week while she learns the set. You agree to give her first pick at the next rehearsal."
+    ],
+    "art": "drummer laughing | guitarists talking | microphone and drumsticks"
+  },
+  "hindsight-bias": {
+    "title": [
+      "After the storm,",
+      "an obvious warning"
+    ],
+    "links": [
+      [
+        "forecast-quality",
+        "Before the storm",
+        "The gardener flags ten branches as likely to fall each winter. How many actually come down compared with unmarked branches?"
+      ],
+      [
+        "outcome-bias",
+        "After the storm",
+        "A branch snaps. You judge the gardener’s inspection by that one broken limb before asking what anyone could have spotted."
+      ],
+      [
+        "reconstructed-memory",
+        "In the photos",
+        "After seeing the split, you remember it in last week’s close-up. You pull out the photo. The bark looks smooth."
+      ]
+    ],
+    "alt": "A split in a tree, a branch down in the rain and old photographs under a magnifying glass.",
+    "pair": [
+      "Did you really see that defeat coming?",
+      "After the upset, you tell your friends you knew the favorites would lose. Five minutes before kickoff, you were still asking who to pick.",
+      "You sent your prediction before kickoff and named the weakness that worried you. A dated message can settle what you thought then."
+    ],
+    "art": "cracked branch | storm damage | magnifying glass over pictures"
+  },
+  "reconstructed-memory": {
+    "title": [
+      "What color",
+      "was the family canoe?"
+    ],
+    "links": [
+      [
+        "change-blindness",
+        "At the landing",
+        "While you fetch the paddles, the guide swaps the red canoe for a yellow one. You climb in without noticing."
+      ],
+      [
+        "the-sleeper-effect",
+        "By the fire",
+        "Your brother insists the canoe was red. You dismiss his teasing. Years later the claim sticks, its doubtful source forgotten."
+      ],
+      [
+        "hindsight-bias",
+        "The photograph",
+        "Now that you’ve seen yellow paint in the photo, you’re certain you knew your brother was wrong all along."
+      ]
+    ],
+    "alt": "A yellow canoe on the lake, two children sharing stories at dusk and an old photograph of the canoe.",
+    "pair": [
+      "Can you trust the color you remember?",
+      "You can picture red paint peeling off the bow. A photo shows the same chipped patch on a yellow canoe. Your brother supplied the red.",
+      "You sketched the canoe in yellow that afternoon, years before the family started retelling the story. That sketch gives your memory some support."
+    ],
+    "art": "yellow canoe | siblings telling stories | yellow canoe photograph"
+  },
+  "peak-end-rule": {
+    "title": [
+      "The price",
+      "of ten glorious seconds"
+    ],
+    "links": [
+      [
+        "social-proof",
+        "The queue",
+        "You choose the longest line, figuring everyone knows which ride is best. The other coaster only just opened."
+      ],
+      [
+        "salience",
+        "The big drop",
+        "A screaming car dives past. You forget to check the small sign announcing a two-hour wait."
+      ],
+      [
+        "rosy-retrospection",
+        "After the fireworks",
+        "By spring even the long queues seem fun. Your messages from the park are mostly pleas to go home."
+      ]
+    ],
+    "alt": "A winding queue, a roller coaster plunging down a steep track and fireworks over a Ferris wheel.",
+    "pair": [
+      "Was it worth spending six hours in line?",
+      "Remembering the drop and the fireworks, you buy a season pass. You’ve forgotten how miserable you were for most of the day.",
+      "You remember every slow minute and would gladly trade them all again for that one perfect drop. That’s what the pass buys you."
+    ],
+    "art": "queue for rides | roller coaster | fireworks"
+  },
+  "rosy-retrospection": {
+    "title": [
+      "The bicycle tour",
+      "we tell people about"
+    ],
+    "links": [
+      [
+        "reconstructed-memory",
+        "On the road",
+        "Your friend describes the wicker basket on her bike. Now you can picture one on yours, too. Your rental had none."
+      ],
+      [
+        "effort-justification",
+        "The fourth flat",
+        "After riding all that way and fixing four punctures, it’s hard to admit you’d rather have taken the train."
+      ],
+      [
+        "peak-end-rule",
+        "The last hill",
+        "One dazzling sunset above the sea accounts for most of the five stars you give the whole tour."
+      ]
+    ],
+    "alt": "A loaded touring bicycle, a flat tire and cyclists watching the sunset above the coast.",
+    "pair": [
+      "Did you enjoy sleeping in the rain?",
+      "In spring you remember drifting off to gentle rain. Your message from that night reads, “The lake is in here with us. Never again.”",
+      "The wet night was miserable. Telling your sister how you bailed out the tent with a coffee mug is a pleasure all its own."
+    ],
+    "art": "bike with wicker basket | flat tire | sunset at end of tour"
+  },
+  "impact-bias": {
+    "title": [
+      "The scooter",
+      "that would make my summer"
+    ],
+    "links": [
+      [
+        "anticipated-regret",
+        "The raffle",
+        "You buy a ticket mainly because you can’t bear the thought of your friend winning with the ticket you passed up."
+      ],
+      [
+        "projection-bias",
+        "The first ride",
+        "On a warm afternoon you can’t imagine wanting the bus again. You cancel your winter pass."
+      ],
+      [
+        "hedonic-adaptation",
+        "Three weeks later",
+        "The first ride felt like a parade. By week three, riding the scooter feels as ordinary as collecting the mail."
+      ]
+    ],
+    "alt": "Raffle tickets, a rider on a red scooter and the same scooter parked on an ordinary city street.",
+    "pair": [
+      "What will still be different in September?",
+      "You expect winning the scooter to keep you cheerful all summer. By Monday you’re mostly worrying about a missing parcel.",
+      "The scooter saves an hour each workday. Even after the excitement wears off, you have time to eat breakfast with your family."
+    ],
+    "art": "raffle tickets | joyful scooter ride | parked scooter and parcel"
+  },
+  "projection-bias": {
+    "title": [
+      "Ordering dinner",
+      "on an empty stomach"
+    ],
+    "links": [
+      [
+        "false-consensus",
+        "After skipping lunch",
+        "You’re so hungry you could eat a whole pizza. You order one apiece, certain everyone else feels the same."
+      ],
+      [
+        "present-bias",
+        "At the oven",
+        "You agreed to wait for two slices. Now one is ready, and you’d give up the second to eat immediately."
+      ],
+      [
+        "sunk-cost",
+        "At the table",
+        "You’re full. You reach for another slice anyway because you paid for the whole pie."
+      ]
+    ],
+    "alt": "An empty plate, a pizza baker working the oven and a table crowded with pizzas.",
+    "pair": [
+      "Is a blizzard a good time to buy a coat?",
+      "You order the heaviest coat you can find for your usual commute. The snow melts, and now you overheat walking to the bus.",
+      "You’re moving somewhere with months of snow. Today’s bitter weather may be a useful preview of your new commute."
+    ],
+    "art": "empty lunch plate | pizza at oven | uneaten pizzas"
+  }
+}

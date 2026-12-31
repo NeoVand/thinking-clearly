@@ -66,7 +66,12 @@ const url=home+'?theme=dark#posters/';
     assert.match(await css('.spread','backgroundImage','::after'),/print-house\/night-0\.webp/);
     assert.equal(await css('.spread','backgroundSize','::after'),'contain');
     assert.match(await css('.casebook','backgroundImage','::before'),/print-house\/ornament-0\.webp/);
-    assert.match(await css('.swift','content'),/reader-swallow/);
+    assert.equal(await css('.story-third','mixBlendMode'),'normal');
+    assert.equal(await p.locator('.story-third img').count(),3);
+    const panorama=p.locator('.story-third img').first();
+    await panorama.evaluate(img=>{img.loading='eager';return img.decode()});
+    assert.match(await panorama.getAttribute('src'),/endings\/confirmation.webp/);
+    assert.match(await p.locator('.history-object img').getAttribute('src'),/objects\/confirmation.webp/);
     for(const name of ['book','scope','quotes','quill','rose']){
       assert.ok((await css('.spot.'+name,'content')).includes('reader-'+name+'.webp'),name);
       assert.equal(await css('.spot.'+name,'filter'),'none');

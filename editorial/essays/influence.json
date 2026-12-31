@@ -1,0 +1,482 @@
+{
+  "social-proof": {
+    "title": [
+      "Two stands,",
+      "one long line"
+    ],
+    "links": [
+      [
+        "groupthink",
+        "On the pier",
+        "You’d rather try the other stand. After a morning of family arguments, everyone keeps that same thought to themselves."
+      ],
+      [
+        "false-consensus",
+        "At the counter",
+        "You love pistachio. You figure most people on the pier would pick it too, though you haven’t asked."
+      ],
+      [
+        "scarcity",
+        "The last scoop",
+        "You were about to order chocolate. Then the server says there’s just one scoop of pistachio left. Suddenly you want it."
+      ]
+    ],
+    "alt": "A queue on a pier, a striped ice cream stand and a single scoop in a waffle cone.",
+    "pair": [
+      "How many opinions are in that line?",
+      "A family of six follows the first person to pick a stand. Nobody has tasted the ice cream. Six customers tell you very little.",
+      "All six taste both stands’ pistachio and write down a favorite before comparing notes. Six votes for the same stand carry more weight."
+    ],
+    "art": "queue on pier | striped ice cream stand | single pistachio scoop"
+  },
+  "groupthink": {
+    "title": [
+      "The piano",
+      "in the rain"
+    ],
+    "links": [
+      [
+        "authority-bias",
+        "The director speaks",
+        "The director insists the clouds will pass. You take his word over the forecast because he’s won three awards for staging."
+      ],
+      [
+        "social-loafing",
+        "Moving day",
+        "With the whole crew pushing the piano, you ease up. Nobody can tell how much work you’re doing."
+      ],
+      [
+        "expectations",
+        "The downpour",
+        "The director expects the crew to panic, so he gives them no responsibilities. When rain starts, nobody knows what to do."
+      ]
+    ],
+    "alt": "A director in a red scarf, a crew moving a piano outdoors and the piano caught in a downpour.",
+    "pair": [
+      "Does everyone agree about playing outside?",
+      "Three actors checked the forecast. Each wants a tent but stays quiet to spare the director another argument. The vote looks unanimous.",
+      "Everyone saw the forecast and discussed the cost of a tent. The crew found a covered stage nearby. Now they all vote to play outside."
+    ],
+    "art": "director in red scarf | piano moved outside | storm over piano"
+  },
+  "false-consensus": {
+    "title": [
+      "The six o’clock",
+      "reunion bus"
+    ],
+    "links": [
+      [
+        "projection-bias",
+        "Packing tonight",
+        "You’re full after dinner and can’t imagine wanting breakfast before the hike. At dawn you wish you’d packed something."
+      ],
+      [
+        "social-proof",
+        "At the bus stop",
+        "You see hiking boots on everyone and assume the trail is tough. They all copied the first person in line."
+      ],
+      [
+        "in-group-favoritism",
+        "On the trail",
+        "Only one cabin has a view. You give it to your side of the family even though the others booked first."
+      ]
+    ],
+    "alt": "A packed hiking bag and boots, a yellow bus at dawn and a party of hikers climbing a mountain.",
+    "pair": [
+      "Who wants a six o’clock start?",
+      "You love a sunrise hike, so you book one early bus for the whole reunion. Half the family asks when the next one leaves.",
+      "These passengers signed up for a sunrise hike. Their choice gives you a reason to expect them at the bus stop before breakfast."
+    ],
+    "art": "backpack and boots | yellow bus at dawn | hikers climbing mountain"
+  },
+  "authority-bias": {
+    "title": [
+      "Can a chef",
+      "sell you a watch?"
+    ],
+    "links": [
+      [
+        "halo-effect",
+        "In the kitchen",
+        "His kitchen is spotless. You decide he must be scrupulously honest about every product he endorses."
+      ],
+      [
+        "fluent-explanations",
+        "Inside the case",
+        "The animation makes the gears look simple. Once it stops, you can’t explain what keeps the hands moving evenly."
+      ],
+      [
+        "the-sleeper-effect",
+        "At the jeweler’s",
+        "Months later you remember the remarkable accuracy claim. You’ve forgotten the paid endorsement that made you doubt it."
+      ]
+    ],
+    "alt": "A chef at the stove, the gears of a large gold watch and a watch displayed under spotlights.",
+    "pair": [
+      "What does the chef know about watches?",
+      "He says this watch loses less than a second a year. His perfect timing with pasta tells you nothing about how he measured that.",
+      "He’s worn this watch above a steaming stove for five years. If you want to know whether the glass fogs up, ask him."
+    ],
+    "art": "chef stirring pasta | finely engraved watch gears | watch in display case"
+  },
+  "halo-effect": {
+    "title": [
+      "The grandmaster’s",
+      "first lesson"
+    ],
+    "links": [
+      [
+        "liking",
+        "The interview",
+        "The champion makes you laugh about his first loss. You skip the teaching demonstration you required from every other applicant."
+      ],
+      [
+        "first-and-last-impressions",
+        "The class",
+        "You remember the opening puzzle and the thrilling finish. You’ve forgotten the twenty minutes when several children stopped following."
+      ],
+      [
+        "associations-and-contagion",
+        "After class",
+        "The champion leaves a knight behind. You put it on your own board, hoping some of his genius rubs off."
+      ]
+    ],
+    "alt": "A smiling chess champion, pupils at their boards and a single red knight on a chessboard.",
+    "pair": [
+      "What does a championship prove?",
+      "The club needs a patient teacher for beginners. A tournament win tells you little about how the champion responds to a child’s tenth mistake.",
+      "The club needs a player for its top board. A record of wins against strong opponents bears directly on that choice."
+    ],
+    "art": "chess champion and trophy | students playing chess | red chess knight"
+  },
+  "liking": {
+    "title": [
+      "The salesman,",
+      "his dog and yours"
+    ],
+    "links": [
+      [
+        "in-group-favoritism",
+        "At the dealership",
+        "You give the salesman from your rescue club a second chance to bid. The other dealers got just one."
+      ],
+      [
+        "affect-heuristic",
+        "In the back seat",
+        "The dog makes you feel so at home in this car that you worry less about the strange rattle."
+      ],
+      [
+        "reciprocity",
+        "The sales desk",
+        "He throws in a dog blanket at no charge. Now turning down the expensive upholstery package feels ungrateful."
+      ]
+    ],
+    "alt": "A smiling salesman beside a dog, a dog on the back seat and a red convertible on the lot.",
+    "pair": [
+      "How much should you like the seller?",
+      "You’ve traded dog stories for twenty minutes. By the time he offers a cleaning package, you’re nodding yes before he quotes a price.",
+      "You’re choosing someone to share a weeklong drive. Enjoying the other person’s company could make a real difference to the trip."
+    ],
+    "art": "salesman and rescue dog | dog on car seat | red car at dealership"
+  },
+  "reciprocity": {
+    "title": [
+      "A dozen peaches",
+      "before takeoff"
+    ],
+    "links": [
+      [
+        "liking",
+        "At the market",
+        "The vendor remembers your name and asks about your trip. You pay twice the going rate without checking the next stall."
+      ],
+      [
+        "zero-price-effect",
+        "The offer",
+        "You spend three dollars extra on the big basket to get a free peach you wouldn’t have bought for one."
+      ],
+      [
+        "rewards-and-motivation",
+        "The trip home",
+        "You loved bringing fruit home. After a summer of getting paid for the errand, doing it for free feels like work."
+      ]
+    ],
+    "alt": "A smiling fruit seller, a basket piled high with peaches and a suitcase at the airport.",
+    "pair": [
+      "Do you owe the vendor a sale?",
+      "She offers a slice and waits for your reaction. You buy a basket you can’t finish because walking away feels rude.",
+      "You and the vendor cover each other’s stalls on market days. You’re glad to return the favor because the arrangement helps you both."
+    ],
+    "art": "fruit vendor | basket of peaches | suitcase at airport"
+  },
+  "in-group-favoritism": {
+    "title": [
+      "The foul",
+      "in the other shirt"
+    ],
+    "links": [
+      [
+        "attribution-error",
+        "On the pitch",
+        "A defender grabs a jersey. You call him a dirty player, missing the shove that knocked him off balance."
+      ],
+      [
+        "framing",
+        "At the whistle",
+        "A commentator calls it a clever tactical foul. The other calls it deliberate cheating. Same tug, quite different verdicts."
+      ],
+      [
+        "self-serving-bias",
+        "In the stands",
+        "When your team wins you praise its discipline. When it loses you blame the referee. Both games had disputed calls."
+      ]
+    ],
+    "alt": "Two footballers contesting the ball, a referee’s whistle and supporters holding up team scarves.",
+    "pair": [
+      "Whose side are you on?",
+      "You’re refereeing. You forgive a jersey tug by your old club, then penalize its opponent for exactly the same move.",
+      "You’re coaching. You spend halftime helping your own players beat the opposition. That’s the job the club hired you for."
+    ],
+    "art": "jersey tug on pitch | whistle and football | fans in scarves"
+  },
+  "status-and-envy": {
+    "title": [
+      "Who gets",
+      "the solo?"
+    ],
+    "links": [
+      [
+        "contrast-effect",
+        "The audition",
+        "A perfectly good singer sounds weak coming straight after a tenor who can fill the hall without a microphone."
+      ],
+      [
+        "loss-aversion",
+        "In the choir",
+        "You barely noticed gaining a minute of solo time. Losing that same minute now feels unbearable."
+      ],
+      [
+        "the-limits-of-introspection",
+        "The decision",
+        "You say the voice was too thin. Listening to the same audition behind a screen, you gave it top marks."
+      ]
+    ],
+    "alt": "A soloist at a microphone, a choir in red robes and a worried conductor with a score.",
+    "pair": [
+      "Does the choir need another tenor?",
+      "You’ve sung every solo for years. The choir seems short of tenors until you hear someone who could take your place.",
+      "The notice called for basses. Passing over a superb tenor makes sense if the low notes are still going unsung."
+    ],
+    "art": "soloist | choir in red | concerned conductor"
+  },
+  "attribution-error": {
+    "title": [
+      "The bus",
+      "that’s always late"
+    ],
+    "links": [
+      [
+        "in-group-favoritism",
+        "At the wheel",
+        "You forgive the delay when your old teammate drives. Yesterday you filed a complaint against a stranger for the same delay."
+      ],
+      [
+        "inattentional-blindness",
+        "At the bridge",
+        "You’re so busy counting the stops that you miss a truck blocking the bridge right in front of you."
+      ],
+      [
+        "social-loafing",
+        "At the bus stop",
+        "The group keeps a shared log of delays. You stop adding your times because others keep it going."
+      ]
+    ],
+    "alt": "An anxious bus driver, trucks blocking a bridge and passengers waiting under a clock.",
+    "pair": [
+      "Is it the driver or the route?",
+      "You call the driver lazy. Then three substitutes arrive just as late. Delivery trucks block the bridge every morning.",
+      "The other drivers make the same run on time. This driver regularly leaves the depot late, even on quiet days. That’s worth asking about."
+    ],
+    "art": "worried bus driver | blocked bridge | passengers at stop"
+  },
+  "self-serving-bias": {
+    "title": [
+      "The secret",
+      "of the perfect pie"
+    ],
+    "links": [
+      [
+        "luck-and-skill",
+        "The bake-off",
+        "Your pie beats fifty others by one point. Another blind tasting could tell you whether you can keep winning."
+      ],
+      [
+        "attribution-error",
+        "Market day",
+        "Your rival packs up early. You mutter that she lacks grit. From your covered stall, you can’t see her leaking roof."
+      ],
+      [
+        "cognitive-dissonance",
+        "Back in the kitchen",
+        "You spent a fortune on new tins and the crust still sticks. “I’ve always liked a rustic finish,” you decide."
+      ]
+    ],
+    "alt": "A golden cherry pie, a market stall in the rain and a baker with a stack of tins.",
+    "pair": [
+      "Did the rain ruin your sales?",
+      "On a good day you credit your pastry. On a bad day you blame the drizzle. It rained just as much on both days.",
+      "This time a storm cut attendance in half. Every bakery sold fewer pies. There’s good reason to think the weather mattered."
+    ],
+    "art": "cherry pie | rainy market | baker and pie tins"
+  },
+  "social-loafing": {
+    "title": [
+      "Who washed",
+      "the twelve pans?"
+    ],
+    "links": [
+      [
+        "misaligned-incentives",
+        "At the sink",
+        "The prize goes to whoever washes the most items. Everyone grabs a handful of spoons. Nobody touches the roasting pans."
+      ],
+      [
+        "attribution-error",
+        "Behind the counter",
+        "You call the last person at the sink slow. She’s been scrubbing the burnt sugar off the biggest pan."
+      ],
+      [
+        "acting-and-standing-by",
+        "Outside",
+        "You’d never send your exhausted colleague back to the sink. Sitting quietly while she does your share feels easier."
+      ]
+    ],
+    "alt": "A mound of cookware, a tired cook at the sink and a waiter taking a break outside.",
+    "pair": [
+      "Is somebody taking it easy?",
+      "Working alone, you scrub every pan. On a team you rinse two spoons and disappear, knowing no one tracks individual jobs.",
+      "The whole crew works hard, but six people share a single sink. Taking longer than expected can be a problem of space."
+    ],
+    "art": "stack of pans | tired cook | waiter resting outside"
+  },
+  "misaligned-incentives": {
+    "title": [
+      "Shade for",
+      "the parked cars"
+    ],
+    "links": [
+      [
+        "strategic-misrepresentation",
+        "On delivery",
+        "The contractor knows half the saplings are dead. To secure payment, he reports the whole shipment as healthy."
+      ],
+      [
+        "cherry-picking",
+        "The inspection",
+        "The town publishes photographs of the shady parking lot. The photographer’s pictures of the bare paths stay on file."
+      ],
+      [
+        "rewards-and-motivation",
+        "On the path",
+        "Neighbors used to water young trees for pleasure. After a summer of paid shifts, few return to volunteer."
+      ]
+    ],
+    "alt": "A truckload of saplings, a shady parking lot and pedestrians walking in full sun.",
+    "pair": [
+      "Should you count the trees?",
+      "The town pays for every tree planted. The crew fills the lot where the truck stops. The footpath still has no shade.",
+      "The nursery needs to know how many saplings to load. A count is useful here. For the path, measure how much of it gets shade."
+    ],
+    "art": "sapling truck | shaded parking lot | sunny footpath"
+  },
+  "rewards-and-motivation": {
+    "title": [
+      "A dollar",
+      "for every book"
+    ],
+    "links": [
+      [
+        "misaligned-incentives",
+        "Payday",
+        "Your parents hope a dollar per book will help you discover great stories. You look for the ten shortest books."
+      ],
+      [
+        "effort-justification",
+        "The longest book",
+        "After a month struggling through a novel, you insist it must be brilliant. Otherwise, why spend so long on it?"
+      ],
+      [
+        "present-bias",
+        "By the window",
+        "On Monday you chose two dollars on Saturday over one on Friday. Friday comes and you want that dollar today."
+      ]
+    ],
+    "alt": "Coins on a pile of slim books, a tower of thick volumes and a reader beside a sunny window.",
+    "pair": [
+      "Did the money help her read?",
+      "Before the offer she read under the covers. After the payments end, she reads less than she did before you ever paid her.",
+      "She reads less than during the paid month but still more than before the offer. The drop alone doesn’t show she’s lost interest."
+    ],
+    "art": "coins and books | tall stack of books | reader at window"
+  },
+  "strategic-misrepresentation": {
+    "title": [
+      "Dinner",
+      "without windows"
+    ],
+    "links": [
+      [
+        "planning",
+        "The plans",
+        "You allow a day for each job and finish by Friday on paper. Every previous kitchen needed a second inspection."
+      ],
+      [
+        "winners-curse",
+        "The winning bid",
+        "Six builders bid on the same kitchen. The one who underestimated costs most wins the job and takes the loss."
+      ],
+      [
+        "untestable-promises",
+        "At dinner",
+        "The builder promises “real progress.” Installed windows would count. So would a phone call to the supplier. What would fall short?"
+      ]
+    ],
+    "alt": "A builder studying plans, a kitchen under construction and a roast dinner beside a hole in the wall.",
+    "pair": [
+      "Was the builder lying about Friday?",
+      "The supplier had already confirmed an eight-week wait. The builder promised you windows in six weeks because another bidder was waiting outside.",
+      "The supplier confirmed a five-week delivery and the factory closed unexpectedly a week later. The same missed deadline tells a different story."
+    ],
+    "art": "builder studying plans | hole for kitchen window | roast dinner in a draft"
+  },
+  "the-sleeper-effect": {
+    "title": [
+      "A candle",
+      "for the campsite"
+    ],
+    "links": [
+      [
+        "authority-bias",
+        "On the air",
+        "A celebrated mountain climber recommends a mosquito candle. Nobody asks how she tested it against other candles."
+      ],
+      [
+        "reconstructed-memory",
+        "In the shop",
+        "After hearing friends retell the story, you can picture her lighting the candle. In the recording she says she’s never tried it."
+      ],
+      [
+        "availability-heuristic",
+        "By the tent",
+        "One unforgettable night of buzzing makes you expect a swarm on every trip. You barely remember ten quiet nights."
+      ]
+    ],
+    "alt": "A microphone with headphones, a lit candle beside a lantern and a mosquito looming over a moonlit campsite.",
+    "pair": [
+      "Why does the claim sound better now?",
+      "You remember the host praising the candle but forget she’d never tried it. Nothing new has happened to show that it works.",
+      "Since the broadcast, you’ve seen independent comparisons with an ordinary candle in similar conditions. Now you have new evidence to consider."
+    ],
+    "art": "podcast microphone | candle and lantern | mosquito over campsite"
+  }
+}

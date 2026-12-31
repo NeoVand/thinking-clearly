@@ -24,7 +24,21 @@ const base=process.env.EDITION_URL||pathToFileURL('edition/index.html').href;
       for(const start of ['all','value','life','posters']){
         await p.goto(base+'#'+start+'/sunk-cost'+(['life','posters'].includes(start)?'/value':''));
         await selectedIdea('sunk-cost');
-        const sheet=p.locator('dialog');
+        const sheet=p.locator('dialog:not(.object-view)');
+        if(start==='all'){
+          const opener=sheet.locator('.history-object');
+          await opener.focus();
+          await p.keyboard.press('Enter');
+          const view=p.locator('dialog.object-view');
+          await view.waitFor();
+          await view.locator('img').evaluate(i=>i.decode());
+          assert.ok(await view.locator('a[href^="https://"]').count()>0);
+          await p.keyboard.press('ArrowRight');
+          assert.equal(await p.evaluate(()=>selected.id),'sunk-cost');
+          await p.keyboard.press('Escape');
+          await view.waitFor({state:'detached'});
+          assert.ok(await opener.evaluate(n=>n===document.activeElement));
+        }
         if(width>1040)await sheet.locator('.turn-scene').click();
         await sheet.locator('summary').click();
         const target=sheet.locator('.link-idea').last();
@@ -47,6 +61,6 @@ const base=process.env.EDITION_URL||pathToFileURL('edition/index.html').href;
       }
     }
     assert.deepEqual(errors,[]);
-    console.log(safari?'WebKit':'Chrome','passed related links, keyboard focus, return to examples, expanded notes and filtered walls.');
+    console.log(safari?'WebKit':'Chrome','passed historical illustrations, related links, keyboard focus, return to examples, expanded notes and filtered walls.');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

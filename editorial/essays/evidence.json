@@ -1,0 +1,482 @@
+{
+  "confirmation": {
+    "title": [
+      "One apartment,",
+      "three more traps"
+    ],
+    "links": [
+      [
+        "affect-heuristic",
+        "At the viewing",
+        "You love the light. Suddenly the noise from the bar downstairs seems like less of a risk."
+      ],
+      [
+        "cherry-picking",
+        "Before you sign",
+        "Five tenants say the bar keeps them up. You send your partner the one review that says it’s quiet."
+      ],
+      [
+        "cognitive-dissonance",
+        "After midnight",
+        "You’ve signed a year’s lease and you can’t sleep. You tell yourself, “I always wanted a lively street.”"
+      ]
+    ],
+    "alt": "A sunny window, a stack of reviews and a sleepless tenant covering her ears.",
+    "pair": [
+      "Should one tenant outweigh five?",
+      "You would have walked away from your second choice after one complaint. Here you dismiss five because you love the kitchen.",
+      "The five sleep above the bar. The sixth rents the very room you’re considering, across the courtyard. Her experience may tell you more."
+    ],
+    "art": "sunny arched window with curtains | letters and brass keys | night tenant hands on ears"
+  },
+  "survivorship-bias": {
+    "title": [
+      "Why the bakery",
+      "sold out by three"
+    ],
+    "links": [
+      [
+        "selection-into-a-program",
+        "The baker’s diploma",
+        "You credit the school for that crust. Only applicants who could already bake this loaf got in."
+      ],
+      [
+        "sampling-bias",
+        "At the counter",
+        "You ask the people in line about the price. You miss everyone who saw it and walked away."
+      ],
+      [
+        "luck-and-skill",
+        "Across the street",
+        "Sales beat every bakery in town. Would this baker still win without a new school opening opposite?"
+      ]
+    ],
+    "alt": "A basket of sourdough, customers waiting at a bakery and children pouring out of school.",
+    "pair": [
+      "Which bakeries belong on your list?",
+      "You’re estimating the odds of making a living here. A walk down the street leaves out every bakery that went under.",
+      "You just want a loaf for dinner. A list of bakeries still in business is exactly what you need."
+    ],
+    "art": "baskets of sourdough | queue at bakery | children running out of school"
+  },
+  "selection-into-a-program": {
+    "title": [
+      "The dancers",
+      "in red slippers"
+    ],
+    "links": [
+      [
+        "switching-groups-in-a-trial",
+        "At rehearsal",
+        "Dancers draw lots for two classes. Beginners switch out of the faster class. You compare only those who stayed."
+      ],
+      [
+        "expectations",
+        "A promising pupil",
+        "The teacher sees a future star and gives her extra coaching. By spring she really does outshine the rest."
+      ],
+      [
+        "small-samples",
+        "At the competition",
+        "Both entrants win medals. A perfect record sounds less impressive when one more entrant could bring it down to 67%."
+      ]
+    ],
+    "alt": "Scarlet slippers, a teacher coaching a dancer mid-leap and two medals hanging from ribbons.",
+    "pair": [
+      "What can you learn from the audition?",
+      "Every scholarship dancer can turn beautifully. That tells you little about the teaching if perfect turns were required to get in.",
+      "You’re looking for a troupe that can perform those turns next week. The audition tells you just what you need."
+    ],
+    "art": "red slippers | ballet teacher coaching soloist | two medals"
+  },
+  "sampling-bias": {
+    "title": [
+      "The library",
+      "after five"
+    ],
+    "links": [
+      [
+        "false-consensus",
+        "The book club",
+        "You prefer lunchtime meetings. You expect most readers to agree before you’ve even asked them."
+      ],
+      [
+        "survivorship-bias",
+        "At the desk",
+        "Everyone renewing a library card likes the shorter hours. The people who stopped coming let their cards expire."
+      ],
+      [
+        "news-as-a-sample",
+        "On the steps",
+        "A midnight book launch makes the paper. A commuter finding the doors locked every evening never does."
+      ]
+    ],
+    "alt": "A reading group, a clock above a library desk and a woman arriving at the locked doors at night.",
+    "pair": [
+      "Who should get a say at noon?",
+      "A lunchtime poll on closing early leaves out the readers most likely to object. They’re still at work.",
+      "The vote is about which poem to read at the end of today’s lunch. The right people are already in the room."
+    ],
+    "art": "lunchtime readers | brass clock over book | commuter at closed doors"
+  },
+  "switching-groups-in-a-trial": {
+    "title": [
+      "Who really",
+      "ran faster?"
+    ],
+    "links": [
+      [
+        "selection-into-a-program",
+        "At the start",
+        "Only runners with a fast qualifying time get a place in the new training camp. Naturally, its graduates are quick."
+      ],
+      [
+        "the-will-rogers-phenomenon",
+        "Changing teams",
+        "A runner slower than the hill team’s average joins the track team, where she’s above average. Both averages rise."
+      ],
+      [
+        "simpsons-paradox",
+        "At the finish",
+        "Jo beats Max’s average speed on hills and flats. She runs mostly hills, he runs mostly flats, and he wins overall."
+      ]
+    ],
+    "alt": "Running shoes and a stopwatch, runners training on hills and a sprinter crossing the line on a track.",
+    "pair": [
+      "Which team should a runner count toward?",
+      "Slower runners switch from hills to the track. You count them with the track group and give hill training credit for the gap.",
+      "To book tomorrow’s bus to the hills, count the runners actually going. The original draw will leave you with empty seats."
+    ],
+    "art": "running shoes and stopwatch | hill team | runner crossing line"
+  },
+  "cherry-picking": {
+    "title": [
+      "What was the café",
+      "really worth?"
+    ],
+    "links": [
+      [
+        "confirmation",
+        "The sales chart",
+        "You want this café. You accept the owner’s sunny figures but demand receipts for every warning from your accountant."
+      ],
+      [
+        "framing",
+        "The renovation",
+        "The builder says you can stay open for nine months of the year. Three months closed sounds much worse."
+      ],
+      [
+        "forecast-quality",
+        "At closing time",
+        "Your new sales forecast looks accurate. Would simply guessing last week’s coffee orders have come even closer?"
+      ]
+    ],
+    "alt": "Scaffolding in front of a café, an architect’s sketch and an espresso machine beside stacks of coins.",
+    "pair": [
+      "Can you show just one week of sales?",
+      "To show how much the renovation helped, you compare reopening week with the week scaffolding blocked the door. You leave out normal trading.",
+      "The insurer asks how much you took while the entrance was obstructed. The week with scaffolding is exactly the period in question."
+    ],
+    "art": "café with scaffolding | renovation plans | espresso machine and coins"
+  },
+  "untestable-promises": {
+    "title": [
+      "Will the tonic",
+      "save the tree?"
+    ],
+    "links": [
+      [
+        "the-forer-effect",
+        "The diagnosis",
+        "The seller knows your tree has had “good spells and setbacks.” It feels uncanny until you think of your other plants."
+      ],
+      [
+        "forecast-quality",
+        "The prediction",
+        "He correctly predicts fruit on nine trees out of ten. Predicting fruit on every tree would have done just as well."
+      ],
+      [
+        "empty-reasons",
+        "The explanation",
+        "When the leaves shrivel, he explains that the tree is struggling because it’s having a hard time."
+      ]
+    ],
+    "alt": "A red glass bottle, a tree laden with lemons and a wilting tree watched by a blackbird.",
+    "pair": [
+      "Is it too early to judge?",
+      "When the buds fail to appear, the seller says success is always just a season away. No amount of waiting could prove him wrong.",
+      "Before you start, he predicts new buds by June. Bare branches in April leave the question open. Bare branches in July settle it."
+    ],
+    "art": "red tonic bottle | healthy lemon tree | bare lemon tree with blackbird"
+  },
+  "causal-shortcuts": {
+    "title": [
+      "A very good day",
+      "for lemonade"
+    ],
+    "links": [
+      [
+        "regression-to-the-mean",
+        "After the storm",
+        "Yesterday’s freak hailstorm emptied the terrace. Today sales bounce back to normal, and you credit the new recipe."
+      ],
+      [
+        "expectations",
+        "On the terrace",
+        "You expect outdoor customers to want lemonade, so you offer it to them first. Sure enough, they order more."
+      ],
+      [
+        "selection-into-a-program",
+        "The summer course",
+        "Graduates of a drinks course sell more lemonade than other cafés. Only the busiest cafés qualify for the course."
+      ]
+    ],
+    "alt": "A hot sun and thermometer, a shaded café terrace and a pitcher of fresh lemonade.",
+    "pair": [
+      "Did the tables boost sales?",
+      "You put the tables out when the heat wave starts. Sales double, but the café down the street with no tables sells twice as much too.",
+      "Over many similar days, a coin toss decides whether you set out tables. You consistently sell more on days with tables. That’s stronger evidence."
+    ],
+    "art": "hot sun and thermometer | shady café terrace | lemonade and striped straws"
+  },
+  "narrative-bias": {
+    "title": [
+      "How I wrote",
+      "my first novel"
+    ],
+    "links": [
+      [
+        "rosy-retrospection",
+        "The rainy weekend",
+        "You remember a cozy cottage and glorious hours to write. Your diary records a leaking roof and a miserable cold."
+      ],
+      [
+        "causal-shortcuts",
+        "At the typewriter",
+        "You wrote twice as much after switching to a typewriter. That was also the week your day job ended."
+      ],
+      [
+        "conjunction-fallacy",
+        "The next book",
+        "“She’ll finish at the cottage” sounds more likely than “she’ll finish.” But the second prediction covers every possible location."
+      ]
+    ],
+    "alt": "Rain falling on a cottage, a scarlet typewriter on a desk and a stack of finished novels.",
+    "pair": [
+      "Did the rainy weekend start the novel?",
+      "The story makes a lovely opening for a book talk. One awkward detail is an email containing the first three chapters, sent months earlier.",
+      "Your dated notes show that weekend was when you finally found the ending. You can still tell the rain story. Just move it to the right chapter."
+    ],
+    "art": "cottage in the rain | red typewriter | stack of finished novels"
+  },
+  "associations-and-contagion": {
+    "title": [
+      "The glove",
+      "that won the final"
+    ],
+    "links": [
+      [
+        "liking",
+        "The sales pitch",
+        "The dealer makes you laugh with stories about the old ballpark. You forget to ask for proof the glove is genuine."
+      ],
+      [
+        "endowment-effect",
+        "Once it’s yours",
+        "Yesterday you wouldn’t pay $80 for that glove. Today you own it and turn down an offer of $100."
+      ],
+      [
+        "illusion-of-control",
+        "At the game",
+        "You tap the glove three times before every pitch, convinced it makes the ball come your way."
+      ]
+    ],
+    "alt": "A baseball star’s portrait, a leather glove cradling a ball and a player reaching for a catch.",
+    "pair": [
+      "What are you paying extra for?",
+      "Your daughter needs help catching fly balls. You skip her lessons to buy a champion’s glove, hoping some of his skill comes with it.",
+      "Your daughter collects souvenirs of the team’s first title. A glove worn in the final means more to her than an identical new one."
+    ],
+    "art": "baseball card | glove and baseball | catching a fly ball"
+  },
+  "the-forer-effect": {
+    "title": [
+      "Did she know",
+      "about the canoe?"
+    ],
+    "links": [
+      [
+        "confirmation",
+        "At the reading",
+        "You count the fortune teller’s one accurate guess about your family and excuse her three misses as close enough."
+      ],
+      [
+        "unfinished-tasks",
+        "In the shed",
+        "She mentions a project. The half-built canoe comes straight to mind, ahead of all the furniture you’ve finished."
+      ],
+      [
+        "untestable-promises",
+        "On the lake",
+        "Launch the canoe and the stars favored travel. Leave it ashore and the stars protected you. What would prove her wrong?"
+      ]
+    ],
+    "alt": "A fortune teller with a crystal ball, a half-built canoe and a red canoe afloat on a mountain lake.",
+    "pair": [
+      "Who supplied the detail?",
+      "She mentioned an unfinished project. You pictured a canoe. Later you tell a friend she knew all about your boat.",
+      "She wrote “half-built canoe in your shed” before you spoke. That’s specific enough to check. You still don’t know how she learned it."
+    ],
+    "art": "fortune teller | half-built canoe in shed | red canoe on lake"
+  },
+  "the-limits-of-introspection": {
+    "title": [
+      "A table",
+      "by the window"
+    ],
+    "links": [
+      [
+        "narrative-bias",
+        "The first spoonful",
+        "You tell friends the new cook saved the café with her soup. Sales records show business was booming before she arrived."
+      ],
+      [
+        "cognitive-dissonance",
+        "After you order",
+        "You paid extra for a river view. Facing a wall of fog, you decide that mist is what makes the river lovely."
+      ],
+      [
+        "self-serving-bias",
+        "On the way home",
+        "When friends love the place, you’ve got an eye for restaurants. When they hate it, the cook had an off day."
+      ]
+    ],
+    "alt": "Tomato soup, a café table beside a river view and a thoughtful woman walking down the street.",
+    "pair": [
+      "How do you know it’s the soup?",
+      "You say the soup brings you back. Yet even on tomato soup days, you walk past whenever the window table is taken.",
+      "You only go on tomato soup days. You still order it to go when the dining room is closed."
+    ],
+    "art": "bowl of soup | window table with river view | woman walking home"
+  },
+  "fluent-explanations": {
+    "title": [
+      "An expensive",
+      "lesson in silk"
+    ],
+    "links": [
+      [
+        "overconfidence",
+        "The demonstration",
+        "After one lesson you promise to make six dresses by Saturday. You’ve yet to finish a single seam."
+      ],
+      [
+        "transfer-of-learning",
+        "At home",
+        "You can thread the classroom machine perfectly. On yours the hooks face the other way, and you can’t find the route."
+      ],
+      [
+        "empty-reasons",
+        "The first tangle",
+        "Why does the thread keep breaking? “Because it’s prone to breakage.” You still don’t know what to adjust."
+      ]
+    ],
+    "alt": "A sewing teacher, a black and gold sewing machine and tangled red thread on golden silk.",
+    "pair": [
+      "Are you ready to cut the silk?",
+      "You could predict every move as the teacher pointed to the next hook. Now you’re alone with a spool and no idea where to start.",
+      "You’ve threaded the machine from scratch and sewn a clean seam on a scrap of the same silk. The lesson has paid off."
+    ],
+    "art": "sewing teacher | ornate sewing machine | tangled red thread on silk"
+  },
+  "empty-reasons": {
+    "title": [
+      "A bigger hall",
+      "for the orchestra"
+    ],
+    "links": [
+      [
+        "authority-bias",
+        "At the lectern",
+        "A celebrated conductor says the town can afford the new hall. Nobody asks to see the budget."
+      ],
+      [
+        "fluent-explanations",
+        "In the audience",
+        "You follow the treasurer’s polished explanation of the rent. Back home, you can’t work out the cost of one concert."
+      ],
+      [
+        "untestable-promises",
+        "Opening night",
+        "A full house will prove the move worked. Empty seats will prove there’s room to grow. What would count as failure?"
+      ]
+    ],
+    "alt": "A speaker at a lectern, an applauding audience and an empty concert hall beneath a chandelier.",
+    "pair": [
+      "Is “we need more room” enough?",
+      "Asked why you need a bigger hall, you say the current one is too small. The committee still has no idea how many people were turned away.",
+      "Everyone on the committee spent last night turning people away from a sold-out concert. A short reminder can refer to evidence they already share."
+    ],
+    "art": "speaker at lectern | crowded hall | empty opera house"
+  },
+  "transfer-of-learning": {
+    "title": [
+      "A parcel",
+      "you never ordered"
+    ],
+    "links": [
+      [
+        "fluent-explanations",
+        "At the training",
+        "The instructor makes a fake delivery email look obvious. Once she closes the slides, you can’t recall what gave it away."
+      ],
+      [
+        "the-professional-lens",
+        "On the doorstep",
+        "You run a warehouse. When a delivery goes missing you look for a packing error before checking whether anyone placed an order."
+      ],
+      [
+        "when-to-slow-down",
+        "On your phone",
+        "You’re about to tap the delivery link out of habit. One pause gives you time to ask what you actually ordered."
+      ]
+    ],
+    "alt": "A laptop showing an envelope, a parcel on a bicycle and a phone beside a fishhook.",
+    "pair": [
+      "What should the practice look like?",
+      "Every training question begins with “Spot the fake.” At home you’re expecting a parcel. Nothing prompts you to inspect the text.",
+      "Your job is to review a queue of suspicious emails. Practicing on that exact screen, with the usual prompts, makes sense."
+    ],
+    "art": "email on laptop | parcel on bicycle | phone with phishing hook"
+  },
+  "information-bias": {
+    "title": [
+      "The last seat",
+      "on the morning ferry"
+    ],
+    "links": [
+      [
+        "choice-overload",
+        "At the ticket office",
+        "A dozen fares, cabins and meal packages leave you so unsure that you step out of line."
+      ],
+      [
+        "procrastination",
+        "Over lunch",
+        "You know which boat to take. Rather than call your sister about the fare, you read the lunch menu again."
+      ],
+      [
+        "opportunity-cost",
+        "At the pier",
+        "An hour spent comparing menus costs you the chance to buy the last seat in time for the wedding."
+      ]
+    ],
+    "alt": "A harbor ticket office, a table set for lunch and a ferry sailing toward an island church.",
+    "pair": [
+      "Is the lunch menu worth checking?",
+      "Only the morning ferry arrives before the wedding. Reading all three menus before booking could cost you the last seat.",
+      "Your ticket is booked and the crossing takes six hours. Checking the menu now helps you decide whether to pack lunch."
+    ],
+    "art": "ticket office | lunch on the ferry | ferry sailing to island church"
+  }
+}

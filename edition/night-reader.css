@@ -58,9 +58,6 @@
   }
   /* Hold the space while the companion engravings load. */
   html[data-theme=dark] .folio-notes summary .book { aspect-ratio:9/7 }
-  html[data-theme=dark] .related h2 .swift {
-    content:var(--night-swallow);
-  }
 
   /* Keep the animated die and its landing frames in exactly the same crop. */
   html[data-theme=dark] .die-game img.main-art {

@@ -1,0 +1,482 @@
+{
+  "confirmation": [
+    "1960",
+    "The rule behind 2, 4, 6",
+    "If you suspect “add two,” trying 4, 6, 8 won’t distinguish your rule from “any increasing numbers.” What would 1, 2, 9 tell you?"
+  ],
+  "survivorship-bias": [
+    "1943",
+    "The aircraft that returned",
+    "A plane has to make it home for anyone there to count its scars. A spot with few holes might be hard to hit, or a hit there might be hard to survive."
+  ],
+  "selection-into-a-program": [
+    "1986",
+    "The training program",
+    "Of two workers with equal pay, one finds time for night classes. Comparing pay next year could mix the effects of training with differences that were already there."
+  ],
+  "sampling-bias": [
+    "1936",
+    "The ballots in the mail",
+    "Imagine sorting 2.4 million replies. What would you learn about the people who threw the ballot away?"
+  ],
+  "switching-groups-in-a-trial": [
+    "1941",
+    "The trial register",
+    "Keep each name in its original column and you can compare the results of offering each treatment. Move the names and that question gets harder to answer."
+  ],
+  "cherry-picking": [
+    "1830",
+    "The selected measurements",
+    "The weights on the scale can all be genuine. If you publish only the readings you like, the dishonesty lies in the selection."
+  ],
+  "untestable-promises": [
+    "1930s",
+    "A prediction at risk",
+    "Suppose a theory predicts a star in a particular place. Finding empty sky gives you two things to check, the prediction and the telescope."
+  ],
+  "causal-shortcuts": [
+    "1843",
+    "A hidden mechanism",
+    "Knowing where one clock hand points can help predict the other. The same mechanism drives both."
+  ],
+  "narrative-bias": [
+    "1992",
+    "The jury’s story",
+    "Could the same witnesses sound more convincing in a different order? A smooth account can make a verdict feel easier to reach without adding evidence."
+  ],
+  "associations-and-contagion": [
+    "1986",
+    "The freshly washed shirt",
+    "The fabric is clean. Now change only the name of the person who wore it last. Would you still put it on?"
+  ],
+  "the-forer-effect": [
+    "1949",
+    "The personality sketch",
+    "A description can fit you beautifully and fit everyone else in the room. To see how personal it is, ask who would reject it."
+  ],
+  "the-limits-of-introspection": [
+    "1977",
+    "Four pairs of stockings",
+    "If the pairs are identical, a preference for the last one is worth investigating. A shopper’s sincere explanation can miss that pattern."
+  ],
+  "fluent-explanations": [
+    "2008",
+    "The size of the type",
+    "Large letters make a word easy to read now. The test comes later, when the page is gone and you have to remember it."
+  ],
+  "empty-reasons": [
+    "Fourth century BCE",
+    "An argument in a circle",
+    "If the last step relies on the claim you set out to establish, where did the evidence enter?"
+  ],
+  "transfer-of-learning": [
+    "1890",
+    "Two poets, one memory",
+    "Getting better at Milton was only half the question. Would all that practice make it easier to learn unfamiliar lines by Hugo?"
+  ],
+  "information-bias": [
+    "1988",
+    "The unopened answer",
+    "Before you open an envelope, imagine both possible answers. If you would act the same way either way, what is the answer worth to this decision?"
+  ],
+  "social-proof": [
+    "1935",
+    "The stationary light",
+    "In darkness, a fixed point of light can seem to move. A group can settle on much the same estimate even when the light hasn’t budged."
+  ],
+  "groupthink": [
+    "1952",
+    "The meeting room",
+    "What looks like agreement around a table might be a series of private decisions to keep quiet. What did each person think before the meeting?"
+  ],
+  "false-consensus": [
+    "1977",
+    "Counting the other votes",
+    "You know how you voted. Now estimate how many people agreed with you. Would someone who voted the other way predict the same split?"
+  ],
+  "authority-bias": [
+    "1689",
+    "The weight of a name",
+    "Hide the author’s name and read the argument again. Which part of the case would still persuade you?"
+  ],
+  "halo-effect": [
+    "1920",
+    "The aviation cadets",
+    "A row of high marks might record several strengths. It might also record the same favorable impression several times."
+  ],
+  "liking": [
+    "1971",
+    "A dime for the phone",
+    "The cost of the call stayed the same. The researchers changed how closely the stranger’s clothing resembled the passerby’s."
+  ],
+  "reciprocity": [
+    "1971",
+    "A drink and a raffle",
+    "The soft drink came first. The request to buy tickets came later. How might the first exchange have changed the second?"
+  ],
+  "in-group-favoritism": [
+    "1971",
+    "Two paintings",
+    "The boys believed they shared a taste in art with their teammates. How much should that matter when dividing money between strangers?"
+  ],
+  "status-and-envy": [
+    "1980",
+    "Clues for a friend",
+    "A friend’s success can feel more threatening when the game tests something you pride yourself on. The kind of clue you give can reveal the difference."
+  ],
+  "attribution-error": [
+    "1967",
+    "An assigned opinion",
+    "An essay can tell you which side a writer argued. To learn what the writer believes, first find out who chose the side."
+  ],
+  "self-serving-bias": [
+    "1975",
+    "Who gets the credit?",
+    "Do winners claim the credit? Do those who lose shift the blame? The evidence needn’t be equally strong for both."
+  ],
+  "social-loafing": [
+    "1913",
+    "The pull of a team",
+    "A rope records the team’s combined force. It can’t tell you whether people eased off or simply pulled at different moments."
+  ],
+  "misaligned-incentives": [
+    "1975",
+    "The professor’s bookshelf",
+    "Count the publications that earn a promotion. Now count the hours spent helping a struggling student. Which effort will the next promotion committee see?"
+  ],
+  "rewards-and-motivation": [
+    "1973",
+    "The drawing materials",
+    "Watch what happens when children are free to draw again and there’s no prize on offer. That’s when you can see whether the earlier promise mattered."
+  ],
+  "strategic-misrepresentation": [
+    "1990",
+    "The proposed railway",
+    "A forecast can be both an estimate and a sales pitch. To tell an honest mistake from deliberate exaggeration, look for a record of how the figure changed."
+  ],
+  "the-sleeper-effect": [
+    "1949",
+    "What lasted after the film?",
+    "Compare viewers with people who never saw the film, at two different times. A wider gap later needn’t mean every viewer became more convinced."
+  ],
+  "anchoring": [
+    "1974",
+    "The wheel of fortune",
+    "The wheel could tell you nothing about the United Nations. Yet estimates differed between people who had just seen a low number and those who saw a high one."
+  ],
+  "contrast-effect": [
+    "1839",
+    "The weavers’ black yarn",
+    "Move the same dark thread from one colored cloth to another. A change in how it looks can come entirely from its neighbors."
+  ],
+  "framing": [
+    "1981",
+    "Two versions of one choice",
+    "Out of 600 people, saving 200 leaves 400 who die. The two descriptions direct attention to opposite sides of the same outcome."
+  ],
+  "first-and-last-impressions": [
+    "1962",
+    "The middle of the list",
+    "Try recalling a list in any order. Put a mark by each remembered word in the original list. Where do the gaps appear?"
+  ],
+  "salience": [
+    "1975",
+    "A seat facing the speaker",
+    "If two people had the same conversation twice, switching your seat might change whom you credit with steering it."
+  ],
+  "inattentional-blindness": [
+    "1979",
+    "The open umbrella",
+    "Keeping careful track of a ball can occupy the very attention you would need to notice someone crossing the scene."
+  ],
+  "missing-signals": [
+    "1960s",
+    "The pigeon’s signal",
+    "A mark that sometimes appears gives the bird something to spot. Learning to act when a mark is missing requires noticing an absence."
+  ],
+  "availability-heuristic": [
+    "1973",
+    "Where does K appear?",
+    "Try to think of words beginning with K. Now try words with K in third place. The easier search can feel like a count."
+  ],
+  "the-identifiable-victim": [
+    "1968",
+    "One child’s operation",
+    "Picture the child who could benefit from treatment. Now picture an equally effective precaution before you know which child it will protect."
+  ],
+  "news-as-a-sample": [
+    "1979",
+    "The front page",
+    "A newspaper has good reasons to cover unusual events. That makes column inches a poor measure of everyday danger."
+  ],
+  "novelty": [
+    "1970",
+    "The repeated shapes",
+    "Which shape would you like on a first viewing? Which would you still enjoy after seeing it twenty times?"
+  ],
+  "affect-heuristic": [
+    "2000",
+    "Risk and benefit",
+    "Write down the evidence for a benefit, then the evidence for a risk. Are you using the same pleasant feeling to answer both questions?"
+  ],
+  "the-professional-lens": [
+    "1942",
+    "The water jars",
+    "Once you’ve learned a long sequence of pours, success can work against you. You may repeat the sequence before you notice that a single pour will do."
+  ],
+  "when-to-slow-down": [
+    "2001",
+    "The expert’s putt",
+    "Carrying out a practiced movement and describing each step afterward are different skills. A sparse description can accompany an excellent putt."
+  ],
+  "decision-fatigue": [
+    "2008",
+    "A long list of choices",
+    "Comparing people who chose with people who only considered options helps isolate the act of choosing. How far the result generalizes remains an open question."
+  ],
+  "change-blindness": [
+    "1997",
+    "The interrupted picture",
+    "Normally a sudden change catches your eye. A blank screen can interrupt that signal, leaving you to search for what moved."
+  ],
+  "sunk-cost": [
+    "1985",
+    "The season ticket",
+    "Once a ticket is paid for, staying home on a wet evening costs no extra money. Why should the original price still influence who goes?"
+  ],
+  "effort-justification": [
+    "1959",
+    "The recorded discussion",
+    "Everyone heard the same dull conversation. What differed was the ordeal some students had already endured to join the group."
+  ],
+  "cognitive-dissonance": [
+    "1957",
+    "The smoker’s dilemma",
+    "Quitting changes what the smoker does. Doubting the evidence changes what the smoker believes. Both can ease the conflict, with very different consequences."
+  ],
+  "endowment-effect": [
+    "1980",
+    "The bottle in the cellar",
+    "If you would decline the money to keep a bottle, would you spend that same sum to buy it? Ownership is the difference between the two questions."
+  ],
+  "loss-aversion": [
+    "1979",
+    "The even bet",
+    "Picture losing $20 on tails and gaining $20 on heads. Matching the amounts doesn’t guarantee that the two possibilities feel equally strong."
+  ],
+  "scarcity": [
+    "1975",
+    "The cookie jar",
+    "A nearly empty jar might mean everyone wanted a cookie. It might mean someone moved the rest. What changes when you learn the reason?"
+  ],
+  "winners-curse": [
+    "1971",
+    "An oil lease at auction",
+    "Winning tells you something about your estimate. Everyone else was willing to pay less. How much should that news change your valuation?"
+  ],
+  "house-money-effect": [
+    "1990",
+    "The previous win",
+    "Compare two players with the same pile of chips. One arrived with the full amount. The other just won half of it. Would they take the same bets?"
+  ],
+  "opportunity-cost": [
+    "1894",
+    "An hour of work",
+    "Even an enjoyable job takes an hour that could have gone to something else. The best alternative gives that hour its opportunity cost."
+  ],
+  "keeping-options-open": [
+    "2004",
+    "The shrinking doors",
+    "A click that keeps a door open is a click you can’t spend earning money behind another door. The game put a price on keeping options alive."
+  ],
+  "choice-overload": [
+    "2000",
+    "The tasting table",
+    "Counting people who stop at the display answers one question. Counting how many of them buy a jar answers another."
+  ],
+  "default-effect": [
+    "2001",
+    "The enrollment form",
+    "A worker can keep exactly the same preferences while a change to the paperwork changes the outcome of doing nothing."
+  ],
+  "anticipated-regret": [
+    "1982",
+    "The other envelope",
+    "Would you choose differently if you knew the other envelope would also be opened? Seeing what you missed makes a comparison unavoidable."
+  ],
+  "acting-and-standing-by": [
+    "1991",
+    "Before the tennis match",
+    "Imagine a player who knows a dressing will make his rival ill. Does recommending it seem worse than knowingly letting the rival eat it in silence?"
+  ],
+  "decoy-effect": [
+    "1982",
+    "A third option",
+    "Imagine two audio players, one cheaper and one more powerful. Add a third that loses on both counts to the powerful one. Which comparison is easiest now?"
+  ],
+  "zero-price-effect": [
+    "2007",
+    "When chocolate became free",
+    "Both prices fell by the same amount. The gap between them stayed fixed. One price, though, had crossed a boundary."
+  ],
+  "planning": [
+    "1977",
+    "The project calendar",
+    "The schedule shows what should happen next. Earlier projects can tell you how often the work actually stays on schedule."
+  ],
+  "exponential-growth": [
+    "1975",
+    "A rising reading",
+    "A small increase at the beginning of a series can become a much larger one later. The crucial clue is whether a percentage or an amount stays constant."
+  ],
+  "present-bias": [
+    "1999",
+    "The pull of today",
+    "Would you wait an extra day for a better reward next month? Ask again when the smaller reward is already within reach."
+  ],
+  "procrastination": [
+    "Works and Days",
+    "The empty barn",
+    "Hesiod pictured what putting off farm work might cost. Much later, researchers asked students what made them put off their own work."
+  ],
+  "unfinished-tasks": [
+    "1927",
+    "The interrupted task",
+    "An unfinished puzzle may keep coming to mind. That doesn’t guarantee you’ll remember it better later. The original memory finding has proved hard to repeat."
+  ],
+  "overconfidence": [
+    "1982",
+    "The limits of an estimate",
+    "A range gives you two chances to be too sure. Count how often the real answer falls below your lower bound or above your upper one."
+  ],
+  "forecast-quality": [
+    "1884",
+    "The tornado forecasts",
+    "When tornadoes are rare, a forecaster can be right almost every time and still miss every storm. Count the misses as well as the correct calls."
+  ],
+  "limits-of-induction": [
+    "1748",
+    "The next loaf",
+    "Yesterday’s loaf was nourishing. Today’s looks just like it. Which part of that observation guarantees what will happen when you eat it?"
+  ],
+  "hedonic-adaptation": [
+    "1971",
+    "The treadmill",
+    "When a better situation starts to feel ordinary, another improvement may seem necessary. People differ in how far that adjustment goes."
+  ],
+  "expectations": [
+    "1948",
+    "The fictional bank",
+    "An unfounded rumor sets off withdrawals. By the time a depositor checks the bank’s condition, the people who believed the rumor have changed it."
+  ],
+  "hindsight-bias": [
+    "1975",
+    "The campaign map",
+    "Cover the final paragraph and imagine the other endings. Once you know how a conflict ended, the uncertainty on that map can be hard to recover."
+  ],
+  "reconstructed-memory": [
+    "1932",
+    "A story retold",
+    "In a retelling, a canoe became a boat. A small change of word can show how a listener fits an unfamiliar story into a familiar world."
+  ],
+  "peak-end-rule": [
+    "1993",
+    "The film reel",
+    "Compare a viewer’s ratings moment by moment with the verdict after the film. The final judgment can give surprisingly little weight to duration."
+  ],
+  "rosy-retrospection": [
+    "1997",
+    "The bicycle tour",
+    "Ask cyclists about a demanding trip while they’re riding, then again after they’re home. Which answer would you trust about the climb itself?"
+  ],
+  "impact-bias": [
+    "1998",
+    "An unwelcome result",
+    "You can predict that a rejection will hurt and still overestimate how long it will hurt. The second prediction depends on how you’ll respond."
+  ],
+  "projection-bias": [
+    "2003",
+    "Tomorrow’s appetite",
+    "Shopping while hungry, you might allow for feeling fuller later and still buy more than your future self wants."
+  ],
+  "gambler": [
+    "1814",
+    "The lottery draw",
+    "When the same numbers go back into the draw, yesterday’s losing number has exactly the same chance as yesterday’s winner."
+  ],
+  "base-rate-neglect": [
+    "1973",
+    "A student called Tom",
+    "A convincing description can make one field of study spring to mind. How many students were in that field to begin with?"
+  ],
+  "probability-neglect": [
+    "1974",
+    "A trace of fear",
+    "A change in pulse and a judgment about risk are different measures. Even the link between pulse and probability varied across these experiments."
+  ],
+  "conjunction-fallacy": [
+    "1983",
+    "Linda at the bank",
+    "Every bank teller active in a movement also counts as a bank teller. The extra detail can make the description more convincing while narrowing the group."
+  ],
+  "small-samples": [
+    "1713",
+    "A long run of tosses",
+    "A long sequence can bring the proportion of heads closer to one half without requiring tails to catch up on the very next toss."
+  ],
+  "misleading-averages": [
+    "1907",
+    "The jury’s award",
+    "Imagine one juror multiplying the largest proposed award by a hundred. The mean rises. The middle award can stay exactly where it was."
+  ],
+  "the-will-rogers-phenomenon": [
+    "1985",
+    "Moving between groups",
+    "Move someone who is below one group’s average into a group whose average is lower than their score. Both averages rise without anyone’s score changing."
+  ],
+  "clusters-and-coincidences": [
+    "1953",
+    "A cricket coincidence",
+    "The chance of a particular pair matching is one question. The chance of finding some impressive match among many pairs is another."
+  ],
+  "regression-to-the-mean": [
+    "1877",
+    "The sweet peas",
+    "Start with the largest seeds and compare their descendants with the whole crop. Then repeat with the smallest seeds. Which way does each average move?"
+  ],
+  "luck-and-skill": [
+    "1933",
+    "The stock ticker",
+    "A winning pick tells you little on its own. Give a random method the same opportunities and compare the records over many picks."
+  ],
+  "illusion-of-control": [
+    "1975",
+    "The lottery ticket",
+    "How much would you accept to part with a ticket? Now imagine you picked it yourself. What, if anything, has changed about the draw?"
+  ],
+  "outcome-bias": [
+    "1988",
+    "Judging the decision",
+    "Hide the ending, read the decision, then write down your judgment. What evidence did the decision maker have when there was still a choice?"
+  ],
+  "ambiguity-aversion": [
+    "1961",
+    "The unknown mixture",
+    "You know the proportion of winning balls in one urn. In the other, the colors are mixed in an unknown ratio. How much is certainty about the odds worth?"
+  ],
+  "rare-shocks": [
+    "1978",
+    "The flooded house",
+    "Deciding that a flood is unlikely is only the first step. How large a loss could the household absorb if the water did come?"
+  ],
+  "denominator-neglect": [
+    "1992",
+    "A handful of winners",
+    "One winning bean among ten and ten among a hundred give the same chance. The larger bowl simply offers more winners to look at."
+  ],
+  "simpsons-paradox": [
+    "1951",
+    "Two sets of figures",
+    "A comparison can reverse when you combine groups. Before drawing a conclusion, find out how much each group contributes to each total."
+  ]
+}

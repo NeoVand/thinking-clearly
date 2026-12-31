@@ -99,9 +99,12 @@ async function run(){
         const pictures=[...sheet.querySelectorAll('img')];
         for(const picture of pictures)picture.loading='eager';
         await Promise.all(pictures.map(img=>img.decode().catch(()=>result.push('decode '+title))));
-        const stories=pictures.filter(p=>p.closest('.spread')&&!p.classList.contains('spot'));
+        const stories=pictures.filter(p=>p.closest('.spread')&&p.matches('.main-art,[data-motion]'));
         const links=[...sheet.querySelectorAll('.folio-notes + .related a')];
-        if(links.length!==3||links.some(link=>!link.querySelector('img')?.alt||
+        const scene=links[0]?.querySelector('img');
+        if(!sheet.querySelector('.suggestions')?.getAttribute('aria-label')||!scene||scene.naturalWidth<1000||!sheet.querySelector('.history-object img')?.naturalWidth||
+          !sheet.querySelector('.comparison img')?.naturalWidth||sheet.querySelectorAll('.comparison p').length!==2||
+          links.length!==3||links.some(link=>link.querySelector('img')?.src!==scene.src||
           !link.querySelector('p')?.textContent||link.querySelector('h3')?.textContent.trim()!==lookup[link.hash.split('/')[1]]?.name)
           ||!sheet.querySelector('.lessons .quill')||!sheet.querySelector('.lessons .rose'))result.push('reading links or icons '+title);
         if(stories.length!==3||stories.some(p=>!p.alt||p.naturalWidth<100)||sheet.querySelectorAll('.case').length!==2||!details.querySelector('a[href^="https://"]'))result.push('assets '+title);
