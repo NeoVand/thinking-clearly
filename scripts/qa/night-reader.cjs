@@ -121,9 +121,9 @@ const url=home+'?theme=dark#posters/';
     await p.locator('.jump').click();
     await p.keyboard.press('Enter');
     await p.locator('.exp-answer strong').waitFor();
-    // Try both choices in every field test. The controls should stay put
-    // while the explanation appears, even at the narrowest phone width.
-    for(const width of [320,1440]){
+    // The print, prompt and choices share a center line on desktop. Try both
+    // choices and check that the explanation never shifts the buttons.
+    for(const width of [320,1001,1440]){
       await p.setViewportSize({width,height:900});
       const count=await p.evaluate(custom=>{
         const sheet=document.querySelector('dialog.detail');
@@ -139,7 +139,19 @@ const url=home+'?theme=dark#posters/';
           const replies=new Set(),results=new Set();
           const buttons=[...exp.querySelectorAll('button')];
           if(buttons.length!==2||!exp.querySelector('.exp-medallion img'))throw Error('Choices or artwork missing for '+id);
+          const center=el=>{
+            const rect=el.getBoundingClientRect();
+            return rect.top+rect.height/2;
+          };
+          if(innerWidth>1000){
+            const y=center(exp.querySelector('.exp-intro'));
+            for(const sel of ['.exp-medallion','.exp-choices']){
+              if(Math.abs(center(exp.querySelector(sel))-y)>1)throw Error('Misaligned '+sel+' for '+id);
+            }
+          }
           for(const button of buttons){
+            const [seal,label]=button.children;
+            if(Math.abs(center(seal)-center(label))>1)throw Error('Misaligned option label for '+id);
             const y=button.offsetTop;
             button.click();
             const practice=exp.querySelector('.exp-practice');

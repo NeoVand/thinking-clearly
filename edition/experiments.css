@@ -88,6 +88,8 @@
   border-radius:50%;border:1px solid;
   font:720 .88em/1 var(--display);color:var(--color);
 }
+/* Center the visible letters next to each seal, including wrapped options. */
+.exp-letter + span {text-box:trim-both cap alphabetic}
 .exp-choices button:is(:hover,:focus-visible,[aria-pressed=true]) {color:var(--color)}
 .exp-choices button:is(:hover,:focus-visible,[aria-pressed=true]) .exp-letter {
   background:var(--color);color:var(--paper);border-color:var(--color);
@@ -118,10 +120,16 @@
 }
 .experiment[data-result] .exp-answer > span {display:block;color:var(--ink)}
 .exp-answer strong {color:var(--answer-ink);font-weight:765}
-/* Keep choices still as the answer unfolds. */
+/* Share one centered row with the question and print. Let feedback open
+   on its own row so revealing an answer never shifts the two choices. */
 @media(min-width:1001px) {
-  .experiment:has(.exp-choices) {align-items:start}
-  .exp-medallion {margin-block:0}
+  .exp-controls:has(.exp-choices) {display:contents}
+  .exp-choices + .exp-answer {
+    grid-column:1/-1;justify-self:center;max-width:76ch;
+    text-align:center;text-wrap:balance;padding-top:0;
+  }
+  .exp-choices + .exp-answer:not(:empty) {margin-top:1em}
+  .exp-choices + .exp-answer::before {display:none}
 }
 @media(prefers-reduced-motion:no-preference) {
   html[data-motion=on] .exp-answer > span {animation:answer-appears .24s ease-out}
