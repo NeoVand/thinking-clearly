@@ -173,7 +173,8 @@
       report(g.family);
       const [banner,ornament,...art]=await Promise.all([
         load('frontispieces/'+g.id+'-day'),load('print-house/ornament-'+index),
-        ...g.articles.map(e=>load(window.posterPortrait(e)))
+        // The sheet has 440px slots. Avoid decoding 96 full-page portraits.
+        ...g.articles.map(e=>load('sheet/'+e.plate))
       ]);
       if(!canvas.isConnected)return;
       panel(c,g,index,banner,ornament,art);

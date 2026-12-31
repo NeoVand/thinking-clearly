@@ -877,7 +877,7 @@ window.essays = {
       "You call the driver lazy. Then three substitutes arrive just as late. Delivery trucks block the bridge every morning.",
       "The other drivers make the same run on time. This driver regularly leaves the depot late, even on quiet days. That’s worth asking about."
     ],
-    "alt": "An anxious bus driver, trucks blocking a bridge and passengers waiting under a clock.",
+    "alt": "An anxious bus driver, a truck blocking a bridge and passengers waiting under a clock.",
     "object": [
       "1967",
       "An assigned opinion",

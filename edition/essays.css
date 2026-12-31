@@ -112,6 +112,8 @@ html[data-theme=dark] :is(.object-ink,.object-view>img,.comparison-topic img,.st
   .link-idea:nth-child(2) {grid-template-columns:minmax(0,1fr) 38%;padding-left:1.4%}
   .story-third {mask-image:linear-gradient(to right,black 74%,transparent)}
   .link-idea:nth-child(2) .story-third {grid-column:2;grid-row:1;mask-image:linear-gradient(to right,transparent,black 19% 81%,transparent)}
+  /* Leave both of the goalkeeper’s gloves inside the narrow middle crop. */
+  .related[data-idea="small-samples"] .link-idea:nth-child(2) img {margin-left:-111%}
   .link-idea:nth-child(3) .story-third {mask-image:linear-gradient(to left,black 74%,transparent)}
   .link-copy {min-width:0;padding:0}
   .link-idea h3 {font-size:clamp(20px,5.6cqw,30px);line-height:1.06;overflow-wrap:anywhere}

@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'../..');
 const art=path.join(root,'edition/art'),motion=path.join(art,'motion');
 const out=path.join(root,'reports/continuity');
 const argv=process.argv.slice(2),ids=argv.filter(a=>!a.startsWith('--'));
-const names=(ids.length?ids:fs.readdirSync(motion).filter(f=>f.endsWith('.gif')).map(f=>f.slice(0,-4)))
+const names=(ids.length?ids:fs.readdirSync(motion).filter(f=>f.endsWith('.webp')).map(f=>f.slice(0,-5)))
  .sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 const plates=require('../../editorial/plates.json');
 const stories=fs.readFileSync(path.join(root,'edition/stories.js'),'utf8');
@@ -18,7 +18,7 @@ const mapOrder=[0,2,3,1,4,5];
 // Read the nominal timer values when available. Browser scheduling and
 // skipping due to hover are monitored separately by the UI tests.
 const player=fs.readFileSync(path.join(root,'edition/motion.js'),'utf8');
-const timer=player.match(/const ms\s*=.*?\?\s*(\d+)\s*:\s*(\d+)/);
+const settle=Number(player.match(/setTimeout\(retire,\s*16\s*\*\s*160\s*\+\s*(\d+)/)?.[1]||0);
 const fade=Number(player.match(/const fade\s*=\s*(\d+)/)?.[1]||0);
 function title(id){
  const n=Number(id.match(/\d+/)[0]);
@@ -37,7 +37,7 @@ const median=arr=>{
 };
 const round=x=>Math.round(x*100)/100;
 const stillPath=id=>path.join(art,/^[ps]\d/.test(id)?'prints/'+id+'.webp':'press-'+id+'.webp');
-const gifPath=id=>path.join(motion,id+'.gif');
+const filmPath=id=>path.join(motion,id+'.webp');
 // Resize decoded pages independently. Resampling the tall libvips strip
 // directly can mix colors across the boundaries between adjacent frames.
 async function bitmap(image,w,h){
@@ -99,7 +99,7 @@ function rankStep(edges,step){
 const maxBy=(arr,value)=>arr.reduce((best,item)=>!best||value(item)>value(best)?item:best,null);
 async function inspect(id){
  if(!/^(wide|map|night|s|p)?\d+$/.test(id))throw Error('Unrecognized film ID '+id);
- const gif=sharp(gifPath(id),{animated:true}),meta=await gif.metadata();
+ const gif=sharp(filmPath(id),{animated:true}),meta=await gif.metadata();
  const h=32,w=4*Math.round(8*meta.width/meta.pageHeight),stride=w*h*3;
  const [film,rest,compact]=await Promise.all([
   bitmap(gif,w,h),bitmap(sharp(stillPath(id)),w,h),
@@ -111,7 +111,7 @@ async function inspect(id){
  if(compact)prints.push(sample(compact,w));
  const start=frames[0],last=frames.at(-1);
  const ms=meta.delay.reduce((sum,n)=>sum+n,0);
- const stop=timer?Number(timer[/^(wide)?5$/.test(id)?1:2]):ms-1;
+ const stop=ms+settle;
  let elapsed=0;
  const times=[];
  const edges=[];
@@ -124,7 +124,7 @@ async function inspect(id){
   elapsed+=meta.delay[i];
  });
  const frameAt=time=>times.findLastIndex(ms0=>ms0<=time%ms);
- const stopFrame=frameAt(stop),fadeFrame=frameAt(Math.max(0,stop-fade));
+ const stopFrame=frameAt(stop),fadeFrame=frameAt(stop+fade);
  const restGap=frame=>round(Math.max(...prints.map(print=>distance(print,frame))));
  const first=rankStep(edges,edges[0]),lastMove=rankStep(edges,edges.at(-1));
  const interior=maxBy(edges.slice(1,-1).map(e=>rankStep(edges,e)),e=>e.excess);
@@ -150,7 +150,7 @@ async function proof(rows,key,labelName){
     [row.edges.filter(e=>e.to<transition.to).at(-1)?.from??0,transition.from,transition.to,
      row.edges.find(e=>e.to>transition.to)?.to??row.frames-1];
   const y=h*i,hh=Math.min(h,Math.round(w/row.aspect));
-  const [still,film]=await Promise.all([bitmap(sharp(stillPath(row.id)),w,hh),bitmap(sharp(gifPath(row.id),{animated:true}),w,hh)]);
+  const [still,film]=await Promise.all([bitmap(sharp(stillPath(row.id)),w,hh),bitmap(sharp(filmPath(row.id),{animated:true}),w,hh)]);
   ctx.fillText(row.id,6,y+43);ctx.fillText(transition.from+' → '+transition.to,6,y+65);
   ctx.fillText(transition.delta+' Δ',6,y+87);
   indices.forEach((n,j)=>{
@@ -174,7 +174,7 @@ async function main(){
  };
  const file=path.join(out,ids.length?'selection.json':'all.json');
  fs.writeFileSync(file,JSON.stringify(report,null,2)+'\n');
- console.log(rows.length,'films. Largest WebP → GIF, GIF → WebP and loop differences:');
+ console.log(rows.length,'films. Largest still → film, film → still and loop differences:');
  for(const k of ['entry','fadeOut','exit','loop'])console.log(k,top(rows,r=>r[k],5).map(r=>r.id+' '+r[k]).join(', '));
  for(const group of ['posters','examples'])for(const key of ['first','interior','lastMove']){
   const flagged=top(rows.filter(r=>{

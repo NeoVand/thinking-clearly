@@ -59,7 +59,7 @@
     const name=run.el.dataset.motion;
     const reel=document.documentElement.dataset.theme==='dark'?name.replace(/^map/,'night'):name;
     run.transparent=window.phoneMap.matches && /^map[0-5]$/.test(name);
-    const path=run.transparent ? 'art/phone/motion/'+reel+'.webp' : 'art/motion/'+reel+'.gif';
+    const path=(run.transparent ? 'art/phone/motion/' : 'art/motion/')+reel+'.webp';
     if(!window.resolvePlate && location.protocol === 'file:'){
       // Browsers generally block fetch() between local files.
       return path + '?play=' + (++serial);
@@ -119,7 +119,7 @@
   }
 
   // Keep the responsive WebP as the layout and accessibility source, even
-  // while decoding. Nothing swaps sizes or goes blank between still and GIF.
+  // while decoding. Nothing swaps sizes or goes blank between still and film.
   function mount(run){
     const {el,layer} = run;
     const parent = el.parentElement;
@@ -132,7 +132,7 @@
     layer.setAttribute('aria-hidden','true');
     layer.dataset.motion = el.dataset.motion;
     layer.dataset.playing = '';
-    // Any paper blending belongs on the parent. A multiplying GIF would let
+    // Any paper blending belongs on the parent. A multiplying film would let
     // the original pose show through every white portion of the animation.
     layer.style.cssText = 'position:absolute;top:0;left:0;margin:0;width:0;height:0;max-width:none;pointer-events:none;transform:none;mix-blend-mode:normal;opacity:0;transition:opacity '+fade+'ms linear';
     function align(){
@@ -165,15 +165,15 @@
       el.style.setProperty('opacity','0','important');
     }
     layer.style.opacity = '1';
-    // The last pose is held for the handoff back to the unchanged print.
-    const ms = /^(wide)?5$/.test(el.dataset.motion) ? 2510 : 2540;
-    run.timer = setTimeout(retire, ms - fade);
+    // Swap back during the matching first pose of the next cycle. Leave
+    // a little headroom for the browser to start the animation clock.
+    run.timer = setTimeout(retire, 16 * 160 + 40);
   }
 
   async function start(run){
     const {el} = run;
     try {
-      // A slow still must not consume any of the GIF's first frame.
+      // A slow still must not consume any of the film's first frame.
       const still = !el.complete && el.decode ? el.decode().catch(()=>{}) : null;
       const [url] = await Promise.all([source(run),retire(),still]);
       if(pending !== run) return;
@@ -214,7 +214,7 @@
     cancel();
     if(active?.el === el && !active.done)return;
     const run = pending = {el,hover,controller:new AbortController()};
-    // Don't fetch a GIF for each tile crossed on the way to another one.
+    // Don't fetch a film for each tile crossed on the way to another one.
     if(hover) run.timer = setTimeout(() => start(run), 65);
     else start(run);
   }

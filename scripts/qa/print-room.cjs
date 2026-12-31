@@ -101,7 +101,7 @@ async function run(){
     // label can list all titles even when a drawing is missing or repeated.
     await p.evaluate(()=>{
       const ids=new Map(atlas.map(e=>{
-        const path=e.id==='inattentional-blindness'?'ornaments/whale':'folio/'+e.plate;
+        const path='sheet/'+e.plate;
         return [new URL(asset('art/'+path+'.webp'),document.baseURI).href,e.id];
       }));
       const ctx=CanvasRenderingContext2D.prototype,draw=ctx.drawImage,write=ctx.fillText,box=ctx.strokeRect;

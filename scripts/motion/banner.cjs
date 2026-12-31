@@ -6,7 +6,7 @@ process.chdir(path.resolve(__dirname,'../..'));
 const sharp = require(require.resolve('sharp',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
 const side=174, gutter=8, width=side*6+gutter*5;
 async function decode(id){
- const art=sharp('edition/art/motion/'+id+'.gif',{animated:true});
+ const art=sharp('edition/art/motion/'+id+'.webp',{animated:true});
  const {delay}=await art.metadata();
  const pixels=await art.resize(side,side,{fit:'fill'}).removeAlpha().raw().toBuffer();
  const size=side*side*3;

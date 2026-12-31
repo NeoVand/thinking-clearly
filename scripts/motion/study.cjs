@@ -7,7 +7,7 @@ const [file,height,columns,steps,...ids]=process.argv.slice(2);
 (async()=>{
  const times=steps.split(',').map(Number),parts=[],h=+height,cols=+columns,W=ids[0].startsWith('wide')?h*2:h;
  for(const [i,id] of ids.entries()){
-   const src='edition/art/motion/'+id+'.gif';
+   const src='edition/art/motion/'+id+'.webp';
    const {delay}=await sharp(src,{animated:true}).metadata();
    let duration=0;
    const ends=delay.map(ms=>(duration+=ms));

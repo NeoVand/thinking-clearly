@@ -26,9 +26,9 @@ The web manifest and eye icon support a Home Screen shortcut. Run `node scripts/
 
 Open [the night map](https://neovand.github.io/thinking-clearly/?theme=dark#map) or [the daylight gallery](https://neovand.github.io/thinking-clearly/?theme=light#posters). Second Look opens in daylight by default, even on devices set to dark mode. Use the moon or sun beside the navigation to save a choice on this device. Preview links leave that choice alone.
 
-The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. All 96 ideas keep their original prints and animated films. The [landscapes](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
+The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. The same prints and films appear in the 96 articles in both themes. The [landscapes](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
 
-The six [night map illustrations and prompts](art/edition/twilight/) use gold, vermilion and turquoise on black. Evidence, Influence and Value follow the [daylight drawings](art/edition/impressions/) pose by pose, from the upward glance to the red goose’s honk and the sinking of the paper boat. The two editions share [timing and frame order](scripts/motion/impressions.cjs). The [night renderer](scripts/motion/twilight.cjs) animates the swinging anchor, climbing car and spinning die.
+The six night map illustrations use gold, vermilion and turquoise on black. Each has its own [16-frame animation](art/edition/sunburst/films.json) timed to match the daylight version. Both sets have transparent versions for phones.
 
 ## Explore the guide
 
@@ -90,13 +90,13 @@ The [reading edition](art/edition/folio) and prints share 95 portraits. [Gambler
 
 [![Six animated prints from Second Look](docs/second-look.gif)](https://neovand.github.io/thinking-clearly/)
 
-The 306 films include 96 main prints, 192 scene drawings, six wide index banners and twelve Map illustrations split between daylight and night. The [original sheets](art/edition/film) and [new sheets](art/edition/impressions) contain complete sequential drawings made with ImageGen. The [frame selections](scripts/motion/cells.cjs) and [new sequences](scripts/motion/impressions.cjs) set each print’s resting pose and timing. The player keeps the still in place and starts each animation with its own clock, including repeat hovers. The [mechanical](scripts/motion/clockwork.cjs) and [natural](scripts/motion/elements.cjs) scenes redraw the artwork from geometry for every frame. The [Map die](scripts/motion/map-die.cjs) renders a tumbling 3D solid with fixed pips. The [approved originals](scripts/motion/plates.cjs) are preserved when rebuilding.
+The [Sunburst edition](art/edition/sunburst/) includes the generation prompts for 96 portraits, 96 illustrated connections, the artwork for 32 banner layouts and all 306 animations. The banners retain the original hand lettering. Full-size portraits appear in the reader and individual print views. The wall chart uses smaller copies made from the same files to keep the download manageable.
 
-The [motion review](editorial/review/motion.md) covers seven revised sequences and records the scenes to revisit.
+The films cover 96 main prints, 192 examples, six wide index illustrations and twelve Map scenes. The source GIFs each contain 16 frames at 160 ms per frame. The site delivers animated WebP at the same dimensions and timing. Each resting image comes from the first encoded frame. The player gives each animation its own clock, including repeat hovers.
 
-- Use `npm run animate` with FFmpeg on your PATH to rebuild the revised GIFs and their stills, inspect motion frames and update the README preview.
-- Use `node scripts/motion/render.cjs p4 s82` to render just the lighthouse and leaking pipe. Run `node scripts/motion/proof.cjs` for contact sheets in `reports/animation/`.
-- To check that each GIF decodes, loops and contains actual movement, use `node scripts/motion/verify.cjs`.
+- Run `npm run animate` to verify the animations, prepare contact sheets in `reports/animation/`, refresh the README preview and build transparent Map assets for phones.
+- To import replacement GIF masters, run `node scripts/motion/import.cjs path/to/gifs edition/art` before rebuilding. Keep these originals outside version control. The older renderer writes comparison files to `reports/legacy-motion/`.
+- Run `node scripts/motion/verify.cjs` to check movement, loop continuity, timing and exact agreement between the resting print and first frame.
 - Run `node scripts/motion/continuity.cjs --proof` to identify large changes between consecutive frames and inspect them in `reports/continuity/`.
 - Compare the drawings at specific points in a cycle with `node scripts/motion/study.cjs reports/poses.jpg 220 1 0,.24,.52,.76 0 1 2 3 4`. The arguments select the output path, panel height, column count, times and print IDs.
 

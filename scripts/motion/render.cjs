@@ -1,11 +1,12 @@
-// Offline encoder. The website ships these GIFs and has no runtime dependencies.
+// Legacy renderer for comparisons. Keep its output separate from the live edition.
 const fs=require('node:fs'),path=require('node:path'),{spawn}=require('node:child_process');
 process.chdir(path.resolve(__dirname,'../..'));
 const {kept,engraved}=require('./plates.cjs');
 const {impression,revised,maps}=require('./impressions.cjs');
 const etch=require('./etch.cjs');
 const {stage,sharp}=require('./stage.cjs');
-const output='edition/art/motion';
+const legacy='reports/legacy-motion',output=legacy+'/motion';
+fs.mkdirSync(legacy+'/prints',{recursive:true});
 const plates=require('../../editorial/plates.json').length;
 const names=maps.concat(require('./twilight.cjs').reels,Array.from({length:18},(_,i)=>String(i)).concat(Array.from({length:6},(_,i)=>'wide'+i),Array.from({length:plates},(_,i)=>'p'+i),Array.from({length:plates*2},(_,i)=>'s'+i)));
 const args=process.argv.slice(2);
@@ -50,10 +51,10 @@ async function render(id){
  if(!kept.has(id)){
    const {frames,w,h,rate,delay=23}=id.startsWith('night')?await require('./twilight.cjs').animate(id):id==='map5'?await require('./map-die.cjs')():
      revised.has(id)?await impression(id):engraved[id]?await etch(id):await require('./cells.cjs')(id);
-   const file='edition/art/'+(/^[ps]/.test(id)?'prints/'+id:'press-'+id);
+   const file=legacy+'/'+(/^[ps]/.test(id)?'prints/'+id:'press-'+id);
    const image=sharp(frames[0],{raw:{width:w,height:h,channels:4}}).removeAlpha();
    await image.clone().webp({quality:94,effort:5}).toFile(file+'.webp');
-   if(id==='wide1')await image.clone().resize(414,207).webp({quality:90}).toFile('edition/art/press-small1.webp');
+   if(id==='wide1')await image.clone().resize(414,207).webp({quality:90}).toFile(legacy+'/press-small1.webp');
    return encode(id,frames,w,h,rate,delay);
  }
  if(id==='5'||id==='wide5')return die(id);

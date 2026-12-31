@@ -79,11 +79,11 @@ async function playing(p, selector, timeout = 6000) {
   await handle.dispose();
   assert.ok(same && accessible, selector + ' must keep the original accessible still');
   assert.ok(shift < .5, selector + ' drifted by ' + shift.toFixed(2) + 'px');
-  if (local && !offline) assert.match(url,/\.gif\?/);
+  if (local && !offline) assert.match(url,/\.webp\?/);
   else {
     assert.match(url,/^blob:/);
-    const header = await p.evaluate(async url => (await (await fetch(url)).blob()).slice(0,4).text(), url);
-    assert.equal(header, 'GIF8', selector + ' did not load a GIF');
+    const header = await p.evaluate(async url => (await (await fetch(url)).blob()).slice(0,64).text(), url);
+    assert.ok(header.startsWith('RIFF') && header.includes('WEBP') && header.includes('ANIM'), selector + ' did not load an animated WebP');
   }
   await visibleImages(p);
   return url;
@@ -99,7 +99,7 @@ async function staticPrints(p) {
     for (const img of images) {
       const url = img.currentSrc || img.src;
       if(img.matches('.pocket-chart,.calligraphy,.seascape,.sun-eye img') && url.startsWith('data:image/svg+xml,') && !url.includes('animate') && img.naturalWidth>0 && img.naturalWidth<=32)continue;
-      let still = /\.webp(?:[?#]|$)/i.test(url) && !/\/(tumble|rolls\/)/.test(url);
+      let still = /\.webp(?:[?#]|$)/i.test(url) && !/\/(tumble|motion\/|rolls\/)/.test(url);
       if (offline && url.startsWith('blob:')) {
         const file = await (await fetch(url)).blob();
         still = (await file.slice(8, 12).text()) === 'WEBP' && (await file.slice(0, 64).text()).indexOf('ANIM') === -1;
@@ -136,7 +136,7 @@ async function normal(browser) {
       await p.locator(selector).hover();
       urls.push(await playing(p, selector + ' img'));
     }
-    assert.equal(new Set(urls).size, urls.length, 'A replay reused a running GIF');
+    assert.equal(new Set(urls).size, urls.length, 'A replay reused a running animation');
     assert.equal(await p.locator(first + ' img:not([data-playing])').evaluate(i => i.src), before);
     assert.equal(await p.evaluate(() => window.motionPeak), 1);
   });
@@ -215,12 +215,12 @@ async function replay(browser) {
   ]}));
   const film = await sharp(Buffer.from([255,0,0, 0,0,255, 255,0,0]),
     {raw:{width:1,height:3,pageHeight:1,channels:3}})
-    .gif({delay:[670,1700,270],loop:0}).toBuffer();
+    .webp({lossless:true,delay:[670,1700,270],loop:0}).toBuffer();
   const p = await browser.newPage({viewport:{width:1280,height:900}, reducedMotion:'no-preference'});
   p.setDefaultTimeout(6000);
   p.on('pageerror',e=>errors.add(e.message));
   const card = '.print-card:nth-child(2) .broadside';
-  await p.route('**/art/motion/*.gif*', route => route.fulfill({contentType:'image/gif',body:film}));
+  await p.route('**/art/motion/*.webp*', route => route.fulfill({contentType:'image/webp',body:film}));
   async function color(channel, selector = card) {
     const layer = p.locator(selector + ' [data-playing]');
     assert.equal(await layer.evaluate(el => getComputedStyle(el).mixBlendMode), 'normal',
@@ -228,7 +228,7 @@ async function replay(browser) {
     const box = await layer.boundingBox();
     const clip = {x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2),width:4,height:4};
     const pixels = await sharp(await p.screenshot({clip})).removeAlpha().raw().toBuffer();
-    assert.ok(pixels[channel]>220 && pixels[2-channel]<35, 'Unexpected GIF pixel '+[...pixels.subarray(0,3)]);
+    assert.ok(pixels[channel]>220 && pixels[2-channel]<35, 'Unexpected animation pixel '+[...pixels.subarray(0,3)]);
   }
   try {
     await p.goto(base+'#posters');

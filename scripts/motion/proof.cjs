@@ -8,7 +8,7 @@ async function show(name,ids,steps=[.24,.57,.84],cols=1,w=240){
  const wide=ids[0].startsWith('wide');
  const h=wide?w/2:w,parts=[];
  for(const [i,id] of ids.entries()){
-   const f='edition/art/motion/'+id+'.gif';
+   const f='edition/art/motion/'+id+'.webp';
    const meta=await sharp(f,{animated:true}).metadata();
    for(const [j,t] of steps.entries()){
     const page=typeof t==='function'?t(id):Math.floor(t*meta.pages);

@@ -30,7 +30,7 @@
       const target=lookup[id];
       const href=mode==='posters'||activeList.includes(target)?pathFor(target):'#'+slug(target.family)+'/'+id;
       return `<a class="link-idea" href="${href}" aria-labelledby="link-title-${i}" aria-describedby="link-note-${i}">
-        <div class="story-third"><img src="${src}" alt="" width="1086" height="362" loading="lazy" decoding="async"></div>
+        <div class="story-third"><img src="${src}" alt="" width="2304" height="768" loading="lazy" decoding="async"></div>
         <div class="link-copy">
           <span class="moment">${escapeText(stage)}</span>
           <h3 id="link-title-${i}">${escapeText(target.name)}</h3>
@@ -38,7 +38,7 @@
         </div>
       </a>`;
     }).join('');
-    return `<section class="related" aria-labelledby="related-title">
+    return `<section class="related" data-idea="${e.id}" aria-labelledby="related-title">
       <span class="related-kicker">See also</span>
       <h2 id="related-title">${escapeText(title[0])} <i>${escapeText(title[1])}</i></h2>
       <div class="suggestions" role="group" aria-label="${escapeText(alt)}">${prints}</div>

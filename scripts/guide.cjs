@@ -64,7 +64,11 @@ async function guide(browser, root, home) {
         .composite([{input:cut,blend:'dest-out'}]).png().toBuffer();
       picture=sharp(pixels).flatten({background:'white'});
     }
-    const bytes=await picture.jpeg({quality:93,chromaSubsampling:'4:4:4'}).toBuffer();
+    // At page scale a 1536 px portrait is over twice its layout height.
+    // Keep PDF downloads practical without downsampling the original prints.
+    const portrait=m.path.startsWith('folio/') || m.path==='ornaments/whale';
+    if(portrait)picture.resize({height:1536,withoutEnlargement:true});
+    const bytes=await picture.jpeg({quality:portrait?89:93,chromaSubsampling:'4:4:4'}).toBuffer();
     images.set(key,bytes);
   }
   for(const entry of items)await Promise.all(entry.images.map(engrave));

@@ -50,7 +50,7 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     };
     const reels=new Set();
     p.on('request',r=>{
-      const match=r.url().match(/motion\/((?:night|map)\d)\.gif/);
+      const match=r.url().match(/motion\/((?:night|map)\d)\.webp/);
       if(match)reels.add(match[1]);
     });
     // Start with a night preview so the daylight artwork is still cold.
