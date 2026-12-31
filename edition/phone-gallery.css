@@ -2,15 +2,14 @@
 .wall .family-picker,.phone-print-label{display:none}
 @media screen and (max-width:680px){
   .wall.wrap{--indent:clamp(12px,4vw,24px);padding-bottom:var(--phone-dock)}
-  .wall .intro{margin-top:4px}
-  /* Composite the plates on opaque stock. On a separately accelerated
-     layer iOS can otherwise show the black base of a night engraving. */
-  .wall .intro h1,.family-sheet{
+  /* Only the floating picker needs a sheet of its own. The headings print
+     directly on the continuous grain that runs under the masthead. */
+  .family-sheet{
     isolation:isolate;
     background:var(--paper) var(--grain) 0 0 / 620px auto;
     background-blend-mode:multiply
   }
-  [data-theme=dark] :is(.wall .intro h1,.family-sheet){
+  [data-theme=dark] .family-sheet{
     background-image:var(--grain),linear-gradient(#eedcc8,#eedcc8);
     background-blend-mode:difference,normal;background-size:560px auto,auto
   }

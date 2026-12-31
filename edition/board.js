@@ -9,7 +9,8 @@ const routes = {map:'map',posters:'posters',examples:'life'};
 const asset = window.resolvePlate || (path=>{
   const press=/^art\/(?:frontispieces\/|folio\/|endings\/|sheet\/|ornaments\/whale\.|prints\/|(?:phone\/)?(?:motion\/|press-))/;
   const chart=/^art\/(?:phone\/)?(?:nocturne\/(?:mist|cirrus|wisp)|starchart)\.webp$/;
-  return path+'?edition='+(chart.test(path)?28:press.test(path)?26:path.endsWith("/confirmation.webp")?7:6);
+  const pocket=/^art\/phone\/(?:sun|star)(?:chart(?:-wide)?|scape)\.webp$/;
+  return path+'?edition='+(pocket.test(path)?32:chart.test(path)?28:press.test(path)?26:path.endsWith("/confirmation.webp")?7:6);
 });
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
@@ -162,8 +163,8 @@ function drawMap(){
       <h1><span>How we fool <i>ourselves</i></span><img class="etching calligraphy" data-waiting width="1110" height="555" ${sceneSource('atelier/map-title')} alt=""></h1>
       <a href="#posters" class="browse">${searchIcon} Explore the posters</a>
     </div>${doors}</section>`;
-  // On a short, square chart the lettering and the coast need different
-  // amounts of space. Reuse the decoded plate, including in the offline book.
+  // Short landscape windows print the two upper corners of this same
+  // plate at the masthead, independently of the position of the horizon.
   const chart=main.querySelector('.pocket-chart');
   chart.addEventListener('load',()=>{
     if(window.phoneMap.matches)chart.parentElement.style.setProperty('--chart-ink','url("'+chart.currentSrc+'")');

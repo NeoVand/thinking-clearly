@@ -23,6 +23,7 @@
  // These engravings carry their own transparency, including in the offline
  // edition where blob URLs do not identify the active rendition.
  const sideways=matchMedia('(min-width:510px) and (max-width:960px) and (max-height:500px) and (orientation:landscape)');
+ const square=matchMedia('(460px <= width <= 680px) and (height > 500px) and (min-aspect-ratio:11/20), (400px <= width < 510px) and (min-aspect-ratio:7/10)');
  const phoneMap=window.phoneMap=matchMedia('(max-width:680px),'+sideways.media);
  // The pocket chart includes its own title and horizon. Keep the unused
  // plates in the layout for rotation and the reflection canvas, with no I/O.
@@ -32,7 +33,7 @@
  function source(id,theme){
    if(id==='pocket-chart'){
      if(!phoneMap.matches)return {src:blank};
-     return {src:asset('art/phone/'+(theme==='dark'?'star':'sun')+(sideways.matches?'scape':'chart')+'.webp')};
+     return {src:asset('art/phone/'+(theme==='dark'?'star':'sun')+(sideways.matches?'scape':square.matches?'chart-wide':'chart')+'.webp')};
    }
    if(phoneMap.matches){
      if(id==='atelier/map-title'||id==='atelier/map-sunset')return {src:blank};
@@ -100,6 +101,7 @@
  refresh(root.dataset.theme);
  handset.addEventListener('change',()=>refresh(root.dataset.theme));
  phoneMap.addEventListener('change',()=>refresh(root.dataset.theme));
+ square.addEventListener('change',()=>refresh(root.dataset.theme));
  sideways.addEventListener('change',()=>refresh(root.dataset.theme));
  function choose(){
   const theme=(pending||root.dataset.theme)==='dark'?'light':'dark';

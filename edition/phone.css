@@ -63,10 +63,17 @@
  }
  body[data-mode=map] main{padding-bottom:var(--chart-foot)}
  html[data-theme] .compass :is(.print,.cameo,.sky,.etching,.hub h1,.sun-eye,.sun-eye img){mix-blend-mode:normal}
- .compass .sky{mask-image:none}
+ /* The cloud crests extend into the space under the logo. Keep the paper
+    stationary from the masthead to the sea, including in the night edition. */
+ html[data-theme=light] body[data-mode=map]{background-color:#fff6df}
+ html[data-theme] body[data-mode=map] main{overflow:visible}
+ html[data-theme] body[data-mode=map] .compass{background:none}
+ .compass .sky{mask-image:none;overflow:visible}
+ .compass .sky :is(.drift,.sea-stack){overflow:clip}
  .pocket-chart{
-   display:block;position:absolute;inset:0;width:100%;height:100%;
-   mask-image:linear-gradient(transparent,#000 min(16px,3.2cqh))
+   display:block;position:absolute;bottom:0;left:0;width:100%;
+   /* 32 extra rows above the 1919-row chart. */
+   height:calc(100% * 1951 / 1919)
  }
  .compass .hub .browse,.compass .sky:before,.compass .sky:after,
  .compass .sky :is(.mist2,.mist3,.mist4,.mist5){display:none}
@@ -224,6 +231,7 @@
    height:calc(100dvh - var(--bar))
  }
  .compass .hub{grid-column:2;grid-row:2/5}
+ .compass .sky .pocket-chart{height:calc(100% * 700 / 678)}
  .compass .hub .sun-eye{width:min(25cqw,64cqh);margin:1.4cqh auto 0}
  .compass .hub h1{top:49cqh;font-size:3.85cqw;white-space:normal}
  .compass:has(.pocket-chart[data-waiting]) .hub h1 span{white-space:normal}

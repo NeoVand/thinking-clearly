@@ -40,6 +40,7 @@ jobs:
           node scripts/qa/devices.cjs --quick
           node scripts/qa/families.cjs
           node scripts/qa/banner-ink.cjs
+          node scripts/qa/mobile-ink.cjs
           node scripts/qa/marks-motion.cjs
           node scripts/qa/gaze.cjs
           node scripts/qa/walls.cjs
@@ -70,7 +71,7 @@ jobs:
             echo "checksums<<END"
             sha256sum Second-Look-sources.csv studies.js studies.css art/studies/{confirmation,denominator-neglect,procrastination}.webp
             sha256sum Second-Look.pdf whale.jpg poster.js art/folio/5.webp art/print-house/*.webp art/phone/print-house/*.webp art/phone/ornaments/shore.webp
-            sha256sum phone*.css tablet-*.css scenes.css phone.js art/{,phone/}atelier/confirmation.webp art/phone/nocturne/reader-confirmation.webp manifest.webmanifest icon-*.png art/phone/{sun,star}{chart,scape}.webp art/phone/{binding,seals}-{day,night}.webp art/phone/press-*.webp art/phone/motion/{night,map}0.webp
+            sha256sum phone*.css tablet-*.css scenes.css phone.js art/{,phone/}atelier/confirmation.webp art/phone/nocturne/reader-confirmation.webp manifest.webmanifest icon-*.png art/phone/{sun,star}{chart,chart-wide,scape}.webp art/phone/{binding,seals}-{day,night}.webp art/phone/press-*.webp art/phone/motion/{night,map}0.webp
             sha256sum art/readings/*.webp collections.css spot-it.{css,js} print-room.{css,js} art/frontispieces/*.webp art/nocturne/reader-*.webp experiments.js walls.css walls.js spread.css
             sha256sum art/folio/p{81..89}.webp art/prints/p{81..89}.webp art/motion/p{81..89}.webp
             sha256sum art/{,phone/}nocturne/{mist,cirrus,wisp}.webp art/{atelier/solar,nocturne/sidereal}-eye{,-small}.webp sitemap.xml ideas/omission-bias/action-bias/{index.html,card.jpg}
