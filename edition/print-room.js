@@ -99,7 +99,7 @@
     await ready();
     if(!canvas.isConnected)return;
     const sheet=plan(e);
-    canvas.setAttribute('aria-label',[e.name,e.art,e.thought,e.idea,...e.cases.flatMap(c=>c.slice(0,2)),
+    canvas.setAttribute('aria-label',[e.name,...e.aliases,e.art,e.thought,e.idea,...e.cases.flatMap(c=>c.slice(0,2)),
       e.history,e.note,e.question,e.action].join(' '));
     await draw(surface(canvas,960,1440,2.5,paper),sheet,load);
   }
@@ -396,7 +396,7 @@
       sheet.setAttribute('role','img');
       sheet.setAttribute('aria-label',full?'All '+entries.length+' ideas. '+
         sections.map(g=>g.family+'. '+g.articles.map(e=>e.name+'. '+e.line).join(' ')).join(' '):
-        [e.name+'.',e.art,e.thought,e.idea].join(' '));
+        [e.name+'.',...e.aliases,e.art,e.thought,e.idea].join(' '));
       say('Setting the type…',!easel.childElementCount);
       easel.setAttribute('aria-busy','true');
       easel.append(sheet);

@@ -1,0 +1,258 @@
+{
+  "gambler": {
+    "aliases": [
+      "Monte Carlo fallacy"
+    ],
+    "related": [
+      "Hot hand fallacy"
+    ],
+    "terms": [
+      "A win is overdue",
+      "The streak has to end",
+      "Independent coin tosses"
+    ],
+    "sources": [
+      "https://dictionary.apa.org/gamblers-fallacy",
+      "https://openresearch-repository.anu.edu.au/bitstreams/cfe669a5-ecf8-4402-9251-a0d393ecf71f/download",
+      "https://pubmed.ncbi.nlm.nih.gov/15900930/"
+    ]
+  },
+  "base-rate-neglect": {
+    "aliases": [
+      "Base-rate fallacy"
+    ],
+    "related": [
+      "Representativeness heuristic"
+    ],
+    "terms": [
+      "How common is it?",
+      "False positives",
+      "Ignoring the prior odds"
+    ],
+    "sources": [
+      "https://www.sciencedirect.com/science/article/abs/pii/S0001691805000557",
+      "https://pages.ucsd.edu/~mckenzie/TverskyKahneman1974Science.pdf"
+    ]
+  },
+  "probability-neglect": {
+    "aliases": [
+      "Neglect of probability"
+    ],
+    "related": [
+      "Probability insensitivity"
+    ],
+    "terms": [
+      "Ignoring the odds",
+      "Fear of the worst case",
+      "Focusing on the jackpot"
+    ],
+    "sources": [
+      "https://chicagounbound.uchicago.edu/law_and_economics/385/",
+      "https://heep.hks.harvard.edu/sites/g/files/omnuum8116/files/heep/files/dp3_zeckhauser-sunstein.pdf",
+      "https://www.perlego.com/book/585246/the-art-of-thinking-clearly-pdf"
+    ]
+  },
+  "conjunction-fallacy": {
+    "related": [
+      "Linda problem",
+      "Conjunction rule",
+      "Representativeness heuristic"
+    ],
+    "terms": [
+      "More detail sounds more likely",
+      "Probability of both events"
+    ],
+    "sources": [
+      "https://pages.ucsd.edu/~mckenzie/TverskyKahneman1983PsychRev.pdf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4967104/"
+    ]
+  },
+  "small-samples": {
+    "title": "Law of small numbers",
+    "aliases": [
+      "Insensitivity to sample size"
+    ],
+    "related": [
+      "Law of large numbers"
+    ],
+    "terms": [
+      "Too few observations",
+      "How many trials?",
+      "Two wins out of two"
+    ],
+    "sources": [
+      "https://pages.ucsd.edu/~mckenzie/TverskyKahneman1974Science.pdf",
+      "https://librarian.blogs.princeton.edu/2013/12/the-law-of-small-numbers/",
+      "https://kahneman.scholar.princeton.edu/publications"
+    ]
+  },
+  "misleading-averages": {
+    "related": [
+      "Arithmetic mean",
+      "Median",
+      "Skewed distribution"
+    ],
+    "terms": [
+      "Mean vs median",
+      "Outliers skew the average",
+      "What’s typical?"
+    ],
+    "sources": [
+      "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
+    ]
+  },
+  "the-will-rogers-phenomenon": {
+    "aliases": [
+      "Will Rogers effect"
+    ],
+    "related": [
+      "Stage migration"
+    ],
+    "terms": [
+      "Both averages go up",
+      "Moving someone between groups",
+      "Reclassification"
+    ],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/4000199/",
+      "https://pubmed.ncbi.nlm.nih.gov/10804656/"
+    ]
+  },
+  "clusters-and-coincidences": {
+    "related": [
+      "Law of truly large numbers",
+      "Birthday paradox",
+      "Clustering illusion"
+    ],
+    "terms": [
+      "Surprising coincidences",
+      "Seeing patterns in randomness",
+      "Many chances for a match"
+    ],
+    "sources": [
+      "https://www.stat.berkeley.edu/~aldous/157/Papers/diaconis_mosteller.pdf",
+      "https://mathworld.wolfram.com/BirthdayProblem.html",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9592763/"
+    ]
+  },
+  "regression-to-the-mean": {
+    "aliases": [
+      "Regression towards the mean"
+    ],
+    "related": [
+      "Regression fallacy"
+    ],
+    "terms": [
+      "Back to average",
+      "A rebound after a bad day",
+      "Extreme scores"
+    ],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/8019287/",
+      "https://www2.stat.duke.edu/~scs/Courses/Stat340/LectureSlides/Lec10_CognitiveBias_Handouts.pdf"
+    ]
+  },
+  "luck-and-skill": {
+    "title": "Illusion of skill",
+    "related": [
+      "Fooled by randomness"
+    ],
+    "terms": [
+      "Lucky streak",
+      "One lucky win",
+      "Can the winner repeat it?"
+    ],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/22645350/",
+      "https://rpc.cfainstitute.org/blogs/enterprising-investor/2011/daniel-kahneman-financial-advisers-arent-immune-from-the-illusion-of-skill",
+      "https://www.penguinrandomhouse.com/books/176225/fooled-by-randomness-by-nassim-nicholas-taleb/"
+    ]
+  },
+  "illusion-of-control": {
+    "terms": [
+      "Picking my own lottery numbers",
+      "Lucky rituals",
+      "Controlling random events"
+    ],
+    "sources": [
+      "https://e1-cause.science.psu.edu/cause/research/literature/illusion-control",
+      "https://pubmed.ncbi.nlm.nih.gov/33400628/"
+    ]
+  },
+  "outcome-bias": {
+    "aliases": [
+      "Resulting"
+    ],
+    "terms": [
+      "Judging a choice by its result",
+      "Good decision, bad outcome",
+      "It worked so it was right"
+    ],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/3367280/",
+      "https://www.annieduke.com/article-could-poker-make-you-a-better-investor/"
+    ]
+  },
+  "ambiguity-aversion": {
+    "aliases": [
+      "Ambiguity effect"
+    ],
+    "related": [
+      "Ellsberg paradox"
+    ],
+    "terms": [
+      "Unknown odds",
+      "Preferring a known risk",
+      "Missing probabilities"
+    ],
+    "sources": [
+      "https://plato.stanford.edu/entries/decision-theory-descriptive/",
+      "https://www.comcom.govt.nz/__data/assets/pdf_file/0026/146681/BIT-Behavioural-biases-in-telecommunications-13-May-2019.PDF#page=17"
+    ]
+  },
+  "rare-shocks": {
+    "related": [
+      "Underweighting of rare events",
+      "Description–experience gap",
+      "Black swan"
+    ],
+    "terms": [
+      "Low probability high impact",
+      "It’s never happened before",
+      "Risk of ruin"
+    ],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/15270998/",
+      "https://pubmed.ncbi.nlm.nih.gov/19836292/",
+      "https://www.penguinrandomhouse.com/books/176226/the-black-swan-second-edition-by-nassim-nicholas-taleb/"
+    ]
+  },
+  "denominator-neglect": {
+    "aliases": [
+      "Ratio bias"
+    ],
+    "terms": [
+      "Out of how many?",
+      "More winners worse odds",
+      "Counts vs percentages"
+    ],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/20484088/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6254491/"
+    ]
+  },
+  "simpsons-paradox": {
+    "aliases": [
+      "Yule–Simpson effect",
+      "Reversal paradox"
+    ],
+    "terms": [
+      "Trend reverses across groups",
+      "Wins each subgroup but loses overall"
+    ],
+    "sources": [
+      "https://plato.stanford.edu/entries/paradox-simpson/",
+      "https://mathworld.wolfram.com/SimpsonsParadox.html"
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+[
+  {
+    "source": "https://openlibrary.org/books/OL26531571M/The_art_of_thinking_clearly",
+    "lookups": [
+      "Rolf Dobelli",
+      "Dobelli",
+      "The art of thinking clearly"
+    ],
+    "matches": {
+      "selection-into-a-program": [
+        "Swimmer’s illusion",
+        "Swimmer’s fallacy",
+        "Swimmer’s body bias",
+        "Self-selection bias"
+      ],
+      "untestable-promises": [
+        "Worse before better",
+        "It’ll get worse before it gets better fallacy"
+      ],
+      "causal-shortcuts": [
+        "False causality",
+        "Fallacy of the single cause",
+        "Single cause fallacy"
+      ],
+      "outcome-bias": [
+        "Alternative paths"
+      ],
+      "forecast-quality": [
+        "Forecast illusion"
+      ],
+      "acting-and-standing-by": [
+        "Action bias",
+        "Commission bias"
+      ],
+      "associations-and-contagion": [
+        "Association bias",
+        "Contagion bias"
+      ],
+      "luck-and-skill": [
+        "Beginner’s luck"
+      ],
+      "empty-reasons": [
+        "Because justification"
+      ],
+      "misleading-averages": [
+        "Problem with averages"
+      ],
+      "when-to-slow-down": [
+        "Simple logic"
+      ],
+      "opportunity-cost": [
+        "Volunteer’s folly",
+        "Alternative blindness"
+      ],
+      "keeping-options-open": [
+        "Inability to close doors"
+      ],
+      "novelty": [
+        "Neomania"
+      ],
+      "in-group-favoritism": [
+        "Not invented here syndrome",
+        "In group out group bias",
+        "In-group bias"
+      ],
+      "first-and-last-impressions": [
+        "Primacy and recency effects"
+      ],
+      "transfer-of-learning": [
+        "Domain dependence"
+      ],
+      "reconstructed-memory": [
+        "Falsification of history"
+      ],
+      "the-identifiable-victim": [
+        "Personification"
+      ],
+      "inattentional-blindness": [
+        "Illusion of attention"
+      ],
+      "switching-groups-in-a-trial": [
+        "Intention to treat error",
+        "Intention to treat bias"
+      ],
+      "news-as-a-sample": [
+        "News illusion"
+      ],
+      "scarcity": [
+        "Scarcity error"
+      ],
+      "salience": [
+        "Salience effect"
+      ],
+      "anchoring": [
+        "The anchor"
+      ]
+    },
+    "ideas": [
+      "confirmation",
+      "survivorship-bias",
+      "selection-into-a-program",
+      "sampling-bias",
+      "switching-groups-in-a-trial",
+      "cherry-picking",
+      "untestable-promises",
+      "causal-shortcuts",
+      "narrative-bias",
+      "associations-and-contagion",
+      "the-forer-effect",
+      "the-limits-of-introspection",
+      "fluent-explanations",
+      "empty-reasons",
+      "transfer-of-learning",
+      "information-bias",
+      "social-proof",
+      "groupthink",
+      "false-consensus",
+      "authority-bias",
+      "halo-effect",
+      "liking",
+      "reciprocity",
+      "in-group-favoritism",
+      "status-and-envy",
+      "attribution-error",
+      "self-serving-bias",
+      "social-loafing",
+      "misaligned-incentives",
+      "rewards-and-motivation",
+      "strategic-misrepresentation",
+      "the-sleeper-effect",
+      "anchoring",
+      "contrast-effect",
+      "framing",
+      "first-and-last-impressions",
+      "salience",
+      "inattentional-blindness",
+      "missing-signals",
+      "availability-heuristic",
+      "the-identifiable-victim",
+      "news-as-a-sample",
+      "novelty",
+      "affect-heuristic",
+      "the-professional-lens",
+      "when-to-slow-down",
+      "decision-fatigue",
+      "sunk-cost",
+      "effort-justification",
+      "cognitive-dissonance",
+      "endowment-effect",
+      "loss-aversion",
+      "scarcity",
+      "winners-curse",
+      "house-money-effect",
+      "opportunity-cost",
+      "keeping-options-open",
+      "choice-overload",
+      "default-effect",
+      "anticipated-regret",
+      "acting-and-standing-by",
+      "planning",
+      "exponential-growth",
+      "present-bias",
+      "procrastination",
+      "unfinished-tasks",
+      "overconfidence",
+      "forecast-quality",
+      "limits-of-induction",
+      "hedonic-adaptation",
+      "expectations",
+      "hindsight-bias",
+      "reconstructed-memory",
+      "gambler",
+      "base-rate-neglect",
+      "probability-neglect",
+      "conjunction-fallacy",
+      "small-samples",
+      "misleading-averages",
+      "the-will-rogers-phenomenon",
+      "clusters-and-coincidences",
+      "regression-to-the-mean",
+      "luck-and-skill",
+      "illusion-of-control",
+      "outcome-bias",
+      "ambiguity-aversion",
+      "rare-shocks"
+    ]
+  },
+  {
+    "source": "https://openlibrary.org/books/OL24896701M/Thinking_fast_and_slow",
+    "lookups": [
+      "Daniel Kahneman",
+      "Kahneman",
+      "Thinking fast and slow",
+      "Thinking fast & slow"
+    ],
+    "matches": {
+      "when-to-slow-down": [
+        "System 1",
+        "System 2",
+        "Dual process theory",
+        "Fast thinking",
+        "Slow thinking",
+        "Bat and ball problem",
+        "Cognitive reflection test"
+      ],
+      "anchoring": [
+        "Anchors"
+      ],
+      "small-samples": [
+        "Belief in the law of small numbers"
+      ],
+      "availability-heuristic": [
+        "Availability cascade"
+      ],
+      "conjunction-fallacy": [
+        "Linda effect",
+        "Linda fallacy"
+      ],
+      "base-rate-neglect": [
+        "Tom W",
+        "Base rate bias"
+      ],
+      "planning": [
+        "Optimism bias"
+      ],
+      "narrative-bias": [
+        "Illusion of understanding"
+      ],
+      "overconfidence": [
+        "Illusion of validity"
+      ],
+      "peak-end-rule": [
+        "Experiencing self",
+        "Remembering self",
+        "Two selves"
+      ],
+      "luck-and-skill": [
+        "Illusion of validity"
+      ],
+      "fluent-explanations": [
+        "Cognitive ease"
+      ],
+      "loss-aversion": [
+        "Fourfold pattern"
+      ],
+      "framing": [
+        "Asian disease problem"
+      ],
+      "affect-heuristic": [
+        "Question substitution"
+      ],
+      "regression-to-the-mean": [],
+      "endowment-effect": [],
+      "probability-neglect": []
+    }
+  },
+  {
+    "source": "https://www.yourbias.is/",
+    "lookups": [],
+    "matches": {
+      "in-group-favoritism": [
+        "In-group favouritism"
+      ],
+      "the-forer-effect": [
+        "Barnum Forer effect"
+      ],
+      "cherry-picking": [
+        "Texas sharpshooter fallacy"
+      ],
+      "sunk-cost": [
+        "Sunk costs",
+        "Sunken cost fallacy"
+      ],
+      "the-professional-lens": [
+        "Law of the hammer"
+      ],
+      "authority-bias": [
+        "Appeal to expertise"
+      ],
+      "social-proof": [
+        "Bandwagon fallacy",
+        "Appeal to popularity"
+      ],
+      "the-limits-of-introspection": [
+        "Confabulation"
+      ],
+      "self-serving-bias": [
+        "Self serving attribution"
+      ],
+      "halo-effect": [
+        "Horn effect",
+        "Reverse halo effect"
+      ]
+    }
+  }
+]

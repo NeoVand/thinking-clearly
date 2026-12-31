@@ -131,6 +131,23 @@ header #surprise svg,.hub .browse svg{color:#f6cb71}
 }
 .compass .door h2{font-style:italic;font-weight:700}
 .compass .door .legend p{text-wrap:pretty}
+/* Night plates have different amounts of empty sky around the ink. Give
+   them the same square as daylight, then register the individual prints
+   inside it. motion.js measures the still and fits its film to that box. */
+@media screen{
+ html[data-theme=dark] .compass .door .cameo{
+   width:100%;overflow:clip
+ }
+ html[data-theme=dark] .compass .cameo img:not([data-playing]){
+   position:absolute;max-width:none;width:var(--plate-size,100%);height:auto;
+   left:calc((100% - var(--plate-size,100%))/2);top:var(--plate-top,0%)
+ }
+ /* Allow headroom for the upward glance, the swinging anchor and the die. */
+ .compass .t0{--plate-size:109%;--plate-top:.8%}
+ .compass .t2{--plate-size:101.5%;--plate-top:1%}
+ .compass .t4{--plate-size:101.5%;--plate-top:-.5%}
+ .compass .t5{--plate-size:106%;--plate-top:-1.5%}
+}
 @media(min-width:926px) and (aspect-ratio > 10/9){
  .compass{padding:0;grid-template-rows:repeat(3,28.55%) 1fr}
  .compass .door .print{width:min(17.55cqw,30cqh)}

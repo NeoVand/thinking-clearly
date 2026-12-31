@@ -81,6 +81,41 @@ dialog.detail,
   overflow-wrap:anywhere;
   text-wrap:balance;
 }
+.folio .other-names {
+  margin:.76em 0 0;
+  color:var(--ink);
+  font:italic 510 clamp(17px,4.7cqw,24px)/1.15 var(--folio-serif);
+  text-wrap:pretty;
+}
+.folio .study-terms {
+  font:italic 510 clamp(17px,1.42cqw,22px)/1.32 var(--folio-serif);
+  margin-top:1em;text-wrap:pretty;
+}
+.folio .companions{
+ margin:1.55em var(--folio-side) 0;
+ display:grid;gap:1em;font:500 clamp(18px,1.45cqw,26px)/1.22 var(--reading)
+}
+.folio .companions a{
+ display:grid;grid-template-columns:30% 1fr;align-items:center;gap:4%;
+ text-align:left;text-wrap:pretty
+}
+.folio .companions h3{
+ font:italic 720 clamp(22px,2.02cqw,34px)/1.08 var(--display);letter-spacing:-.035em;
+ color:var(--accent)
+}
+.companions h3 svg.ink-mark{width:.82em;height:.82em;vertical-align:middle}
+.companions a:is(:hover,:focus-visible) h3{text-decoration:underline;text-underline-offset:.15em}
+.folio.field-note .scene-copy>p+p{margin-top:.75em}
+@media (max-width:740px){
+ .folio .companions a{display:block}
+ .folio .companions h3{margin-bottom:.35em}
+}
+.other-names b,.study-terms b {
+  font:800 .92em/1 var(--caps);
+  letter-spacing:.04em;
+  color:var(--accent);
+  margin-right:.24em;
+}
 .folio .first>p {
   font:490 clamp(21px,6.52cqw,34px)/1.24 var(--folio-serif);
   letter-spacing:-.018em;

@@ -53,7 +53,11 @@ async function palette(browser) {
     const errors = [];
     const page = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
     page.on('pageerror',err=>errors.push(err.message));
-    await page.clock.install();
+    // A cold load of the whole gallery can outlast the 880 ms first cue.
+    // Take the reference before starting any of the six animations.
+    const start=new Date('2026-01-01T00:00:00Z');
+    await page.clock.install({time:start});
+    await page.clock.pauseAt(new Date(start.getTime()+200));
     await page.goto(url+'#posters');
     const links = page.locator('.wall-topics a:has(.family-mark)');
     const marks = links.locator('.family-mark');
@@ -81,6 +85,7 @@ async function palette(browser) {
     assert.ok(await page.evaluate(()=>window.blinks>0),'no blink in nine seconds');
     assert.deepEqual(await page.evaluate(()=>window.order),await links.allTextContents(),'staggered entry');
     assert.deepEqual(await frames(),still,'intro did not settle');
+    await page.clock.resume();
     await page.mouse.move(1320,860);
     await page.clock.runFor(240);
     const [x,y] = await gaze();

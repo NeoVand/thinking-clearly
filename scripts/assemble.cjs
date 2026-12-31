@@ -14,3 +14,4 @@ console.log('Compiled',plates.length,'stories with',Object.keys(alts).length,'re
 
 require('./essays.cjs');
 require('./studies.cjs');
+require('./names.cjs');

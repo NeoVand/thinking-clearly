@@ -61,11 +61,16 @@ const questions={
   Time:'What happens next?',
   Chance:'What are the odds?'
 };
+function nameEntry(entry){
+  const {title,aliases,related,terms,notes}=vocabulary[entry.id];
+  return {...entry,name:title||entry.name,previousName:title?entry.name:null,aliases,related,terms,notes};
+}
 const sections=sequence.map((lead,index)=>{
   const family=lead.family, id=slug(family);
   const articles=outline[family].filter(([title])=>title!==lead.name).map(([name,question])=>{
-    return {...stories[name],family,name,id:slug(name),question};
+    return nameEntry({...stories[name],family,name,id:slug(name),question});
   });
+  lead=nameEntry(lead);
   return {family,id,index,lead,prompt:questions[family],articles:[lead,...articles]};
 });
 const byGroup=Object.fromEntries(sections.map(group=>[group.id,group]));
@@ -174,7 +179,7 @@ function drawExamples(){
   paintWall();
 }
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’']/g,'').replace(/[-‐‑–—]/g,' ');
+const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’‘`']/g,'').replace(/[-‐‑–—]/g,' ');
 // Match word starts while typing. A search for “time” should not pull in
 // every page that happens to say “sometimes”. Keep the offset for highlighting.
 function wordStart(text,term,from=0){
@@ -195,7 +200,7 @@ function tile(e,showFamily=false){
 const directory=()=>`<div class="columns">${sections.map(g=>`<section class="col t${g.index}">
   <a class="cover" href="#${g.id}">${print(g,true)}<div><h2>${familyLabel(g.family)}</h2><span>${g.articles.length}</span></div></a>
   <p class="index-question">${g.prompt}</p>
-  ${g.articles.map(e=>`<a class="topic" href="${pathFor(e)}">${e.name}</a>`).join('')}
+  ${g.articles.map(e=>`<a class="topic" href="${pathFor(e)}">${escapeText(e.name)}${e.aliases.length?'<span class="index-names">'+e.aliases.map(escapeText).join(' · ')+'</span>':''}</a>`).join('')}
 </section>`).join('')}</div>`;
 // A matching study should take the reader straight to the relevant note.
 // Keep each credit beside its own description so two unrelated references
@@ -209,31 +214,103 @@ const studyIndex=new Map(atlas.map(e=>{
 function studyMatch(e,terms){
   return studyIndex.get(e).find(item=>matchesWords(item.text,terms));
 }
-const searchEntries=atlas.map(e=>({
-  e,name:normalize(e.name),family:normalize(e.family),
-  cases:e.cases.map(c=>normalize(c[0])),
-  text:normalize([e.name,e.family,e.line,e.thought,e.question,e.idea,e.action,e.history,...e.cases.flatMap(c=>c.slice(0,2))].join(' '))
-}));
-function searchResults(query){
-  const terms=query.split(/\s+/);
-  function relevance({name,family,cases}){
-    if(name===query||cases.includes(query))return 6;
-    if(family===query)return 5;
-    if(matchesWords(name,terms))return 4;
-    if(cases.some(title=>matchesWords(title,terms)))return 3;
-    if(family.startsWith(query))return 2;
-    return 1;
+// Use the same term hits in the gallery and in the suggestion menu. In
+// particular, never claim an adjacent concept is another name for this one.
+const searchEntries=atlas.map(e=>{
+  const labels=[];
+  const add=(kind,score,items,note)=>items.forEach(label=>{
+    const text=searchQuery(label);
+    if(!labels.some(v=>v.text===text))labels.push({label,text,kind,score,note});
+  });
+  add('title',10,[e.name]);
+  add('Also called',9.9,e.aliases);
+  if(e.previousName)add('Earlier title',9.8,[e.previousName]);
+  for(const note of e.notes){
+    add('Comparison',9.7,[note.title],note);
+    add('Comparison',8.4,note.terms,note);
   }
-  const results=[];
-  for(const row of searchEntries){
-    if(matchesWords(row.text,terms))results.push({e:row.e,score:relevance(row)});
-    else if(query.length>=3){
-      const match=studyMatch(row.e,terms);
-      if(match)results.push({e:row.e,score:match.source?0.9:0.5});
+  add('Related term',7.8,e.related);
+  add('Related term',7.4,vocabulary[e.id].nearby||[]);
+  add('topic',6.5,e.terms);
+  return {
+    e,labels,family:normalize(e.family),
+    cases:e.cases.map(c=>searchQuery(c[0])),
+    text:normalize([e.name,e.family,e.line,e.thought,e.question,e.idea,e.action,e.history,e.limit,...e.cases.flatMap(c=>c.slice(0,2))].join(' '))
+  };
+});
+function searchQuery(value){
+  return normalize(value).replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/^the /,'');
+}
+// Only correct a single slip in a substantial word of a known name. Do
+// not guess about surnames, numbers or words buried in the research notes.
+function oneSlip(a,b){
+  if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false;
+  let i=0;
+  while(i<a.length&&a[i]===b[i])i++;
+  if(a.length!==b.length)return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1);
+  return a.slice(i+1)===b.slice(i+1)||
+    (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+}
+function closeName(text,words){
+  const parts=text.split(' ');
+  if(parts.length!==words.length)return false;
+  let slips=0;
+  return words.every((w,i)=>w===parts[i]||(++slips===1&&oneSlip(w,parts[i])));
+}
+const searchHits=new Map();
+function searchResults(query){
+  const terms=query.split(' ');
+  const reading=query.length>=5&&readingPaths.find(({lookups})=>
+    lookups.some(title=>searchQuery(title).startsWith(query)));
+  searchHits.clear();
+  for(const {e,labels,family,cases,text} of searchEntries){
+    let best;
+    const offer=(score,match)=>{
+      if(score&&(!best||score>best.score))best={e,score,match};
+    };
+    for(const label of labels){
+      if(label.text===query)offer(label.score,label);
+      else if(matchesWords(label.text,terms)){
+        // An ordinary phrase should never outrank the name of an entry.
+        const penalty=label.text.startsWith(query)?1:2;
+        offer(label.score-penalty,label);
+      }
+    }
+    if(cases.includes(query))offer(10);
+    if(family===query)offer(9.95);
+    if(reading&&reading.ideas.includes(e.id))offer(2);
+    if(cases.some(title=>matchesWords(title,terms)))offer(6);
+    if(matchesWords(text,terms))offer(family.startsWith(query)?3:1);
+    if(!best&&query.length>=3){
+      const match=studyMatch(e,terms);
+      if(match)offer(match.source ? .9 : .5);
+    }
+    if(best)searchHits.set(e,best);
+  }
+  if(!searchHits.size&&query.length>=5){
+    for(const {e,labels} of searchEntries){
+      const candidate=labels.find(l=>l.score>9&&closeName(l.text,terms));
+      if(candidate)searchHits.set(e,{e,score:candidate.score,match:{...candidate,kind:'Closest name'}});
     }
   }
-  return results.sort((a,b)=>b.score-a.score).map(hit=>hit.e);
+  return [...searchHits.values()].sort((a,b)=>b.score-a.score).map(hit=>hit.e);
 }
+function searchNeighbors(query){
+  const first=activeList[0],match=searchHits.get(first)?.match;
+  if(!match||match.score<=9||(match.text!==query&&match.kind!=='Closest name'))return [];
+  return window.connections[first.id].map(([id])=>lookup[id]).filter(e=>!searchHits.has(e));
+}
+
+function compareIdeas(entries){
+  if(!entries.length)return '';
+  return `<section class="further"><h2>See also</h2>
+    ${entries.map(e=>`<a href="${pathFor(e)}">
+      <span class="finder-picture">${img(e.plate,e.art,'thumbnail')}</span>
+      <span><b>${escapeText(e.name)}</b>${escapeText(e.line)}</span>
+    </a>`).join('')}
+  </section>`;
+}
+
 // The same catalogue has two formats, an illustrated wall and a compact index.
 let compact=false,chapterCompact=false,searchRequested=false;
 function galleryRibbon(group){
@@ -284,7 +361,7 @@ function drawIndex(){
   </section>`;
   const field=main.querySelector('input'),clear=main.querySelector('.clear'),shelf=main.querySelector('#shelf');
   function filter(){
-    const input=field.value.trim(),query=normalize(input).trim();
+    const input=field.value.trim(),query=searchQuery(input);
     clear.hidden=!input;
     main.querySelector('.wall-topics [data-group=""]').setAttribute('aria-current',String(!query));
     field.form.querySelector('.submit').setAttribute('aria-label',input?'Open first result':'Browse the collection');
@@ -293,10 +370,20 @@ function drawIndex(){
       shelf.innerHTML=compact?directory():posterDeck(activeList);
     }else{
       activeList=searchResults(query);
-      const status=`<p class="results" role="status">${activeList.length} ${activeList.length===1?'result':'results'} for “${escapeText(input)}”</p>`;
+      const hit=searchHits.get(activeList[0])?.match;
+      const exact=activeList.length===1&&hit;
+      const status=exact?escapeText(hit.note?.title||activeList[0].name):
+        `${activeList.length} ${activeList.length===1?'result':'results'} for “${escapeText(input)}”`;
+      const reason=hit?.note?`<a class="match-reason note-hit" href="${pathFor(activeList[0])}/${hit.note.slug}">Read about ${escapeText(hit.note.title)} ${icon('next')}</a>`:
+        hit&&!['title','topic'].includes(hit.kind)?
+        '<p class="match-reason">'+escapeText(hit.kind)+' · <i>'+escapeText(hit.label)+'</i></p>':'';
       const empty='<div class="try-search">Try '+['money','crowd','planning'].map(word=>'<button type="button">'+word+'</button>').join(' ')+'</div>';
       const results=compact?`<div class="cuts text-only">${activeList.map(e=>tile(e,true)).join('')}</div>`:posterDeck(activeList);
-      shelf.innerHTML=status+(activeList.length?results:empty);
+      const more=compareIdeas(searchNeighbors(query));
+      const heading=`<p class="results" role="status">${status}</p>`+reason;
+      if(more&&activeList.length===1&&!compact){
+        shelf.innerHTML=`<div class="single-match"><div>${heading}${results}</div>${more}</div>`;
+      }else shelf.innerHTML=heading+(activeList.length?results:empty)+more;
     }
   }
   shelf.addEventListener('click',ev=>{
@@ -310,7 +397,10 @@ function drawIndex(){
     if(!field.value.trim()){
       document.querySelector('#shelf').scrollIntoView({block:'start'});
       shelf.querySelector('a')?.focus({preventScroll:true});
-    }else if(activeList.length)location.hash=pathFor(activeList[0]);
+    }else if(activeList.length){
+      const note=searchHits.get(activeList[0])?.match?.note;
+      location.hash=pathFor(activeList[0])+(note?'/'+note.slug:'');
+    }
     else field.focus();
   };
   field.oninput=filter;
@@ -445,18 +535,19 @@ function render(immediate=false){
   }
   const scene=selected && location.hash.match(/\/case-([12])$/);
   const example=scene?Number(scene[1])-1:-1;
-  const title=scene?selected.cases[example][0]:selected?.name;
+  const note=selected?.notes.find(n=>location.hash.endsWith('/'+n.slug));
+  const title=scene?selected.cases[example][0]:note?.title||selected?.name;
   document.title=title?title+' — Second Look':(mode==='map'?'Second Look — How we fool ourselves':label()+' — Second Look');
-  window.syncShare(selected,example);
+  window.syncShare(note?{id:selected.id,name:note.title,line:note.line,noteSlug:note.slug}:selected,example);
   window.syncPocket(!!selected);
   if(selected){
    if(!dialog.open)lastFocus=document.activeElement;
-   openSheet(scene?printExample(selected,example):study(selected));
-   if(!scene)window.experiments?.mount(dialog,selected.id);
+   openSheet(note?printNote(selected,note):scene?printExample(selected,example):study(selected));
+   if(!scene&&!note)window.experiments?.mount(dialog,selected.id);
    // Back from an illustrated recommendation returns to that link, including
    // the open research notes and the scene the reader was comparing.
    const bookmark=history.state?.reader;
-   if(!scene&&bookmark?.id===selected.id){
+   if(!scene&&!note&&bookmark?.id===selected.id){
      dialog.querySelector('details').open=bookmark.notes;
      if(bookmark.second)dialog.querySelector('.turn-scene').click();
      const link=dialog.querySelectorAll(bookmark.case?'.casebook .case':'.link-idea')[bookmark.index];
@@ -525,9 +616,15 @@ document.getElementById('about').addEventListener('click',()=>{
   <div class="bar"><button data-dismiss aria-label="Close about">${icon('close')}</button></div>
   <img class="reader" alt="A cat in red spectacles studies an open book." src="${etching('reader')}">
   <h1 id="dialog-title">Second Look</h1>
-  <p>Why does a long queue make ice cream taste better before you’ve tried it? Why does a bargain feel so expensive the next morning? Start with any of the six families on the Map.</p>
-  <p>Each of the ${atlas.length} ideas includes two illustrated examples, a short history and a decision you can try. The everyday scenes are fictional. Open Research notes for the evidence, including studies that disagree. Search for an author or <a class="study-index" href="https://neovand.github.io/thinking-clearly/Second-Look-sources.csv" download>download the source index (CSV)</a>.</p>
-  <p>Use the arrow keys to turn pages, Escape to close a story and / to search. On a touchscreen, swipe across a story to turn the page.</p>
+  <p class="byline">Designed and curated by <strong>Neo Mohsenvand</strong></p>
+  <div class="author-links">
+    <a href="https://neovand.github.io/" target="_blank" rel="noopener">See more on my homepage</a>
+    <a href="https://github.com/NeoVand" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://linkedin.com/in/mohsenvand" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <p>Why does a long line make ice cream taste better before you’ve tried it? Second Look explores ${atlas.length} ways our judgment can go astray.</p>
+  <p>Each idea has a short history and two illustrated stories. The stories are fictional. Open Research notes to see the evidence, including studies that disagree, or <a class="study-index" href="https://neovand.github.io/thinking-clearly/Second-Look-sources.csv" download>download the source index (CSV)</a>.</p>
+  <p>Search by name, situation or author. Swipe or use the arrow keys to turn pages. Press / to search and Escape to close a story.</p>
   <a href="#posters" data-dismiss class="browse">Browse the collection</a>`;
  if(!dialog.open)return openSheet(markup,true);
  // Keep the reader's place, including any experiment in progress.

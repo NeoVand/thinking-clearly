@@ -1,21 +1,30 @@
 // Print social cards using the same content, typefaces and engravings as the
 // browser edition. The output is generated at release time, never on a visit.
-// node scripts/share-pages.cjs [publish-directory]
+// node scripts/share-pages.cjs [publish-directory] [--previews-only]
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
 const {familyNames,perFamily,ideaCount}=require('./qa/catalogue.cjs');
 process.chdir(path.resolve(__dirname,'..'));
 const {chromium}=require(require.resolve('playwright',{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
 ]}));
-const root=path.resolve(process.argv[2]||'reports/publish');
+const args=process.argv.slice(2);
+const root=path.resolve(args.find(a=>!a.startsWith('--'))||'reports/publish');
 const home='https://neovand.github.io/thinking-clearly/';
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const previewPath=e=>e.slug?e.id+'/'+e.slug:e.id;
+const previewURL=e=>home+'ideas/'+previewPath(e)+'/';
 
 function landing(e){
-  const url=home+'ideas/'+e.id+'/',card=url+'card.jpg';
+  const url=previewURL(e),card=url+'card.jpg';
   const title=escape(e.name+' — Second Look'),line=escape(e.line);
   const alt=escape(e.name+'. '+e.alt);
-  const route='../../#posters/'+e.id;
+  const base=e.slug?'../../../':'../../';
+  const route=base+'#posters/'+previewPath(e);
+  const definition=JSON.stringify({
+    '@context':'https://schema.org','@type':'DefinedTerm',
+    name:e.name,alternateName:e.aliases.length?e.aliases:undefined,
+    description:e.idea,url,image:card
+  }).replaceAll('<','\\u003c');
   // The canonical address is different for every story. A JS redirect lets
   // preview crawlers read this page without following an HTTP redirect.
   return `<!doctype html>
@@ -26,7 +35,7 @@ function landing(e){
   <title>${title}</title>
   <meta name="description" content="${line}">
   <link rel="canonical" href="${url}">
-  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="${base}favicon.svg">
   <meta property="og:site_name" content="Second Look">
   <meta property="og:type" content="article">
   <meta property="og:url" content="${url}">
@@ -43,6 +52,7 @@ function landing(e){
   <meta name="twitter:description" content="${line}">
   <meta name="twitter:image" content="${card}">
   <meta name="twitter:image:alt" content="${alt}">
+  <script type="application/ld+json">${definition}</script>
   <script>location.replace('${route}')</script>
   <style>
     body{margin:6vh auto;padding:0 6vw;max-width:44rem;background:#fffcef;color:#19130e;font:1.2rem/1.35 Georgia,serif}
@@ -55,6 +65,7 @@ function landing(e){
   <main>
     <img src="card.jpg" alt="${escape(e.alt)}" width="1200" height="630">
     <h1>${escape(e.name)}</h1>
+    ${e.aliases.length?'<p>Also called '+e.aliases.map(escape).join(' · ')+'</p>':''}
     <p>${line}</p>
     <p>${escape(e.idea)}</p>
     <a href="${route}">Read ${escape(e.name)} in Second Look</a>
@@ -110,7 +121,8 @@ async function paint(page,entry){
     const $=s=>document.querySelector(s);
     const title=$('h1'),caption=$('p');
     $('header b').textContent=e.family;
-    title.textContent=e.name.replace('Will Rogers','Will\u00a0Rogers');
+    // Keep a hyphenated note label together, e.g. “Not-invented-here”.
+    title.textContent=e.slug?e.name.replaceAll('-','-\u2060'):e.name.replace('Will Rogers','Will\u00a0Rogers');
     caption.textContent=e.line;
     document.body.classList.toggle('vignette',e.id==='gambler');
     $('#print').src='art/'+e.image+'.webp';
@@ -134,18 +146,38 @@ async function paint(page,entry){
     await page.goto(pathToFileURL('edition/index.html').href);
     const {entries,logo}=await page.evaluate(()=>({
       logo:document.querySelector('#second-look-seal').outerHTML,
-      entries:atlas.map(({id,name,family,plate,line,idea})=>{
+      entries:atlas.map(({id,name,family,plate,line,idea,aliases,notes})=>{
         const whale=id==='inattentional-blindness',die=id==='gambler';
         const image=whale?'ornaments/whale':die?'press-map5':'folio/'+plate;
         const alt=whale?'A whale breaches beside a small lighthouse.':die?'A single ivory die.':window.folioArt[plate];
-        return {id,name,family,horizon:family.toLowerCase(),line,idea,alt,image};
+        return {id,name,family,horizon:family.toLowerCase(),line,idea,alt,image,aliases,notes};
       })
     }));
     if(entries.length!==ideaCount||new Set(entries.map(e=>e.id)).size!==ideaCount||
        familyNames.some(name=>entries.filter(e=>e.family===name).length!==perFamily))throw Error('Incomplete atlas');
+    // A note uses its parent’s engraving and horizon, but gets independent
+    // lettering and metadata. Its search terms are not alternate names.
+    const segment=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+    const previews=entries.flatMap(({notes,...e})=>{
+      if(!segment.test(e.id)||!e.alt||!Array.isArray(notes))throw Error('Invalid article '+e.name);
+      const slugs=new Set();
+      return [e,...notes.map(({slug,title,line,body})=>{
+        if(!slug||!segment.test(slug)||slugs.has(slug)||!title||!line||!body)
+          throw Error('Invalid note '+e.id+'/'+slug);
+        slugs.add(slug);
+        return {...e,slug,name:title,line,idea:body,aliases:[]};
+      })];
+    });
     // The cover is a single lettered woodcut. Keep the original URL available
     // to crawlers with older metadata while new shares use a fresh image URL.
     fs.mkdirSync(root,{recursive:true});
+    const locations=[home,...previews.map(previewURL)];
+    fs.writeFileSync(path.join(root,'sitemap.xml'),[
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...locations.map(url=>'  <url><loc>'+escape(url)+'</loc></url>'),
+      '</urlset>',''
+    ].join('\n'));
     // One row per citation. Preserve the numbers readers see in each note.
     const rows=await page.evaluate(home=>atlas.flatMap(({family,name,id})=>{
       const {title,sources}=window.studies[id];
@@ -159,16 +191,15 @@ async function paint(page,entry){
       fs.copyFileSync('art/edition/share/whale.jpg',path.join(root,file));
     }
     await page.setContent(template(logo));
-    for(const e of entries){
-      if(!/^[a-z0-9-]+$/.test(e.id)||!e.alt)throw Error('Invalid article '+e.name);
-      const dir=path.join(root,'ideas',e.id);
+    for(const e of previews){
+      const dir=path.join(root,'ideas',previewPath(e));
       fs.mkdirSync(dir,{recursive:true});
       await paint(page,e);
       await page.screenshot({path:path.join(dir,'card.jpg'),type:'jpeg',quality:90});
       fs.writeFileSync(path.join(dir,'index.html'),landing(e));
     }
     await page.close();
-    await require('./guide.cjs')(browser,root,home);
-    console.log('Printed one frontispiece and '+entries.length+' article previews to '+path.relative(process.cwd(),root));
+    if(!args.includes('--previews-only'))await require('./guide.cjs')(browser,root,home);
+    console.log('Printed one frontispiece, '+entries.length+' article previews and '+(previews.length-entries.length)+' note previews to '+path.relative(process.cwd(),root));
   }finally{await browser.close()}
 })().catch(error=>{console.error(error);process.exitCode=1});

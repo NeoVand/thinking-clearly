@@ -27,6 +27,7 @@
     grid-template-areas:
       "back   chapter next"
       "title  title   title"
+      "names  names   names"
       "picture picture picture"
       "intro  intro   intro"
       "glance glance  glance"
@@ -36,6 +37,14 @@
   }
   .folio .spread .first,
   .folio .folio-chapter { display:contents }
+  .folio .other-names {
+    grid-area:names;
+    text-align:center;
+    margin:0 auto .85em;
+    max-width:96%;
+    text-wrap:balance;
+  }
+  .detail .folio .first h1:has(+.other-names) { margin-bottom:.17em }
   .folio .return { grid-area:back;justify-self:start }
   .folio .chapter-link {
     grid-area:chapter;

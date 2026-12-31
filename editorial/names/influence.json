@@ -1,0 +1,254 @@
+{
+  "social-proof": {
+    "related": [
+      "Informational social influence",
+      "Information cascade",
+      "Bandwagon effect"
+    ],
+    "terms": [
+      "Following the crowd",
+      "Everyone else is doing it",
+      "Choosing the longest line"
+    ],
+    "sources": [
+      "https://www.apa.org/research/action/speaking-of-psychology/persuasion",
+      "https://media.lanecc.edu/users/kime/Psy216Chapter8a.pdf#page=5",
+      "https://sites.uci.edu/dhirshle/files/2017/01/Palgrave-information-cascades-Online-version.pdf",
+      "https://dictionary.apa.org/bandwagon-effect"
+    ]
+  },
+  "groupthink": {
+    "related": [
+      "Illusion of unanimity",
+      "Pluralistic ignorance"
+    ],
+    "terms": [
+      "Nobody speaks up",
+      "Pressure to agree",
+      "Silence means agreement"
+    ],
+    "sources": [
+      "https://dictionary.apa.org/groupthink",
+      "https://dictionary.apa.org/pluralistic-ignorance",
+      "https://med.stanford.edu/content/dam/sm/pedsendo-1/documents/Groupthink_by_Iriving_L_Janis_Summary_pd.pdf"
+    ]
+  },
+  "false-consensus": {
+    "title": "False consensus effect",
+    "related": [
+      "False uniqueness effect"
+    ],
+    "terms": [
+      "Everyone thinks like me",
+      "Overestimating agreement",
+      "Assuming others share my preferences"
+    ],
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/002210317790049X",
+      "https://dictionary.apa.org/false-consensus-effect",
+      "https://dictionary.apa.org/false-uniqueness-effect"
+    ]
+  },
+  "authority-bias": {
+    "related": [
+      "Appeal to authority",
+      "Argumentum ad verecundiam"
+    ],
+    "terms": [
+      "Trusting a title",
+      "Outside their expertise",
+      "An expert said so"
+    ],
+    "sources": [
+      "https://www.tc.columbia.edu/dnl/decision-making-calculator/",
+      "https://www.acsu.buffalo.edu/~degray/I2LR11-spring/Lecture25.pdf#page=6"
+    ]
+  },
+  "halo-effect": {
+    "related": [
+      "Attractiveness halo"
+    ],
+    "terms": [
+      "One good trait",
+      "First impressions",
+      "Good looks imply competence"
+    ],
+    "sources": [
+      "https://dictionary.apa.org/halo-effect",
+      "https://pubmed.ncbi.nlm.nih.gov/39606589/"
+    ]
+  },
+  "liking": {
+    "title": "Liking bias",
+    "aliases": [
+      "Principle of liking"
+    ],
+    "terms": [
+      "Saying yes to someone I like",
+      "Charming salesperson",
+      "We have a lot in common"
+    ],
+    "sources": [
+      "https://news.wpcarey.asu.edu/20061122-gentle-science-persuasion-part-one-liking",
+      "https://www.perlego.com/book/585246/the-art-of-thinking-clearly-pdf"
+    ]
+  },
+  "reciprocity": {
+    "aliases": [
+      "Norm of reciprocity"
+    ],
+    "terms": [
+      "I owe them one",
+      "Returning a favor",
+      "Free sample pressure"
+    ],
+    "sources": [
+      "https://dictionary.apa.org/reciprocity-norm",
+      "https://onlinelibrary.wiley.com/doi/abs/10.1002/9781405165518.wbeosn028.pub2",
+      "https://www.apa.org/research/action/speaking-of-psychology/persuasion"
+    ]
+  },
+  "in-group-favoritism": {
+    "aliases": [
+      "Ingroup bias"
+    ],
+    "related": [
+      "Us-versus-them effect"
+    ],
+    "terms": [
+      "Favoring our own",
+      "Double standards for my team",
+      "Ingroup favouritism"
+    ],
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10263334/",
+      "https://dictionary.apa.org/us-versus-them-effect"
+    ]
+  },
+  "status-and-envy": {
+    "title": "Social comparison bias",
+    "related": [
+      "Self-evaluation maintenance model"
+    ],
+    "terms": [
+      "Feeling threatened by a rival",
+      "Won’t hire someone better than me",
+      "Protecting my position"
+    ],
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0749597810000567",
+      "https://dictionary.apa.org/self-evaluation-maintenance-model"
+    ]
+  },
+  "attribution-error": {
+    "title": "Fundamental attribution error",
+    "aliases": [
+      "Correspondence bias"
+    ],
+    "terms": [
+      "Blaming personality",
+      "Ignoring the circumstances",
+      "Character or situation?"
+    ],
+    "sources": [
+      "https://dictionary.apa.org/fundamental-attribution-error",
+      "https://dictionary.apa.org/correspondence-bias",
+      "https://www.mit.edu/~k2smith/publication/correspondence_bias/"
+    ]
+  },
+  "self-serving-bias": {
+    "aliases": [
+      "Self-serving attributional bias"
+    ],
+    "terms": [
+      "Taking credit for success",
+      "Blaming failure on bad luck",
+      "It wasn’t my fault"
+    ],
+    "sources": [
+      "https://dictionary.apa.org/self-serving-bias",
+      "https://pubmed.ncbi.nlm.nih.gov/15367078/"
+    ]
+  },
+  "social-loafing": {
+    "related": [
+      "Ringelmann effect",
+      "Free riding"
+    ],
+    "terms": [
+      "Less effort in a group",
+      "Not pulling my weight",
+      "Someone else will do it"
+    ],
+    "sources": [
+      "https://dictionary.apa.org/social-loafing",
+      "https://dictionary.apa.org/ringelmann-effect",
+      "https://libres.uncg.edu/ir/uncg/f/Y_Liu_Straight_2018.pdf#page=3"
+    ]
+  },
+  "misaligned-incentives": {
+    "related": [
+      "Perverse incentives",
+      "Goodhart’s law",
+      "Incentive super-response tendency"
+    ],
+    "terms": [
+      "Rewarding the wrong thing",
+      "Gaming the metric",
+      "Hitting the target but missing the point"
+    ],
+    "sources": [
+      "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Motivation/Kerr_Folly_of_rewarding_A_while_hoping_for_B.pdf",
+      "https://www.damtp.cam.ac.uk/user/mem2/papers/LHCE/goodhart.html",
+      "https://www.psychologytoday.com/us/blog/the-art-thinking-clearly/201308/never-pay-your-lawyer-the-hour"
+    ]
+  },
+  "rewards-and-motivation": {
+    "title": "Overjustification effect",
+    "related": [
+      "Motivation crowding",
+      "Intrinsic motivation"
+    ],
+    "terms": [
+      "Rewards backfire",
+      "Losing interest when payment stops",
+      "A hobby becomes a job"
+    ],
+    "sources": [
+      "https://dictionary.apa.org/overjustification-effect",
+      "https://pubmed.ncbi.nlm.nih.gov/24001245/",
+      "https://ideas.repec.org/a/adr/anecst/y2001i63-64p131-153.html"
+    ]
+  },
+  "strategic-misrepresentation": {
+    "related": [
+      "Optimism bias",
+      "Lowballing"
+    ],
+    "terms": [
+      "Deliberately underestimating costs",
+      "Inflated benefits",
+      "Overpromising to win a contract"
+    ],
+    "sources": [
+      "https://journals.sagepub.com/doi/10.1177/87569728211049046",
+      "https://www.tii.ie/media/o5ppvt0w/rcf-guidelines-for-national-road-projects.pdf#page=7",
+      "https://www.oecd.org/content/dam/oecd/en/publications/reports/2017/02/public-private-partnerships-for-transport-infrastructure_g1g755e9/9789282108130-en.pdf#page=31"
+    ]
+  },
+  "the-sleeper-effect": {
+    "related": [
+      "Discounting cue",
+      "Dissociation hypothesis"
+    ],
+    "terms": [
+      "Delayed persuasion",
+      "Forgetting the source",
+      "More convincing over time"
+    ],
+    "sources": [
+      "https://dictionary.apa.org/sleeper-effect",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3100161/"
+    ]
+  }
+}

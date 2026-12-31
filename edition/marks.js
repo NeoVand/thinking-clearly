@@ -222,8 +222,8 @@
       lid.setAttribute('d',path);
       aperture.setAttribute('d',path);
       // The middle lash travels farther than the ones at the corners.
-      const middle = 1+closed*31, inner = 5+closed*27, outer = 15+closed*18;
-      lashes.setAttribute('d',`M51 ${middle}v13 M31 ${inner}l5 12 M13 ${outer}l9 9 M71 ${inner}l-5 12 M89 ${outer}l-9 9`);
+      const middle = closed*31, inner = 4+closed*27, outer = 14+closed*18;
+      lashes.setAttribute('d',`M51 ${middle}l3.5 15h-7Z M29 ${inner}l10 12-6 2Z M10 ${outer}l15 8-5 5Z M73 ${inner}l-10 12 6 2Z M92 ${outer}l-15 8 5 5Z`);
     }
     function look(){
       // The highlight stays nearer the light source as the iris turns away.

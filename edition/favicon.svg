@@ -1,17 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102 102">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <style>
     @media (prefers-color-scheme:dark) {
-      rect{fill:#081624}
-      path{fill:#ffeac3;stroke:#ffd483}
-      .iris{fill:#ff5124;stroke:#130f10}
-      .pupil{fill:#180f11}
+      .tile{fill:#081624}
+      .edge{fill:#ffd483}
+      .iris{fill:#ff5124}
     }
   </style>
-  <rect width="102" height="102" rx="23" fill="#fff9e9"/>
-  <g transform="translate(0 11)" fill="#19130e" stroke="#19130e">
-    <path fill="none" stroke-width="7" stroke-linejoin="round" d="M51 1v13M31 5l5 12M13 15l9 9M71 5l-5 12M89 15l-9 9M5 48Q51-2 97 48Q51 98 5 48Z"/>
-    <circle class="iris" cx="51" cy="48" r="21" fill="#df3715" stroke-width="3"/>
-    <circle class="pupil" cx="51" cy="48" r="11.2" fill="#1c170f" stroke="none"/>
-    <circle cx="58" cy="41" r="5" fill="#fff" stroke="none"/>
-  </g>
+  <rect class="tile" width="100" height="100" rx="21" fill="#fff8e9"/>
+  <path class="edge" fill="#160e09" d="M50 4L55 23H45ZM17 13L34 26L26 32ZM83 13L74 32L66 26ZM1 56Q50 -4 99 56Q50 116 1 56Z"/>
+  <path fill="#fff5d9" d="M12 56Q50 14 88 56Q50 98 12 56"/>
+  <circle class="iris" cx="50" cy="56" r="22.5" fill="#df3715" stroke="#160e09" stroke-width="4"/>
+  <circle cx="50" cy="56" r="12.8" fill="#0e0805"/>
+  <circle cx="58" cy="48" r="5" fill="white"/>
 </svg>

@@ -1,0 +1,142 @@
+{
+  "anchoring": {
+    "aliases": ["Anchoring bias", "Anchoring effect", "Anchoring-and-adjustment heuristic"],
+    "terms": ["First offer", "Asking price", "The first number sticks"],
+    "sources": [
+      "https://dictionary.apa.org/anchoring-bias"
+    ]
+  },
+  "contrast-effect": {
+    "related": ["Successive contrast", "Simultaneous contrast"],
+    "terms": ["Cheap by comparison", "What came before", "Side by side"],
+    "sources": [
+      "https://dictionary.apa.org/contrast-effect",
+      "https://blogs.lib.umich.edu/beyond-reading-room/colorful-neighbors-science-simultaneous-contrasts"
+    ]
+  },
+  "framing": {
+    "aliases": ["Framing effect"],
+    "related": ["Attribute framing", "Risky choice framing"],
+    "terms": ["Same facts, different wording", "Glass half full", "How it’s phrased"],
+    "sources": [
+      "https://dictionary.apa.org/framing",
+      "https://pubmed.ncbi.nlm.nih.gov/9831520/"
+    ]
+  },
+  "first-and-last-impressions": {
+    "title": "Serial position effect",
+    "related": ["Primacy effect", "Recency effect"],
+    "terms": ["Remember the first and last", "Forget the middle", "Interview order"],
+    "sources": [
+      "https://dictionary.apa.org/serial-position-effect"
+    ]
+  },
+  "salience": {
+    "title": "Salience bias",
+    "related": ["Attentional capture"],
+    "terms": ["What stands out", "The loudest complaint", "Grabs my attention"],
+    "sources": [
+      "https://www.annualreviews.org/content/journals/10.1146/annurev-economics-051520-011616",
+      "https://think.ing.com/articles/what-is-salience-bias/"
+    ]
+  },
+  "inattentional-blindness": {
+    "related": ["Selective attention"],
+    "terms": ["Invisible gorilla", "Counting passes", "Miss the obvious"],
+    "sources": [
+      "https://dictionary.apa.org/inattentional-blindness",
+      "https://pubmed.ncbi.nlm.nih.gov/10694957/"
+    ]
+  },
+  "missing-signals": {
+    "title": "Feature-positive effect",
+    "terms": ["What didn’t happen", "Absent cues", "No news is good news"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/7437120/",
+      "https://pubmed.ncbi.nlm.nih.gov/24984818/"
+    ]
+  },
+  "availability-heuristic": {
+    "related": ["Availability bias", "Ease of retrieval"],
+    "terms": ["Easy to recall", "Seems common", "What comes to mind"],
+    "sources": [
+      "https://dictionary.apa.org/availability-heuristic",
+      "https://pubmed.ncbi.nlm.nih.gov/29389178/"
+    ]
+  },
+  "the-identifiable-victim": {
+    "title": "Identifiable victim effect",
+    "aliases": ["Identified victim effect"],
+    "related": ["Singularity effect"],
+    "terms": ["A name and a face", "One child", "Charity appeal"],
+    "sources": [
+      "https://doi.org/10.1002/bdm.492",
+      "https://www.tandfonline.com/doi/full/10.1080/15534510.2016.1216891",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10977801/"
+    ]
+  },
+  "news-as-a-sample": {
+    "title": "News selection bias",
+    "related": ["Media bias"],
+    "terms": ["What makes headlines", "Dramatic events", "News coverage"],
+    "sources": [
+      "https://arxiv.org/abs/1904.07536",
+      "https://pubmed.ncbi.nlm.nih.gov/38368678/"
+    ]
+  },
+  "novelty": {
+    "title": "Novelty effect",
+    "related": ["Novelty bonus"],
+    "terms": ["Shiny new toy", "The novelty wears off", "Thrill of the new"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/33296309/",
+      "https://pubmed.ncbi.nlm.nih.gov/18579085/"
+    ]
+  },
+  "affect-heuristic": {
+    "related": ["Risk as feelings"],
+    "terms": ["Gut feeling", "It feels safe", "Risks and benefits"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/16045417/",
+      "https://pubmed.ncbi.nlm.nih.gov/11316014/"
+    ]
+  },
+  "the-professional-lens": {
+    "title": "Einstellung effect",
+    "aliases": ["Mental set"],
+    "related": ["Law of the instrument", "Maslow’s hammer", "Déformation professionnelle"],
+    "terms": ["Everything looks like a nail", "Familiar solution", "Professional blind spot"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/18565505/",
+      "https://dictionary.apa.org/mental-set",
+      "https://bne.unibe.ch/unibe/portal/microsites/BNE/content/e497824/e504014/e1361426/e1361793/Herwegetal_2021_tdLearningforSD_150dpi_online_eng.pdf#page=33",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8408177/deformation-professionnelle"
+    ]
+  },
+  "when-to-slow-down": {
+    "related": ["Skill-focused attention", "Choking under pressure"],
+    "terms": ["Overthinking", "Muscle memory", "Paralysis by analysis"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/12009178/",
+      "https://pubmed.ncbi.nlm.nih.gov/11757876/",
+      "https://pubmed.ncbi.nlm.nih.gov/26896724/"
+    ]
+  },
+  "decision-fatigue": {
+    "aliases": ["Choice fatigue"],
+    "related": ["Ego depletion"],
+    "terms": ["Tired of choosing", "Too many decisions", "Long ballot"],
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6119549/",
+      "https://academic.oup.com/restud/article-abstract/83/2/460/2461249",
+      "https://journals.sagepub.com/doi/full/10.1177/0956797621989733"
+    ]
+  },
+  "change-blindness": {
+    "terms": ["Door experiment", "Spot the difference", "Continuity error"],
+    "sources": [
+      "https://dictionary.apa.org/change-blindness",
+      "https://experts.illinois.edu/en/publications/failure-to-detect-changes-to-people-during-a-real-world-interacti/"
+    ]
+  }
+}

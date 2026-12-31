@@ -78,12 +78,15 @@
     const verso=index%2===1;
     const center=verso?709:251,mainWidth=407;
     const title=fit(e.name,n=>display(n),87,mainWidth,2);
+    // The second name lives with the title, never on top of the artwork.
+    const alias=e.aliases.length?fit('Also called '+e.aliases.join(' · '),n=>label(n),17,mainWidth,3):null;
+    const aliasHeight=alias?8+alias.rows.length*alias.t.size*1.18:0;
     const quote=fit(e.thought,italic,32,mainWidth,2);
     const lead=fit(e.idea,roman,24,mainWidth,7);
     const heading=type('AlegreyaSC',24,800,red,false,.036);
     const sizes=[heading.size,title.rows.length*title.t.size*1.045,
       quote.rows.length*quote.t.size*1.08,lead.rows.length*lead.t.size*1.22];
-    const textHeight=sizes.reduce((a,b)=>a+b,0);
+    const textHeight=aliasHeight+sizes.reduce((a,b)=>a+b,0);
     const gap=Math.min(26,(533-textHeight)/3);
     let y=320-(textHeight+gap*3+66)/2;
     image('print-house/ornament-'+group,center-193,y,386,58);
@@ -99,7 +102,9 @@
     const titleStart=lines.length;
     block(title.rows,title.t,center,y+title.t.size*.75,1.045*title.t.size,true);
     for(const l of lines.slice(titleStart))l.heading=true;
-    y+=sizes[1]+gap;
+    y+=sizes[1];
+    if(alias)block(alias.rows,alias.t,center,y+8+alias.t.size*.8,alias.t.size*1.18,true);
+    y+=aliasHeight+gap;
     block(quote.rows,quote.t,center,y+quote.t.size*.8,quote.t.size*1.08,true);
     y+=sizes[2]+gap;
     block(lead.rows,lead.t,center,y+lead.t.size*.8,lead.t.size*1.22,true);

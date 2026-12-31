@@ -1,0 +1,142 @@
+{
+  "sunk-cost": {
+    "aliases": ["Sunk cost effect", "Concorde fallacy"],
+    "related": ["Escalation of commitment"],
+    "terms": ["Throwing good money after bad", "I already paid", "Too far to quit"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/29750633/",
+      "https://pubmed.ncbi.nlm.nih.gov/21227838/",
+      "https://pubmed.ncbi.nlm.nih.gov/11302222/"
+    ]
+  },
+  "effort-justification": {
+    "aliases": ["Justification of effort"],
+    "related": ["IKEA effect", "Effort paradox"],
+    "terms": ["I worked so hard", "Made it myself", "Worth the trouble"],
+    "sources": [
+      "https://dictionary.apa.org/effort-justification",
+      "https://pigeon.psy.tufts.edu/ccs/pubs/files/7349-Zentall_2013.pdf#page=1",
+      "https://doi.org/10.1016/j.jcps.2011.08.002",
+      "https://pubmed.ncbi.nlm.nih.gov/29477776/"
+    ]
+  },
+  "cognitive-dissonance": {
+    "related": ["Postdecisional dissonance", "Choice-induced preference change"],
+    "terms": ["Conflicting beliefs", "Justifying a decision", "Rationalization"],
+    "sources": [
+      "https://dictionary.apa.org/cognitive-dissonance",
+      "https://pubmed.ncbi.nlm.nih.gov/20448177/",
+      "https://pubmed.ncbi.nlm.nih.gov/33411557/"
+    ]
+  },
+  "endowment-effect": {
+    "related": ["Mere ownership effect"],
+    "terms": ["Worth more because it’s mine", "Reluctant to trade", "Buying price versus selling price"],
+    "sources": [
+      "https://dictionary.apa.org/endowment-effect",
+      "https://pubmed.ncbi.nlm.nih.gov/33444046/",
+      "https://doi.org/10.1002/ejsp.2889"
+    ]
+  },
+  "loss-aversion": {
+    "related": ["Prospect theory", "Reference dependence"],
+    "terms": ["Losing hurts", "Losses loom larger than gains", "Fear of losing"],
+    "sources": [
+      "https://www.aeaweb.org/articles?id=10.1257/jel.20221698",
+      "https://economics.mit.edu/sites/default/files/2022-09/behavioral-development-economics.pdf#page=20"
+    ]
+  },
+  "scarcity": {
+    "title": "Scarcity principle",
+    "aliases": ["Scarcity effect"],
+    "terms": ["Only one left", "Limited edition", "Limited supply"],
+    "sources": [
+      "https://www.influenceatwork.com/7-principles-of-persuasion/",
+      "https://ideas.repec.org/a/eee/jouret/v98y2022i4p741-758.html"
+    ]
+  },
+  "winners-curse": {
+    "related": ["Common-value auctions"],
+    "terms": ["Overbidding", "Winning bid", "Lowest quote"],
+    "sources": [
+      "https://www.nobelprize.org/uploads/2020/09/popular-economicsciencesprize2020.pdf#page=3",
+      "https://doi.org/10.2307/2234207"
+    ]
+  },
+  "house-money-effect": {
+    "related": ["Mental accounting", "Break-even effect"],
+    "terms": ["Playing with house money", "Risking my winnings", "Windfall"],
+    "sources": [
+      "https://business.columbia.edu/faculty/research/gambling-house-money-and-trying-break-even-effects-prior-outcomes-risky-choice",
+      "https://doi.org/10.3389/fpsyg.2025.1549626"
+    ]
+  },
+  "opportunity-cost": {
+    "related": ["Opportunity cost neglect"],
+    "terms": ["What am I giving up?", "Next best alternative", "Trade-off"],
+    "sources": [
+      "https://www.stlouisfed.org/publications/page-one-economics/2019/10/01/money-and-missed-opportunities",
+      "https://doi.org/10.1007/s40881-023-00134-6"
+    ]
+  },
+  "keeping-options-open": {
+    "aliases": ["Keeping doors open"],
+    "related": ["Decision reversibility"],
+    "terms": ["Disappearing options", "Backup plan", "Afraid to commit"],
+    "sources": [
+      "https://scholars.duke.edu/publication/849902",
+      "https://pubmed.ncbi.nlm.nih.gov/11999920/"
+    ]
+  },
+  "choice-overload": {
+    "aliases": ["Overchoice"],
+    "related": ["Paradox of choice", "Choice deferral"],
+    "terms": ["Too many options", "Decision paralysis", "Jam experiment"],
+    "sources": [
+      "https://www.behavioraleconomics.com/resources/mini-encyclopedia-of-be/choice-overload/",
+      "https://works.swarthmore.edu/fac-psychology/198/",
+      "https://pubmed.ncbi.nlm.nih.gov/11138768/"
+    ]
+  },
+  "default-effect": {
+    "aliases": ["Default bias"],
+    "related": ["Status quo bias", "Choice architecture"],
+    "terms": ["Preselected option", "Opt out", "Already checked"],
+    "sources": [
+      "https://dictionary.apa.org/default-bias",
+      "https://doi.org/10.1017/bpp.2018.43",
+      "https://link.springer.com/article/10.1007/s11301-022-00283-8"
+    ]
+  },
+  "anticipated-regret": {
+    "related": ["Regret aversion", "Regret theory"],
+    "terms": ["Fear of regret", "If only", "What if I’m wrong?"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/27607136/",
+      "https://www.sciencedirect.com/science/article/pii/S0167487003001223"
+    ]
+  },
+  "acting-and-standing-by": {
+    "title": "Omission bias",
+    "terms": ["Doing nothing", "Action versus inaction", "Fear of blame"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/34496694/",
+      "https://cris.huji.ac.il/en/publications/reference-points-and-omission-bias/"
+    ]
+  },
+  "decoy-effect": {
+    "aliases": ["Attraction effect", "Asymmetric dominance effect"],
+    "terms": ["Third option", "Decoy pricing", "Worse deal for the same price"],
+    "sources": [
+      "https://doi.org/10.1017/jdm.2024.27",
+      "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2025.1661748/full"
+    ]
+  },
+  "zero-price-effect": {
+    "terms": ["The power of free", "Free stuff", "Free shipping"],
+    "sources": [
+      "https://www.behavioraleconomics.com/resources/mini-encyclopedia-of-be/zero-price-effect/",
+      "https://doi.org/10.1287/mksc.1060.0254"
+    ]
+  }
+}

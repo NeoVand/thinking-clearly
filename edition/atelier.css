@@ -121,6 +121,21 @@
 .about .reader{width:154px;margin:-12px auto 0;border-radius:0;mix-blend-mode:multiply}
 .about p{font:480 20px/1.24 var(--reading);letter-spacing:-.013em}
 .about .browse{margin-top:1.5em}
+.about .byline{font-style:italic;margin:8px 14px 0;text-wrap:balance}
+.about .byline strong{white-space:nowrap}
+.about .author-links{
+ display:flex;align-items:center;justify-content:center;gap:0 1.15em;flex-wrap:wrap;
+ padding:0 12px;color:var(--lake);font:780 16px/1.1 var(--caps);letter-spacing:.015em
+}
+.author-links a{display:inline-flex;align-items:center;min-height:44px}
+.author-links a:is(:hover,:focus-visible){color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+.author-links+p{margin-top:4px}
+@media(max-width:440px){
+ .about .reader{width:116px}
+ .about .author-links a:first-child{flex-basis:100%;justify-content:center}
+ .about .author-links{margin:5px 0}
+ .about .author-links a:first-child{min-height:36px}
+}
 .hub h1 i{font-weight:700}
 @media(min-width:926px) and (aspect-ratio > 10/9){
  .sun-eye{margin-bottom:1.6cqh}

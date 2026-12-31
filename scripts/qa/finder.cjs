@@ -53,7 +53,7 @@ async function run(){
     assert.equal(await p.locator('.broadside').count(),ideaCount);
     if(!mobile){
       // An exact title should win over the same words buried in another story.
-      const {count,mismatches}=await q.evaluate(field=>{
+      const {count,mismatches,other}=await q.evaluate(field=>{
         const bad=[];
         let count=0;
         function check(title,href){
@@ -68,10 +68,54 @@ async function run(){
           e.cases.forEach(([title],i)=>check(title,'#posters/'+e.id+'/case-'+(i+1)));
         }
         for(const g of sections)check(g.family,'#'+g.id);
-        return {count,mismatches:bad};
+        const titles=count;
+        for(const e of atlas){
+          for(const name of [...e.aliases,e.previousName].filter(Boolean)){
+            check(name,'#posters/'+e.id);
+          }
+          for(const n of e.notes)check(n.title,'#posters/'+e.id+'/'+n.slug);
+          for(const name of [...e.related,...e.terms,...(vocabulary[e.id].nearby||[])]){
+            if(!searchResults(searchQuery(name)).includes(e))bad.push([name,e.id]);
+          }
+        }
+        return {count:titles,mismatches:bad,other:count-titles};
       });
       assert.equal(count,expectedTitles);
+      assert.ok(other>=60,'missing alternate or earlier names');
       assert.deepEqual(mismatches,[]);
+    }
+    const swimmer='#posters/selection-into-a-program';
+    for(const query of ["Swimmer's Body Fallacy",'“swimmers   body-fallacy”','Swimer’s body illusion','Selection into a program']){
+      await q.fill(query);
+      await open();
+      assert.equal(await options.first().getAttribute('href'),swimmer,query);
+      assert.equal(await p.locator('#shelf .broadside').first().getAttribute('href'),swimmer);
+    }
+    await q.fill('Swimmer’s body fallacy');
+    assert.match(await options.first().innerText(),/Also called/);
+    assert.equal(await menu.getByRole('group',{name:'See also'}).count(),1);
+    await q.press('Enter');
+    await p.locator('.folio .other-names').waitFor();
+    assert.equal(await p.locator('#dialog-title').innerText(),'Swimmer’s body illusion');
+    assert.match(await p.locator('.other-names').textContent(),/Swimmer’s body fallacy/);
+    assert.ok(await p.locator('.other-names').evaluate(el=>
+      el.getBoundingClientRect().top>=document.getElementById('dialog-title').getBoundingClientRect().bottom-1));
+    await p.keyboard.press('Escape');
+    await p.locator('dialog[open]').waitFor({state:'hidden'});
+    await q.fill('Action bias');
+    await open();
+    assert.equal(await options.first().getAttribute('href'),'#posters/acting-and-standing-by/action-bias');
+    await activate(options.first());
+    await p.locator('.field-note').waitFor();
+    assert.equal(await p.locator('#dialog-title').textContent(),'Action bias');
+    await activate(p.locator('.field-note .scene-idea'));
+    await p.locator('.comparison').waitFor();
+    assert.equal(await p.locator('#dialog-title').textContent(),'Omission bias');
+    await p.keyboard.press('Escape');
+    await p.locator('dialog[open]').waitFor({state:'hidden'});
+    for(const query of ['Kahneman','Rolf Dobelli','Thinking, Fast and Slow','Chauffeur knowledge','ZeiGArnik effect']){
+      await q.fill(query);
+      assert.ok((await p.locator('#shelf .broadside').count())>0,query);
     }
     await q.fill('Hyndman 2026');
     await open();

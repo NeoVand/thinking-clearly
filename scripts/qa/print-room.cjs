@@ -25,7 +25,7 @@ async function run(){
       for(const e of atlas){
         const book=posterPage.plan(e,{guide:true}),print=posterPage.plan(e);
         const content=print.lines.map(l=>l.s).join(' ');
-        const expected=[e.name,e.idea,e.thought,e.history,e.note,e.question,e.action,
+        const expected=[e.name,...e.aliases,e.idea,e.thought,e.history,e.note,e.question,e.action,
           ...e.cases.flatMap(c=>c.slice(0,2))];
         if(expected.some(s=>!content.includes(s)))bad.push(e.id+' copy');
         const path=e.id==='inattentional-blindness'?'ornaments/whale':'folio/'+e.plate;

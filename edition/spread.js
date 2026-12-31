@@ -134,6 +134,7 @@
             <h2 id="study-title">${escapeText(title)}</h2>
             <div class="study-text">${paragraphs.map(s=>`<p>${escapeText(s).replace(/\[(\d+)\]/g,cite)}</p>`).join('')}</div>
             ${e.id==='denominator-neglect'?beanComparison():''}
+            ${e.related.length? `<div class="study-terms"><b>Related terms</b> ${e.related.map(escapeText).join(' · ')}</div>`:''}
           </div>
           <div class="study-plate">
             <img class="study-print" src="${asset('art/studies/'+e.id+'.webp')}" width="710" height="469" loading="lazy" decoding="async" alt="${escapeText(alt)}">
@@ -184,6 +185,42 @@
     </section>`;
   }
 
+  // Short companion pieces get a stable address of their own, while the
+  // original entry keeps its place in the illustrated set of sixteen.
+  function companions(e){
+    if(!e.notes.length)return '';
+    return `<section class="companions" aria-label="Read alongside">
+      ${e.notes.map(n=>`<a href="${pathFor(e)}/${n.slug}">
+        <h3>${escapeText(n.title)} ${icon('next')}</h3>
+        <p>${escapeText(n.line)}</p>
+      </a>`).join('')}
+    </section>`;
+  }
+
+  window.printNote = function(e,n){
+    const coast=chapterInk(byGroup[slug(e.family)].index);
+    return `<article class="folio vignette-page field-note" style="${coast}">
+      <div class="scene-nav">
+        <button class="return" data-dismiss>${icon('back')} Back</button>
+        <span>Field note</span>
+        <a class="next-scene" href="${pathFor(e)}">Compare ${icon('next')}</a>
+      </div>
+      <div class="case">
+        <figure class="case-print">${img(e.plate,e.art)}</figure>
+        <div class="scene-copy">
+          <a class="scene-family" href="#${slug(e.family)}">${familyLabel(e.family)}</a>
+          <h1 id="dialog-title">${escapeText(n.title)}</h1>
+          <p><strong>${escapeText(n.line)}</strong></p>
+          <p>${escapeText(n.body)}</p>
+          <a class="scene-idea" href="${pathFor(e)}">
+            <div class="link-print">${img(e.spots[0],e.cases[0][2])}</div>
+            <div><h2>${escapeText(e.name)} ${icon('next')}</h2><p>${escapeText(e.line)}</p></div>
+          </a>
+        </div>
+      </div>
+    </article>`;
+  };
+
   window.printExample = function(e,index) {
     const [title,scene,alt]=e.cases[index];
     const [other]=e.cases[1-index];
@@ -216,7 +253,7 @@
     const titleSize = {
       'the-will-rogers-phenomenon':13.9, 'the-professional-lens':15.2,
       'switching-groups-in-a-trial':14.2, 'rosy-retrospection':14.8, 'denominator-neglect':15.1,
-      'strategic-misrepresentation':11.9, 'reconstructed-memory':14.5,
+      'strategic-misrepresentation':11.9, 'reconstructed-memory':14.5, 'rewards-and-motivation':12.6,
       procrastination:13.9, overconfidence:13.9, 'house-money-effect':15.7,
       'cherry-picking':14.6, 'inattentional-blindness':16.5, confirmation:16.4
     }[e.id] || (e.name.length>22 ? 15.5 : 17.35);
@@ -238,6 +275,7 @@
             ${list.length>1?`<button type="button" class="turn-page" aria-label="Next idea, ${escapeText(next.name)}">Next ${icon('next')}</button>`:''}
           </div>
           <h1 id="dialog-title">${escapeText(e.name)}</h1>
+          ${e.aliases.length?`<div class="other-names"><b>Also called</b> ${e.aliases.map(escapeText).join(' · ')}</div>`:''}
           <p class="${e.idea.length>168?'long-lead':''}">${escapeText(e.idea)}</p>
         </div>
         <figure class="hero-plate">
@@ -265,6 +303,7 @@
       </div>
       ${experiment}
       ${comparison(e)}
+      ${companions(e)}
       ${notes(e)}
       ${also(e)}
       <footer class="read-on">

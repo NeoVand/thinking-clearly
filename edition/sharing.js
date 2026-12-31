@@ -13,7 +13,7 @@
     close:'M4.4 2.7 12 10.2 19.8 2.6 21.5 4.5 13.9 12 21.5 19.5 19.7 21.4 11.9 13.9 4.4 21.6 2.5 19.7 10.1 12 2.5 4.6Z'
   };
   const mark=name=>`<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${marks[name]}"/></svg>`;
-  const publicURL=e=>e.exampleURL||home+'ideas/'+encode(e.id)+'/';
+  const publicURL=e=>e.exampleURL||home+'ideas/'+encode(e.id)+'/'+(e.noteSlug?encode(e.noteSlug)+'/':'');
 
   const trigger=document.getElementById('share');
   const kit=trigger.closest('.share-kit'), notice=kit.querySelector('.share-notice');

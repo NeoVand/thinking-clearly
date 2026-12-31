@@ -104,7 +104,7 @@ header nav svg.ink-mark :is(.needle,.print-sun,.quote) { fill:var(--mark-red,#cc
   html[data-theme=dark] :is(.seal,.lens) .iris { fill:#ff5124;stroke:#130f10 }
   html[data-theme=dark] .seal .gaze { fill:#180f11 }
   html[data-theme=dark] .seal .eyelids { stroke:#ffd483 }
-  html[data-theme=dark] .seal .lashes { stroke:#ffe5a6 }
+  html[data-theme=dark] .seal .lashes { fill:#ffe5a6 }
 
   /* Gold, coral and blue enamel. The additional cuts only appear at night.
      The same moving parts turn and settle in both printings. */

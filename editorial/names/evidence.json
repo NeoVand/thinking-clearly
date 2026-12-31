@@ -1,0 +1,148 @@
+{
+  "confirmation": {
+    "aliases": ["Confirmatory bias"],
+    "related": ["Myside bias", "Selective exposure"],
+    "terms": ["Looking for proof I’m right", "Ignoring evidence against my beliefs"],
+    "sources": [
+      "https://dictionary.apa.org/confirmation-bias",
+      "https://www.allsides.com/translator/confirmation-bias",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4797953/"
+    ]
+  },
+  "survivorship-bias": {
+    "aliases": ["Survivor bias"],
+    "terms": ["Only looking at winners", "Missing failures", "Planes that came back"],
+    "sources": [
+      "https://doi.org/10.1093/rfs/15.5.1439",
+      "https://people.bu.edu/pekoz/pekoz2020chapter1.pdf#page=25",
+      "https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management"
+    ]
+  },
+  "selection-into-a-program": {
+    "title": "Swimmer’s body illusion",
+    "aliases": ["Swimmer’s body fallacy"],
+    "related": ["Selection effect", "Selection bias"],
+    "terms": ["Mistaking selection for training", "Selective schools", "Skills students already had"],
+    "sources": [
+      "https://www.dobelli.com/wp-content/uploads/2020/03/kunst_des_klaren_denkens_anhang.pdf#page=1",
+      "https://www.careerconvergence.org/aws/NCDA/page_template/show_detail/122860?model_name=news_article",
+      "https://documents1.worldbank.org/curated/en/400101468169742262/pdf/The-road-to-results-designing-and-conducting-effective-development-evaluations.pdf#page=285"
+    ]
+  },
+  "sampling-bias": {
+    "related": ["Coverage bias", "Nonresponse bias", "Self-selection bias"],
+    "terms": ["Unrepresentative sample", "Biased survey", "Who answered the poll?"],
+    "sources": [
+      "https://www.statcan.gc.ca/en/wtc/data-literacy/catalogue/892000062022005"
+    ]
+  },
+  "switching-groups-in-a-trial": {
+    "aliases": ["Treatment switching"],
+    "related": ["Intention-to-treat analysis", "As-treated analysis", "Per-protocol analysis"],
+    "terms": ["Changing groups after randomization", "Comparing people as assigned"],
+    "sources": [
+      "https://www.ncbi.nlm.nih.gov/books/NBK310374/",
+      "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08"
+    ]
+  },
+  "cherry-picking": {
+    "related": ["Selective reporting", "Publication bias"],
+    "terms": ["Showing only the good results", "Picking favorable dates", "Leaving out contrary evidence"],
+    "sources": [
+      "https://pressbooks.cuny.edu/qcenglish130writingguides/chapter/logical-fallacies/",
+      "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13"
+    ]
+  },
+  "untestable-promises": {
+    "title": "Unfalsifiable claims",
+    "related": ["Falsifiability"],
+    "terms": ["Can’t be proved wrong", "Every outcome counts as proof", "Impossible to test"],
+    "sources": [
+      "https://plato.stanford.edu/entries/popper/"
+    ]
+  },
+  "causal-shortcuts": {
+    "title": "False cause fallacy",
+    "related": ["Confounding", "Post hoc fallacy", "Common cause"],
+    "terms": ["Correlation is not causation", "A hidden third factor"],
+    "sources": [
+      "https://iep.utm.edu/fallacy/",
+      "https://catalogofbias.org/biases/confounding/",
+      "https://www.cs.cornell.edu/courses/cs1380/2018sp/textbook/chapters/13/1/correlation.html"
+    ]
+  },
+  "narrative-bias": {
+    "title": "Narrative fallacy",
+    "aliases": ["Story bias"],
+    "related": ["Story model of jury decision making"],
+    "terms": ["A good story feels true", "Connecting unrelated events"],
+    "sources": [
+      "https://www.dobelli.com/wp-content/uploads/2020/03/kunst_des_klaren_denkens_anhang.pdf#page=6",
+      "https://warroom.armywarcollege.edu/articles/army-myths/",
+      "https://doi.org/10.1037/0022-3514.62.2.189"
+    ]
+  },
+  "associations-and-contagion": {
+    "title": "Magical contagion",
+    "aliases": ["Law of contagion", "Contagion heuristic"],
+    "related": ["Sympathetic magic"],
+    "terms": ["Lucky objects", "A previous owner’s influence", "Celebrity possessions"],
+    "sources": [
+      "https://www.cambridge.org/core/books/abs/heuristics-and-biases/sympathetic-magical-thinking-the-contagion-and-similarity-heuristics/B8C4BD241231D6D348734A41C28FE135",
+      "https://sites.lsa.umich.edu/esplab/wp-content/uploads/sites/168/2018/01/Huang_Magical-contagion2017.pdf"
+    ]
+  },
+  "the-forer-effect": {
+    "aliases": ["Barnum effect", "Fallacy of personal validation"],
+    "terms": ["Horoscopes", "Vague personality tests", "A description that fits everyone"],
+    "sources": [
+      "https://dictionary.apa.org/barnum-effect"
+    ]
+  },
+  "the-limits-of-introspection": {
+    "related": ["Introspection illusion", "Choice blindness"],
+    "terms": ["Why did I choose that?", "Explaining my own motives", "Inventing reasons after the fact"],
+    "sources": [
+      "https://collaborate.princeton.edu/en/publications/chapter-1-the-introspection-illusion/",
+      "https://pubmed.ncbi.nlm.nih.gov/20637455/"
+    ]
+  },
+  "fluent-explanations": {
+    "title": "Illusion of learning",
+    "related": ["Instructor fluency", "Illusion of explanatory depth"],
+    "terms": ["Easy to follow but hard to do", "Watching a tutorial", "Feeling like I understand"],
+    "sources": [
+      "https://featuredcontent.psychonomic.org/avoiding-illusions-of-learning-strategies-for-improving-self-regulated-learning/",
+      "https://collaborate.princeton.edu/en/publications/instructor-fluency-leads-to-higher-confidence-in-learning-but-not/",
+      "https://doi.org/10.1207/s15516709cog2605_1"
+    ]
+  },
+  "empty-reasons": {
+    "title": "Circular reasoning",
+    "aliases": ["Circular argument"],
+    "related": ["Begging the question", "Placebic information"],
+    "terms": ["Restating the conclusion", "A reason that explains nothing"],
+    "sources": [
+      "https://www.txst.edu/philosophy/student-resources/informal-fallacies/begging-the-question.html",
+      "https://plato.stanford.edu/entries/fallacies/",
+      "https://jamesclear.com/wp-content/uploads/2015/03/copy-machine-study-ellen-langer.pdf"
+    ]
+  },
+  "transfer-of-learning": {
+    "related": ["Near transfer", "Far transfer", "Transfer of training"],
+    "terms": ["Applying what I learned", "Using a skill in a new situation"],
+    "sources": [
+      "https://www.nationalacademies.org/read/9853/chapter/6",
+      "https://scienceliteracy.bard.edu/uploads/7/5/6/8/75682377/leberman-et-al.-transfer-of-learning_2005.pdf"
+    ]
+  },
+  "information-bias": {
+    "related": ["Value of information"],
+    "terms": ["Seeking useless information", "More research won’t change my decision"],
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/0749597888900210",
+      "https://pubmed.ncbi.nlm.nih.gov/9686449/",
+      "https://experts.arizona.edu/en/publications/noisy-information-value-in-utility-based-decision-making/"
+    ]
+  }
+}

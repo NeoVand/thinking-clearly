@@ -8,12 +8,12 @@ const pkg=name=>require(require.resolve(name,{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
 ]}));
 const {chromium,webkit}=pkg('playwright'),sharp=pkg('sharp');
-const args=process.argv.slice(2),safari=args.includes('--webkit');
+const args=process.argv.slice(2),safari=args.includes('--webkit'),previewsOnly=args.includes('--previews-only');
 const output=path.resolve(args.find(a=>!a.startsWith('--'))||'reports/publish');
 const site=fs.existsSync(path.join(output,'index.html'))?output:path.resolve('edition');
 const home='https://neovand.github.io/thinking-clearly/';
 const errors=[],images=new Set();
-fs.mkdirSync('reports/share',{recursive:true});
+if(!previewsOnly&&!safari)fs.mkdirSync('reports/share',{recursive:true});
 
 async function checkImage(relative){
   const buffer=fs.readFileSync(path.join(output,relative));
@@ -23,21 +23,45 @@ async function checkImage(relative){
   images.add(createHash('sha256').update(buffer).digest('hex'));
 }
 async function checkPages(page){
-  const ids=await page.evaluate(()=>atlas.map(e=>e.id));
+  const {ids,articles}=await page.evaluate(()=>({
+    ids:atlas.map(e=>e.id),
+    articles:atlas.flatMap(({id,name,line,idea,aliases,notes})=>[
+      {id,name,line,idea,aliases},
+      ...notes.map(n=>({id:id+'/'+n.slug,parent:id,name:n.title,line:n.line,idea:n.body,aliases:[]}))
+    ])
+  }));
   assert.equal(ids.length,ideaCount);
   assert.equal(new Set(ids).size,ideaCount,'unique article URLs');
+  const notes=articles.filter(a=>a.parent);
+  assert.equal(notes.length,17,'topical notes');
+  assert.equal(new Set(notes.map(n=>n.parent)).size,16,'ideas with topical notes');
+  assert.equal(new Set(articles.map(a=>a.id)).size,articles.length,'unique public paths');
+  const sitemap=fs.readFileSync(path.join(output,'sitemap.xml'),'utf8');
+  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),
+    [home,...articles.map(a=>home+'ideas/'+a.id+'/')],'public article and note index');
   await checkImage('whale.jpg');
   const cover=fs.readFileSync(path.join(output,'whale.jpg'));
   assert.ok(cover.equals(fs.readFileSync('art/edition/share/whale.jpg')),'published cover');
   assert.ok(cover.equals(fs.readFileSync(path.join(output,'card.jpg'))),'legacy cover URL');
   const pages=[];
-  for(const id of ids){
+  for(const {id,parent} of articles){
     const prefix='ideas/'+id+'/';
     await checkImage(prefix+'card.jpg');
+    if(parent){
+      // The title and caption change. The artwork on the right and the
+      // engraved horizon below the text should match the original print.
+      for(const region of [{left:704,top:0,width:496,height:630},{left:0,top:544,width:704,height:86}]){
+        const ink=key=>sharp(path.join(output,'ideas',key,'card.jpg')).extract(region).resize(128).raw().toBuffer();
+        const [picture,original]=await Promise.all([ink(id),ink(parent)]);
+        // Leave room for subpixel rounding and JPEG compression.
+        const difference=picture.reduce((sum,value,i)=>sum+Math.abs(value-original[i]),0);
+        assert.ok(difference/picture.length<1,id+' parent artwork');
+      }
+    }
     pages.push(fs.readFileSync(path.join(output,prefix+'index.html'),'utf8'));
   }
-  assert.equal(images.size,ids.length+1,'duplicate sharing image');
-  const failures=await page.evaluate(({pages,home})=>{
+  assert.equal(images.size,articles.length+1,'duplicate sharing image');
+  const failures=await page.evaluate(({pages,articles,home})=>{
     const failures=[];
     const meta=(doc,key)=>doc.querySelector('meta[property="'+key+'"],meta[name="'+key+'"]')?.content;
     const front={
@@ -52,20 +76,45 @@ async function checkPages(page){
     if(!/How We Fool Ourselves.*ship.*whale/.test(meta(document,'og:image:alt')))failures.push('homepage cover description');
     for(const [i,source] of pages.entries()){
       const doc=new DOMParser().parseFromString(source,'text/html');
-      const e=atlas[i],title=e.name+' — Second Look',url=home+'ideas/'+e.id+'/';
+      const e=articles[i],title=e.name+' — Second Look',url=home+'ideas/'+e.id+'/';
+      const target=(e.parent?'../../../':'../../')+'#posters/'+e.id;
+      const term=JSON.parse(doc.querySelector('script[type="application/ld+json"]').textContent);
+      if(term['@type']!=='DefinedTerm'||term.description!==e.idea||term.image!==url+'card.jpg')failures.push(e.id+' definition');
+      if(term.name!==e.name||term.url!==url||JSON.stringify(term.alternateName||[])!==JSON.stringify(e.aliases)||
+        e.aliases.some(name=>!doc.querySelector('main').textContent.includes(name)))failures.push(e.id+' alternate names');
       const values={
-        'og:type':'article','og:title':title,'og:description':e.line,'og:url':url,
+        'description':e.line,'og:type':'article','og:title':title,'og:description':e.line,'og:url':url,
         'og:image':url+'card.jpg','og:image:width':'1200','og:image:height':'630',
         'twitter:card':'summary_large_image','twitter:title':title,
         'twitter:description':e.line,'twitter:image':url+'card.jpg'
       };
       for(const [key,value] of Object.entries(values))if(meta(doc,key)!==value)failures.push(e.id+' '+key);
       if(doc.title!==title||!meta(doc,'og:image:alt')?.includes(e.name)||doc.querySelector('link[rel=canonical]')?.href!==url)failures.push(e.id+' metadata');
-      if(doc.querySelector('a')?.getAttribute('href')!=='../../#posters/'+e.id||doc.querySelector('h1')?.textContent!==e.name)failures.push(e.id+' fallback');
+      if(doc.querySelector('a')?.getAttribute('href')!==target||doc.querySelector('h1')?.textContent!==e.name||
+        !doc.querySelector('main').textContent.includes(e.idea))failures.push(e.id+' fallback');
+      if(doc.querySelector('script:not([type])')?.textContent!=="location.replace('"+target+"')"||
+        new URL(target,url).href!==home+'#posters/'+e.id)failures.push(e.id+' redirect');
+      if(new URL(doc.querySelector('link[rel=icon]')?.getAttribute('href'),url).href!==home+'favicon.svg')failures.push(e.id+' icon');
     }
     return failures;
-  },{pages,home});
+  },{pages,articles,home});
   assert.deepEqual(failures,[]);
+  // Open two notes under the same idea. Neither the route nor a copied
+  // link should lose the last segment and end up at the parent or sibling.
+  const siblings=notes.filter(n=>notes.some(other=>other.parent===n.parent&&other.id!==n.id));
+  assert.equal(siblings.length,2,'two distinct note links on one idea');
+  for(const n of siblings){
+    const url=home+'ideas/'+n.id+'/';
+    await page.goto(url);
+    await page.waitForURL(home+'#posters/'+n.id);
+    const note=page.locator('dialog[open] .field-note');
+    assert.equal(await note.locator('#dialog-title').textContent(),n.name);
+    assert.ok((await note.textContent()).includes(n.idea),n.id+' note body');
+    await page.locator('dialog[open] #share').click();
+    await page.locator('.share-options [data-share=copy]').click();
+    await page.waitForFunction(url=>window.copied.at(-1)===url,url);
+  }
+  console.log('Verified',notes.length,'topical previews with parent artwork and individual URLs.');
 }
 
 (async()=>{
@@ -97,6 +146,14 @@ async function checkPages(page){
     await page.waitForURL(home+'#posters/'+id);
     await page.locator('dialog[open] #dialog-title').waitFor();
     await checkPages(page);
+    if(previewsOnly){
+      assert.deepEqual(errors,[]);
+      console.log(safari?'WebKit':'Chrome','verified',images.size,'cards including the cover.');
+      return;
+    }
+    await page.goto(url);
+    await page.waitForURL(home+'#posters/'+id);
+    await page.locator('dialog[open] #dialog-title').waitFor();
     assert.equal(await page.locator('dialog[open] header #share').count(),1);
     assert.equal(await page.locator('dialog[open] .bar,dialog[open] .paging').count(),0);
     const share=page.getByRole('button',{name:'Share this idea',exact:true});

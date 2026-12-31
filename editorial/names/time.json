@@ -1,0 +1,133 @@
+{
+  "planning": {
+    "related": ["Inside view", "Outside view", "Reference class forecasting"],
+    "terms": ["Underestimating how long things take", "Always missing deadlines"],
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0065260110430014",
+      "https://ora.ox.ac.uk/objects/uuid%3A3aa12b48-3281-412b-904a-cb5bbd9dca8e/files/m8e39305c81700d2664df157f53050c4c#page=14"
+    ]
+  },
+  "exponential-growth": {
+    "title": "Exponential growth bias",
+    "terms": ["Underestimating compound growth", "Doubling every year", "Compound interest"],
+    "sources": [
+      "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-6261.2009.01518.x"
+    ]
+  },
+  "present-bias": {
+    "related": ["Hyperbolic discounting", "Time inconsistency", "Preference reversal"],
+    "terms": ["Instant gratification", "A smaller reward now"],
+    "sources": [
+      "https://econweb.ucsd.edu/~jandreoni/Econ264/papers/O%27Donoghue%20Rabin%20AER%201999.pdf",
+      "https://www.ocf.berkeley.edu/~apmah/w27198.pdf"
+    ]
+  },
+  "procrastination": {
+    "related": ["Task aversion"],
+    "terms": ["Putting things off", "Avoiding a difficult task", "Leaving it until the last minute"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/17201571/"
+    ]
+  },
+  "unfinished-tasks": {
+    "related": ["Zeigarnik effect", "Ovsiankina effect", "Work-related rumination"],
+    "terms": ["Unfinished business", "Can’t switch off after work", "Picking up where I left off"],
+    "sources": [
+      "https://www.nature.com/articles/s41599-025-05000-w",
+      "https://pubmed.ncbi.nlm.nih.gov/41554526/"
+    ]
+  },
+  "overconfidence": {
+    "aliases": ["Overconfidence effect"],
+    "related": ["Overprecision", "Overestimation", "Overplacement"],
+    "terms": ["Too sure of myself", "Estimates too narrow"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/18426301/",
+      "https://onlinelibrary.wiley.com/doi/full/10.1111/spc3.12331",
+      "https://people.umass.edu/~klement/105/lectures2.html"
+    ]
+  },
+  "forecast-quality": {
+    "related": ["Forecast verification", "Calibration", "Brier score"],
+    "terms": ["How accurate are predictions?", "Beating a simple baseline", "Checking a forecast"],
+    "sources": [
+      "https://www.ecmwf.int/en/about/media-centre/science-blog/2026/separating-signal-noise",
+      "https://www.jma.go.jp/jma/jma-eng/jma-center/nwp/outline2023-nwp/pdf/outline2023_Appendix_A.pdf#page=7"
+    ]
+  },
+  "limits-of-induction": {
+    "title": "Problem of induction",
+    "aliases": ["Hume’s problem of induction"],
+    "terms": ["Assuming the past will repeat", "It’s always worked before"],
+    "sources": [
+      "https://plato.stanford.edu/entries/induction-problem/"
+    ]
+  },
+  "hedonic-adaptation": {
+    "related": ["Hedonic treadmill", "Happiness set point"],
+    "terms": ["Getting used to good things", "The novelty wears off"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/16719675/"
+    ]
+  },
+  "expectations": {
+    "title": "Self-fulfilling prophecy",
+    "related": ["Behavioral confirmation", "Pygmalion effect", "Golem effect"],
+    "terms": ["Living up to expectations", "Treating someone as if they’re shy"],
+    "sources": [
+      "https://dictionary.apa.org/self-fulfilling-prophecy",
+      "https://dictionary.apa.org/behavioral-confirmation",
+      "https://onlinelibrary.wiley.com/doi/abs/10.1002/9780470479216.corpsy0761",
+      "https://pubmed.ncbi.nlm.nih.gov/10900813/"
+    ]
+  },
+  "hindsight-bias": {
+    "aliases": ["Knew-it-all-along effect"],
+    "terms": ["I knew it all along", "Obvious in hindsight", "I saw it coming"],
+    "sources": [
+      "https://journals.sagepub.com/doi/10.1177/1745691612454303",
+      "https://pubmed.ncbi.nlm.nih.gov/39467651/"
+    ]
+  },
+  "reconstructed-memory": {
+    "title": "Reconstructive memory",
+    "related": ["Misinformation effect", "Source monitoring"],
+    "terms": ["False memories", "Mixing up what I heard and what I saw", "Unreliable eyewitnesses"],
+    "sources": [
+      "https://dictionary.apa.org/reconstructive-memory",
+      "https://pubmed.ncbi.nlm.nih.gov/26754184/"
+    ]
+  },
+  "peak-end-rule": {
+    "aliases": ["Peak–end effect"],
+    "related": ["Duration neglect"],
+    "terms": ["Judging a trip by the ending", "Remembering the best or worst moment"],
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0749597822000334"
+    ]
+  },
+  "rosy-retrospection": {
+    "related": ["Fading affect bias"],
+    "terms": ["Rose-colored glasses", "The good old days", "Remembering it better than it was"],
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/9247371/",
+      "https://pubmed.ncbi.nlm.nih.gov/27424651/"
+    ]
+  },
+  "impact-bias": {
+    "related": ["Affective forecasting", "Durability bias", "Immune neglect"],
+    "terms": ["Overestimating future happiness", "How long disappointment will last"],
+    "sources": [
+      "https://journals.sagepub.com/doi/full/10.1111/j.0963-7214.2005.00355.x",
+      "https://pubmed.ncbi.nlm.nih.gov/9781405/"
+    ]
+  },
+  "projection-bias": {
+    "related": ["Hot–cold empathy gap"],
+    "terms": ["Shopping while hungry", "Assuming my tastes won’t change"],
+    "sources": [
+      "https://escholarship.org/uc/item/5qh6142m",
+      "https://pubmed.ncbi.nlm.nih.gov/16045419/"
+    ]
+  }
+}
