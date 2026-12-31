@@ -1,257 +1,332 @@
 {
   "Base-rate neglect": {
-    "line": "A violin case is a fine clue. How many violinists are touring soloists?",
-    "idea": "A striking clue can make us overlook how common each possibility is. That violin case fits a soloist, but there are far more students than soloists.",
-    "thought": "“She must be on tour.”",
+    "line": "A vivid clue can make us forget how rare an event is to begin with.",
+    "idea": "The base rate is how often something happens in similar cases. If it’s rare, even a good warning system can give you more false alarms than real ones.",
+    "thought": "“She’s carrying a violin. She must be on tour.”",
     "cases": [
       [
         "The violin case",
-        "A woman boards your flight carrying a violin. You spend the trip trying to place her and almost ask for an autograph. How many students and music teachers carry exactly the same case through an airport?",
+        "A woman boards your flight with a violin case. You wonder which orchestra she plays for. Think of all the students, teachers and amateur musicians who travel with violins, too. The case alone tells you little about her job.",
         "A violin case lined in red snaps shut."
       ],
       [
         "A suspicious spot",
-        "One apple in a thousand is rotten. A scanner catches it, along with nine good apples. Nearly every apple got the right verdict. Yet if you throw away every apple the scanner flagged, nine of the ten were perfectly good.",
+        "In a shipment of 1,000 apples, just one has a worm. A scanner flags that apple and nine good ones. It got 991 decisions right, yet only one of the ten apples it flagged has a worm.",
         "A worm pokes out of a dark spot on a red apple."
       ]
     ],
-    "action": "Picture a thousand similar cases. How many would fit your theory? Now count how many of the others could give you the same clue.",
-    "limit": "If the woman carrying the violin is on the cover of tonight’s concert program, go ahead and ask for the autograph. A clue that specific can outweigh long odds.",
-    "note": "Tversky and Kahneman asked people to guess whether someone was a lawyer or an engineer. Readers of a personality sketch gave little weight to the mix of professions in the group. With no sketch, they used those proportions.",
+    "action": "Start with a batch of similar cases. Count how many have the problem. Then count all the warnings, including false alarms. What fraction of the warnings point to a real problem?",
+    "limit": "If you recognize the violinist from the cover of tonight’s concert program, that’s much stronger evidence. A clue that few other people could match can make a rare possibility quite likely.",
+    "note": "Tversky and Kahneman asked people to guess whether someone was a lawyer or an engineer. Readers who saw a personality sketch gave little weight to how many lawyers and engineers were in the group. Without the sketch, they used those proportions.",
     "sources": [
       [
         "Tversky & Kahneman (1974), judgments under uncertainty",
         "https://psy.ucsd.edu/~mckenzie/TverskyKahneman1974Science.pdf"
       ]
+    ],
+    "history": "What did Tom W. study? In 1973 Daniel Kahneman and Amos Tversky asked readers to guess from a personality sketch. People favored fields that fit the stereotype, even when many more students were enrolled in other fields.",
+    "historySources": [
+      [
+        "Kahneman & Tversky (1973), predicting Tom W.’s field of study",
+        "https://cse.buffalo.edu/~rapaport/Papers/Papers.by.Others/kahneman.tversky.73.pdf"
+      ]
     ]
   },
   "Probability neglect": {
-    "line": "The image of a shattered vase stays vivid even when the odds fall a thousandfold.",
-    "idea": "Strong feelings about a possible outcome can make us pay too little attention to its odds. A thousandfold drop in risk may barely change what we’ll pay to avoid it.",
-    "thought": "“But it was Grandma’s.”",
+    "line": "We focus on what could happen and give too little weight to the odds.",
+    "idea": "Fear of a loss or excitement about a prize can crowd out a useful question. How likely is it? Even a huge change in the odds may barely affect what we’re willing to pay.",
+    "thought": "“Imagine winning that car!”",
     "cases": [
       [
         "Precious cargo",
-        "The courier offers a padded crate for $20. With a one-in-ten chance of breaking Grandma’s vase without it, you’ll gladly pay. He checks his figures. It’s one in ten thousand. You picture opening a box of blue and white confetti. You’ll still pay $20.",
+        "You agree to pay $20 for a padded crate after hearing there’s a one in ten chance Grandma’s vase will break in transit. The courier corrects himself. It’s one in ten thousand. You’re still picturing the broken vase, so the price feels just as good.",
         "Red twine winds around a parcel and ties itself in a bow."
       ],
       [
         "The grand prize",
-        "Thirty dollars seems fair for one of a hundred tickets to win a convertible. You missed a few zeroes on the poster. A million tickets. You’re already planning the drive home along the coast, and out comes the $30.",
+        "You’re about to pay $30 for a chance to win a convertible. You thought there were 100 tickets. Then you spot three more zeros on the sign. You’re already picturing the drive home, so you buy a ticket anyway.",
         "A red convertible with a bow on its hood speeds away."
       ]
     ],
-    "action": "Suppose a padded crate guarantees your vase arrives intact. What would you pay to cut a one-in-ten risk of breakage to zero? Now try one in ten thousand. What would justify paying the same price?",
-    "limit": "A single uninsured loss could close your business. Paying to keep the doors open can make sense even when the risk is tiny.",
-    "note": "Rottenstreich and Hsee compared what people would pay to avoid an electric shock with what they’d pay to avoid losing cash. Changes in probability moved both prices, with a smaller effect on the price of avoiding the shock.",
+    "action": "Before you pay for a chance to win, write down the prize and the number of tickets. Imagine ten times as many tickets for the same prize. Would you still pay as much?",
+    "limit": "You may be happy to buy a raffle ticket to support the charity even if you have little chance of winning. Count the donation separately when deciding how much to spend.",
+    "note": "Rottenstreich and Hsee compared what people would pay to avoid an electric shock with what they’d pay to avoid losing cash. Changing the odds affected both amounts, but it made less difference for the shock.",
     "sources": [
       [
         "Rottenstreich & Hsee (2001), emotion and the weight of probabilities",
         "https://www.its.caltech.edu/~squartz/files/rottenstreich.pdf"
       ]
+    ],
+    "history": "In a 1974 experiment, Bankhart and Elliott found that changing the odds of an electric shock made little difference to heart rate while people waited. In 2002 Cass Sunstein used “probability neglect” for a related problem in public decisions, when fear of a hazard overshadows its likelihood.",
+    "historySources": [
+      [
+        "Bankhart & Elliott (1974), anticipating a possible shock",
+        "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1469-8986.1974.tb00836.x"
+      ],
+      [
+        "Sunstein (2002), probability neglect and public policy",
+        "https://yalelawjournal.org/essay/probability-neglect-emotions-worst-cases-and-law"
+      ]
     ]
   },
   "Conjunction fallacy": {
-    "line": "Every new detail makes the story easier to picture and harder to get exactly right.",
-    "idea": "A detailed prediction can sound likelier than a broader one that includes it. Adding another requirement can only leave the odds unchanged or lower them.",
-    "thought": "“I can see her porch already.”",
+    "line": "We sometimes think two events together are more likely than one of them.",
+    "idea": "Adding a detail can make a prediction sound more convincing. But for both parts to come true, the first part must happen. Adding a second requirement can only reduce the chances or leave them unchanged.",
+    "thought": "“She loves surfing. I can see her buying a cottage by the sea.”",
     "cases": [
       [
         "A place by the sea",
-        "Your cousin loves surfing. You give her a 60% chance of buying a seaside cottage this year and a 40% chance of buying any cottage. You can practically smell the salt air. Which seaside cottage could she buy without buying a cottage?",
+        "You give your cousin a 60% chance of buying a seaside cottage this year and a 40% chance of buying any cottage this year. Those estimates can’t both be right. Every seaside cottage counts as a cottage.",
         "Waves smash against a cliff beneath a cottage."
       ],
       [
         "The weather bet",
-        "The sky is black. You put better odds on rain and upturned umbrellas at the picnic than on rain, whatever the wind does. Your friend offers to take the rain bet. Every time you win, so does she.",
+        "You bet that it will rain at the picnic and the wind will blow an umbrella inside out. A friend bets on rain alone. If you win, she wins too. If it rains gently, she’s the only winner.",
         "A black umbrella opens in the rain and blows inside out."
       ]
     ],
-    "action": "Drop one requirement. If every win on the longer bet still wins the shorter one, the longer bet can’t be more likely.",
-    "limit": "A seaside cottage can be more likely than an inland one. Those are two different kinds of cottage. A bet on any cottage covers both.",
-    "note": "In Tversky and Kahneman’s studies, people sometimes ranked a detailed description above a broader one that included it. The probability rule applies when the people, period and circumstances are the same.",
+    "action": "Take a prediction with two requirements. Cross out the second. Can you think of a way the shorter prediction could come true while the longer one fails?",
+    "limit": "Your cousin might be more likely to buy a seaside cottage than an inland one. Those are separate possibilities. The mistake comes when you compare a seaside cottage with any cottage, including one by the sea.",
+    "note": "In Tversky and Kahneman’s studies, people sometimes ranked a detailed description as more likely than a broader one that included it. For the comparison to work, both predictions must concern the same people, time period and circumstances.",
     "sources": [
       [
         "Tversky & Kahneman (1983), the conjunction fallacy",
         "https://pages.ucsd.edu/~mckenzie/TverskyKahneman1983PsychRev.pdf"
       ]
+    ],
+    "history": "Linda was a fictional woman with a keen interest in social justice. In a 1983 study by Amos Tversky and Daniel Kahneman, many readers ranked “bank teller and active feminist” above “bank teller” in likelihood. Removing Linda’s background story largely erased the error.",
+    "historySources": [
+      [
+        "Tversky & Kahneman (1983), the Linda experiment",
+        "https://pages.ucsd.edu/~cmckenzie/TverskyKahneman1983PsychRev.pdf"
+      ]
     ]
   },
   "Small samples": {
-    "line": "A perfect record is easier to keep when you’ve faced two shots.",
-    "idea": "When a percentage rests on just a few observations, chance can push it to extremes. A goalkeeper can earn a perfect record in two kicks.",
-    "thought": "“Hasn’t let one through all season.”",
+    "line": "With only a few observations, chance can make results look extreme.",
+    "idea": "A success rate of 100% could mean two wins or two hundred. When you’ve seen just a few tries, a single lucky or unlucky result can change the percentage dramatically.",
+    "thought": "“She saved every penalty this season.”",
     "cases": [
       [
         "The unbeatable keeper",
-        "You put your new goalkeeper in for the shootout. She’s saved 100% of the penalties she’s faced this season. Both of them. Let one in on Saturday and the headline figure falls to 67%.",
+        "You choose a goalkeeper for a shootout because she’s saved 100% of the penalties she’s faced. She’s faced two. If the next kick goes in, her save rate will drop to about 67%.",
         "A soccer ball stretches the goal net as it flies in."
       ],
       [
         "The miracle compost",
-        "Both tomato seeds you plant in the new compost sprout. Only fifteen of twenty come up in the old mix. Before you order ten bags of the miracle stuff, imagine one more seed in each pot failing to sprout.",
+        "Both seeds in the new compost sprout, compared with 15 of 20 in the old mix. Suppose one more seed in each pot fails. Now the new mix scores 67% and the old one 71%. One result in each pot reverses the ranking.",
         "Two seedlings sprout in a red pot."
       ]
     ],
-    "action": "Write the counts beside each percentage. Add a single miss to each and check whether you’d still pick the same winner.",
-    "limit": "A single cracked plate settles whether the shipment arrived intact. You’d want more deliveries before deciding how often this supplier breaks things.",
-    "note": "Most respondents in a hospital puzzle expected large and small hospitals to record about as many days with an unusually high share of boys. With the same odds at each birth, the smaller hospital should see more such days.",
+    "action": "Write down the counts behind each percentage. Add one more failed attempt to each total, keeping the number of successes the same. See how far each rate moves.",
+    "limit": "Two seeds are enough to tell you whether anything can grow in that pot. To estimate how often the compost works, you’ll need more attempts.",
+    "note": "In a puzzle about births, most respondents expected large and small hospitals to have about as many days with an unusually high share of boys. With the same odds at each birth, the smaller hospital should see more such days.",
     "sources": [
       [
         "Tversky & Kahneman (1974), how sample size affects variation",
         "https://psy.ucsd.edu/~mckenzie/TverskyKahneman1974Science.pdf"
       ]
+    ],
+    "history": "Jacob Bernoulli’s work, published in 1713, showed why the proportion of heads tends to approach the true probability over many independent coin flips. In 1971 Amos Tversky and Daniel Kahneman used “law of small numbers” for the mistaken belief that a few flips are just as reliable.",
+    "historySources": [
+      [
+        "Bernoulli (1713), The Art of Conjecturing",
+        "https://library.si.edu/digital-library/book/jacobibernoulli00bern"
+      ],
+      [
+        "Tversky & Kahneman (1971), researchers’ judgments about small samples",
+        "https://doi.org/10.1037/h0031322"
+      ]
     ]
   },
   "Misleading averages": {
-    "line": "One generous neighbor can put almost everyone on the block below average.",
-    "idea": "One unusually large or small number can pull the average far from what’s typical. A neighborhood can have an average donation that nobody gave.",
-    "thought": "“Who here gave a hundred?”",
+    "line": "A few extreme values can pull the average far from what’s typical.",
+    "idea": "The mean adds up all the values and divides by how many there are. A single huge value can raise it sharply. To see what’s typical, also look at the middle value, called the median.",
+    "thought": "“The average gift was $100. Let’s ask everyone for that.”",
     "cases": [
       [
         "The block party",
-        "Nine neighbors give $10 each toward the block party. One gives $910. You print “Suggested contribution $100” on next year’s invitation, based on the average gift. Nine households have just been invited to give ten times what they gave last year.",
+        "Nine neighbors give $10 each toward a block party. One gives $910. The gifts average $100, so you suggest that amount next year. You’ve just asked nine families to give ten times as much.",
         "Gold coins fill a glass jar tied with a red bow."
       ],
       [
         "The taxi queue",
-        "On four mornings the taxi arrives in two minutes. On Friday it takes 27. You tell a guest to allow seven minutes. You’ve described a wait you never had and given her no warning about the day she might miss her train.",
+        "Your taxi takes two minutes to arrive on four mornings and 27 minutes on Friday. The average wait is seven minutes. Two minutes is more typical, but neither figure tells you how much time to allow if you can’t miss your train.",
         "A yellow taxi rounds a corner and speeds toward us."
       ]
     ],
-    "action": "Sort the numbers. Compare the mean with the middle value, the median. If being late is expensive, take a good look at the slow end too.",
-    "limit": "For planning a party, the mean can be just right. Ten donations averaging $100 buy $1,000 worth of sandwiches, whoever paid.",
-    "note": "The NIST handbook compares ways of describing a typical value. The mean uses every amount. The median depends on the middle position, so an unusually high or low amount generally has less influence on it.",
+    "action": "Put the numbers in order. Find the middle value, or average the middle two if there’s an even number. Compare that with the mean. If they differ a lot, check the largest and smallest values.",
+    "limit": "If you need the total, the mean is useful. Ten neighbors giving an average of $100 each leave you with $1,000 to spend on the party, however the gifts were split.",
+    "note": "The NIST handbook compares ways to describe a typical value. Every amount affects the mean. The median depends on which values sit in the middle, so an unusually high or low amount generally has less influence on it.",
     "sources": [
       [
         "NIST, measures of location",
         "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
       ]
+    ],
+    "history": "In a 1907 letter to Nature, Francis Galton asked how jurors should combine their estimates of damages. An extreme demand from one juror could pull the average sharply in that direction. He proposed using the middle estimate instead.",
+    "historySources": [
+      [
+        "Galton (1907), One Vote, One Value",
+        "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Collective_Intelligence/Galton_1907_One_Vote_One_Value.pdf"
+      ]
     ]
   },
   "The Will Rogers phenomenon": {
-    "line": "One runner switches teams. Both teams get faster on paper.",
-    "idea": "Moving one person can raise two groups’ averages without anyone improving. Their score just has to be below the old group’s average and above the new one.",
-    "thought": "“Two records, one transfer.”",
+    "line": "Moving someone between groups can raise both averages without any real gain.",
+    "idea": "Imagine moving someone whose score is below their old group’s average but above their new group’s average. The first group loses a low score. The second gains a high one. Both averages rise even though nobody’s score changed.",
+    "thought": "“Both teams got faster this month!”",
     "cases": [
       [
         "A new squad",
-        "Your slowest runner moves to the beginners’ squad and becomes its fastest member. The club newsletter announces a rise in average speed for both squads. Quite a morning’s training, considering everyone is still in the parking lot.",
+        "The slowest runner on your racing team joins the beginners. She’s now their fastest runner. Average speed goes up on both teams, even though everyone is running at exactly the same pace as before.",
         "A pair of red running shoes springs into the air."
       ],
       [
         "The pumpkin sort",
-        "An eight-pound pumpkin is the smallest in the heavyweight basket. You move it to the lightweight basket, where it’s the biggest. The average pumpkin in each basket now weighs more. The truck carrying the harvest weighs exactly what it did.",
+        "An eight-pound pumpkin is the smallest in the heavyweight basket. You move it to the lightweight basket, where it’s the biggest. The average weight in each basket rises. The total weight of the harvest stays the same.",
         "Two pumpkins start the same size. One swells until it dwarfs the other."
       ]
     ],
-    "action": "Run the numbers again with everyone in their original groups. Check what happened to the whole group, too.",
-    "limit": "Moving runners between squads might give everyone better training partners. To see whether that helped, compare each runner’s next race with their previous one.",
-    "note": "Feinstein and colleagues described how better scans could move patients into a different cancer stage. The change in classification alone could improve reported survival in both stages even if every patient’s outcome stayed the same.",
+    "action": "When both groups seem to improve, check who moved. Compare that person’s score with each group’s original average. Recalculate the averages with everyone back in their original groups.",
+    "limit": "Changing teams can help runners find better training partners. To see if the move improved their speed, compare each runner’s own race times before and after training with the new team.",
+    "note": "Feinstein and colleagues described how better scans could move patients into a different cancer stage. The change in classification alone could raise the reported survival rates for both stages, even if every patient’s outcome stayed the same.",
     "sources": [
       [
         "Feinstein, Sosin & Wells (1985), the Will Rogers phenomenon",
         "https://pubmed.ncbi.nlm.nih.gov/4000199/"
       ]
+    ],
+    "history": "A joke attributed to humorist Will Rogers claimed that people moving from Oklahoma to California raised the average intelligence of both states. In 1985 Alvan Feinstein and colleagues borrowed his name for a similar puzzle they found in cancer statistics.",
+    "historySources": [
+      [
+        "Sormani (2009), the story behind the name",
+        "https://pubmed.ncbi.nlm.nih.gov/20106348/"
+      ]
     ]
   },
   "Clusters and coincidences": {
-    "line": "A remarkable coincidence gets less mysterious when you count all its chances to happen.",
-    "idea": "We underestimate how often coincidences happen when we forget how many different matches would have surprised us. Any shared birthday could have earned a toast.",
-    "thought": "“Of all the songs in the world!”",
+    "line": "We overlook how many chances there were for a coincidence to happen.",
+    "idea": "A particular match can be rare, yet finding some match can be quite likely. The more people, dates or events you compare, the more opportunities you have to spot a surprising pattern.",
+    "thought": "“What are the odds they’d play the song I was humming?”",
     "cases": [
       [
         "Three birthday candles",
-        "Three guests at your wedding share a birthday. What are the chances those three people were born on that date? There are two hundred guests. You’d have called for three candles for any three of them, on any date.",
+        "Three guests at your wedding share a birthday. The odds of those three people sharing that exact date are tiny. But there are 200 guests, and you’d have celebrated any three who shared any date.",
         "Three birthday candles blow out, leaving curls of smoke."
       ],
       [
         "Your song",
-        "You walk into a record shop humming an old tune just as the owner drops the needle on that very song. You’ll remember the shop forever. How many times have you walked into a shop humming something else?",
+        "You walk into a record shop humming an old tune just as the owner plays it. You’ll remember that visit. You’ve probably forgotten the hundreds of times you walked into shops humming something else.",
         "A tonearm swings over a spinning record."
       ]
     ],
-    "action": "List the other coincidences you’d have told someone about. How many people, places and days gave you a shot at one?",
-    "limit": "Three wedding guests share a birthday. Naming all three people and the date before you saw the guest list would be quite a trick. A prediction made in advance gives chance fewer ways to oblige.",
-    "note": "Diaconis and Mosteller show how the number of opportunities for a match changes what counts as surprising. Their examples also illustrate the difference between specifying the match in advance and picking one out afterward.",
+    "action": "List the other matches you’d have found just as surprising. Count how many opportunities there were for any of them to happen, including the times nothing matched.",
+    "limit": "A prediction made ahead of time can be impressive. Naming the exact three guests and their shared birthday in advance gives chance far fewer ways to produce a match.",
+    "note": "Diaconis and Mosteller show how the number of opportunities for a match affects how surprising a coincidence is. They distinguish between naming a specific match in advance and noticing one afterward.",
     "sources": [
       [
         "Diaconis & Mosteller (1989), methods for studying coincidences",
         "https://www.stat.berkeley.edu/~aldous/157/Papers/diaconis_mosteller.pdf"
       ]
+    ],
+    "history": "Two cricket players each scored 1,111 runs with identical averages of 44.44. In 1953 mathematician John Littlewood explained why a newspaper’s astonishment missed something important. Across a whole season, many different pairs of players had chances to produce an equally striking match.",
+    "historySources": [
+      [
+        "Littlewood (1953), A Mathematician’s Miscellany, pp. 104–105",
+        "https://www.math.toronto.edu/khesin/biblio/littlwood-mathmisc.pdf#page=116"
+      ],
+      [
+        "Diaconis & Mosteller (1989), counting coincidences and near matches",
+        "https://www.tandfonline.com/doi/abs/10.1080/01621459.1989.10478847"
+      ]
     ]
   },
   "Regression to the mean": {
-    "line": "When a dreadful week gets better, whatever you did on Monday can look brilliant.",
-    "idea": "When luck plays a part, an unusually good or bad result tends to be followed by one closer to normal, even if nothing has changed.",
-    "thought": "“Order more yellow paint.”",
+    "line": "An extreme result often gives way to a more ordinary one without any help.",
+    "idea": "If luck affects your results, your best or worst day probably included some unusual luck. Next time, a result closer to your usual level is more likely. It’s easy to give the credit or blame to whatever you changed in between.",
+    "thought": "“Sales doubled. It must be the new paint.”",
     "cases": [
       [
         "A splash of yellow",
-        "After your café’s slowest Saturday in years, you paint the front door yellow. The following Saturday, sales return to normal. By closing time you’ve ordered another tin for the second branch and started looking at the shutters.",
+        "After your café’s slowest Saturday in years, you paint the front door yellow. Sales return to normal the following Saturday. Before buying paint for your second café, check how often sales recovered after other quiet weekends.",
         "A yellow café door swings open under a striped awning."
       ],
       [
         "A disastrous tip",
-        "You bowl the best game of your life. A coach suggests a small change to your grip. Your next score is about average. You drop the tip, convinced it cost you forty points. How often do you bowl two personal bests in a row?",
+        "You bowl the best game of your life. A coach suggests a small change to your grip. Your next score is about average. It’s tempting to blame the coach for the drop, even though you rarely match your best score.",
         "A red bowling ball sends pins flying."
       ]
     ],
-    "action": "Take the worst Saturday your café has had in months. Find others just as quiet. How much did sales usually bounce back the next week when you changed absolutely nothing?",
-    "limit": "If a busy station opens next door, the café may have a genuinely different future. Old sales figures can be a poor guide after a lasting change.",
-    "note": "Barnett and colleagues explain why selecting unusually high or low first readings can make ordinary variation look like the effect of an intervention. Across many such cases the next readings tend to be less extreme. No particular result is due to reverse.",
+    "action": "Find earlier occasions when your result was just as unusual. What happened next when you changed nothing? Compare that with what happened after you tried the new approach.",
+    "limit": "A busy train station opens next to the café. Sales may now stay higher because more people pass the door every day. In that case last year’s average is a poor guide.",
+    "note": "Barnett and colleagues explain how selecting unusually high or low first readings can make ordinary variation look like the effect of a treatment. Across many such cases, later readings tend to be less extreme. No particular result has to reverse.",
     "sources": [
       [
         "Barnett, van der Pols & Dobson (2005), regression to the mean",
         "https://pubmed.ncbi.nlm.nih.gov/15333621/"
       ]
+    ],
+    "history": "In an 1877 lecture, Francis Galton described how unusually large seeds tended to produce smaller seeds, and unusually small ones tended to produce larger ones. His 1886 paper used the word “regression” for a similar pattern in the heights of parents and children.",
+    "historySources": [
+      [
+        "Galton (1886), regression in seed sizes and family heights",
+        "https://pdf.galton.org/essays/1880-1889/galton-1886-jaigi-regression-stature.pdf"
+      ]
     ]
   },
   "Luck and skill": {
-    "line": "When enough people guess, somebody can look uncannily good at it.",
-    "idea": "A spectacular result can make us overestimate someone’s skill. Give enough people a chance to guess and one may look like a genius.",
-    "thought": "“I’m copying his picks next week.”",
+    "line": "We can mistake a lucky win for skill, especially in a large contest.",
+    "idea": "Give enough people a chance to guess and someone may get every answer right. A single win tells you little about whether that person can keep beating others under similar conditions.",
+    "thought": "“He picked all five winners. I want his next predictions.”",
     "cases": [
       [
         "Office champion",
-        "Forty coworkers pick the winners of five opening matches. One gets all five right. On Monday he’s explaining his system over coffee. If he’d given you his picks on Friday, how would you have known which of the forty lists to follow?",
+        "Forty coworkers predict the winners of five matches. One gets all five right. You hear about his system over coffee. With 40 people guessing, a perfect score could happen even if nobody knew much about the teams.",
         "A soccer ball bounces across the rim of a gold trophy."
       ],
       [
         "The perfect dive",
-        "A photographer gets a gorgeous shot of a diving kingfisher on her first morning by the river. You book a lesson to learn how to guarantee a sighting. She can teach you about shutter speed. The bird keeps its own hours.",
+        "A photographer gets a beautiful shot of a diving kingfisher on her first morning by the river. Her timing may be excellent. But to judge it from one picture, you’d also want to know how many dives she missed.",
         "A kingfisher takes flight as a camera flashes."
       ]
     ],
-    "action": "Choose the winner now. Record the next ten results against the same rivals, including the uneventful days when nobody asks for tips.",
-    "limit": "One performance can be powerful evidence of skill. Ask a pianist to play a difficult piece of your choice. There’s very little room for a lucky guess.",
-    "note": "Denrell and Liu modeled competitions in which even highly skilled people needed extraordinary luck to reach the top. Under those conditions, the most extreme result could tell you less about ability than a more modest success.",
+    "action": "Choose whose skill you want to test before the next round. Give them and their rivals the same number of new attempts under similar conditions. Record every result, including the misses.",
+    "limit": "One performance can be strong evidence of skill when chance plays little part. Ask a pianist to play a difficult piece of your choice from memory.",
+    "note": "Denrell and Liu modeled competitions in which even highly skilled people needed extraordinary luck to finish first. Under those conditions, the most extreme result could tell you less about ability than a more modest success.",
     "sources": [
       [
         "Denrell & Liu (2012), what exceptional performance tells us about skill",
         "https://chengweiliu.net/assets/papers/Denrell_Liu_2012PNAS.pdf"
       ]
+    ],
+    "history": "Could professional stock forecasters beat chance? In 1933 Alfred Cowles reported on 45 agencies that tried to predict stock prices or pick winning shares. Comparing their forecasts with random choices gave him a way to judge the value of their expertise.",
+    "historySources": [
+      [
+        "Cowles (1933), testing professional forecasters",
+        "https://cowles.yale.edu/sites/default/files/2022-08/cowles-forecasters33.pdf"
+      ]
     ]
   },
   "Illusion of control": {
-    "line": "A lucky win can give an innocent little ritual a permanent job.",
-    "idea": "We sometimes believe our actions influence a chance result even when they leave the odds untouched. Picking your own raffle ticket can feel almost tactical.",
-    "thought": "“Middle of the stack, please.”",
+    "line": "Choosing or doing something can make us feel we control a random result.",
+    "idea": "A ritual that comes just before a win can feel like the reason we won. To find out whether it changes the odds, we need to see how often we win without it.",
+    "thought": "“I always pick a ticket from the middle.”",
     "cases": [
       [
         "Deep in the stack",
-        "Last year you picked a ticket halfway down the stack and won the raffle. This year you send the volunteer digging for another one in the middle. Every ticket, including the one you just refused, goes into the same draw.",
+        "Last year you picked a ticket halfway down the stack and won the raffle. This year you ask for another from the middle. In a fair draw every ticket has the same chance, wherever it sat in the stack.",
         "A raffle ticket lifts off the top of a stack."
       ],
       [
         "The red gumball",
-        "You tap the glass of the gumball machine, whisper “red,” and turn the handle. A red one rolls out. Next time you tap twice. The next gumball was already sitting in the chute when you walked in.",
+        "You tap the glass of a gumball machine twice, turn the handle and get the red gumball you wanted. Now you tap twice every time. You remember each red one, but you’ve never tried counting how often red comes out without tapping.",
         "Red and white gumballs roll out of a dispenser."
       ]
     ],
-    "action": "Say you tap a gumball machine for luck. Trace the path from your fingertip to the ball in the chute. At what point could you change which color comes out?",
-    "limit": "Choosing a different raffle can help. Given one prize in each draw, your ticket has better odds in a pile of fifty than in a pile of five hundred.",
-    "note": "Blanco and colleagues found that acting often could encourage people to perceive control where they had none. A separate series of 17 experiments found that offering a choice alone rarely produced this belief.",
+    "action": "Choose at random whether to use your ritual each time. Keep the other conditions as similar as possible. Over many tries, compare how often you succeed with and without the ritual.",
+    "limit": "You can improve your chances by choosing a different raffle. With one prize in each draw, a ticket has better odds among 50 tickets than among 500.",
+    "note": "Blanco and colleagues found that acting often could encourage people to perceive control where they had none. In a separate series of 17 experiments, Klusowski and colleagues found that offering a choice alone rarely produced this belief.",
     "sources": [
       [
         "Blanco, Matute & Vadillo (2011), how action affects perceived control",
@@ -261,105 +336,145 @@
         "Klusowski, Small & Simmons (2021), when choice changes confidence",
         "https://pubmed.ncbi.nlm.nih.gov/33400628/"
       ]
+    ],
+    "history": "In 1975 psychologist Ellen Langer reported an office lottery experiment. Workers who chose their tickets asked an average of $8.67 to sell them. Those handed tickets asked just $1.96, even though picking a ticket had no effect on the draw.",
+    "historySources": [
+      [
+        "Langer (1975), the lottery ticket experiment",
+        "https://nuovoeutile.it/wp-content/uploads/2014/10/Langer1975_IllusionofControl.pdf"
+      ]
     ]
   },
   "Outcome bias": {
-    "line": "A happy ending can make a reckless decision look like good judgment.",
-    "idea": "Knowing how a decision turned out can overshadow what the person knew when they made it. A lucky escape can make a reckless choice look wise.",
-    "thought": "“See? We got away with it.”",
+    "line": "We judge a decision by how it turned out, even when luck settled it.",
+    "idea": "A good decision can end badly. A poor one can work out. To judge the choice fairly, consider the risks and alternatives the person could see when they chose.",
+    "thought": "“The photos were fine. Checking the backup would’ve wasted time.”",
     "cases": [
       [
         "The wedding album",
-        "You clear the camera’s memory card before checking the backup. All the wedding pictures survived, right down to the groom’s uncle doing the splits. Now you’re teaching your assistant that the check is a waste of time.",
+        "You erase a camera card before checking the backup. Every wedding photo survives. That’s a relief, but you still risked losing pictures you couldn’t replace just to save a few minutes.",
         "Red roses and a white lily open in a wedding bouquet."
       ],
       [
         "A good hiding place",
-        "You leave a spare key with a trusted neighbor. On the only day you lock yourself out, she’s visiting her sister. Waiting for the locksmith, you’re suddenly very taken with the security credentials of the flowerpot.",
+        "You leave a spare key with a trusted neighbor who’s usually home. The day you lock yourself out, she’s visiting her sister. As you wait for the locksmith, hiding a key under the flowerpot suddenly seems like a good idea.",
         "A flowerpot tips over, revealing a hidden key."
       ]
     ],
-    "action": "Stop the story just before the result. List the options, the stakes and what the person knew. Give the choice a grade. Would a different ending change it?",
-    "limit": "If you photograph weddings and three backups have failed this month, those results tell you something useful about your equipment. Get it checked before the next ceremony.",
-    "note": "Baron and Hershey gave readers decisions made with the same information and varied the ending. Learning that things went well led readers to rate the original decision more favorably.",
+    "action": "Pause before the ending. List the options, risks and information available at the time. Judge the choice. Now imagine a different ending and check whether it changes your judgment.",
+    "limit": "Results can improve your next decision. If three backups fail this month, that’s useful evidence about your equipment. You have a reason to change your routine before the next wedding.",
+    "note": "Baron and Hershey gave readers decisions made with the same information and varied how the stories ended. Readers who learned things went well rated the original decisions more favorably.",
     "sources": [
       [
         "Baron & Hershey (1988), outcome bias in decision evaluation",
         "https://bear.warrington.ufl.edu/brenner/mar7588/Papers/baron-hershey-jpsp1988.pdf"
       ]
+    ],
+    "history": "In The Theory of Moral Sentiments (1759), Adam Smith described how luck shapes the praise or blame we give people. In 1988 Jonathan Baron and John Hershey tested a related question. Readers judged decisions more favorably when the researchers gave them happier endings.",
+    "historySources": [
+      [
+        "Smith, The Theory of Moral Sentiments, on the influence of fortune",
+        "https://www.adamsmithworks.org/documents/chapter-ii-of-the-extent-of-this-influence-of-fortune"
+      ],
+      [
+        "Baron & Hershey (1988), five studies of outcome bias",
+        "https://pubmed.ncbi.nlm.nih.gov/3367280/"
+      ]
     ]
   },
   "Ambiguity aversion": {
-    "line": "How much of a prize would you give up to know the odds?",
-    "idea": "We often favor an option with known odds over one with uncertain odds, even when there’s no evidence that the mystery option is worse.",
-    "thought": "“At least I know my chances.”",
+    "line": "We may prefer known odds even when the unknown odds could be better.",
+    "idea": "When we know the chances of winning one gamble but can only guess at another, we often choose the familiar odds. That preference can lead us to pass up a better offer without checking it.",
+    "thought": "“At least I know my chances in this draw.”",
     "cases": [
       [
         "The mystery raffle",
-        "You get one free ticket. The first booth offers a picnic hamper and says there are fifty tickets. The other offers a weekend away and gives no count. You take the hamper draw without asking how many people entered the other one.",
+        "You get one free raffle ticket. One booth offers a picnic hamper and sells 50 tickets. Another offers a weekend away but posts no ticket count. You choose the hamper without asking how many people entered the second draw.",
         "A small gift pops out of a larger box tied with a red bow."
       ],
       [
         "Pick a color",
-        "One jar holds equal numbers of red and black marbles. The other has a mystery mix. To win on black, you choose the first jar. To win on red, you choose it again. Can the other jar have fewer of both colors in proportion?",
+        "One jar contains equal numbers of red and black marbles. Another contains only those colors in unknown proportions. You prefer the first jar when red wins and again when black wins. You’re drawn to the certainty of knowing the odds.",
         "Red and black marbles bounce into a glass jar."
       ]
     ],
-    "action": "When a raffle offers a bigger prize but leaves the odds a mystery, name the odds you’d need to switch. Then ask how many tickets are for sale.",
-    "limit": "Suppose the seller knows the ticket count and flatly refuses to share it. That refusal can be a useful clue about the bargain on offer.",
-    "note": "Many experiments find a preference for known odds. Binmore and colleagues found a weaker preference when they measured how much the odds had to change before people switched. The way we ask matters here.",
+    "action": "When one offer has unknown odds, decide what odds would make you switch. Ask for the missing number. If you learn the offer meets your condition, check whether you’re still favoring the familiar choice.",
+    "limit": "If the raffle organizer knows how many tickets were sold but refuses to say, that refusal can give you a reason to be cautious.",
+    "note": "Many experiments find a preference for known odds. Binmore and colleagues found a weaker preference when they measured how much the odds had to change before people switched. The way researchers ask the question can affect the answer.",
     "sources": [
       [
         "Binmore, Stewart & Voorhoeve (2012), measuring ambiguity aversion",
         "https://personal.lse.ac.uk/voorhoev/Ellsberg%20final.pdf"
       ]
+    ],
+    "history": "In 1921 economist Frank Knight distinguished risks with measurable odds from uncertainty we can’t put a number on. Daniel Ellsberg made the distinction tangible in 1961. He asked people to choose between drawing from an urn with equal numbers of red and black balls and one with an unknown mix.",
+    "historySources": [
+      [
+        "Knight (1921), Risk, Uncertainty, and Profit",
+        "https://www.econlib.org/library/Knight/knRUP.html?chapter_num=3"
+      ],
+      [
+        "Ellsberg (1961), risk and ambiguity",
+        "https://pdf.stafforini.com/ellsberg-1961-risk-ambiguity-savage.pdf"
+      ]
     ]
   },
   "Rare shocks": {
-    "line": "Saving a little every day looks clever until one accident costs you the lot.",
-    "idea": "When a serious loss happens rarely, a long run of small savings can hide the risk. One mishap can wipe out years of gains.",
-    "thought": "“It’s been fine for years.”",
+    "line": "We can overlook a rare loss big enough to wipe out years of savings.",
+    "idea": "A shortcut saves you a little each time it works. After years without trouble, it’s easy to forget what one serious accident could cost, especially if it would damage everything at once.",
+    "thought": "“We’ve kept the instruments down there for years.”",
     "cases": [
       [
         "The free basement",
-        "Your band keeps every instrument in a borrowed basement. Free storage saves money each month. Then a pipe bursts over the guitar cases. Replacing the whole band’s gear could cost more than five years of rent.",
+        "Your band stores every instrument in a borrowed basement, saving rent each month. Then a pipe bursts over the guitar cases. Replacing all the gear could cost more than five years of rent.",
         "Water drips from a pipe onto an acoustic guitar."
       ],
       [
         "One last trip",
-        "The quickest way to clear the wedding tables is to pile all the good china onto one tray. You save a minute every night. On the night you finally slip, every matching plate in the restaurant goes with you.",
+        "You save a minute after each wedding by stacking the whole set of good china on one tray. If you slip on a single trip, you could lose every matching plate.",
         "A stack of plates topples. A red flower tumbles off the top."
       ]
     ],
-    "action": "Walk through the worst plausible accident. Which things would you lose together? Look for one cheap way to split them up or protect the hardest one to replace.",
-    "limit": "A few chipped everyday plates may cost less than the extra precautions. Consider how quickly you could recover from the loss as well as what it would cost.",
-    "note": "Kunreuther and Meyer describe how fading memories of disasters can leave people ill prepared for the next one. They study natural hazards. The basement and the tray are everyday illustrations of putting many things at risk together.",
+    "action": "Imagine one plausible accident. List everything you could lose at once. If replacing it all would be too hard, look for a way to keep some of it out of harm’s way.",
+    "limit": "If you could easily replace the whole set, the time saved might be worth the risk. Consider how quickly you could recover as well as what a replacement would cost.",
+    "note": "Kunreuther and Meyer describe how fading memories of disasters can leave people ill prepared for the next one. They study natural hazards. The basement and the tray illustrate the everyday risk of losing many things in one event.",
     "sources": [
       [
         "Kunreuther & Meyer (2020), preparing for unlikely events",
         "https://impact.wharton.upenn.edu/wp-content/uploads/2023/07/Role-of-Heuristics-Primer_Dec-2020.pdf"
       ]
+    ],
+    "history": "In 1978 Howard Kunreuther and colleagues reported research that combined experiments with interviews of over 3,000 homeowners in flood and earthquake zones. Their findings suggested that people sometimes dismiss a risk once it seems unlikely enough, even when the possible loss is enormous.",
+    "historySources": [
+      [
+        "Kunreuther and colleagues (1978), disaster insurance research",
+        "https://nehrpsearch.nist.gov/article/PB-289%20950/8/XAB"
+      ],
+      [
+        "National Academies, the homeowner surveys and experiments",
+        "https://www.nationalacademies.org/read/11671/chapter/7"
+      ]
     ]
   },
   "Groupthink": {
-    "line": "Everyone has a private objection. The meeting ends in unanimous agreement.",
-    "idea": "Pressure to agree can keep a group from questioning a weak plan. Once a few skeptics stay quiet, everyone else hears a roomful of support.",
-    "thought": "“I hate to spoil the mood.”",
+    "line": "A group’s desire to agree can keep people from pointing out a bad plan.",
+    "idea": "When keeping the peace feels important, people may keep their doubts to themselves. Everyone hears support for the plan and assumes the others have already considered the risks.",
+    "thought": "“I don’t want to be the only one objecting.”",
     "cases": [
       [
         "Opening night",
-        "The director wants an outdoor premiere for the theater’s birthday. Three actors check the forecast under the table. Each would love someone else to suggest a tent. All three volunteer to help carry the piano outside.",
+        "The director wants an outdoor premiere. Three actors check the forecast under the table. Each hopes someone else will suggest a tent. No one does, and the piano goes outside just before the rain starts.",
         "Red stage curtains part to reveal pouring rain."
       ],
       [
         "Up in the air",
-        "Your siblings agree on a balloon ride for Dad’s birthday. The last family vote led to six months of separate Sunday lunches. This time everyone’s determined to get along. One small detail goes unmentioned. Dad hates heights.",
+        "Your siblings agree on a balloon ride for Dad’s birthday. After the last family argument, everyone wants this decision to go smoothly. You all stay quiet about the same problem. Dad hates heights.",
         "A striped hot-air balloon rises above snowy peaks."
       ]
     ],
-    "action": "Before the leader announces a preference, ask everyone privately for one way the plan could go wrong. Discuss the strongest objection while there’s still time to change course.",
-    "limit": "A group can argue vigorously and end up in complete agreement. Ask what the hardest objection was and how the group resolved it.",
-    "note": "A review by Mullen and colleagues found little evidence that close groups generally made worse decisions. Difficulties were more apparent when a leader also steered the group toward a particular answer.",
+    "action": "Before anyone announces a favorite plan, ask each person privately what could go wrong. Bring the biggest concern to the group and decide how to handle it before committing.",
+    "limit": "Agreement can be well earned. If people raised real objections, considered alternatives and settled their differences, a unanimous vote can reflect a careful decision.",
+    "note": "A review by Mullen and colleagues found little evidence that close groups generally made worse decisions. Problems were more apparent when a leader also steered the group toward a particular answer.",
     "sources": [
       [
         "APA Dictionary of Psychology, groupthink",
@@ -369,68 +484,97 @@
         "Mullen et al. (1994), group cohesion and decision quality",
         "https://journals.sagepub.com/doi/10.1177/1046496494252003"
       ]
+    ],
+    "history": "William H. Whyte used “groupthink” in 1952 to criticize the belief that conforming to a group was a virtue. In 1972 psychologist Irving Janis applied the term to political decisions, including the planning of the Bay of Pigs invasion.",
+    "historySources": [
+      [
+        "Human Relations, Whyte’s early account of groupthink",
+        "https://journals.sagepub.com/doi/full/10.1177/00187267211070680"
+      ],
+      [
+        "Janis (1972), Victims of Groupthink",
+        "https://books.google.com/books/about/Victims_of_Groupthink.html?id=FB13AAAAMAAJ"
+      ]
     ]
   },
   "False consensus": {
-    "line": "Our own vote feels like a surprisingly good opinion poll.",
-    "idea": "We tend to overestimate how many people share our tastes, opinions or habits. One early riser can end up planning a sunrise hike for the whole family.",
-    "thought": "“Who doesn’t love a sunrise?”",
+    "line": "We tend to overestimate how many people share our tastes or opinions.",
+    "idea": "When you’d happily choose something, it’s easy to assume most people would too. That can leave you planning for a group whose preferences you’ve never actually checked.",
+    "thought": "“Who wouldn’t want to see the sunrise?”",
     "cases": [
       [
         "The reunion bus",
-        "You’d happily walk five miles before breakfast. Naturally, the family reunion bus should leave at six for the sunrise hike. Half the family writes back asking when the second bus leaves. There is no second bus.",
+        "You’d happily hike five miles before breakfast. You book the family reunion bus for six in the morning, expecting everyone to join. Half the family writes back asking when the second bus leaves. There is no second bus.",
         "The sun rises as a bus climbs a hillside."
       ],
       [
         "A little heat",
-        "You always ask for extra chilies. For the neighborhood movie night you order just one plain pizza as a courtesy. It’s gone before the opening credits. The spicy ones are still there for the sequel.",
+        "You always ask for extra chilies. For the neighborhood movie night you order mostly spicy pizzas and just one plain one. The plain pizza is gone before the opening credits. Most of the spicy ones are untouched.",
         "Red chilies and green leaves rain down on a pizza."
       ]
     ],
-    "action": "Write down the split you expect. Poll the people affected before you mention your own choice. Include a way to answer privately if they might be trying to please you.",
-    "limit": "If everyone signed up for a sunrise walk, you have good evidence they’ll get out of bed for it. Check what people actually agreed to.",
-    "note": "In four studies by Ross and colleagues, people who chose an option generally estimated that more people would choose it than those who passed it up did. Even members of a small minority could overestimate their numbers.",
+    "action": "Before you order or book for a group, write down how many people you think want each option. Ask everyone privately without announcing your favorite. Compare the answers with your guess.",
+    "limit": "If people signed up specifically for a sunrise hike, you have good evidence that they want an early start. Signing up for a family reunion tells you much less.",
+    "note": "In four studies by Ross and colleagues, people often overestimated how many others shared their choice. Even members of a small minority could overestimate their numbers.",
     "sources": [
       [
         "Ross, Greene & House (1977), the false consensus effect",
         "https://web.mit.edu/curhan/www/docs/Articles/biases/13_J_Experimental_Social_Psychology_279_%28Ross%29.pdf"
       ]
+    ],
+    "history": "In 1931 Daniel Katz and Floyd Allport found that students who admitted cheating more often also thought more of their classmates cheated. Lee Ross, David Greene and Pamela House called this the “false consensus effect” in 1977, after finding a similar pattern across several choices.",
+    "historySources": [
+      [
+        "Ross, Greene & House (1977), the sandwich board studies",
+        "https://www.sciencedirect.com/science/article/pii/002210317790049X"
+      ]
     ]
   },
   "Authority bias": {
-    "line": "A Nobel Prize sounds impressive even when the question is how to learn French.",
-    "idea": "A respected title can make us trust a claim more than the evidence justifies, even when the expert is speaking outside their field.",
-    "thought": "“Well, she did win the Nobel.”",
+    "line": "An impressive title can make us trust a claim outside the expert’s field.",
+    "idea": "We often use credentials to decide whom to trust. The mistake is assuming that a person who’s an expert in one area also knows the answer to an unrelated question.",
+    "thought": "“She won a Nobel Prize. She must know.”",
     "cases": [
       [
         "The language lesson",
-        "A Nobel laureate says she’s found the fastest way to learn French. You buy a year of the app. Her medal is in physics. You know more about her work on light than about whether she’s tried another French course.",
+        "A Nobel laureate recommends an app as the fastest way to learn French. You buy a year’s subscription before asking how she compared the courses. Her prize was for research on light.",
         "A gold medal spins on a striped ribbon."
       ],
       [
         "Perfect timing",
-        "A celebrated chef recommends a watch. You’d trust him to tell you the exact second to drain a pot of pasta. You find yourself trusting him on how many seconds the watch will lose in a year, too.",
+        "A famous chef praises a watch in an ad. You trust his judgment about when to drain pasta. Without seeing any tests, you find yourself trusting his claim that the watch loses less than a second a year.",
         "A chef’s hat puffs up beside a wristwatch."
       ]
     ],
-    "action": "Finish the sentence “This person would know because…” using something they’ve done in the field you’re asking about. If the title is all you have, look for another source.",
-    "limit": "A chef who’s worn a watch over a steaming stove for five years can tell you how it holds up in a kitchen. He’s done a fine durability test.",
-    "note": "In a study across 24 countries, people gave meaningless statements higher credibility ratings on average when the words were credited to a scientist than when they were credited to a spiritual teacher. The label changed while the words stayed the same.",
+    "action": "Write down the exact question you need answered. For each person offering advice, name one thing they’ve done that qualifies them to answer it. Look for someone with experience you can verify.",
+    "limit": "A chef who’s worn a watch over a steaming stove for five years can tell you how well it holds up in a kitchen. That claim rests on experience directly relevant to your question.",
+    "note": "In a study across 24 countries, people rated meaningless statements as more credible on average when the words were credited to a scientist than when they were credited to a spiritual teacher. The researchers changed the label while keeping the words the same.",
     "sources": [
       [
         "Hoogeveen et al. (2022), the Einstein effect",
         "https://researchonline.jcu.edu.au/69838/8/JCU_Hoogeveen%20et%20al%20%282021%29%20-%20AAM.pdf"
       ]
+    ],
+    "history": "When John Locke’s Essay Concerning Human Understanding appeared in 1689, it described how invoking a famous person’s opinion could silence a debate. Locke pointed out that people might hesitate to challenge a respected figure simply because disagreeing felt rude.",
+    "historySources": [
+      [
+        "Stanford Encyclopedia of Philosophy, Locke on appeals to authority",
+        "https://plato.stanford.edu/entries/fallacies/index.html"
+      ],
+      [
+        "Stanford Encyclopedia of Philosophy, publication of Locke’s Essay",
+        "https://plato.stanford.edu/archives/spr2026/entries/locke/influence.html"
+      ]
     ]
   },
   "Halo effect": {
-    "line": "One beautiful menu and somehow we’re sure dinner will arrive on time.",
-    "idea": "Admiring one thing about someone can lead you to assume they have other good qualities. A chess champion suddenly looks like a patient teacher.",
-    "thought": "“Just look at that menu.”",
+    "line": "One impressive quality can make us assume someone has other strengths too.",
+    "idea": "An overall impression can color how we judge individual qualities. Someone who plays chess brilliantly may seem like a good teacher before we’ve seen them give a single lesson.",
+    "thought": "“The menu looks so professional. I’m sure they’ll be on time.”",
     "cases": [
       [
         "Impeccable presentation",
-        "The caterer’s menu arrives on thick cream paper with a little drawing of each herb. You stop worrying about dinner being late. Somewhere between the basil and the thyme you’ve decided there’s no need to call a previous client.",
+        "The caterer’s menu arrives on thick cream paper with a drawing of each herb. You’re impressed enough to skip calling a previous client. You’ve seen what the caterer can do with a menu, but you still don’t know if dinner will arrive on time.",
         "A silver dome lifts to reveal a roast chicken."
       ],
       [
@@ -439,35 +583,42 @@
         "A white chess knight rears up and leaps."
       ]
     ],
-    "action": "Before meeting the candidates, list the qualities the job requires. Give each quality its own piece of evidence. Leave a blank where you’re guessing.",
-    "limit": "A beautiful menu is a useful work sample if you’re hiring a designer. For evidence that the caterer turns up on time, try a reference.",
-    "note": "Nisbett and Wilson showed students a recording of the same instructor behaving either warmly or coldly. The impression he made carried over even to the students’ judgments of his accent.",
+    "action": "List the qualities you need before you meet a candidate. For each one, ask for a separate example or demonstration. Leave a blank wherever you’re still guessing.",
+    "limit": "An attractive menu is a relevant work sample if you’re hiring a designer. If you need to know whether a caterer arrives on time, ask someone who’s hired them before.",
+    "note": "Nisbett and Wilson showed students a recording of the same instructor behaving either warmly or coldly. The impression he made affected even how the students rated his accent.",
     "sources": [
       [
         "Nisbett & Wilson (1977), the halo effect",
         "https://web.mit.edu/curhan/www/docs/Articles/biases/35_J_Personality_Social_Psychology_250_%28Nisbett%29.pdf"
       ]
+    ],
+    "history": "In a 1915 study, employees who scored well on one trait often scored well on every other trait. Edward Thorndike’s 1920 paper described a similar pattern in a commander’s ratings of 137 aviation cadets. He suggested that an overall impression cast a “halo” over each separate judgment.",
+    "historySources": [
+      [
+        "Thorndike (1920), A Constant Error in Psychological Ratings",
+        "https://web.mit.edu/curhan/www/docs/Articles/biases/4_J_Applied_Psychology_25_%28Thorndike%29.pdf"
+      ]
     ]
   },
   "Liking": {
-    "line": "A good conversation can spare a bad offer a lot of awkward questions.",
-    "idea": "An offer can sound better simply because you like the person making it. A few minutes swapping dog stories can save a salesman some awkward questions.",
-    "thought": "“His dog’s called Pickle too!”",
+    "line": "We may judge an offer more generously because we like the person making it.",
+    "idea": "A pleasant conversation or a shared interest can make us more willing to say yes. We may skip questions about price or quality that we’d ask anyone else.",
+    "thought": "“I like him. I’m sure he’s giving me a fair deal.”",
     "cases": [
       [
         "A shared obsession",
-        "You and the car salesman spend twenty minutes swapping rescue dog stories. By the time he offers a premium cleaning package for the new upholstery, you’re nodding along. You’ve seen eleven pictures of Pickle and no price.",
+        "You and the car salesman spend twenty minutes swapping rescue dog stories. By the time he offers a premium cleaning package for the upholstery, you’re nodding along. You’ve seen eleven pictures of his dog and no price.",
         "A dog leans out of a red car window, ears flapping in the wind."
       ],
       [
         "The charming potter",
-        "You’re judging a pottery contest. One finalist has you in stitches over a story about her first kiln. When you get to her mug, the little chip in the rim seems charming. Ten minutes ago a similar chip cost someone two points.",
+        "You’re judging a pottery contest. One finalist makes you laugh with a story about her first kiln. Now the little chip in her mug seems charming. Ten minutes ago a similar chip cost someone else two points.",
         "A red and cream mug tips over and a piece of the rim breaks off."
       ]
     ],
-    "action": "Take a copy of the offer home. Read it in the voice of the most irritating person you know. Which questions come to mind now?",
-    "limit": "When you’re choosing a travel companion, tutor or housemate, enjoying their company is a real part of what you’re choosing.",
-    "note": "In Chaiken’s experiment, a speaker’s likability carried more weight when readers expected to discuss something else afterward. Those preparing to discuss the message paid more attention to the case for it. Jiang and colleagues studied how small similarities can influence sales conversations.",
+    "action": "Hide the names on the offers or samples you’re comparing. Judge them by the same criteria. If your favorite changes when you see the names again, ask what the person’s identity adds.",
+    "limit": "If you’re choosing a tutor, travel companion or housemate, enjoying their company matters. You’ll spend time together long after the initial decision.",
+    "note": "In Chaiken’s experiment, a speaker’s likability mattered more to readers who expected to discuss something else later. Those preparing to discuss the message paid more attention to the arguments. Jiang and colleagues studied how small similarities can influence sales conversations.",
     "sources": [
       [
         "Chaiken (1980), liking and persuasion",
@@ -477,208 +628,284 @@
         "Jiang et al. (2010), small similarities in a sales conversation",
         "https://kellercenter.hankamer.baylor.edu/news/story/2010/persuasive-role-incidental-similarity-purchase-intentions"
       ]
+    ],
+    "history": "In 1971 Tim Emswiller and colleagues asked strangers to lend them a dime for a phone call. People agreed more often when the person asking dressed like them. The study showed how a small sign of similarity could influence a decision to help.",
+    "historySources": [
+      [
+        "Emswiller and colleagues (1971), similarity and requests for favors",
+        "https://onlinelibrary.wiley.com/doi/10.1111/j.1559-1816.1971.tb00367.x"
+      ]
     ]
   },
   "Reciprocity": {
-    "line": "A free slice of peach can leave you feeling you owe someone a basket.",
-    "idea": "Even a favor you never asked for can leave you feeling obliged to return it. A free sample can make walking away feel rude.",
-    "thought": "“I can’t leave empty-handed now.”",
+    "line": "A favor can make us feel obliged to say yes to a later request.",
+    "idea": "We often want to repay kindness. Even when we never asked for a gift, feeling indebted can lead us to agree to something we wouldn’t otherwise choose.",
+    "thought": "“I can’t leave empty-handed after that.”",
     "cases": [
       [
         "Just a taste",
-        "A market vendor cuts you a thick slice of peach and waits while you taste it. Walking away feels rude. You buy a basket of twelve. It’s a lovely gesture toward the vendor and a considerable assignment for tonight. Your flight leaves tomorrow.",
+        "A vendor cuts you a thick slice of peach and waits while you taste it. Walking away feels rude. You buy a basket of twelve even though your flight leaves tomorrow.",
         "A wicker basket tips and three peaches roll out."
       ],
       [
         "A free sail",
-        "A neighbor takes you sailing for the afternoon. Back at the dock he asks whether you’re free to sand his deck next weekend. You say yes before you remember what you’d set Saturday aside for. Your own porch is peeling.",
+        "A neighbor takes you sailing for the afternoon. Back at the dock he asks if you’ll help sand his deck next weekend. You agree, then remember what you’d set Saturday aside for. Your own porch is peeling.",
         "A small red sailboat leaps over a breaking wave."
       ]
     ],
-    "action": "Thank the person warmly. If a request follows, try “Let me check and get back to you.” Decide what you’d like to offer once you’ve had a minute to yourself.",
-    "limit": "Returning favors can be one of the pleasures of friendship. You still get a say in what you give and when.",
+    "action": "Thank the person for the favor. If they make a request, say “Let me check and get back to you.” Use the pause to decide what you can offer and when.",
+    "limit": "Returning a favor can be one of the pleasures of friendship. You can choose a time and a way to help that works for both of you.",
     "note": "In Falk’s field experiment, a charity received donations from more people when it included a gift with its appeal. The study measured giving. It couldn’t tell us what each donor felt on opening the envelope.",
     "sources": [
       [
         "Falk (2007), gift exchange in a charity appeal",
         "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1468-0262.2007.00800.x"
       ]
+    ],
+    "history": "In his 1925 essay The Gift, Marcel Mauss described how accepting a gift could create an obligation to give something back. Dennis Regan tested a small favor in 1971. People bought more raffle tickets from a man who had given them a soft drink.",
+    "historySources": [
+      [
+        "Mauss (1925), The Gift",
+        "https://web.mit.edu/allanmc/www/mauss1.pdf"
+      ],
+      [
+        "Regan (1971), favors and raffle ticket purchases",
+        "https://www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/vorlesungkommunikation/regan_favorandlikingcompl_jesp1971.pdf"
+      ]
     ]
   },
   "In-group favoritism": {
-    "line": "A missed deadline can look surprisingly reasonable when it’s your team that missed it.",
-    "idea": "We often give members of our own group more help or leeway than outsiders. The same foul looks smaller in a familiar jersey.",
-    "thought": "“Surely we can bend the rule once.”",
+    "line": "We often give people in our own group more leeway than we give outsiders.",
+    "idea": "Being on the same side can change how we apply a rule. A missed deadline seems understandable when our team misses it and careless when another team does.",
+    "thought": "“Our team deserves a little flexibility.”",
     "cases": [
       [
         "A day late",
-        "Your department’s proposal arrives a day late. You know what a week everyone’s had, so you let it through. Last week the warehouse team also missed by a day. You sent their envelope back without asking about their week.",
+        "Your department’s proposal arrives a day late. You know what a week everyone’s had, so you let it through. Last week the warehouse team also missed by a day. You sent their proposal back without asking what happened.",
         "Sand runs through an hourglass as a file folder fills with papers."
       ],
       [
         "The jersey test",
-        "Your hometown midfielder gives an opponent’s jersey a little tug. Hardly worth a whistle. A minute later the opponent returns the favor and you’re out of your seat, explaining the rules of soccer to a man who has a whistle.",
+        "Your hometown midfielder tugs an opponent’s jersey. You barely notice. A minute later the opponent tugs back just as hard and you’re on your feet calling for a foul.",
         "Two striped jerseys flutter on a clothesline."
       ]
     ],
-    "action": "Swap the names in the account of what happened. Which rule would you be prepared to explain to both teams?",
-    "limit": "A coach is supposed to spend more time helping their own players. A referee has a different job. Start by asking which role you’ve taken on.",
+    "action": "Swap the team names while keeping every other detail the same. Would you still make the same call? If your verdict changes, choose a rule you’d be willing to apply to both sides.",
+    "limit": "A coach has a duty to help their own players. A referee has a duty to treat both teams fairly. Which role are you in?",
     "note": "A review of cooperation studies by Balliet and colleagues found that people tended to give more help to members of their own group. The difference was greater when the people involved depended on one another.",
     "sources": [
       [
         "Balliet, Wu & De Dreu (2014), group membership and cooperation",
         "https://pubmed.ncbi.nlm.nih.gov/25222635/"
       ]
+    ],
+    "history": "In his 1906 book Folkways, William Graham Sumner described the line people draw between their own “in-group” and outsiders. In 1971 Henri Tajfel and colleagues showed how little history that loyalty needed. Participants dividing money between strangers favored members of their newly assigned group.",
+    "historySources": [
+      [
+        "Sumner (1906), Folkways, sections 13–14",
+        "https://www.gutenberg.org/cache/epub/24253/pg24253-images.html"
+      ],
+      [
+        "Tajfel and colleagues (1971), group labels and rewards",
+        "https://doi.org/10.1002/ejsp.2420010202"
+      ]
     ]
   },
   "Status and envy": {
-    "line": "A rival’s best quality can look like a drawback when it’s your specialty.",
-    "idea": "We may hesitate to recommend someone who could outshine us, especially at the very thing we’re used to getting applause for.",
+    "line": "We may judge a talented rival unfairly when our own standing feels at risk.",
+    "idea": "Someone else’s strength can threaten a reputation we value. We may start looking for reasons to reject a strong candidate, especially when they excel at the very thing we’re known for.",
     "thought": "“Do we really need another tenor?”",
     "cases": [
       [
         "The high note",
-        "You’ve sung the choir’s solos for years. A new tenor sails through the high notes, including the one you usually take a little run at. In the audition meeting you point out how many tenors the choir already has.",
+        "You’ve sung the choir’s solos for years. A new tenor sails through the high notes you find hardest. At the audition meeting you point out how many tenors the choir already has. That didn’t bother you before you heard him sing.",
         "A microphone swings through a spotlight."
       ],
       [
         "Star of the club",
-        "The astronomy club knows you for your photographs of the moon. A new member brings in a print showing craters you’ve tried to capture for years. For the first time, you propose a theme for the annual exhibition. Landscapes.",
+        "Your astronomy club knows you for your photographs of the moon. A new member brings a print showing craters you’ve tried to capture for years. Suddenly you want this year’s exhibition to feature landscapes only.",
         "A telescope follows a shooting star across the night sky."
       ]
     ],
-    "action": "Suppose your place in the choir is secure, right down to the solo. Which singer would you recommend now? Check the criteria you wrote down before the auditions.",
-    "limit": "If the choir advertised for basses, it may have an excellent reason to pass on a tenor. Check what the choir needed before the first note was sung.",
-    "note": "Garcia and colleagues found that people sometimes hesitated to recommend someone who surpassed them in an area where they ranked highly. That makes rivalry worth checking in our own decisions. A single objection reveals little about someone else’s motives.",
+    "action": "Write down your selection criteria before seeing the candidates. Score everyone against those criteria. If you want to add a new rule, ask whether you’d still want it if your own position were secure.",
+    "limit": "If the choir advertised for basses, it has a good reason to pass on an excellent tenor. Check what the choir needed before the first audition.",
+    "note": "Garcia and colleagues found that people sometimes hesitated to recommend someone who surpassed them in an area where they ranked highly. That makes rivalry worth checking in our own decisions. A single objection tells us little about someone else’s motives.",
     "sources": [
       [
         "Garcia, Song & Tesser (2010), social comparison and recommendations",
         "https://websites.umich.edu/~smgarcia/pubs/Social%20Comparison%20Bias.pdf"
       ]
+    ],
+    "history": "In 1954 Leon Festinger proposed that we judge our abilities by comparing ourselves with others. A 1980 experiment by Abraham Tesser and Jonathan Smith showed how personal that comparison can get. Players gave friends easier clues in a word game but harder clues when it supposedly measured important skills.",
+    "historySources": [
+      [
+        "Festinger (1954), social comparison theory",
+        "https://www2.psych.ubc.ca/~schaller/528Readings/Festinger1954.pdf"
+      ],
+      [
+        "Tesser & Smith (1980), friendship and competition",
+        "https://www.sciencedirect.com/science/article/abs/pii/0022103180900608"
+      ]
     ]
   },
   "Attribution error": {
-    "line": "We spot a rude stranger long before we spot what they’re up against.",
-    "idea": "It’s easy to mistake someone’s reaction to a difficult situation for a lasting character trait. A librarian in a hurry becomes “that rude librarian.”",
-    "thought": "“Well, she’s a ray of sunshine.”",
+    "line": "We blame someone’s character and overlook the situation they’re in.",
+    "idea": "What someone does once can seem like proof of the kind of person they are. We may miss the pressure, rules or other circumstances that would lead many people to act the same way.",
+    "thought": "“That driver clearly doesn’t care about being on time.”",
     "cases": [
       [
         "At the library",
-        "You ask the librarian about a new mystery novel. She scans your books, points toward the shelves and calls the next person. How rude. On your way out you pass thirty children waiting around the corner. She’s the only librarian on duty.",
+        "You ask a librarian about a mystery novel. She points toward the shelves and calls the next person. You leave thinking she’s rude. Around the corner, thirty children are waiting. She’s the only librarian on duty.",
         "A leaning stack of books topples."
       ],
       [
         "The late bus",
-        "The new bus driver is twelve minutes late every morning. You’ve almost finished a letter about his timekeeping when you ride the whole route. At the bridge you meet the delivery trucks. They’re impressively punctual.",
+        "The new driver’s bus arrives twelve minutes late each morning. You’re ready to complain about his timekeeping. Then you ride the whole route and see delivery trucks blocking the bridge every morning at rush hour.",
         "A red light stops a city bus and traffic piles up behind it."
       ]
     ],
-    "action": "Describe the behavior without an adjective about the person. Ask what would have to be happening for you to behave the same way.",
-    "limit": "A librarian who rushes you along on a busy morning may have a line out the door. If it happens on every quiet afternoon too, you have more to go on.",
+    "action": "Describe exactly what the person did without labeling them. Ask what pressures might explain it. If possible, check what other people do under the same conditions.",
+    "limit": "If the librarian rushes you along even when the library is empty, you have more reason to think this is a habit. Look for a pattern across different situations.",
     "note": "Gilbert and Malone reviewed how people infer lasting traits from behavior that circumstances could explain. We may overlook a constraint entirely or notice it and still underestimate its influence.",
     "sources": [
       [
         "Gilbert & Malone (1995), the correspondence bias",
         "https://dtg.sites.fas.harvard.edu/Gilbert%20%26%20Malone%20%28CORRESPONDENCE%20BIAS%29.pdf"
       ]
+    ],
+    "history": "In 1967 Edward Jones and Victor Harris found that readers inferred a writer’s politics from an essay even when they knew someone else had assigned the position. In 1977 Lee Ross called this tendency to overlook circumstances the “fundamental attribution error.”",
+    "historySources": [
+      [
+        "Ross (1977), The Intuitive Psychologist and His Shortcomings",
+        "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Social_Cognition/Ross_Intuitive_Psychologist_in_Adv_Experiment_Soc_Psych_vol10_p173.pdf"
+      ],
+      [
+        "Jones & Harris (1967), the assigned essay experiment",
+        "https://www.sciencedirect.com/science/article/abs/pii/0022103167900340"
+      ]
     ]
   },
   "Self-serving bias": {
-    "line": "The pies sell out because you’re talented. The leftovers are the weather’s fault.",
-    "idea": "We’re often quicker to take credit for success than to accept responsibility for failure. A bull’s-eye proves we practiced, and a miss proves the board’s crooked.",
-    "thought": "“Great recipe. Terrible weather.”",
+    "line": "We take credit for success and blame circumstances for failure.",
+    "idea": "When things go well, we tend to notice our own effort and skill. When they go badly, we’re quicker to notice bad luck. Using different explanations for wins and losses makes it harder to learn from either.",
+    "thought": "“Last week’s pies sold out because of my recipe. Today it rained.”",
     "cases": [
       [
         "Market day",
-        "By noon you’ve sold the last pie. The secret, you explain, is chilling the butter overnight. A week later you take half the pies home and blame the drizzle. It was drizzling last week too. The butter was equally cold.",
+        "By noon you’ve sold the last pie. The secret, you explain, is chilling the butter overnight. A week later you take half the pies home and blame the drizzle. It was drizzling last week too, and the butter was just as cold.",
         "Steam curls from a lattice pie under a striped market awning."
       ],
       [
         "The crooked board",
-        "You open the game with a bull’s-eye. You give the table a little background on your hours of practice. The next three land near the rim. You ask the bartender how long the board has been hanging at that angle.",
+        "You open a game of darts with a bull’s-eye and mention your hours of practice. The next three darts land near the rim. You ask the bartender how long the board has been hanging at that angle.",
         "Three darts land along the right edge of a dartboard."
       ]
     ],
-    "action": "Put the last win beside the last loss. For each, name one thing you controlled and one break you got, good or bad.",
-    "limit": "Rain really can empty a market. Check the other stalls and the foot traffic before drawing conclusions about the pastry.",
+    "action": "Put your last win beside your last loss. For both results, check the same two things. What did you do that made a difference? What happened that you couldn’t control?",
+    "limit": "Rain really can empty a market. Compare visitor numbers and sales at other stalls on both days. If everyone lost customers during the downpour, the weather may explain your slow day.",
     "note": "Mezulis and colleagues reviewed 266 studies. People generally took more credit for positive events than responsibility for negative ones. The size of that difference varied with age and culture.",
     "sources": [
       [
         "Mezulis et al. (2004), how people explain positive and negative events",
         "https://pubmed.ncbi.nlm.nih.gov/15367078/"
       ]
+    ],
+    "history": "In 1975 Dale Miller and Michael Ross questioned whether people always explained events in ways that protected their self-esteem. Reviewing earlier studies, they found stronger evidence for taking credit after success than for shifting blame after failure.",
+    "historySources": [
+      [
+        "Miller & Ross (1975), an early review of self-serving explanations",
+        "https://www.gsb.stanford.edu/faculty-research/publications/self-serving-biases-attribution-causality-fact-or-fiction"
+      ]
     ]
   },
   "Social loafing": {
-    "line": "When the whole boat gets the credit, it’s easier to let your oar coast.",
-    "idea": "People sometimes put less effort into a shared task than they would alone, especially when nobody can tell who did how much.",
-    "thought": "“They’ve got it covered.”",
+    "line": "We sometimes put in less effort when a group shares the work and credit.",
+    "idea": "When everyone gets credit for the same result, it can be hard to tell who did what. Each person may leave a little more of the work to the others than they would if working alone.",
+    "thought": "“Somebody else will take care of those pans.”",
     "cases": [
       [
         "After the feast",
-        "After the feast, the whole crew shares one job. Get the kitchen clean. You rinse two spoons, put them away with great care and slip outside. By the time you return, somebody has scrubbed all twelve pans.",
+        "After a feast, the whole crew is asked to clean the kitchen. You rinse two spoons, put them away and slip outside. By the time you return, someone else has scrubbed all twelve pans.",
         "A stack of dirty pans topples, splattering sauce."
       ],
       [
         "Across the lake",
-        "In a boat on your own, you pull hard all the way across the lake. With five other people rowing, your oar goes in and out of the water in perfect time. From the bank it looks like exercise.",
+        "When you row alone, you pull hard all the way across the lake. In a full boat, you notice the others can keep it moving. You keep time with the crew but put less force into each stroke.",
         "Four oars churn the water around a red rowboat."
       ]
     ],
-    "action": "Agree on what each person will finish before you start. If your name is next to “pans,” it’s a lot harder to get away with spoons.",
-    "limit": "A boat can go slowly with everyone working flat out if the strokes are out of time. Look at how the work fits together before deciding someone is coasting.",
+    "action": "Before a shared task begins, agree on the part each person will finish and how you’ll know it’s done. Check those individual commitments as well as the group result.",
+    "limit": "A boat can go slowly with everyone working hard if the strokes are out of time. Check how the work fits together before deciding someone is doing less.",
     "note": "Karau and Williams reviewed 78 studies of group effort. People often worked less hard on a shared task. The pattern depended in part on whether anyone could assess individual contributions.",
     "sources": [
       [
         "Karau & Williams (1993), social loafing across group tasks",
         "https://doi.org/10.1037/0022-3514.65.4.681"
       ]
+    ],
+    "history": "In the 1880s Max Ringelmann found that people pulling together exerted less force per person. His 1913 report pointed to coordination problems. In 1979 Bibb Latané and colleagues named a separate effect “social loafing” after finding that people shouted less loudly even when they only thought others were joining in.",
+    "historySources": [
+      [
+        "Kravitz & Martin (1986), Ringelmann’s original experiments",
+        "https://mason.gmu.edu/~dkravitz/Pubs/JPSPv50p936.htm"
+      ],
+      [
+        "Latané, Williams & Harkins (1979), group effort and coordination",
+        "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Dynamics/Latane_et_al_1979_Many_hands_make_light_the_work.pdf"
+      ]
     ]
   },
   "Misaligned incentives": {
-    "line": "Rewarding a fast repair can give you four closed tickets and one broken printer.",
-    "idea": "A reward can steer people toward the wrong goal. Pay people to close repair tickets quickly and you can get excellent paperwork for a broken printer.",
-    "thought": "“Another ticket closed!”",
+    "line": "A reward can encourage people to hit a target while missing the real goal.",
+    "idea": "People tend to do more of whatever earns them a reward. If a repair team gets paid for closing requests quickly, they can do well even when the same printer keeps breaking.",
+    "thought": "“Close this ticket now. They can call back if it jams again.”",
     "cases": [
       [
         "Paper jam",
-        "The repair desk rewards staff for closing tickets quickly. Each time the printer jams, you call. Each call opens a fresh ticket. By lunch you’ve helped the team close four. The only sheet you’ve managed to print is half a boarding pass.",
+        "The repair desk rewards staff for closing requests quickly. Each time the printer jams, someone clears the paper and closes your request. By lunch they’ve logged four successes. You’ve printed half a boarding pass.",
         "A sheet of paper crumples as it comes out of a printer."
       ],
       [
         "A forest by Friday",
-        "The town wants shade along the paths. The crew gets paid by the sapling. It’s quicker to plant them all beside the parking lot than to lug them along the paths. In twenty years you’ll have a magnificent place to leave your car before a long, sunny walk.",
+        "The town wants shade along its paths. The crew gets paid for each tree planted, so they put every sapling beside the parking lot where the truck unloaded them. Years later the cars have shade and the walkers have none.",
         "Closely spaced saplings grow into a dense stand of trees."
       ]
     ],
-    "action": "Find the easiest way to earn the reward while leaving the problem unsolved. Look for traces of it, such as several repair requests from the same desk.",
-    "limit": "Ticket counts can help you schedule shifts. If you want to know how many repairs held up, look at how many people had to call back.",
+    "action": "State the result you want. Find a way someone could earn the reward without delivering it. Change what you measure so that shortcut no longer pays.",
+    "limit": "If you need to schedule repair staff, call counts are useful. To find out whether repairs lasted, also check how many people called back about the same problem.",
     "note": "In a factory experiment, rewarding quantity came at a cost to quality among workers on a flat base wage. Hong and colleagues found less clear evidence of that tradeoff for workers already paid by the piece.",
     "sources": [
       [
         "Hong et al. (2018), incentives and the tradeoff between quantity and quality",
         "https://onlinelibrary.wiley.com/doi/10.1111/iere.12278"
       ]
+    ],
+    "history": "Universities wanted excellent teaching, yet a professor’s career often depended much more on publishing research. In a 1975 article, management scholar Steven Kerr used this example to show how organizations could reward behavior at odds with their own goals.",
+    "historySources": [
+      [
+        "Kerr (1975), how organizations reward the wrong behavior",
+        "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Motivation/Kerr_Folly_of_rewarding_A_while_hoping_for_B.pdf"
+      ]
     ]
   },
   "Rewards and motivation": {
-    "line": "Pay a child for every book and reading can start to feel like a job.",
-    "idea": "An expected prize for something you already enjoy can change why you do it. When the prizes stop, you may do it less often than before.",
-    "thought": "“How much per chapter?”",
+    "line": "Rewards can make an activity we enjoy less appealing once the prizes stop.",
+    "idea": "An expected prize can change why we do something. If we start reading to earn money, we may read less for pleasure when the payments end than we did before they began.",
+    "thought": "“How much do I get for each book?”",
     "cases": [
       [
         "A dollar a book",
-        "Your daughter used to read under the covers long after lights out. You offer her a dollar a book. By the end of the summer she’s read a shelf. Come September the payments stop, and she wants to know why she should bother.",
+        "Your daughter used to read under the covers long after lights out. You offer her a dollar a book. By the end of summer she’s read a shelf. Come September the payments stop, and she hardly picks up a book at home.",
         "A book snaps shut around a gold coin."
       ],
       [
         "Sunday watercolors",
-        "On Sundays you paint little watercolor postcards for friends. A resort hires you for the summer with a bonus for every card. On your first Sunday back home, you lay out the brushes and catch yourself wondering who’s paying.",
+        "You used to paint watercolor postcards for friends every Sunday. A resort hires you for the summer with a bonus for every card. On your first Sunday back home you lay out the brushes and catch yourself wondering who’s paying.",
         "Brushes drop into a striped jar, splashing paint."
       ]
     ],
-    "action": "Before offering a prize, ask which part the person already enjoys. If it’s picking the next adventure, a library card and an unhurried afternoon might do nicely.",
-    "limit": "A fair wage matters even when someone loves the work. And a reward can give a person a welcome reason to start a dull task.",
+    "action": "Before offering a prize, notice how often people choose the activity in their free time. Once the rewards end, give them the same opportunity and see how often they choose it then.",
+    "limit": "People deserve fair pay even when they love their work. A reward can also help someone get started on a dull task they’d otherwise put off.",
     "note": "Reviews differ on how often rewards reduce voluntary interest. The clearest concern involves rewards people expect to receive for activities they already enjoy, especially tangible prizes. Encouraging feedback can have a different effect.",
     "sources": [
       [
@@ -689,57 +916,90 @@
         "Cameron, Banko & Pierce (2001), limits of the effect",
         "https://pubmed.ncbi.nlm.nih.gov/22478353/"
       ]
+    ],
+    "history": "In 1971 Edward Deci found that people paid to solve puzzles could lose interest once payment stopped. In 1973 Mark Lepper and colleagues tested preschoolers who liked drawing. Children promised an award later drew less in their free time than those given a surprise award or none.",
+    "historySources": [
+      [
+        "Deci (1971), payment and interest in puzzles",
+        "https://www.selfdeterminationtheory.org/SDT/documents/1971_Deci.pdf"
+      ],
+      [
+        "Lepper, Greene & Nisbett (1973), a preschool drawing experiment",
+        "https://bingschool.stanford.edu/sites/bingschool/files/1973_lepperetal.pdf"
+      ]
     ]
   },
   "Strategic misrepresentation": {
-    "line": "The forecast that wins the contract may be one the bidder knows is impossible.",
-    "idea": "To win approval, someone may deliberately exaggerate the benefits of a plan or play down how much time or money it will take.",
-    "thought": "“We can tell them after they sign.”",
+    "line": "People may knowingly overstate benefits or hide costs to win approval.",
+    "idea": "Someone who wants a contract or a vote may promise a result they privately doubt. To tell a deliberate exaggeration from an honest mistake, check what they knew when they made the promise.",
+    "thought": "“We’ll tell them about the delay after they sign.”",
     "cases": [
       [
         "The kitchen promise",
-        "Your builder has an email from the supplier. The windows alone will take eight weeks. He knows you want the kitchen finished before your parents visit in six, so he promises six to win the contract. You order a turkey.",
+        "Your builder has an email saying the kitchen windows will take eight weeks. He knows your parents are visiting in six weeks and promises a finished kitchen by then to win the job. You sign the contract and start planning the menu.",
         "Shutters swing open to reveal a pot of red flowers."
       ],
       [
         "A full marina",
-        "The marina manager wants approval for another row of docks. She presents a full set of bookings for a typical weekend. The date at the top belongs to the town’s annual regatta. The winter ledger stays in her drawer.",
+        "A marina manager wants approval for more docks. She shows a full booking sheet and calls it a typical weekend. She knows it was the annual regatta, the busiest weekend of the year. The winter records stay in her drawer.",
         "A sailboat pitches through waves in a crowded harbor."
       ]
     ],
-    "action": "Ask to see the records behind the number. Pick the assumption that matters most and check it with someone who gains nothing from your signature.",
-    "limit": "A missed deadline alone tells you very little about honesty. The supplier may have changed the date after the order went in. Look at what the builder knew when he quoted.",
-    "note": "In Gneezy’s experiment, a person’s willingness to send a misleading message depended on both what they stood to gain and what the recipient stood to lose. An incentive to mislead is a reason to check a claim.",
+    "action": "Pick a claim the proposal depends on. Ask for dated records that were available when the person made it. Compare the promise with what those records showed at the time.",
+    "limit": "A missed deadline alone tells you little about honesty. A supplier may have changed the delivery date after the builder submitted the bid.",
+    "note": "In Gneezy’s experiment, a person’s willingness to send a misleading message depended on both what they stood to gain and what the recipient stood to lose. A reason to exaggerate is grounds for checking the claim, but it doesn’t establish that someone lied.",
     "sources": [
       [
         "Gneezy (2005), how the consequences of a lie affect honesty",
         "https://econweb.ucsd.edu/~jandreoni/Econ264/papers/Gneezy%20AER%202005.pdf"
       ]
+    ],
+    "history": "In 1990 Martin Wachs described a planner pressured to raise projected ridership and cut estimated costs to win a grant. In 2002 Bent Flyvbjerg and colleagues found that cost estimates across 258 transportation projects ran systematically low. The figures alone couldn’t reveal each planner’s intentions.",
+    "historySources": [
+      [
+        "Wachs (1990), Ethics and Advocacy in Forecasting for Public Policy",
+        "https://www.rff.org/publications/journal-articles/ethics-and-advocacy-in-forecasting-for-public-policy/"
+      ],
+      [
+        "Flyvbjerg, Holm & Buhl (2002), estimates for public works projects",
+        "https://www.tandfonline.com/doi/abs/10.1080/01944360208976273"
+      ]
     ]
   },
   "The sleeper effect": {
-    "line": "The claim sticks. The reason you doubted it gets harder to remember.",
-    "idea": "A message you initially dismissed can grow more persuasive over time, especially if you remember the claim more clearly than the reason you doubted it.",
-    "thought": "“I’m sure I read a study.”",
+    "line": "A claim can grow more persuasive as we forget why we doubted it.",
+    "idea": "Sometimes a message we initially dismissed becomes more convincing over time. We may remember the claim clearly while losing track of who made it or what made the source unreliable.",
+    "thought": "“I’m sure I read a study about that pillow.”",
     "cases": [
       [
         "A better memory",
-        "You read an impressive article about a pillow that improves memory. The last line says the pillow maker paid for the piece. You laugh. Months later you recommend the pillow to a friend. You distinctly remember reading a study.",
+        "An article claims a new pillow improves memory. The last line says the manufacturer paid for the piece, so you’re skeptical. Months later you recommend the pillow to a friend. You remember the claim but have forgotten who paid for the article.",
         "A pillow covered in red stars bursts, scattering feathers."
       ],
       [
         "The candle review",
-        "A podcast host gives a glowing account of a candle that keeps mosquitoes away. At the end she mentions she’s never lit one herself. By camping season you remember the brand, the price and the lovely promise of a bite-free evening.",
+        "A podcast host praises a candle that keeps mosquitoes away. At the end she mentions she’s never lit one herself. By camping season you remember the brand and the promise of a bite-free evening, but you’ve forgotten that admission.",
         "A candle flares up and goes out, leaving a thin trail of smoke."
       ]
     ],
-    "action": "Save the claim, who made it and what gave you pause in the same note. Read the whole thing before passing the recommendation along.",
-    "limit": "If an independent test later backs the claim, you’ve got a good reason to change your mind. Ask what you’ve learned since you first heard it.",
+    "action": "Save three things together whenever you make a note of advice. What was the claim? Who made it? What gave you doubts? Reread all three before you pass it along.",
+    "limit": "If an independent test later supports the claim, you have a good reason to change your mind. Ask what new evidence you’ve seen since you first heard it.",
     "note": "Kumkale and Albarracín found that persuasion sometimes increased over time when both the message and the reason to discount it made strong initial impressions. The effect was stronger when the warning came last.",
     "sources": [
       [
         "Kumkale & Albarracín (2004), the sleeper effect in persuasion",
         "https://www.asc.upenn.edu/sites/default/files/2021-07/e3eff4_67a5be5947dc44208b8668beb6ceadd6.pdf"
+      ]
+    ],
+    "history": "In 1949 Carl Hovland, Arthur Lumsdaine and Fred Sheffield reported a wartime study of soldiers who saw the film The Battle of Britain. Some opinions shifted more after nine weeks than after five days. The researchers called these delayed effects “sleepers.”",
+    "historySources": [
+      [
+        "Hovland, Lumsdaine & Sheffield (1949), Experiments on Mass Communication",
+        "https://gwern.net/doc/psychology/1949-hovland-theamericansoldier-v3-experimentsonmasscommunication.pdf#page=190"
+      ],
+      [
+        "Research review, the early film studies and later findings",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3100161/"
       ]
     ]
   }

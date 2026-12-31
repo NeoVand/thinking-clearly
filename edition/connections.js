@@ -2,243 +2,243 @@
 window.connections = {
   // Evidence
   "confirmation": [
-    ["cherry-picking", "Of six tenant reviews, which one makes it into the rental ad?"],
-    ["affect-heuristic", "That sunny kitchen can make the street outside sound quieter."],
-    ["cognitive-dissonance", "Watch what happens to your opinion of the noise after you sign."]
+    ["cherry-picking", "Which tenant reviews would a landlord leave out of the ad?"],
+    ["affect-heuristic", "Loving the kitchen can make you underestimate the noise."],
+    ["cognitive-dissonance", "After signing the lease, you may start finding reasons to like the noise."]
   ],
   "survivorship-bias": [
-    ["sampling-bias", "A survey of working bakers will miss everyone who hung up their apron."],
-    ["luck-and-skill", "A thousand unknown bands may have followed the headliner’s recipe for success."],
-    ["selection-into-a-program", "Some success stories get a head start at the admissions desk."]
+    ["sampling-bias", "A survey of current customers misses people who stopped coming."],
+    ["luck-and-skill", "How much of a successful band’s big break came down to timing?"],
+    ["selection-into-a-program", "A program can look successful because it admits people who already have an advantage."]
   ],
   "selection-into-a-program": [
-    ["switching-groups-in-a-trial", "Even a fair draw can produce unfair comparisons once students switch classes."],
-    ["expectations", "Tell a teacher who shows promise and see who gets extra practice."],
-    ["small-samples", "How much can two star pupils tell you about a school?"]
+    ["switching-groups-in-a-trial", "A fair lottery can still lead to a misleading comparison if you regroup the students later."],
+    ["expectations", "Can a teacher’s expectations change how much practice each pupil gets?"],
+    ["small-samples", "How much can two star pupils tell you about a whole school?"]
   ],
   "sampling-bias": [
-    ["survivorship-bias", "Try asking the restaurants that closed what they’d put on the menu."],
-    ["false-consensus", "Polling your friends can be a roundabout way of asking yourself."],
-    ["news-as-a-sample", "An ordinary commute is a hard sell to a camera crew."]
+    ["survivorship-bias", "Studying only businesses that stayed open can hide the risks of a strategy."],
+    ["false-consensus", "Your friends may share opinions that are unusual outside your circle."],
+    ["news-as-a-sample", "How well do news reports represent an ordinary day on the train?"]
   ],
   "switching-groups-in-a-trial": [
-    ["selection-into-a-program", "A course can look brilliant just by admitting brilliant students."],
-    ["the-will-rogers-phenomenon", "Move one runner and both squads can post faster averages by lunch."],
-    ["simpsons-paradox", "How can a courier beat a rival on hills and flats yet lose overall?"]
+    ["selection-into-a-program", "A course can also look successful just by admitting skilled students."],
+    ["the-will-rogers-phenomenon", "Moving a runner between teams can raise both teams’ average speeds without anyone getting faster."],
+    ["simpsons-paradox", "How can a courier be faster on both hills and flats but slower overall?"]
   ],
   "cherry-picking": [
-    ["confirmation", "It’s easier to love a chart when it ends exactly where you hoped."],
-    ["framing", "Keep every number and you can still change the story with a headline."],
-    ["forecast-quality", "Ask the forecaster for the bad Tuesdays too."]
+    ["confirmation", "Do you judge a chart less carefully when it supports your opinion?"],
+    ["framing", "You can change how the numbers sound without leaving any of them out."],
+    ["forecast-quality", "How accurate is a forecaster when you count every prediction, including the misses?"]
   ],
   "untestable-promises": [
-    ["forecast-quality", "A useful forecast lets you settle the bet when the results come in."],
-    ["the-forer-effect", "A prediction that fits every future has a cousin that fits every personality."],
-    ["empty-reasons", "Listen closely when the explanation seems to repeat the promise."]
+    ["forecast-quality", "A useful forecast lets you check the prediction against what happens."],
+    ["the-forer-effect", "A description that fits almost anyone can still feel personal."],
+    ["empty-reasons", "Does the explanation give a reason or just repeat the promise?"]
   ],
   "causal-shortcuts": [
-    ["regression-to-the-mean", "After a dreadful Saturday, even a fresh coat of paint can look profitable."],
-    ["selection-into-a-program", "A medal can earn a dancer the very shoes credited with her win."],
-    ["expectations", "Sometimes the prediction itself gives the result a shove."]
+    ["regression-to-the-mean", "After an unusually bad sales day, business can improve even if you change nothing."],
+    ["selection-into-a-program", "Did the shoes help the dancer win, or did winning earn her the shoes?"],
+    ["expectations", "Sometimes expecting a result changes how we act and helps bring it about."]
   ],
   "narrative-bias": [
-    ["rosy-retrospection", "In the best version of the camping story, how long did the rain last?"],
-    ["conjunction-fallacy", "Each extra detail gives a satisfying prediction one more way to be wrong."],
-    ["causal-shortcuts", "Did the extra tables sell the lemonade, or was it just hot?"]
+    ["rosy-retrospection", "Does your favorite camping story leave out the days you spent in the rain?"],
+    ["conjunction-fallacy", "Adding details can make a prediction more convincing and less likely to come true."],
+    ["causal-shortcuts", "Did the tables increase lemonade sales, or was it the heat?"]
   ],
   "associations-and-contagion": [
-    ["liking", "Would you give that chipped mug a prize if the potter were less charming?"],
-    ["illusion-of-control", "Wear the lucky glove long enough and it may get credit for the catch."],
-    ["endowment-effect", "A desk can gain value simply because its owner happens to be you."]
+    ["liking", "Would you rate a potter’s work differently if you liked the potter less?"],
+    ["illusion-of-control", "When a lucky ritual seems to work, how much control does it give you?"],
+    ["endowment-effect", "A desk can seem more valuable simply because you own it."]
   ],
   "the-forer-effect": [
-    ["confirmation", "Last Friday’s quiet evening fits your horoscope beautifully, but what about Saturday’s party?"],
-    ["untestable-promises", "A fortune teller with a prediction for every outcome has an excellent record."],
-    ["unfinished-tasks", "How did the fortune teller know you had an unfinished project?"]
+    ["confirmation", "You remember the quiet night that fits your horoscope. What about the party the next day?"],
+    ["untestable-promises", "What would count as a failed prediction if every outcome can be explained away?"],
+    ["unfinished-tasks", "Why does that unfinished project come to mind so quickly?"]
   ],
   "the-limits-of-introspection": [
-    ["narrative-bias", "A tidy explanation of your motives can be a lovely little work of fiction."],
-    ["cognitive-dissonance", "Signing a lease can give you a new appreciation for street noise."],
-    ["self-serving-bias", "Funny how clearly we remember our contribution when the pies sell out."]
+    ["narrative-bias", "A convincing story can leave out a detail that changes the explanation."],
+    ["cognitive-dissonance", "After signing a lease, you may find reasons to feel better about the street noise."],
+    ["self-serving-bias", "When something goes well, how much credit do you give yourself?"]
   ],
   "fluent-explanations": [
-    ["transfer-of-learning", "Can you still spot the rule when it shows up outside the classroom?"],
-    ["overconfidence", "A smooth lesson can leave you very sure of your next test score."],
-    ["empty-reasons", "A phrase can roll off the tongue without explaining a thing."]
+    ["transfer-of-learning", "Can you recognize the same rule when you need it outside the classroom?"],
+    ["overconfidence", "Feeling confident after a clear lesson can lead you to predict too high a test score."],
+    ["empty-reasons", "An explanation can sound convincing even when it leaves out the reason."]
   ],
   "empty-reasons": [
-    ["fluent-explanations", "A polished speaker can make a missing step hard to hear."],
-    ["untestable-promises", "Can the salesman name a result that would prove his tonic useless?"],
-    ["authority-bias", "A distinguished title can save a speaker the trouble of explaining."]
+    ["fluent-explanations", "Polished delivery can make an incomplete explanation feel easy to understand."],
+    ["untestable-promises", "Can the seller describe an outcome that would show the tonic failed?"],
+    ["authority-bias", "An impressive job title can make us less likely to ask for evidence."]
   ],
   "transfer-of-learning": [
-    ["the-professional-lens", "What happens when you apply the lesson you know best to absolutely everything?"],
-    ["when-to-slow-down", "Some skills work better when you stop giving your fingers instructions."],
-    ["fluent-explanations", "Following someone else’s stitches is the easy part of sewing a straight seam."]
+    ["the-professional-lens", "What happens when you apply your favorite solution to every problem?"],
+    ["when-to-slow-down", "A familiar movement can be harder to perform when you focus on each step."],
+    ["fluent-explanations", "Can you sew a seam on your own after watching the instructor?"]
   ],
   "information-bias": [
-    ["opportunity-cost", "While you compare ferry menus, somebody else buys the last seat."],
-    ["choice-overload", "A page of extra details can make two good choices feel like twenty."],
-    ["procrastination", "A little more research can be an excellent hiding place for a difficult decision."]
+    ["opportunity-cost", "While you compare ferry menus, you can lose the chance to buy the last seat."],
+    ["choice-overload", "Having too many options can make it hard to choose any of them."],
+    ["procrastination", "A little more research can be a way to put off a difficult decision."]
   ],
 
   // Influence
   "social-proof": [
-    ["groupthink", "A whole room can stay quiet because everyone’s waiting for the first objection."],
-    ["false-consensus", "How often do you mistake your own vote for the crowd’s?"],
-    ["scarcity", "A long queue is even more persuasive when there’s one cone left."]
+    ["groupthink", "In a meeting, silence can look like agreement even when several people have doubts."],
+    ["false-consensus", "Do your friends actually agree with you, or do you assume they do?"],
+    ["scarcity", "Seeing the last cone for sale can make you want it more."]
   ],
   "groupthink": [
-    ["authority-bias", "How much debate survives when the boss announces her favorite plan first?"],
-    ["social-loafing", "Who’s doing the dishes while everyone takes credit for the dinner?"],
-    ["expectations", "Treat the new drummer as shy and you may never hear her opinion."]
+    ["authority-bias", "When the boss speaks first, how much weight does everyone give her opinion?"],
+    ["social-loafing", "Why might people put less effort into a group task than one they own individually?"],
+    ["expectations", "Assuming a teammate is shy can change how often you invite her to speak."]
   ],
   "false-consensus": [
-    ["projection-bias", "At dinner, a dawn hike sounds wonderful. How will it sound at five?"],
-    ["social-proof", "Are you guessing what others want or copying what they picked?"],
-    ["in-group-favoritism", "Would the deadline seem so flexible if the other team had missed it?"]
+    ["projection-bias", "How well can you predict your own appetite for a hike at dawn?"],
+    ["social-proof", "Are you assuming others share your taste or copying what they picked?"],
+    ["in-group-favoritism", "Giving our own group special treatment can feel fair to us."]
   ],
   "authority-bias": [
     ["halo-effect", "What else do you assume a Nobel Prize winner must be good at?"],
-    ["fluent-explanations", "A confident lecturer can make you feel like an expert too."],
-    ["the-sleeper-effect", "The advice may outlast your memory of who gave it."]
+    ["fluent-explanations", "A clear explanation may make you overestimate how well you understand the subject."],
+    ["the-sleeper-effect", "You might remember a piece of advice long after you forget who gave it."]
   ],
   "halo-effect": [
     ["liking", "Did you like the offer, or did you like the person making it?"],
-    ["first-and-last-impressions", "The firmest handshake can get extra credit simply by coming first."],
-    ["associations-and-contagion", "Even a handsome desk can suffer by association with its last owner."]
+    ["first-and-last-impressions", "How much of your judgment still rests on the first few minutes?"],
+    ["associations-and-contagion", "Even an object can take on some of our feelings about its owner."]
   ],
   "liking": [
-    ["reciprocity", "A free sample can turn a friendly conversation into a small debt."],
-    ["affect-heuristic", "A good feeling about a house can double as a very optimistic inspection."],
-    ["in-group-favoritism", "One shared team scarf can buy a stranger a generous reading of the rules."]
+    ["reciprocity", "A free sample can leave you feeling that you owe the seller something."],
+    ["affect-heuristic", "A good feeling about a house can make you underestimate the repairs it needs."],
+    ["in-group-favoritism", "A shared team scarf can be enough to make us give a stranger special treatment."]
   ],
   "reciprocity": [
-    ["liking", "Would you feel quite so obliged if you disliked the salesman?"],
+    ["liking", "Liking the seller can make you more willing to buy, even without a gift."],
     ["zero-price-effect", "Would you still take the sample if it cost a penny?"],
-    ["rewards-and-motivation", "Put a price on a favorite pastime and see who still volunteers."]
+    ["rewards-and-motivation", "Offering payment can change why someone wants to help."]
   ],
   "in-group-favoritism": [
-    ["attribution-error", "Did traffic delay your team while sheer carelessness delayed theirs?"],
-    ["self-serving-bias", "The excuses we make for our team work surprisingly well at home."],
+    ["attribution-error", "Why do we blame traffic for our team’s delay and carelessness for theirs?"],
+    ["self-serving-bias", "Do you give yourself the same benefit of the doubt you give your team?"],
     ["framing", "Try describing both teams’ fouls in exactly the same words."]
   ],
   "status-and-envy": [
-    ["the-limits-of-introspection", "Would you recognize envy if it sounded just like a concern about standards?"],
-    ["contrast-effect", "One brilliant audition can make yesterday’s solo sound a little thin."],
-    ["loss-aversion", "How much of the rivalry is fear of losing your own place?"]
+    ["the-limits-of-introspection", "Would you recognize envy if it sounded like a concern about standards?"],
+    ["contrast-effect", "A brilliant audition can make yesterday’s solo sound weaker than it did at the time."],
+    ["loss-aversion", "How much of the rivalry comes from fear of losing your place?"]
   ],
   "attribution-error": [
-    ["social-loafing", "Is one rower slacking or is the whole crew out of step?"],
-    ["in-group-favoritism", "Would the same late arrival get a warmer welcome in your team colors?"],
+    ["social-loafing", "Is one rower easing off, or is the whole crew out of step?"],
+    ["in-group-favoritism", "Would you excuse the same late arrival from a member of your own team?"],
     ["inattentional-blindness", "Watch the librarian’s face closely and you might miss thirty children waiting."]
   ],
   "self-serving-bias": [
-    ["attribution-error", "Would you blame the rain if the stall next door had a slow day?"],
-    ["luck-and-skill", "Before taking credit for a winning streak, count how many people were playing."],
-    ["cognitive-dissonance", "When the change of heart comes right after a purchase, keep the receipt."]
+    ["attribution-error", "Would you blame the weather if the stall next door had a slow day?"],
+    ["luck-and-skill", "How much of a winning streak could be luck?"],
+    ["cognitive-dissonance", "How do we explain our choices when the evidence starts to make us uncomfortable?"]
   ],
   "social-loafing": [
-    ["misaligned-incentives", "Pay by the spoon and see who volunteers to scrub the pans."],
-    ["attribution-error", "A slow boat can have eight hardworking rowers pulling out of time."],
-    ["acting-and-standing-by", "Leaving a pan for someone else can feel kinder than handing it to them."]
+    ["misaligned-incentives", "Reward the number of items washed and see who volunteers for the pans."],
+    ["attribution-error", "A slow boat can have hardworking rowers pulling out of time."],
+    ["acting-and-standing-by", "Why can leaving a task for someone else feel easier than asking them to do it?"]
   ],
   "misaligned-incentives": [
     ["strategic-misrepresentation", "If the shortest estimate wins the contract, how honest will the timetable be?"],
-    ["rewards-and-motivation", "A prize can change what people enjoy about the work itself."],
-    ["cherry-picking", "Give a team a target and watch which dates appear on the chart."]
+    ["rewards-and-motivation", "A prize can change how much people enjoy the work itself."],
+    ["cherry-picking", "What results might a team leave out of a report when a bonus is at stake?"]
   ],
   "rewards-and-motivation": [
-    ["misaligned-incentives", "A dollar per book makes a very good case for short books."],
+    ["misaligned-incentives", "Paying a dollar per book gives children a reason to choose shorter books."],
     ["effort-justification", "Why might the hardest painting in the class become your favorite?"],
-    ["present-bias", "Would you trade a long, wonderful story for a dollar by bedtime?"]
+    ["present-bias", "Would a dollar by bedtime tempt you to give up a longer story?"]
   ],
   "strategic-misrepresentation": [
     ["planning", "An impossible deadline can also come from an entirely sincere planner."],
-    ["winners-curse", "The cheapest builder may simply have missed the most expensive problem."],
-    ["untestable-promises", "Before you sign, agree on what a broken promise would look like."]
+    ["winners-curse", "The cheapest bidder may simply have missed the most expensive problem."],
+    ["untestable-promises", "Before you sign, agree on what would count as a broken promise."]
   ],
   "the-sleeper-effect": [
-    ["reconstructed-memory", "You can remember the canoe in exquisite detail and still get the color wrong."],
+    ["reconstructed-memory", "How can you remember a scene vividly and still get important details wrong?"],
     ["authority-bias", "How much of the advice would you trust without the famous name?"],
-    ["availability-heuristic", "How common does a problem seem after you’ve heard the same story ten times?"]
+    ["availability-heuristic", "Hearing the same story often can make a problem seem more common."]
   ],
 
   // Attention
   "anchoring": [
-    ["contrast-effect", "A cramped first apartment can set the scale for a whole day of viewings."],
-    ["default-effect", "Who put that number in the donation box before you got there?"],
-    ["winners-curse", "At auction, a successful bid means everyone else stopped sooner."]
+    ["contrast-effect", "A small apartment can make the next one look unusually large."],
+    ["default-effect", "A suggested donation can become your choice simply because it’s already selected."],
+    ["winners-curse", "When you win an auction, what might the lower bids tell you?"]
   ],
   "contrast-effect": [
-    ["decoy-effect", "One overpriced tub of popcorn can make its neighbor look irresistible."],
-    ["first-and-last-impressions", "In a row of six scents, what became of the third perfume?"],
-    ["hedonic-adaptation", "How roomy will the apartment feel once you’ve forgotten the broom closet?"]
+    ["decoy-effect", "A poorly priced option can make a particular alternative seem like a bargain."],
+    ["first-and-last-impressions", "Which perfumes do you remember most clearly after trying six in a row?"],
+    ["hedonic-adaptation", "How roomy will the apartment feel once you’ve lived there for a month?"]
   ],
   "framing": [
-    ["loss-aversion", "The same ten minutes can sound trivial to gain and outrageous to lose."],
-    ["cherry-picking", "A sales chart can change its tune with a new starting date."],
-    ["misleading-averages", "How did a taxi with a seven-minute average wait cost you your train?"]
+    ["loss-aversion", "Why might losing ten minutes bother you more than saving ten minutes pleases you?"],
+    ["cherry-picking", "Changing the words leaves the facts intact. Leaving out the worst months changes the facts you see."],
+    ["misleading-averages", "A seven-minute average wait can hide the occasional half-hour delay."]
   ],
   "first-and-last-impressions": [
-    ["halo-effect", "How much can a memorable handshake tell you about someone’s arithmetic?"],
-    ["decision-fatigue", "By the sixth interview, accepting the committee’s first choice starts to sound wonderful."],
-    ["peak-end-rule", "A terrible solo and a glorious finale can decide your verdict on an entire concert."]
+    ["halo-effect", "How much does a confident handshake tell you about a candidate’s arithmetic?"],
+    ["decision-fatigue", "After six interviews, you may settle for the easiest choice just to finish."],
+    ["peak-end-rule", "A concert’s high point and final song can shape how you remember the whole evening."]
   ],
   "salience": [
-    ["inattentional-blindness", "Count the dancer’s turns and even a spaniel can sneak past you."],
-    ["the-identifiable-victim", "Which children get winter coats when only one sends a photograph?"],
-    ["sampling-bias", "Which customers will you miss if you only ask the loud ones?"]
+    ["inattentional-blindness", "Concentrate on counting a dancer’s turns and you might miss the dog onstage."],
+    ["the-identifiable-victim", "A photo of one child in need can attract more donations than a report about many children."],
+    ["sampling-bias", "Which customers do you miss if you only listen to those who complain?"]
   ],
   "inattentional-blindness": [
-    ["change-blindness", "You saw the teapot in both shots. Was it the same color?"],
-    ["the-professional-lens", "A violin maker hears a loose seam where a pianist hears a rattling necklace."],
-    ["unfinished-tasks", "One missing chair at tomorrow’s dinner can steal the ending of tonight’s film."]
+    ["change-blindness", "You saw the teapot in both shots. Would you notice if its color changed?"],
+    ["the-professional-lens", "Your training can determine which details catch your eye."],
+    ["unfinished-tasks", "Thinking about an unfinished task can distract you from the film you’re watching."]
   ],
   "missing-signals": [
-    ["sampling-bias", "Who’s missing from the survey when you only hand it to regulars?"],
-    ["limits-of-induction", "The sprinklers worked every Sunday until the man who turns the tap went away."],
-    ["salience", "What if one loud complaint drowns out a much more interesting silence?"]
+    ["sampling-bias", "Whose answers are missing when a shop surveys only regular customers?"],
+    ["limits-of-induction", "A system that worked every week can fail when one important condition changes."],
+    ["salience", "One loud complaint can distract you from a bigger problem that’s harder to notice."]
   ],
   "availability-heuristic": [
-    ["news-as-a-sample", "Headlines help decide which journeys come to mind when you think about delays."],
-    ["base-rate-neglect", "One famous violinist is easier to picture than a thousand music teachers."],
-    ["clusters-and-coincidences", "How many shops have you entered humming something they weren’t playing?"]
+    ["news-as-a-sample", "The delays that make the news can be the easiest to remember."],
+    ["base-rate-neglect", "A vivid detail about one person can overshadow how common each possibility is."],
+    ["clusters-and-coincidences", "You remember the shop playing the song you were humming. How often did the songs differ?"]
   ],
   "the-identifiable-victim": [
-    ["salience", "A single angry face can also jump the queue for a refund."],
-    ["opportunity-cost", "What else could the shelter buy with the money promised to one puppy?"],
-    ["affect-heuristic", "A beautiful sunset can make a parachute jump look safer."]
+    ["salience", "A customer’s angry video can draw attention away from dozens of written complaints."],
+    ["opportunity-cost", "If you pay for one puppy’s treatment, what other care must wait?"],
+    ["affect-heuristic", "A strong feeling about something can change how risky you think it is."]
   ],
   "news-as-a-sample": [
-    ["sampling-bias", "Which passengers would you miss by surveying just the ones who got aboard?"],
-    ["availability-heuristic", "The easiest train delays to recall may account for very little lost time."],
-    ["the-identifiable-victim", "One child in a photograph can change where a whole relief fund goes."]
+    ["sampling-bias", "A passenger survey aboard the train will miss everyone left on the platform."],
+    ["availability-heuristic", "The delay that comes to mind first may be the one you’ve read about most often."],
+    ["the-identifiable-victim", "A single child’s photo can influence how a relief fund gets spent."]
   ],
   "novelty": [
-    ["hedonic-adaptation", "What happens to the spectacular view after a hundred ordinary breakfasts?"],
-    ["information-bias", "Does sending the weight of the flour to your phone improve the cake?"],
-    ["present-bias", "Trying the gadget is today’s pleasure, but cleaning it is tomorrow’s problem."]
+    ["hedonic-adaptation", "A beautiful view can become less exciting after months of seeing it every day."],
+    ["information-bias", "Would recording the weight of every ingredient help you bake a better cake?"],
+    ["present-bias", "Trying a new gadget is fun today. Cleaning it is tomorrow’s job."]
   ],
   "affect-heuristic": [
     ["confirmation", "Once you love the kitchen, which tenants do you believe about the noise?"],
-    ["probability-neglect", "A vivid picture of the worst can push the odds right out of view."],
-    ["halo-effect", "One beautiful menu can make a caterer seem remarkably punctual."]
+    ["probability-neglect", "A frightening image can distract you from how unlikely the event is."],
+    ["halo-effect", "An attractive menu can make a caterer seem more reliable, too."]
   ],
   "the-professional-lens": [
-    ["transfer-of-learning", "Learning a rule is easier than recognizing it in unfamiliar surroundings."],
-    ["authority-bias", "How far outside the workshop would you trust the expert’s advice?"],
-    ["inattentional-blindness", "The closer you inspect the sign, the easier it is to overlook the hedge."]
+    ["transfer-of-learning", "A rule you know well can be hard to recognize in a new setting."],
+    ["authority-bias", "Which questions fall outside an expert’s field?"],
+    ["inattentional-blindness", "You can inspect a sign closely and overlook the hedge that hides it from visitors."]
   ],
   "when-to-slow-down": [
-    ["transfer-of-learning", "Can you carry a practiced skill into unfamiliar surroundings?"],
-    ["information-bias", "Checking the price per liter helps more than reading a history of olives."],
-    ["decision-fatigue", "After forty choices, even the price per liter can feel like homework."]
+    ["transfer-of-learning", "Will a skill you practiced at home work in a new setting?"],
+    ["information-bias", "Which facts would actually change the choice you make?"],
+    ["decision-fatigue", "After a long shopping trip, you might skip a price check you’d usually do."]
   ],
   "decision-fatigue": [
-    ["default-effect", "By the last page of a form, who’s really choosing the extras?"],
-    ["choice-overload", "Forty shades of white can make a single decision feel like a whole afternoon’s work."],
-    ["when-to-slow-down", "Which decisions still deserve a second look when you’re tired?"]
+    ["default-effect", "A preselected option can influence you even when you’re well rested."],
+    ["choice-overload", "Having too many options can make a single decision difficult."],
+    ["when-to-slow-down", "Which decisions deserve a careful check even when you’re tired?"]
   ],
   "change-blindness": [
     ["inattentional-blindness", "An entire dog can escape notice without the camera cutting away."],
@@ -248,79 +248,79 @@ window.connections = {
 
   // Value
   "sunk-cost": [
-    ["opportunity-cost", "Another evening fixing the old bike costs you an evening riding the new one."],
-    ["effort-justification", "After thirteen evenings of knitting, how impartially can you judge that sweater?"],
-    ["planning", "How many “last little repairs” did you budget for?"]
+    ["opportunity-cost", "An evening spent fixing your bike is an evening you can’t spend riding it."],
+    ["effort-justification", "Working hard on a sweater can change how much you think it’s worth."],
+    ["planning", "How many repair trips did your original schedule allow for?"]
   ],
   "effort-justification": [
-    ["sunk-cost", "Those hours at the oven can talk you into baking another batch."],
-    ["cognitive-dissonance", "Listen to yourself describe the apartment after the lease becomes binding."],
-    ["the-limits-of-introspection", "If the soup keeps you coming back, why wait for the window table?"]
+    ["sunk-cost", "Time already spent on a project can also make it harder to stop."],
+    ["cognitive-dissonance", "Admitting a poor result can conflict with your belief that you spent your time wisely."],
+    ["the-limits-of-introspection", "We can be quite sure of a preference and still be wrong about what caused it."]
   ],
   "cognitive-dissonance": [
-    ["confirmation", "How hard did you look for trouble before you signed the lease?"],
-    ["effort-justification", "A long morning at the oven can make a heavy croissant taste almost Parisian."],
-    ["reconstructed-memory", "Memory can be a surprisingly cooperative editor of your earlier opinions."]
+    ["confirmation", "Even before you sign, you may give favorable reviews more weight than complaints."],
+    ["effort-justification", "The more work a project took, the harder it can be to admit it disappointed you."],
+    ["reconstructed-memory", "You may remember your earlier opinion as closer to today’s than it really was."]
   ],
   "endowment-effect": [
-    ["loss-aversion", "Once the ticket is yours, selling it can feel like losing a night out."],
-    ["associations-and-contagion", "Would you pay more for a glove if your favorite player owned it first?"],
-    ["anchoring", "A proud owner names a price, and suddenly you’re bargaining around it."]
+    ["loss-aversion", "Giving up a ticket you already have can feel like losing a night out."],
+    ["associations-and-contagion", "An object can also gain value from who owned it before you."],
+    ["anchoring", "A seller’s first price can shape what a buyer thinks the object is worth."]
   ],
   "loss-aversion": [
-    ["framing", "Should the courier advertise punctual deliveries or admit how many arrive late?"],
-    ["endowment-effect", "Even a free cactus can be surprisingly hard to give up."],
-    ["house-money-effect", "Why does losing yesterday’s prize money sometimes sting less than losing your pay?"]
+    ["framing", "Describing the same result as a gain or a loss can change which option people choose."],
+    ["endowment-effect", "Owning something can raise the price you’d ask to part with it."],
+    ["house-money-effect", "A loss can feel smaller when the money came from a recent win."]
   ],
   "scarcity": [
-    ["keeping-options-open", "A closing deadline can turn an unwanted option into an expensive reservation."],
-    ["social-proof", "Does the crowd know something about that last doughnut?"],
-    ["novelty", "Would you still want the gadget if it had been around for years?"]
+    ["keeping-options-open", "A deadline can tempt you to pay to keep an option you’ll never use."],
+    ["social-proof", "An almost empty tray can also make you think other people loved the doughnuts."],
+    ["novelty", "A product can seem more appealing just because it’s new."]
   ],
   "winners-curse": [
-    ["overconfidence", "How much room did your estimate leave for a nasty surprise?"],
-    ["strategic-misrepresentation", "Some builders know exactly what they left out of the winning bid."],
-    ["ambiguity-aversion", "How much less would you offer for a crate you couldn’t inspect?"]
+    ["overconfidence", "A narrow range of estimates can hide how uncertain the cost really is."],
+    ["strategic-misrepresentation", "A contractor may deliberately leave costs out of a quote to win the job."],
+    ["ambiguity-aversion", "Uncertainty about what’s inside a sealed crate can make buyers reluctant to bid."]
   ],
   "house-money-effect": [
-    ["loss-aversion", "What happens when the prize starts to feel like your own money?"],
-    ["gambler", "Neither a win nor a run of misses gives the dice a memory."],
-    ["opportunity-cost", "Tonight’s prize money can buy a rematch or tomorrow’s dinner."]
+    ["loss-aversion", "Once you’ve taken the prize home, giving it up may feel more painful."],
+    ["gambler", "Winning the last roll of a fair die leaves the odds on the next roll unchanged."],
+    ["opportunity-cost", "If you spend the prize on a rematch, what else are you giving up?"]
   ],
   "opportunity-cost": [
-    ["sunk-cost", "A pile of old repair bills can hide the better bike in the window."],
-    ["reciprocity", "A free peach sample can get quite expensive by the time you leave."],
-    ["zero-price-effect", "How much trouble would you go to for a bookcase priced at one dollar?"]
+    ["sunk-cost", "Money you’ve already spent can distract you from what your next dollar could buy."],
+    ["reciprocity", "Even a free sample may leave you feeling obliged to buy something."],
+    ["zero-price-effect", "A price of zero can make us overlook the trouble of collecting a free item."]
   ],
   "keeping-options-open": [
-    ["scarcity", "The last jacket in your size has a way of improving in the mirror."],
-    ["anticipated-regret", "How much is it worth to avoid saying “I should’ve kept the other booking”?"],
-    ["unfinished-tasks", "An open option can take up room in your head as well as your calendar."]
+    ["scarcity", "A deadline can make an option seem more attractive just as it’s about to disappear."],
+    ["anticipated-regret", "The fear of regretting a choice can make a costly backup seem worthwhile."],
+    ["unfinished-tasks", "Leaving a choice unsettled can keep drawing your attention back to it."]
   ],
   "choice-overload": [
-    ["decision-fatigue", "What’s more tiring, choosing from forty dishes or making forty choices before dinner?"],
-    ["decoy-effect", "Sometimes adding one bad option makes the choice surprisingly easy."],
-    ["default-effect", "The longer the list, the more inviting that little preselected box can look."]
+    ["decision-fatigue", "One complicated choice can be difficult even if you haven’t made many decisions that day."],
+    ["decoy-effect", "Adding an inferior option can sometimes steer people toward one particular choice."],
+    ["default-effect", "When comparing options feels difficult, you may keep whatever was selected for you."]
   ],
   "default-effect": [
-    ["anchoring", "A suggested gift can change your idea of what counts as generous."],
-    ["social-proof", "Did anyone else actually choose the amount already printed on the form?"],
-    ["acting-and-standing-by", "Sometimes the easiest choice to defend is the one you let happen."]
+    ["anchoring", "Even a number you have to type in yourself can be influenced by a suggested amount."],
+    ["social-proof", "A prefilled amount can lead you to assume other people chose it."],
+    ["acting-and-standing-by", "Doing nothing can feel easier to defend than deliberately changing a setting."]
   ],
   "anticipated-regret": [
-    ["keeping-options-open", "A spare wedding venue is a very expensive way to sleep well."],
-    ["hindsight-bias", "The right watermelon will look obvious the minute you cut the wrong one open."],
-    ["impact-bias", "How long would missing out on a backstage pass spoil your mood?"]
+    ["keeping-options-open", "Fear of making the wrong choice can lead us to keep paying for a backup."],
+    ["hindsight-bias", "Once you know the result, you may think the right choice was obvious all along."],
+    ["impact-bias", "We sometimes overestimate how long a disappointing choice will bother us."]
   ],
   "acting-and-standing-by": [
-    ["anticipated-regret", "Which choice would you rather explain if the picnic gets soaked?"],
-    ["outcome-bias", "Should a lucky spell of sunshine earn the picnic organizer a medal?"],
-    ["groupthink", "Everyone at the meeting can quietly hope someone else will raise the awkward question."]
+    ["anticipated-regret", "Imagining how much you’d regret a bad outcome can steer you toward inaction."],
+    ["outcome-bias", "A sunny day can make a risky picnic decision look sensible in hindsight."],
+    ["groupthink", "A whole group may stay silent because nobody wants to challenge an apparent agreement."]
   ],
   "decoy-effect": [
     ["contrast-effect", "Why does the second apartment look so spacious after a tour of the first?"],
     ["anchoring", "Even a price you’d never pay can influence the offer you make."],
-    ["choice-overload", "Add a dozen more sizes and the movie might start without you."]
+    ["choice-overload", "A long list of similar sizes can make it harder to choose any of them."]
   ],
   "zero-price-effect": [
     ["opportunity-cost", "How much of your afternoon will that free bus ride cost?"],
@@ -330,64 +330,64 @@ window.connections = {
 
   // Time
   "planning": [
-    ["strategic-misrepresentation", "Did the builder forget the delay or just forget to mention it?"],
-    ["overconfidence", "How much room did you leave between your earliest and latest finish dates?"],
-    ["misleading-averages", "An average wait tells you very little about the day you’ll miss your train."]
+    ["strategic-misrepresentation", "Did the builder overlook a likely delay or leave it out to win your business?"],
+    ["overconfidence", "How sure are you about the earliest and latest dates you gave?"],
+    ["misleading-averages", "An average wait can hide the occasional long delay that makes you miss a train."]
   ],
   "exponential-growth": [
-    ["planning", "Did your gardening estimate allow for the weeds that grow while you wait?"],
-    ["limits-of-induction", "What has to stay true for the lily pads to keep doubling?"],
-    ["rare-shocks", "Once your backups stop fitting, one spilled coffee can erase a year of photos."]
+    ["planning", "A delay can create more work if weeds keep spreading while you wait."],
+    ["limits-of-induction", "What would have to stay the same for this week’s growth rate to continue?"],
+    ["rare-shocks", "If your photos outgrow your backup drive, a single accident can wipe out the newest ones."]
   ],
   "present-bias": [
-    ["procrastination", "Putting off an apology pays a small, immediate dividend in relief."],
-    ["projection-bias", "Would you order tomorrow’s dinner differently if you’d already eaten tonight?"],
-    ["novelty", "The best part of owning the gadget may be the first five minutes."]
+    ["procrastination", "Putting off a hard task gives immediate relief, while the cost arrives later."],
+    ["projection-bias", "Hunger now may lead you to order too much food for a future meal."],
+    ["novelty", "A new gadget may seem especially rewarding during its first few minutes of use."]
   ],
   "procrastination": [
-    ["present-bias", "The relief of shutting the laptop arrives long before the cost of being late."],
-    ["information-bias", "Another hour of research can feel remarkably like getting started."],
-    ["exponential-growth", "A week’s delay gets expensive when the problem doubles every few days."]
+    ["present-bias", "Putting off an apology can feel especially tempting because the relief is immediate."],
+    ["information-bias", "Reading more about a task can become a way to postpone starting it."],
+    ["exponential-growth", "A delay can make a job much larger when the problem keeps doubling."]
   ],
   "unfinished-tasks": [
-    ["procrastination", "The email you keep closing has a habit of reopening itself over dinner."],
-    ["inattentional-blindness", "If you’re busy counting chairs, who’s watching the detective?"],
-    ["keeping-options-open", "Two reservations for one wedding can keep you busy long after you’ve chosen."]
+    ["procrastination", "An unpleasant email can stay on your mind while you put off replying."],
+    ["inattentional-blindness", "When your attention is elsewhere, you may miss something right in front of you."],
+    ["keeping-options-open", "Keeping two bookings open can leave you with a decision you keep revisiting."]
   ],
   "overconfidence": [
-    ["forecast-quality", "Save those confident predictions and see how often the answer lands inside your range."],
-    ["winners-curse", "Which bidder is most likely to have overestimated the value of the crate?"],
-    ["clusters-and-coincidences", "How impressive was your one perfect guess if you made a hundred predictions?"]
+    ["forecast-quality", "Check whether the events you call likely actually happen as often as you predict."],
+    ["winners-curse", "An overestimate can help you win an auction and leave you paying too much."],
+    ["clusters-and-coincidences", "One perfect guess looks less impressive when you count how many chances you had."]
   ],
   "forecast-quality": [
-    ["untestable-promises", "Try scoring a prediction that counts both sunshine and rain as victories."],
-    ["luck-and-skill", "A roomful of guesses can produce an impressively accurate forecaster for a week."],
-    ["cherry-picking", "Request the full season before admiring the tipster’s five best Saturdays."]
+    ["untestable-promises", "To check a prediction, first make clear what would count as getting it wrong."],
+    ["luck-and-skill", "A short run of accurate guesses can make luck look like forecasting skill."],
+    ["cherry-picking", "Ask for the full set of predictions before judging a forecaster by the highlights."]
   ],
   "limits-of-induction": [
-    ["rare-shocks", "Years of dry storage can end with a single burst pipe."],
-    ["causal-shortcuts", "A timer and a reliable gardener can give you exactly the same Sunday routine."],
-    ["exponential-growth", "A pond that looked empty for weeks can fill surprisingly fast."]
+    ["rare-shocks", "An event you’ve never seen can still be worth preparing for."],
+    ["causal-shortcuts", "A timer and a reliable gardener could produce exactly the same watering schedule."],
+    ["exponential-growth", "Slow growth at first can be misleading if the amount keeps doubling."]
   ],
   "hedonic-adaptation": [
-    ["novelty", "Try picturing the fiftieth time you use the gadget in the shop window."],
-    ["impact-bias", "How many weeks of delight did you expect when you paid extra for the view?"],
-    ["status-and-envy", "Somebody else’s shiny new bicycle can take the gloss off your own."]
+    ["novelty", "Part of an upgrade’s appeal may come simply from how new it feels."],
+    ["impact-bias", "We can overestimate how long a change will affect our mood."],
+    ["status-and-envy", "Seeing someone else’s bicycle can change how satisfied you feel with your own."]
   ],
   "expectations": [
-    ["confirmation", "When you expect silence, how hard do you listen for an answer?"],
-    ["attribution-error", "Before calling the drummer shy, check how often she got a turn."],
-    ["missing-signals", "An empty inbox can mean perfect service or a broken contact form."]
+    ["confirmation", "If you expect silence, you may notice every pause and overlook the times someone speaks."],
+    ["attribution-error", "Before describing a drummer as shy, check how many chances she had to speak."],
+    ["missing-signals", "Silence can mean nobody has anything to say or nobody had a way to respond."]
   ],
   "hindsight-bias": [
-    ["reconstructed-memory", "Even the color of the family canoe can change in the retelling."],
-    ["outcome-bias", "Would you still admire the decision if the other team had scored?"],
-    ["forecast-quality", "A prediction written before kickoff is much harder to improve after the match."]
+    ["reconstructed-memory", "Later information can change the details you remember about an earlier event."],
+    ["outcome-bias", "A bad outcome can make a reasonable decision look careless."],
+    ["forecast-quality", "Recording forecasts in advance lets you check how often they were right."]
   ],
   "reconstructed-memory": [
-    ["the-sleeper-effect", "The claim can stay vivid long after its author slips your mind."],
-    ["change-blindness", "Sometimes a color changes right before your eyes and you miss it."],
-    ["hindsight-bias", "A final score can rewrite your memory of a perfectly honest guess."]
+    ["the-sleeper-effect", "You can remember a claim long after you’ve forgotten who made it."],
+    ["change-blindness", "Sometimes we miss a change while it’s happening, before memory even comes into play."],
+    ["hindsight-bias", "Learning the result can change how certain you remember feeling beforehand."]
   ],
   "peak-end-rule": [
     ["first-and-last-impressions", "Who gets forgotten when you interview six people in a row?"],
@@ -412,74 +412,74 @@ window.connections = {
 
   // Chance
   "gambler": [
-    ["regression-to-the-mean", "Why might a terrible bowling score improve when a six is never due?"],
-    ["illusion-of-control", "Blowing on the dice gives you something to do while you wait."],
-    ["house-money-effect", "A lucky roll can change how much you’re willing to risk on the next one."]
+    ["regression-to-the-mean", "Why might a terrible bowling score improve even though a six is never due?"],
+    ["illusion-of-control", "Choosing how you throw a die can make you feel you control the result."],
+    ["house-money-effect", "Winning a bet can change how much money you’re willing to risk next."]
   ],
   "base-rate-neglect": [
-    ["conjunction-fallacy", "A touring violinist with a prize to her name makes an even narrower bet."],
-    ["availability-heuristic", "One spectacular breakdown can crowd a hundred ordinary commutes out of memory."],
+    ["conjunction-fallacy", "Can adding a detail about the violinist ever make a prediction more likely?"],
+    ["availability-heuristic", "A vivid memory can make a rare event seem common."],
     ["denominator-neglect", "One town has twice as many prizewinners. How many people bought tickets?"]
   ],
   "probability-neglect": [
-    ["denominator-neglect", "Which bowl would you pick if you could see every winning jelly bean?"],
-    ["affect-heuristic", "A sunset can make a parachute jump look safer without changing the odds."],
-    ["ambiguity-aversion", "What happens when the raffle seller won’t even tell you the odds?"]
+    ["denominator-neglect", "A bigger bowl can hold more winning tickets and still give you worse odds."],
+    ["affect-heuristic", "Liking the prize can change how safe the gamble feels."],
+    ["ambiguity-aversion", "What if one raffle seller won’t tell you how many tickets are in the draw?"]
   ],
   "conjunction-fallacy": [
-    ["narrative-bias", "A surfing cousin and a seaside cottage make an irresistible little story."],
-    ["base-rate-neglect", "Before picturing a famous soloist, count how many people carry violins."],
-    ["the-forer-effect", "How can a prediction feel so precise when almost anyone fits it?"]
+    ["narrative-bias", "A good story can make the extra details of a prediction seem inevitable."],
+    ["base-rate-neglect", "Before guessing someone’s profession, consider how common each possibility is."],
+    ["the-forer-effect", "A description can feel personal even when almost everyone fits it."]
   ],
   "small-samples": [
-    ["regression-to-the-mean", "A goalkeeper’s perfect opening week may be a tough act to follow."],
-    ["selection-into-a-program", "What if the class looked talented on the way in, too?"],
-    ["overconfidence", "How narrow a prediction would you dare make on the strength of two shots?"]
+    ["regression-to-the-mean", "Why might a goalkeeper’s record look less impressive after a perfect first week?"],
+    ["selection-into-a-program", "Even a large group can mislead if the most talented students were chosen first."],
+    ["overconfidence", "How sure can you be about a prediction based on two shots?"]
   ],
   "misleading-averages": [
-    ["the-will-rogers-phenomenon", "One runner changes teams and two coaches get to boast about faster squads."],
-    ["simpsons-paradox", "A batter can lead a rival two seasons running and still trail over both seasons combined."],
-    ["framing", "Would “nine neighbors gave ten dollars” inspire the same generosity as “average gift, $100”?"]
+    ["the-will-rogers-phenomenon", "Moving a single runner between teams can raise both teams’ average speed."],
+    ["simpsons-paradox", "A player can lead in each of two seasons and still fall behind when you combine them."],
+    ["framing", "Would “nine people gave $10 each” and “the average gift was $100” prompt the same donation?"]
   ],
   "the-will-rogers-phenomenon": [
-    ["switching-groups-in-a-trial", "What happens to the hill runners’ average when the tired ones switch routes?"],
-    ["misleading-averages", "One generous neighbor can put everyone else below average."],
-    ["misaligned-incentives", "Pay coaches for better averages and watch who gets picked for the squad."]
+    ["switching-groups-in-a-trial", "What happens to a trial’s results when participants switch groups?"],
+    ["misleading-averages", "One large donation can put everyone else below the average gift."],
+    ["misaligned-incentives", "Reward coaches for a higher average and they may change who gets to run."]
   ],
   "clusters-and-coincidences": [
-    ["luck-and-skill", "With forty tipsters at work, how surprising is one perfect score?"],
-    ["availability-heuristic", "The record that matched your humming is probably the only one you remember."],
-    ["narrative-bias", "A coincidence gets a lot more persuasive once you give it a plot."]
+    ["luck-and-skill", "With dozens of people making predictions, someone may get every answer right by luck."],
+    ["availability-heuristic", "A memorable match comes to mind more easily than all the times nothing matched."],
+    ["narrative-bias", "A neat story can make a coincidence feel like proof of a cause."]
   ],
   "regression-to-the-mean": [
-    ["causal-shortcuts", "Did the café need a yellow door, or just an ordinary Saturday?"],
-    ["gambler", "A die can’t tell that your last ten rolls were awful."],
-    ["outcome-bias", "Would you blame the bowling coach if your next game broke another record?"]
+    ["causal-shortcuts", "How could you tell whether a new café door really brought in customers?"],
+    ["gambler", "A fair die still gives you the same odds after ten misses."],
+    ["outcome-bias", "One good result can make poor advice look useful."]
   ],
   "luck-and-skill": [
-    ["survivorship-bias", "How many musicians copied the winning formula and never got a second booking?"],
-    ["small-samples", "Two perfect saves make a fine highlight reel and a very short résumé."],
-    ["status-and-envy", "How readily would you recognize a rival’s skill in your own specialty?"]
+    ["survivorship-bias", "How many musicians followed the winner’s advice and still failed to get a second booking?"],
+    ["small-samples", "How much does a perfect record tell you after just two tries?"],
+    ["status-and-envy", "Why is it harder to admire a winner who works in your own field?"]
   ],
   "illusion-of-control": [
-    ["associations-and-contagion", "A lucky glove can feel almost as talented as the player who wore it."],
-    ["gambler", "What can a string of losses tell you about the next roll?"],
+    ["associations-and-contagion", "Why can a champion’s glove feel lucky even after it changes hands?"],
+    ["gambler", "Can a string of losses change the odds on the next roll?"],
     ["house-money-effect", "Does a lucky win make the next stake feel cheaper?"]
   ],
   "outcome-bias": [
-    ["hindsight-bias", "Once the branch falls, everyone remembers spotting the crack."],
-    ["acting-and-standing-by", "Would you judge an equally costly failure to act as harshly?"],
-    ["rare-shocks", "A wedding photographer can lose an entire season to one faulty drive."]
+    ["hindsight-bias", "After something goes wrong, why can it seem as though we knew all along?"],
+    ["acting-and-standing-by", "Do you judge doing nothing less harshly than taking action when both cause equal harm?"],
+    ["rare-shocks", "One faulty drive could cost a photographer an entire season’s work."]
   ],
   "ambiguity-aversion": [
     ["information-bias", "Which missing fact would actually change your choice of raffle?"],
-    ["probability-neglect", "Sometimes the prize is so dazzling that nobody even asks about the odds."],
-    ["anticipated-regret", "Would you pay extra for a choice that’s easier to defend tomorrow?"]
+    ["probability-neglect", "A dazzling prize can make us forget to ask about the odds at all."],
+    ["anticipated-regret", "Would you give up a better chance for a choice that’s easier to defend tomorrow?"]
   ],
   "rare-shocks": [
     ["limits-of-induction", "How long must a basement stay dry before you trust it with a violin?"],
-    ["news-as-a-sample", "A dramatic photograph tells you little about how often the accident happens."],
-    ["misleading-averages", "An average year’s repair bill tells you very little about the worst one."]
+    ["news-as-a-sample", "A dramatic photograph tells you little about how often an accident happens."],
+    ["misleading-averages", "An average repair bill can hide the cost of a disastrous year."]
   ],
   "denominator-neglect": [
     ["probability-neglect", "How much would the odds have to change before you’d pay less to protect a vase?"],

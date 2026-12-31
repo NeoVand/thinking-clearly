@@ -194,7 +194,7 @@
     float:left;
     margin:0 4cqw 2cqw 0;
   }
-  .folio .case:nth-child(even) .case-print {
+  .folio .casebook .case:nth-child(even) .case-print {
     float:right;
     margin:0 0 2cqw 4cqw;
   }

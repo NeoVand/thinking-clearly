@@ -47,7 +47,8 @@ async function run(){
           if(innerWidth<=680 && controls.some(r=>r.height<44||r.width<44))bad.push('undersized phone control');
           document.querySelectorAll('.deck a').forEach((a,i)=>{
             all.add(a.hash);
-            if(!a.clientHeight||a.hash!==pathFor(wall[i]))bad.push(a.hash+' missing or reordered');
+            const destination=pathFor(wall[i])+(mode==='life'?'/case-1':'');
+            if(!a.clientHeight||a.hash!==destination)bad.push(a.hash+' missing or reordered');
             if(!a.querySelector('img')?.alt||a.innerHTML.includes('undefined'))bad.push(a.hash+' missing content');
             if(a.clientHeight<a.scrollHeight-1)bad.push(a.hash+' vertical overflow');
             const quote=a.querySelector('.quote');

@@ -66,7 +66,7 @@ async function run(){
     // label can list all titles even when a drawing is missing or repeated.
     await p.evaluate(()=>{
       const ids=new Map(Array.from(document.querySelectorAll('.broadside'),a=>[a.querySelector('img').src,a.hash.split('/')[1]]));
-      const ctx=CanvasRenderingContext2D.prototype,draw=ctx.drawImage,painted=[];
+      const ctx=CanvasRenderingContext2D.prototype,draw=ctx.drawImage,write=ctx.fillText,painted=[],captions=[];
       ctx.drawImage=function(image,...args){
         if(this.canvas.matches('.collection-room .print-original')&&ids.has(image.src)){
           const [x,y,w,h]=args;
@@ -74,9 +74,20 @@ async function run(){
         }
         return draw.call(this,image,...args);
       };
+      ctx.fillText=function(text,x,y,...args){
+        if(this.canvas.matches('.collection-room .print-original')&&painted.length){
+          const i=painted.length-1,print=painted[i];
+          if(Math.abs(x-print.x-print.w/2)<1 && y>print.y+print.h){
+            const rows=captions[i]??=[];
+            rows.push({text,y,width:this.measureText(text).width});
+          }
+        }
+        return write.call(this,text,x,y,...args);
+      };
       window.readPrint=()=>{
         ctx.drawImage=draw;
-        return {painted,expected:atlas.map(e=>e.id)};
+        ctx.fillText=write;
+        return {painted,captions,copy:atlas.map(e=>[e.name,e.line]),expected:atlas.map(e=>e.id)};
       };
     });
     await p.locator('.wall-topics [data-group="evidence"]').click();
@@ -94,7 +105,7 @@ async function run(){
     await p.locator('#collection-print').click();
     await all.locator('[aria-busy=false] canvas:visible').waitFor();
     if(online)assert.equal(attempts,2,'The print should recover from a failed chapter image');
-    const {painted,expected}=await p.evaluate(()=>window.readPrint());
+    const {painted,expected,captions,copy}=await p.evaluate(()=>window.readPrint());
     assert.equal(painted.length,ideaCount);
     assert.deepEqual(painted.map(a=>a.id),expected,'All family illustrations should print once in reading order');
     // Check geometry independently of the renderer. All six chapters must
@@ -110,9 +121,13 @@ async function run(){
       const x=first.x+chapter%3*across+slot%side*dx;
       const y=first.y+Math.floor(chapter/3)*down+Math.floor(slot/side)*dy;
       assert.deepEqual([print.x,print.y,print.w,print.h],[x,y,first.w,first.h],print.id+' is off the grid');
+      const rows=captions[i],text=rows.map(r=>r.text);
+      assert.equal(text.slice(0,-2).join(' '),copy[i][0],print.id+' title');
+      assert.equal(text.slice(-2).join(' '),copy[i][1],print.id+' two-line explanation');
+      assert.ok(rows.every(r=>r.width<dx && r.y<print.y+dy-8),print.id+' text outside cell');
     }
     assert.equal(await all.locator('.collection-title').textContent(),'All '+ideaCount+' ideas');
-    assert.ok(await all.getByRole('img').evaluate(el=>atlas.every(e=>el.getAttribute('aria-label').includes(e.name))));
+    assert.ok(await all.getByRole('img').evaluate(el=>atlas.every(e=>el.getAttribute('aria-label').includes(e.name+'. '+e.line))));
     const width=await all.getByRole('img').evaluate(el=>el.clientWidth);
     await all.getByRole('button',{name:'Zoom in'}).click();
     assert.ok(await all.getByRole('img').evaluate(el=>el.clientWidth)>width);

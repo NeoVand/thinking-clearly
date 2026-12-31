@@ -34,15 +34,26 @@
   }
 
   function notes(e) {
+    const references=new Map([...e.historySources,...e.sources].map(([name,url])=>[url,name]));
     return `<div class="folio-notes">
       <details>
         <summary>${spot('book')}Research notes</summary>
         <div class="citations">
           <p>${escapeText(e.note)}</p>
-          <div>${e.sources.map(([name,source])=>`<a href="${source}" target="_blank" rel="noreferrer">${escapeText(name)} ${icon('up')}</a>`).join('')}</div>
+          <div>${[...references].map(([source,name])=>`<a href="${escapeText(source)}" target="_blank" rel="noreferrer">${escapeText(name)} ${icon('up')}</a>`).join('')}</div>
         </div>
       </details>
     </div>`;
+  }
+
+  function historyLinks(e){
+    return e.historySources.map(([label,url],i,all)=>{
+      const credit=label.match(/^([^,(]+?)(?:, .*?)? \((\d{4})\)/);
+      const fallback=all.length>1?'Source '+(i+1):'Source';
+      const short=credit&&credit[1].length<=20?credit[1]+' · '+credit[2]:fallback;
+      return `<a href="${escapeText(url)}" target="_blank" rel="noreferrer"
+        aria-label="${escapeText(label)}" title="${escapeText(label)}">${escapeText(short)} ${icon('up')}</a>`;
+    }).join('');
   }
 
   function scenes(e) {
@@ -54,13 +65,38 @@
         </button>
       </div>
       <div class="scenes" aria-live="polite" aria-atomic="true">
-        ${e.cases.map(([title,story,alt],j)=>`<section class="case">
+        ${e.cases.map(([title,story,alt],j)=>`<a class="case" href="${pathFor(e)}/case-${j+1}">
           <div class="case-print">${img(e.spots[j],alt)}</div>
-          <div class="case-text"><h3>${escapeText(title)}</h3><p>${escapeText(story)}</p></div>
-        </section>`).join('')}
+          <div class="case-text"><h3>${escapeText(title)}&nbsp;${icon('up')}</h3><p>${escapeText(story)}</p></div>
+        </a>`).join('')}
       </div>
     </section>`;
   }
+
+  window.printExample = function(e,index) {
+    const [title,scene,alt]=e.cases[index];
+    const [other]=e.cases[1-index];
+    const coast=pocket('horizon','horizon-'+slug(e.family),'coast');
+    return `<article class="folio vignette-page" style="${coast}">
+      <div class="scene-nav">
+        <button class="return" data-dismiss>${icon('back')} Back</button>
+        <span>Example ${index+1} of 2</span>
+        <a class="next-scene" href="${pathFor(e)}/case-${2-index}" aria-label="Other example, ${escapeText(other)}">Other example ${icon('next')}</a>
+      </div>
+      <div class="case">
+        <figure class="case-print">${img(e.spots[index],alt)}</figure>
+        <div class="scene-copy">
+          <a class="scene-family" href="#${slug(e.family)}">${familyLabel(e.family)}</a>
+          <h1 id="dialog-title">${escapeText(title)}</h1>
+          <p>${escapeText(scene)}</p>
+          <a class="scene-idea" href="${pathFor(e)}">
+            <div class="link-print">${img(e.plate,e.art,'thumbnail')}</div>
+            <div><h2>${escapeText(e.name)} ${icon('next')}</h2><p>${escapeText(e.line)}</p></div>
+          </a>
+        </div>
+      </div>
+    </article>`;
+  };
 
   window.printSpread = function (e,list) {
     const parent=byGroup[slug(e.family)];
@@ -106,16 +142,12 @@
         </section>
         <aside class="second">
           <section class="lessons">
-            <h2>Key takeaways</h2>
+            <h2>${spot('quill')}History</h2>
             <div class="lesson">
-              <h3>${spot('quill')}Try this</h3>
-              <p>${escapeText(e.action)}</p>
-              ${experiment?`<button class="jump">Test yourself ${icon('next')}</button>`:''}
+              <p>${escapeText(e.history)}</p>
+              <div class="history-links">${historyLinks(e)}</div>
             </div>
-            <section class="exception">
-              <h3>${spot('rose')}When it makes sense</h3>
-              <p>${escapeText(e.limit)}</p>
-            </section>
+            ${experiment?`<button class="jump">${spot('rose')}Try it yourself ${icon('next')}</button>`:''}
           </section>
           ${scenes(e)}
         </aside>

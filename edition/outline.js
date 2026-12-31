@@ -2,191 +2,191 @@ const outline = {
   "Attention": [
     [
       "Anchoring",
-      "What would I have offered before I saw the asking price?"
+      "What would I offer if I hadn’t seen the asking price?"
     ],
     [
       "Contrast effect",
-      "Would this room look spacious if I hadn’t just seen the tiny one?"
+      "Would I judge this differently if I saw it first?"
     ],
     [
       "Framing",
-      "Does my choice change when I describe the same result as a loss?"
+      "What happens to my choice if I describe both offers the same way?"
     ],
     [
       "First and last impressions",
-      "What do my notes say about the candidate in the middle?"
+      "Have I given the middle options a fair chance?"
     ],
     [
       "Salience",
-      "Did the loudest complaint identify the biggest problem?"
+      "Is this the most serious problem or just the easiest one to notice?"
     ],
     [
       "Inattentional blindness",
-      "What went on around me while I was counting?"
+      "What might I have missed while concentrating on one task?"
     ],
     [
       "Missing signals",
-      "What should I have seen if my explanation were true?"
+      "What did I expect to happen, and would I know if it did?"
     ],
     [
       "Availability heuristic",
-      "Is this common, or can I just recall a striking example?"
+      "How often has this happened, including all the times nothing went wrong?"
     ],
     [
       "The identifiable victim",
-      "Would I divide the aid differently if I knew every family’s name?"
+      "Would I make the same choice if every request came with a photo?"
     ],
     [
       "News as a sample",
-      "Which everyday risks rarely earn a headline?"
+      "Which everyday problems would I miss if I relied on the news?"
     ],
     [
       "Novelty",
-      "Which problem does the upgrade solve?"
+      "Which part of this upgrade would I still use in a month?"
     ],
     [
       "Affect heuristic",
-      "Did my excitement about the benefits make the risks look smaller?"
+      "What have I learned about the risk since I started to feel better about it?"
     ],
     [
       "The professional lens",
-      "How would someone in a different trade describe this problem?"
+      "What else could explain the problem besides the cause I usually look for?"
     ],
     [
       "When to slow down",
-      "Can I check my first answer, or am I interrupting a skill I’ve practiced for years?"
+      "Would checking each step help me catch a mistake or interrupt a familiar movement?"
     ],
     [
       "Decision fatigue",
-      "Am I choosing this because I’m tired of choosing?"
+      "Would I still choose this if it were my first decision of the day?"
     ],
     [
       "Change blindness",
-      "What changed between the two versions while I was looking away?"
+      "Have I compared both versions in the same place, at the same size?"
     ]
   ],
   "Evidence": [
     [
       "Survivorship bias",
-      "Who started alongside the winners and disappeared from view?"
+      "Who tried the same thing and didn’t succeed?"
     ],
     [
       "Selection into a program",
-      "Did the course teach that skill or admit people who already had it?"
+      "What could these students already do when they applied?"
     ],
     [
       "Sampling bias",
-      "Who had no chance of appearing in this survey?"
+      "Who couldn’t take part, and how might their answers differ?"
     ],
     [
       "Switching groups in a trial",
-      "What happens if we count people in the groups they first joined, even if they switched?"
+      "Are we comparing the original groups or only the people who stayed?"
     ],
     [
       "Confirmation bias",
-      "Which result would make me change my mind, and have I looked for it?"
+      "What would convince me I’m wrong?"
     ],
     [
       "Cherry-picking",
-      "Which dates would make this chart tell a different story?"
+      "What would I conclude if I saw all the attempts?"
     ],
     [
       "Untestable promises",
-      "If both a rise and a fall count as success, what would count as failure?"
+      "What result would show that this promise wasn’t kept?"
     ],
     [
       "Causal shortcuts",
-      "What else changed at the same time, and could several things have worked together?"
+      "What else changed that could explain this result?"
     ],
     [
       "Narrative bias",
-      "Which inconvenient facts did I leave out to make the story flow?"
+      "Which facts would I check before repeating this story as true?"
     ],
     [
       "Associations and contagion",
-      "Am I judging the object or the person I associate with it?"
+      "What would I pay for this if I didn’t know who owned it?"
     ],
     [
       "The Forer effect",
-      "How many strangers would find this description a perfect fit?"
+      "How many other people could see themselves in this description?"
     ],
     [
       "The limits of introspection",
-      "Does my account of why I chose it match what I did?"
+      "If my explanation is right, what should I do the next time?"
     ],
     [
       "Fluent explanations",
-      "Can I solve a fresh problem once the teacher puts down the chalk?"
+      "Can I do this from start to finish once the demonstration stops?"
     ],
     [
       "Empty reasons",
-      "What did I learn from the words after “because”?"
+      "What did I learn from the explanation that I didn’t know from the claim?"
     ],
     [
       "Transfer of learning",
-      "Can I use the rule when the familiar cues are gone?"
+      "Where else could I use this rule, and how would I know when to use it?"
     ],
     [
       "Information bias",
-      "Which answer to my next question would change the decision?"
+      "What answer would make me choose differently?"
     ]
   ],
   "Chance": [
     [
       "Base-rate neglect",
-      "Out of a thousand similar cases, how often does this happen?"
+      "How common is this problem, and how often does the same sign turn up without it?"
     ],
     [
       "Probability neglect",
-      "Have I weighed how likely it is as well as how bad it would be?"
+      "If the odds changed by a factor of ten, would that change my decision?"
     ],
     [
       "Conjunction fallacy",
-      "Could adding another requirement possibly increase the number of matches?"
+      "Does the broader prediction already include every way the detailed one could come true?"
     ],
     [
       "Small samples",
-      "How far would one more result move that impressive percentage?"
+      "How many tries is that percentage based on?"
     ],
     [
       "Misleading averages",
-      "Where’s the middle of the group, and how far away are the extremes?"
+      "Is the average close to what most people actually experienced?"
     ],
     [
       "The Will Rogers phenomenon",
-      "Did both groups’ averages rise just because someone moved between them?"
+      "Did individual results improve, or did the membership of each group change?"
     ],
     [
       "Clusters and coincidences",
-      "How many chances did I have to find a pattern this striking?"
+      "How many different matches would have caught my attention?"
     ],
     [
       "Gambler’s fallacy",
-      "Can the last result change the odds of the next one?"
+      "Did anything about the next draw actually change?"
     ],
     [
       "Regression to the mean",
-      "After an unusually bad week, how much recovery should I expect anyway?"
+      "What happened after similar highs or lows when I changed nothing?"
     ],
     [
       "Luck and skill",
-      "Can the early winner keep winning against comparable rivals?"
+      "Can the winner repeat that performance against others with the same opportunities?"
     ],
     [
       "Illusion of control",
-      "Which part of the result can my action actually change?"
+      "How often does the same thing happen when I skip the ritual?"
     ],
     [
       "Outcome bias",
-      "Would I defend the same decision if another plausible outcome had occurred?"
+      "Would I still call this a good decision if the outcome had been worse?"
     ],
     [
       "Ambiguity aversion",
-      "How much am I willing to give up for odds I can put a number on?"
+      "What odds would make me switch, and can I find them out?"
     ],
     [
       "Rare shocks",
-      "Which unlikely event could wipe out all the small gains?"
+      "What could I lose all at once, and could I afford to replace it?"
     ],
     [
       "Denominator neglect",
@@ -200,175 +200,175 @@ const outline = {
   "Influence": [
     [
       "Social proof",
-      "How many people reached this conclusion independently?"
+      "How many people checked for themselves?"
     ],
     [
       "Groupthink",
-      "What objections would people voice in private?"
+      "What might people say about this plan in private?"
     ],
     [
       "False consensus",
-      "Have I asked anyone outside my circle how they feel?"
+      "Who have I actually asked, and whose preferences am I guessing?"
     ],
     [
       "Authority bias",
-      "Does this person’s expertise extend to this question?"
+      "What has this person done that would help them answer this particular question?"
     ],
     [
       "Halo effect",
-      "Which other qualities did I infer from one impressive detail?"
+      "Which of these qualities have I actually seen this person demonstrate?"
     ],
     [
       "Liking",
-      "Would I accept this offer from someone I found irritating?"
+      "Would I accept the same offer from a stranger?"
     ],
     [
       "Reciprocity",
-      "Would I have agreed before they did me a favor?"
+      "Would I have agreed to this request before the favor?"
     ],
     [
       "In-group favoritism",
-      "Would we judge this proposal differently with the other team’s name on it?"
+      "Would I apply the same rule if the other team did this?"
     ],
     [
       "Status and envy",
-      "Would I still resist hiring this person if my own standing were secure?"
+      "Would I still object if I knew my own position was secure?"
     ],
     [
       "Attribution error",
-      "What pressures might have made me act the same way?"
+      "How might someone else behave under the same pressure?"
     ],
     [
       "Self-serving bias",
-      "Do I take credit for wins and blame circumstances for losses?"
+      "Do I check for good luck when I win as carefully as I check for bad luck when I lose?"
     ],
     [
       "Social loafing",
-      "Does my effort change when nobody can see my contribution?"
+      "Could each of us say which part we’ve agreed to finish?"
     ],
     [
       "Misaligned incentives",
-      "What can someone do to hit the target while defeating its purpose?"
+      "How could someone earn this reward and still leave the problem unsolved?"
     ],
     [
       "Rewards and motivation",
-      "Will they still want to do it when the payments stop?"
+      "Will people still choose this activity when the rewards stop?"
     ],
     [
       "Strategic misrepresentation",
-      "What would the bidder gain by quoting a deadline they doubt?"
+      "What records could tell me what this person knew when they made the promise?"
     ],
     [
       "The sleeper effect",
-      "Do I still remember why I distrusted this claim when I first heard it?"
+      "Do I still remember why I doubted this claim when I first heard it?"
     ]
   ],
   "Value": [
     [
       "Sunk cost fallacy",
-      "Given what’s left to spend and gain, would I choose to continue today?"
+      "Which choice gives me the best result from today onward?"
     ],
     [
       "Effort justification",
-      "Would this feel as valuable if it had been easy to get?"
+      "Would I rate this as highly if it had taken ten minutes?"
     ],
     [
       "Cognitive dissonance",
-      "Did I change my standards after making a choice I can’t undo?"
+      "What have I learned since I chose, apart from the fact that I’m committed?"
     ],
     [
       "Endowment effect",
-      "If I didn’t own it, would I pay my asking price to get it?"
+      "Would I pay my asking price to get this if I didn’t already own it?"
     ],
     [
       "Loss aversion",
-      "What am I treating as the starting point for a gain or loss?"
+      "How much would I pay to gain the very thing I’m paying to keep?"
     ],
     [
       "Scarcity",
-      "Would I still want it if the shelf were full?"
+      "Would I still want this if the shelf were full?"
     ],
     [
       "Winner’s curse",
-      "If we’re all estimating the same value, what does being the highest bidder tell me?"
+      "If my price beats every other bid, which assumption should I check first?"
     ],
     [
       "House-money effect",
-      "Would I take the same risk with money from my paycheck?"
+      "Would I risk this amount if I’d earned it at work?"
     ],
     [
       "Opportunity cost",
-      "What else could I do with the same afternoon or the same money?"
+      "If I turn this down, what will I do with the time or money instead?"
     ],
     [
       "Keeping options open",
-      "What is it costing me to keep both plans alive?"
+      "What could happen before the deadline that would make me use the backup?"
     ],
     [
       "Choice overload",
-      "Would a shorter list help me compare what matters?"
+      "Which two requirements would let me narrow the list?"
     ],
     [
       "Default effect",
-      "Would I choose the preselected setting on a blank form?"
+      "What would I have picked if the form had opened with nothing selected?"
     ],
     [
       "Anticipated regret",
-      "Am I paying extra just to avoid imagining I chose wrong?"
+      "What might I regret about each choice, and how likely is it?"
     ],
     [
       "Acting and standing by",
-      "What harm could I do by stepping in, and what harm could I do by waiting?"
+      "What could go wrong if I do nothing, and how likely is it?"
     ],
     [
       "Decoy effect",
-      "Would I still pick the large size if the medium disappeared?"
+      "Would I choose the same thing if the worst deal disappeared?"
     ],
     [
       "Zero-price effect",
-      "Would I switch if both prices went up by a penny?"
+      "Would I switch if both prices went up by a quarter?"
     ]
   ],
   "Time": [
     [
       "Planning fallacy",
-      "How long did the last three similar projects actually take?"
+      "How long did the whole job take last time?"
     ],
     [
       "Exponential growth",
-      "What happens if the amount doubles three more times?"
+      "Am I adding the same amount each time or applying the percentage to the new total?"
     ],
     [
       "Present bias",
-      "Would I choose the smaller reward if both options were a month away?"
+      "What would I choose if both rewards were a week further away?"
     ],
     [
       "Procrastination",
-      "What discomfort do I escape by leaving this until tomorrow?"
+      "Which part am I avoiding, and what could I do about it in two minutes?"
     ],
     [
       "Unfinished tasks",
-      "Does writing down a next step help me set this aside?"
+      "What will I do next, and when will I do it?"
     ],
     [
       "Overconfidence",
-      "How often do my prediction ranges actually contain the result?"
+      "When I say I’m 90% sure, how often am I right?"
     ],
     [
       "Forecast quality",
-      "How well did this forecaster do against a simple baseline?"
+      "How often would a simple rule have beaten this forecast?"
     ],
     [
       "Limits of induction",
-      "What would have to stay the same for the old pattern to continue?"
+      "What has to stay the same for this pattern to continue?"
     ],
     [
       "Hedonic adaptation",
-      "How much of the delight will still be there on an ordinary Tuesday next year?"
+      "What will I still enjoy or use once this feels ordinary?"
     ],
     [
       "Expectations",
-      "Did my prediction change how I treated someone and therefore how they responded?"
+      "Did I give this person a fair chance to surprise me?"
     ],
     [
       "Hindsight bias",
@@ -376,7 +376,7 @@ const outline = {
     ],
     [
       "Reconstructed memory",
-      "Which details can I check against a message I wrote at the time?"
+      "Which details did I see myself, and which did I learn from someone else?"
     ],
     [
       "Peak–end rule",
@@ -384,7 +384,7 @@ const outline = {
     ],
     [
       "Rosy retrospection",
-      "Did I enjoy it this much while it was happening?"
+      "How did I describe the experience while it was happening?"
     ],
     [
       "Impact bias",
@@ -392,7 +392,7 @@ const outline = {
     ],
     [
       "Projection bias",
-      "Will I want this as much tomorrow as I do right now?"
+      "How much would I want on an ordinary day?"
     ]
   ]
 };

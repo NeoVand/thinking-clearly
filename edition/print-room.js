@@ -185,13 +185,13 @@
     for(const dir of [-1,1])rule(c,x+dir*(720-line/2),y+412,line,3);
     const rows=4, cols=Math.ceil(g.articles.length/rows);
     const stride=1460/cols;
-    // A fifth column needs smaller engravings. Center the artwork and
-    // caption together, keeping the same baselines across all four rows.
-    const size=Math.min(326,Math.floor(stride*.9));
+    // Keep the illustrations and both lines of explanation on the same
+    // baselines, including under a name that needs a second line.
+    const size=Math.min(294,Math.floor(stride*.85));
     let i=0;
     for(let row=0;row<rows;row++){
       const n=Math.ceil((g.articles.length-i)/(rows-row));
-      const top=y+480+row*477+(326-size)/2;
+      const top=y+480+row*477+(294-size)/2;
       for(let col=0;col<n;col++,i++){
         const center=x+(col-(n-1)/2)*stride;
         const left=center-size/2;
@@ -199,7 +199,9 @@
         stroke(c,left,top,size,size,ink,3);
         stroke(c,left-6,top-6,size+12,size+12,brass,1.8);
         c.fillStyle=ink;
-        lettering(c,g.articles[i].name,center,top+size+64,stride-12,91,'735 * Print',39,2,1.06,-.035);
+        const entry=g.articles[i];
+        lettering(c,entry.name,center,top+size+52,stride-10,74,'735 * Print',35,2,1.02,-.035);
+        lettering(c,entry.line,center,top+size+121,stride-16,54,'500 * News',23,2,1.11,-.01);
       }
     }
   }
@@ -245,7 +247,7 @@
     proof.className='screen-proof';
     proof.setAttribute('role','img');
     const visible=()=>proof.isConnected?proof:original();
-    const limit=full?12:5;
+    const limit=full?18:5;
     let zoom=1;
     // Browsers can drop entire lines of ink when shrinking a 6,000px
     // print to a phone. Resample once at the screen's physical resolution.
@@ -307,7 +309,7 @@
     easel.onlostpointercapture=()=>{drag=null};
     easel.onclick=e=>{
       if(moved||e.target!==visible())return;
-      const reading=full?2250:760;
+      const reading=full?3950:760;
       size(zoom>1?1:Math.max(1.5,reading/e.target.clientWidth),e.clientX,e.clientY);
     };
     const resize=new ResizeObserver(()=>size(zoom));
@@ -376,7 +378,7 @@
       sheet.hidden=true;
       sheet.setAttribute('role','img');
       sheet.setAttribute('aria-label',full?'All '+entries.length+' ideas. '+
-        sections.map(g=>g.family+'. '+g.articles.map(e=>e.name).join(', ')).join('. '):
+        sections.map(g=>g.family+'. '+g.articles.map(e=>e.name+'. '+e.line).join(' ')).join(' '):
         [e.name+'.',e.art,e.thought,e.idea].join(' '));
       say('Setting the type…',!easel.childElementCount);
       easel.setAttribute('aria-busy','true');

@@ -2,7 +2,7 @@
 @media screen and (max-width:680px),screen and (min-width:510px) and (max-width:960px) and (max-height:500px) and (orientation:landscape){
  :root{
    --bar:calc(clamp(48px,6.65svh,62px) + env(safe-area-inset-top));
-   --phone-dock:calc(clamp(55px,7.8svh,72px) + env(safe-area-inset-bottom));
+   --phone-dock:0px;--chart-foot:0px;
    --chart-gold:#9c6528;
    scroll-padding-bottom:var(--phone-dock);
  }
@@ -47,43 +47,21 @@
  #phone-tools nav{border:0;border-bottom:1px solid var(--rule-color);padding:0 0 7px;border-radius:0;width:min(83vw,330px)}
  #phone-tools nav a{min-width:44px;min-height:48px;font-size:16px}
  #phone-tools .share-notice{top:10px}
- /* Three equal destinations, above the home indicator. */
- #masthead header>nav{
-   position:fixed;inset:auto 0 0;z-index:2;
-   display:grid;grid-template-columns:repeat(3,1fr);gap:0;
-   height:var(--phone-dock);
-   border:0;border-radius:0;padding:0 2vw env(safe-area-inset-bottom);
-   background:var(--paper) var(--grain) center / 620px auto;
-   background-blend-mode:multiply;
-   box-shadow:0 -1px var(--chart-gold)
- }
- [data-theme=dark] #masthead header>nav{
-   background-image:var(--grain),linear-gradient(#eedcc8,#eedcc8);
-   background-blend-mode:difference,normal;background-size:560px auto,auto
- }
+ #masthead header>nav{border:0;border-radius:0}
  #masthead header>nav a{
-   height:100%;flex-direction:column;align-items:center;gap:.19em;padding-bottom:3px;
+   height:100%;align-items:center;gap:.19em;
    font:italic 650 clamp(16px,4.42vw,22px)/1 var(--display);letter-spacing:-.028em
  }
- #masthead header>nav svg.ink-mark{width:1.31em;height:1.31em}
- #masthead header>nav a:after{left:32%;right:32%;height:2.5px;bottom:8%}
- #masthead header>nav a+a:before{
-   content:"";position:absolute;left:-4px;top:calc(50% - 8px);
-   width:8px;height:16px;background:var(--chart-gold);
-   clip-path:polygon(50% 0,62% 41%,100% 50%,62% 59%,50% 100%,38% 59%,0 50%,38% 41%)
- }
- #masthead header>nav a:active{color:var(--accent)}
- #masthead header>nav a:focus-visible{outline-offset:-4px}
 
  /* The plate has its own horizon, lettering and compass rose. Its live
     engravings always sit on alpha, even on composited iOS animation layers. */
  .compass{
-    width:100%;max-height:none;height:calc(100dvh - var(--bar) - var(--phone-dock));
+    width:100%;max-height:none;height:calc(100dvh - var(--bar) - var(--chart-foot));
     min-height:max(452px,115vw);padding:0;
     grid-template:22.7% repeat(3,minmax(0,1fr)) 14.5% / repeat(2,minmax(0,1fr));
     gap:0;margin:0
  }
- body[data-mode=map] main{padding-bottom:var(--phone-dock)}
+ body[data-mode=map] main{padding-bottom:var(--chart-foot)}
  html[data-theme] .compass :is(.print,.cameo,.sky,.etching,.hub h1,.sun-eye,.sun-eye img){mix-blend-mode:normal}
  .compass .sky{mask-image:none}
  .pocket-chart{
@@ -134,10 +112,96 @@
  }
 }
 
+/* The chart runs behind the scallops. Reserve the whole binding for
+   scrolling lists, but keep the home indicator outside the printed face. */
+@media screen and (max-width:509px),screen and (max-width:680px) and (min-height:501px){
+ :root{
+   --phone-face:clamp(69px,min(21.5vw,11.8svh),108px);
+   --phone-dock:calc(var(--phone-face) + env(safe-area-inset-bottom));
+   --chart-foot:calc(.74 * var(--phone-face) + env(safe-area-inset-bottom))
+ }
+ #masthead header>nav{
+   --frame:var(--binding-day);--rim:27%;--seals:var(--seals-day);
+   --lacquer:#9c1d10;--line:#ffce70;--fade:22px;
+   position:fixed;inset:auto 0 0;z-index:2;
+   display:grid;grid-template-columns:28fr 33fr 39fr;
+   height:var(--phone-dock);gap:0;
+   padding:0 3.85vw env(safe-area-inset-bottom)
+ }
+ /* Soften the edge of a scrolling gallery, but keep the sea sharp. */
+ body[data-mode=map] #masthead header>nav{--fade:0px}
+ #masthead header>nav:after{
+   content:"";position:absolute;z-index:-2;pointer-events:none;
+   inset:calc(.16 * var(--phone-face) - var(--fade) * 1.6) 0 0;
+   background:var(--paper) var(--grain) center / 620px auto;background-blend-mode:multiply;
+   mask-image:linear-gradient(transparent,#000 calc(.09 * var(--phone-face) + var(--fade)))
+ }
+ /* The lacquer behind the plate keeps the links legible while it loads. */
+ #masthead header>nav:before{
+   content:"";position:absolute;z-index:-1;pointer-events:none;
+   inset:0 -.45vw env(safe-area-inset-bottom);
+   box-sizing:border-box;padding:calc(.22 * var(--phone-face)) 4%;
+   background:var(--lacquer) content-box;border-radius:99px;
+   border-image:var(--frame) 37% 0 34% fill / var(--rim) 0 stretch;
+   filter:drop-shadow(0 -1px 2px #1f0a0266)
+ }
+ #masthead header>nav a{
+   color:#fff0cb;text-shadow:0 1px 2px #310900;
+   font-size:min(4.65vw,calc(.225 * var(--phone-face)));
+   padding:calc(.05 * var(--phone-face)) 0 0;gap:.25em
+ }
+ #masthead header>nav svg.ink-mark{
+   display:block;flex:none;width:1.76em;height:1.76em;
+   background:var(--seals) var(--seal,0%) center / 300% 100% no-repeat;
+   filter:drop-shadow(0 1px 1px #280700a6)
+ }
+ #masthead header>nav svg.ink-mark>*{display:none}
+ #masthead header>nav a[href="#posters"]{--seal:50%}
+ #masthead header>nav a[href="#life"]{--seal:100%}
+ #masthead header>nav a+a:before{
+   content:"";position:absolute;left:0;top:52.5%;transform:translate(-50%,-50%);
+   width:1px;height:39%;background:linear-gradient(transparent,#ffcf77 18% 82%,transparent)
+ }
+ #masthead header>nav a:after{
+   left:24%;right:24%;bottom:24%;height:2px;border-radius:50%;transform-origin:center;
+   background:linear-gradient(90deg,transparent,var(--line) 24%,#fff4bd,var(--line) 76%,transparent);
+   box-shadow:0 0 6px var(--line);animation:none
+ }
+ #masthead header>nav a:not([aria-current=page]):after{transform:scaleX(0)}
+ #masthead header>nav a[aria-current=page]{color:#fff9e6}
+ #masthead header>nav a:active svg{scale:.91}
+ #masthead header>nav a:focus-visible{outline:2px solid #ffe7a9;outline-offset:-5px;border-radius:1.3em}
+ [data-theme=dark] #masthead header>nav{
+   --frame:var(--binding-night);--rim:20%;--seals:var(--seals-night);--lacquer:#061626;--line:#ff4e20;
+   grid-template-columns:repeat(3,1fr);padding-inline:6vw
+ }
+ [data-theme=dark] #masthead header>nav:after{
+   background-image:var(--grain),linear-gradient(#eedcc8,#eedcc8);
+   background-blend-mode:difference,normal;background-size:560px auto,auto
+ }
+ [data-theme=dark] #masthead header>nav a{
+   flex-direction:column;gap:.05em;font-size:min(4.35vw,calc(.215 * var(--phone-face)));
+   padding-top:.1em;text-shadow:0 1px 2px #000
+ }
+ [data-theme=dark] #masthead header>nav svg.ink-mark{width:1.53em;height:1.53em}
+ [data-theme=dark] #masthead header>nav a+a:before{
+   width:.72em;height:1.54em;top:50%;background:radial-gradient(#fff0be,#edac4e 40%,#ac6724);
+   clip-path:polygon(50% 0,60% 42%,100% 50%,60% 58%,50% 100%,40% 58%,0 50%,40% 42%)
+ }
+ [data-theme=dark] #masthead header>nav a:after{bottom:16%}
+ @media(prefers-reduced-motion:no-preference){
+   html[data-motion=on] #masthead header>nav a[aria-current=page] svg{animation:seal-settle .5s ease-out}
+ }
+}
+@keyframes seal-settle{
+ from{rotate:-12deg;scale:.88}
+ 55%{rotate:4deg;scale:1.06}
+}
+
 /* In landscape the thumb rail shares the top line. The six links flank
    a separately cut panoramic plate, leaving its central lettering clear. */
 @media screen and (min-width:510px) and (max-width:960px) and (max-height:500px) and (orientation:landscape){
- :root{--phone-dock:0px;--bar:calc(49px + env(safe-area-inset-top))}
+ :root{--bar:calc(49px + env(safe-area-inset-top))}
  header{
     grid-template-columns:auto 1fr auto;
     padding-inline:max(2vw,env(safe-area-inset-left)) max(1vw,env(safe-area-inset-right))
@@ -153,7 +217,7 @@
  }
  #masthead header>nav a{flex-direction:row;min-width:44px;min-height:44px;font-size:clamp(15px,2.3vw,20px);padding-bottom:0}
  #masthead header>nav a+a:before{content:none}
- #masthead header>nav a:after{left:0;right:0}
+ #masthead header>nav a:after{height:2.5px;bottom:8%}
  #masthead header>nav svg.ink-mark{width:1.04em;height:1.04em}
  .compass{
    min-height:238px;grid-template:4% repeat(3,minmax(0,1fr)) 12% / 35% 30% 35%;

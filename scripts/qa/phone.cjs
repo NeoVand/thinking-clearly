@@ -6,11 +6,55 @@ const {chromium,webkit}=require(require.resolve('playwright',{paths:[
 ]}));
 const safari=process.argv.includes('--webkit');
 const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
-const sizes=[[365,640],[640,365],[320,568],[568,320],[375,667],[390,844],[844,390],[393,659],[430,932],[932,430],[540,740],[390,844]];
+const sizes=[[365,640],[640,365],[320,568],[568,320],[375,667],[390,844],[844,390],[393,659],[430,932],[932,430],[540,740],[390,844,34]];
 (async()=>{
  const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome'});
  try{
   const p=await browser.newPage({hasTouch:true,isMobile:true,deviceScaleFactor:2,viewport:{width:365,height:640},reducedMotion:'reduce'});
+  // Exercise a home indicator on the final portrait size and throughout the reading flow.
+  const cdp=safari?null:await p.context().newCDPSession(p);
+  let bottom=0;
+  const checkNav=async(active,binding)=>{
+    const issues=await p.locator('header nav').evaluate(async(nav,{active,binding,bottom})=>{
+      const errors=[],frame=getComputedStyle(nav,'::before'),fixed=getComputedStyle(nav).position==='fixed';
+      const links=[...nav.querySelectorAll('a')];
+      if(links.map(a=>a.hash).join()!=='#map,#posters,#life')errors.push('destinations');
+      const current=links.filter(a=>a.matches('[aria-current="page"]'));
+      if(active && (current.length!==1||current[0].hash!=='#'+active))errors.push('current tab');
+      if(!binding){
+        if(fixed||frame.content!=='none')errors.push('unexpected bottom frame');
+        return errors;
+      }
+      if(!fixed||frame.content==='none'||frame.display==='none')errors.push('missing bottom frame');
+      const art=async(source,name)=>{
+        const src=source.match(/url\("([^"]+)"\)/)?.[1];
+        if(!src?.includes('/art/phone/'+name+'-'+binding+'.webp'))return errors.push('missing '+binding+' '+name);
+        const image=new Image();
+        image.src=src;
+        await image.decode();
+      };
+      const seals=links.map(a=>getComputedStyle(a.querySelector('svg')));
+      await Promise.all([art(frame.borderImageSource,'binding'),art(seals[0].backgroundImage,'seals')]);
+      if(new Set(seals.map(s=>s.backgroundPosition)).size!==3)errors.push('repeated seal');
+      for(const a of links){
+        // Measure the text itself, since the whole anchor can fit while its label wraps.
+        const range=new Range();
+        range.selectNodeContents(a.lastChild);
+        const label=range.getBoundingClientRect(),icon=a.querySelector('svg').getBoundingClientRect(),box=a.getBoundingClientRect();
+        // A DOM range includes font extents beyond the flex item's line box.
+        const lineTop=label.top+(label.height-parseFloat(getComputedStyle(a).lineHeight))/2;
+        const overlap=icon.right>label.left && icon.bottom>lineTop+1;
+        if(range.getClientRects().length!==1 || overlap || label.left<box.left+4 || label.right>box.right-4 ||
+           label.bottom>box.bottom+1 || icon.top<box.top-1 || icon.left<box.left+4)errors.push(a.hash+' fit');
+        if(box.bottom>innerHeight-bottom+1)errors.push(a.hash+' unsafe');
+        for(const r of [icon,label]){
+          if(!a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))errors.push(a.hash+' obstructed');
+        }
+      }
+      return errors;
+    },{active,binding,bottom});
+    assert.deepEqual(issues,[],(active||'article')+' '+p.viewportSize().width+'px '+issues);
+  };
   const errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   p.setDefaultTimeout(8000);
@@ -25,8 +69,12 @@ const sizes=[[365,640],[640,365],[320,568],[568,320],[375,667],[390,844],[844,39
   await p.evaluate(()=>document.fonts.ready);
   for(const ink of ['star','sun']){
     if(ink==='sun')await p.locator('#theme').tap();
-    for(const [width,height] of sizes){
+    for(const [width,height,inset=0] of sizes){
       await p.setViewportSize({width,height});
+      if(cdp&&bottom!==inset){
+        bottom=inset;
+        await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{top:bottom?47:0,bottom}});
+      }
       const bg=ink+(width>height?'scape':'chart');
       await p.locator('.pocket-chart[src*="'+bg+'"]:not([data-waiting])').waitFor();
       await p.waitForFunction(()=>document.querySelectorAll('.cameo img:not([data-waiting])').length===6);
@@ -54,20 +102,31 @@ const sizes=[[365,640],[640,365],[320,568],[568,320],[375,667],[390,844],[844,39
         return errors;
       });
       assert.deepEqual(issues,[],bg+' '+width+'×'+height+' '+issues);
+      await checkNav('map',width>height?null:ink==='sun'?'day':'night');
     }
   }
   await p.locator('.t0.door').tap();
   await p.locator('.chapter .family-title').waitFor();
+  await checkNav('posters','day');
   await p.locator('.broadside').first().tap();
   await p.locator('dialog.detail[open]').waitFor();
   assert.ok(await p.locator('#share').isVisible());
   await p.locator('#more').tap();
+  await checkNav(null,null);
   await p.locator('#phone-tools nav [href="#life"]').tap();
   await p.locator('.vignette').first().waitFor();
+  await checkNav('life','day');
+  await p.locator('header nav [href="#posters"]').tap();
+  await p.locator('.broadside').first().waitFor();
+  await checkNav('posters','day');
+  await p.locator('header nav [href="#life"]').tap();
+  await p.locator('.vignette').first().waitFor();
   await p.evaluate(()=>window.scrollBy(0,900));
+  await checkNav('life','day');
   await p.locator('header nav [href="#map"]').tap();
   await p.locator('.compass').waitFor();
+  await checkNav('map','day');
   assert.deepEqual(errors,[]);
-  console.log(safari?'WebKit':'Chrome','verified mobile heading fallback, 24 map layouts, tap targets, rotation, and reading navigation.');
+  console.log(safari?'WebKit':'Chrome','verified mobile heading fallback, 24 map layouts, day and night frames, tap targets, rotation, and reading navigation.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

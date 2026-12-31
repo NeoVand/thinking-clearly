@@ -36,7 +36,13 @@ async function convert(name,{film=false,maxWidth}={}) {
   const source=path.join(art,name+(film?'.gif':'.webp'));
   const destination=path.join(output,name+'.webp');
   const input=sharp(source,{animated:film});
-  const {pageHeight,delay}=await input.metadata();
+  const {pageHeight,delay,hasAlpha}=await input.metadata();
+  if(!film && hasAlpha && !maxWidth){
+    // The two clock prints are supplied on transparent stock.
+    fs.mkdirSync(path.dirname(destination),{recursive:true});
+    fs.copyFileSync(source,destination);
+    return;
+  }
   if(maxWidth)input.resize({width:maxWidth,withoutEnlargement:true});
   const {data,info:{width,height}}=await input.ensureAlpha().raw().toBuffer({resolveWithObject:true});
   removeMatte(data,/night|nocturne/.test(name));

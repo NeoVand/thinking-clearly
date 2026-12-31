@@ -13,7 +13,7 @@
     close:'M4.4 2.7 12 10.2 19.8 2.6 21.5 4.5 13.9 12 21.5 19.5 19.7 21.4 11.9 13.9 4.4 21.6 2.5 19.7 10.1 12 2.5 4.6Z'
   };
   const mark=name=>`<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="${marks[name]}"/></svg>`;
-  const publicURL=e=>home+'ideas/'+encode(e.id)+'/';
+  const publicURL=e=>e.exampleURL||home+'ideas/'+encode(e.id)+'/';
 
   const trigger=document.getElementById('share');
   const kit=trigger.closest('.share-kit'), notice=kit.querySelector('.share-notice');
@@ -26,10 +26,13 @@
 
   // One masthead travels between the gallery and the article dialog. A
   // clipboard request or device share can finish after the reader moves on.
-  window.syncShare=idea=>{
+  window.syncShare=(idea,example=-1)=>{
     close();
-    entry=idea;
-    trigger.title=idea?'Share this idea':'Share this page';
+    entry=example<0?idea:{
+      name:idea.cases[example][0],line:idea.line,
+      exampleURL:home+'#life/'+idea.id+'/case-'+(example+1)
+    };
+    trigger.title=example>=0?'Share this example':idea?'Share this idea':'Share this page';
     trigger.setAttribute('aria-label',trigger.title);
     if(idea)trigger.setAttribute('aria-expanded','false');
     else trigger.removeAttribute('aria-expanded');
@@ -47,7 +50,7 @@
     const action=(key,label)=>`<button type="button" data-share="${key}">${key==='share'?shareMark:mark(key)}${label}</button>`;
     return `<section class="share-options" id="share-options" aria-labelledby="share-title">
       <div class="share-heading">
-        <h2 id="share-title">Share this idea</h2>
+        <h2 id="share-title">${trigger.title}</h2>
         <button type="button" data-share="close" aria-label="Close sharing">${mark('close')}</button>
       </div>
       <p class="share-name">${escapeText(e.name)}</p>
@@ -91,7 +94,7 @@
       field.type='url';
       field.value=url;
       field.readOnly=true;
-      field.setAttribute('aria-label',entry?'Link to this idea':'Link to this page');
+      field.setAttribute('aria-label',entry?.exampleURL?'Link to this example':entry?'Link to this idea':'Link to this page');
       options.append(field);
     }
     field.focus();
@@ -147,7 +150,7 @@
       if(!entry)return send('share');
       show(panel(entry));
       // Request a preview only on the published origin and only on demand.
-      if(location.href.startsWith(home)&&matchMedia('(min-height:680px)').matches){
+      if(!entry.exampleURL&&location.href.startsWith(home)&&matchMedia('(min-height:680px)').matches){
         const label=kit.querySelector('.share-name');
         label.classList.add('preview-slot');
         const image=new Image(1200,630);

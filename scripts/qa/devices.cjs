@@ -110,6 +110,10 @@ async function run(){
         const [first,second]=sheet.querySelectorAll('.case');
         const flip=sheet.querySelector('.turn-scene');
         if(!first.clientHeight)result.push('missing first case '+title);
+        const current=atlas.find(e=>e.name===title);
+        if(sheet.querySelector('.lesson p')?.textContent!==current.history ||
+           sheet.querySelectorAll('.history-links a').length!==current.historySources.length)
+          result.push('missing history or citations '+title);
         if(innerWidth>1040){
           if(second.clientHeight||!flip.clientHeight)result.push('first scene '+title);
           flip.click();

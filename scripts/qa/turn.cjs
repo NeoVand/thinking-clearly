@@ -150,7 +150,8 @@ fs.mkdirSync(folder,{recursive:true});
       const choice=p.locator('.finder a[href="#posters/confirmation/case-1"]');
       await choice.locator('img').evaluate(i=>i.decode());
       await click(choice);
-      await page('confirmation');
+      await p.waitForFunction(()=>selected?.id==='confirmation'&&
+        document.querySelector('dialog[open] .vignette-page h1')?.textContent===lookup.confirmation.cases[0][0]);
       assert.ok(await p.evaluate(()=>!!document.activeElement.closest('.case')));
       await after('open');
       await p.keyboard.press('/');

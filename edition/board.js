@@ -6,7 +6,7 @@ const modes = ['map','posters','life'];
 const views = ['Map','Posters','Examples'];
 // The single-file edition supplies an offline resolver for the same illustrations.
 // Keep each revised animation and its resting print on the same cache key.
-const asset = window.resolvePlate || (path=>path+'?edition='+(path.startsWith('art/frontispieces/')?14:/night[013]\.(gif|webp)$/.test(path)?7:6));
+const asset = window.resolvePlate || (path=>path+'?edition='+(path.startsWith('art/frontispieces/')?14:/(?:night[013]|confirmation)\.(gif|webp)$/.test(path)?7:6));
 function img(file,alt='',cls='') {
   const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
   const wide=typeof file==='string'&&file.startsWith('wide');
@@ -15,6 +15,10 @@ function img(file,alt='',cls='') {
   return `<img data-motion="${file}" class="${cls}" ${cls==="thumbnail"?'loading="lazy" decoding="async"':""} ${choices} src="${url}" alt="${escapeText(alt)}" draggable="false">`;
 }
 document.documentElement.style.setProperty('--grain','url("'+asset('art/ornaments/paper.webp')+'")');
+const phoneNav=header.querySelector('nav');
+for(const plate of ['binding-day','binding-night','seals-day','seals-night']){
+  phoneNav.style.setProperty('--'+plate,'url("'+asset('art/phone/'+plate+'.webp')+'")');
+}
 const etching=name=>asset('art/atelier/'+name+'.webp');
 for(let i=0;i<9;i++){
  document.documentElement.style.setProperty('--edge'+i,'url("'+etching('edge'+i)+'")');
@@ -116,12 +120,12 @@ const nightSubjects=[
  'A blue die with gold pips and one red dot tumbles in the dark.'
 ];
 const shortLines=[
- 'We go easy on evidence we like.',
- 'A crowd can copy one hunch.',
- 'The first price sticks.',
- 'We stay because we paid.',
- 'Our calendar forgets delays.',
- 'The dice don’t remember.'
+ 'We favor evidence that agrees with us.',
+ 'We assume the crowd knows best.',
+ 'A first price shapes our estimate.',
+ 'We keep spending to justify past costs.',
+ 'We forget to allow for delays.',
+ 'A losing streak can make a win feel due.'
 ];
 function drawMap(){
   const doors=sections.map(({id,index,lead,family,articles})=>`
@@ -192,7 +196,7 @@ const directory=()=>`<div class="columns">${sections.map(g=>`<section class="col
 const searchEntries=atlas.map(e=>({
   e,name:normalize(e.name),family:normalize(e.family),
   cases:e.cases.map(c=>normalize(c[0])),
-  text:normalize([e.name,e.family,e.line,e.thought,e.question,e.idea,e.action,e.limit,...e.cases.flatMap(c=>c.slice(0,2))].join(' '))
+  text:normalize([e.name,e.family,e.line,e.thought,e.question,e.idea,e.action,e.history,...e.cases.flatMap(c=>c.slice(0,2))].join(' '))
 }));
 function searchResults(query){
   const terms=query.split(/\s+/);
@@ -334,6 +338,10 @@ function study(e){
  return printSpread(e,readingOrder(e));
 }
 function turnBy(step){
+ if(dialog.querySelector('.vignette-page')){
+   dialog.querySelector('.next-scene').click();
+   return;
+ }
  const list=readingOrder(selected);
  if(list.length>1)pageTo(pathFor(list[(list.indexOf(selected)+step+list.length)%list.length]));
 }
@@ -413,30 +421,23 @@ function render(immediate=false){
     paintWall();
     window.scrollTo(0,0);
   }
-  document.title=selected?selected.name+' — Second Look':(mode==='map'?'Second Look — How we fool ourselves':label()+' — Second Look');
-  window.syncShare(selected);
+  const scene=selected && location.hash.match(/\/case-([12])$/);
+  const example=scene?Number(scene[1])-1:-1;
+  const title=scene?selected.cases[example][0]:selected?.name;
+  document.title=title?title+' — Second Look':(mode==='map'?'Second Look — How we fool ourselves':label()+' — Second Look');
+  window.syncShare(selected,example);
   window.syncPocket(!!selected);
   if(selected){
    if(!dialog.open)lastFocus=document.activeElement;
-   openSheet(study(selected));
-   window.experiments?.mount(dialog,selected.id);
+   openSheet(scene?printExample(selected,example):study(selected));
+   if(!scene)window.experiments?.mount(dialog,selected.id);
    // Back from an illustrated recommendation returns to that link, including
    // the open research notes and the scene the reader was comparing.
    const bookmark=history.state?.reader;
-   const example=mode==='posters'&&location.hash.split('/')[2];
-   if(!bookmark && /^case-[12]$/.test(example)){
-     const index=Number(example.slice(-1))-1;
-     if(index && innerWidth>1040)dialog.querySelector('.turn-scene').click();
-     const scene=dialog.querySelectorAll('.case')[index];
-     const name=scene.querySelector('h3');
-     name.tabIndex=-1;
-     name.focus({preventScroll:true});
-     scene.scrollIntoView({block:'center',behavior:'instant'});
-   }
-   if(bookmark?.id===selected.id){
+   if(!scene&&bookmark?.id===selected.id){
      dialog.querySelector('details').open=bookmark.notes;
      if(bookmark.second)dialog.querySelector('.turn-scene').click();
-     const link=dialog.querySelectorAll('.link-idea')[bookmark.index];
+     const link=dialog.querySelectorAll(bookmark.case?'.casebook .case':'.link-idea')[bookmark.index];
      link?.focus({preventScroll:true});
      if(bookmark.width===innerWidth)dialog.scrollTop=bookmark.scroll;
      else link?.scrollIntoView({block:'center'});
@@ -457,6 +458,7 @@ function pageTo(hash){
   render();
 }
 function dismiss(){
+ if(history.state?.fromStory&&dialog.querySelector('.vignette-page'))return history.back();
  if(selected){history.replaceState(null,'',backURL());render()}
  else dialog.close();
 }
@@ -479,7 +481,7 @@ document.getElementById('about').addEventListener('click',()=>{
   <img class="reader" alt="A cat in red spectacles studies an open book." src="${etching('reader')}">
   <h1 id="dialog-title">Second Look</h1>
   <p>Why does a long queue make ice cream taste better before you’ve tried it? Why does a bargain feel so expensive the next morning? Start with any of the six families on the Map.</p>
-  <p>Each of the ${atlas.length} prints opens two everyday scenes, a check you can try and an exception. The scenes are invented. Research notes link to the evidence behind each idea.</p>
+  <p>Each of the ${atlas.length} ideas includes two illustrated examples, a short history and a decision you can try. The everyday scenes are fictional. The history and research notes link to published sources.</p>
   <p>Use the arrow keys to turn pages, Escape to close a story and / to search. On a touchscreen, swipe across a story to turn the page.</p>
   <a href="#posters" data-dismiss class="browse">Browse the collection</a>`;
  if(!dialog.open)return openSheet(markup,true);
@@ -516,15 +518,27 @@ window.addEventListener('keydown',ev=>{
 });
 dialog.addEventListener('cancel',ev=>{ev.preventDefault();dismiss()});
 dialog.addEventListener('click',ev=>{
-  const link=ev.target.closest('.link-idea');
-  if(link&&selected&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey){
+  if(ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;
+  const sceneLink=ev.target.closest('.next-scene,.scene-idea');
+  if(sceneLink){
     ev.preventDefault();
+    if(sceneLink.matches('.next-scene')){
+      history.replaceState(history.state,'',sceneLink.hash);
+      render();
+    }else if(history.state?.fromStory)history.back();
+    else pageTo(sceneLink.hash);
+    return;
+  }
+  const link=ev.target.closest('.link-idea,.casebook .case');
+  if(link&&selected){
+    ev.preventDefault();
+    const scene=link.matches('.case');
     const reader={id:selected.id,width:innerWidth,scroll:dialog.scrollTop,
-      index:[...dialog.querySelectorAll('.link-idea')].indexOf(link),
+      case:scene,index:[...dialog.querySelectorAll(scene?'.casebook .case':'.link-idea')].indexOf(link),
       notes:dialog.querySelector('details').open,
       second:!!dialog.querySelector('.other-scene')};
     history.replaceState({reader},'',location.href);
-    history.pushState(null,'',link.hash);
+    history.pushState(scene?{fromStory:true}:null,'',link.hash);
     render();
     return;
   }

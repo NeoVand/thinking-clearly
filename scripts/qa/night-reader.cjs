@@ -115,6 +115,8 @@ const url=home+'?theme=dark#posters/';
           for(const button of buttons){
             const y=button.offsetTop;
             button.click();
+            const practice=exp.querySelector('.exp-practice');
+            if(!practice?.offsetHeight||practice.textContent!==lookup[id].action)throw Error('Missing practical step for '+id);
             if(!button.matches('[aria-pressed=true]')||Math.abs(button.offsetTop-y)>1)throw Error('Moved choice for '+id);
             if([exp,button,exp.querySelector('.exp-answer')].some(el=>el.scrollWidth>el.clientWidth+2))throw Error('Exercise overflow for '+id);
             replies.add(exp.querySelector('.exp-answer').textContent.trim());

@@ -68,7 +68,7 @@
       }
       for(const e of activeList){
         const title=rank(e.name,terms);
-        const detail=[e.line,e.thought,e.question,e.idea,e.action,e.limit].find(s=>matchesWords(normalize(s),terms));
+        const detail=[e.line,e.thought,e.question,e.idea,e.history,e.action].find(s=>matchesWords(normalize(s),terms));
         let scenario=false;
         e.cases.forEach(([name,text],i)=>{
           if(!matchesWords(normalize(name+' '+text),terms))return;

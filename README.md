@@ -4,13 +4,13 @@
 
 [![The map, the octopus gallery, a reading spread and the harborside Examples page](docs/reading-edition.webp)](https://neovand.github.io/thinking-clearly/#posters)
 
-An illustrated field guide to 96 ways we fool ourselves. Six illustrations lead to families of thinking traps. Each family leads to 16 ideas. Each entry opens with a plain-language definition, followed by two everyday scenes, an exception, a practical check and research notes.
+An illustrated field guide to 96 ways we fool ourselves. Six illustrations lead to families of thinking traps. Each family leads to 16 ideas. Each entry opens with a plain-language explanation and includes two illustrated examples, a short history, an optional exercise and research notes. Historical accounts identify early evidence or a documented milestone. The name of an idea often came later.
 
 ## On a phone
 
 [![The star chart, poster gallery, examples and reading view on a phone](docs/phone.webp)](https://neovand.github.io/thinking-clearly/#map)
 
-Tap a drawing to follow its question. The map has four [illustrated skies](art/edition/mobile), one for each combination of portrait or landscape and daylight or night. On small screens the six moving prints use transparent WebP frames. Map, Posters and Examples sit at the bottom in portrait and beside the brand in landscape. In an article, open **More** for those links or tap **Next** to keep reading.
+Tap a drawing to follow its question. The map has four [illustrated skies](art/edition/mobile), one for each combination of portrait or landscape and daylight or night. On small screens the six moving prints use transparent WebP frames. In portrait, Map, Posters and Examples sit inside a red and gold frame in daylight and a starry blue one at night. In landscape they move beside the brand. In an article, open **More** for those links or tap **Next** to keep reading.
 
 The web manifest and eye icon support a Home Screen shortcut. Run `node scripts/phone-icon.cjs` to render the icons from the masthead, and `node scripts/motion/phone.cjs` to export transparent artwork after changing the source prints.
 
@@ -27,8 +27,8 @@ The six [night map illustrations and prompts](art/edition/twilight/) use gold, v
 ## Explore the guide
 
 - [**Posters**](https://neovand.github.io/thinking-clearly/#posters) pairs each print with a thought, a name and a plain-language explanation. Filter by family or switch to **Index**. Open an illustration to read the article, or choose **View print** to zoom, print or save an individual poster at 2400 × 3600 pixels.
-- **All in one poster** gathers the six families in matching 4 × 4 grids on a single sheet, even when browsing one family. Download the PNG at 4800 × 6000 pixels on desktop or 3200 × 4000 on touch and low-memory devices. Opening the source HTML directly from disk supports printing. Use the live or standalone edition for PNG downloads.
-- [**Examples**](https://neovand.github.io/thinking-clearly/#life) shows all 96 situations on a single page. Try **Guess the bias** for three choices per scene, a short explanation and a running score. Your answers and reading position survive switches between the quiz and the examples. Use **Next unanswered** at the end to pick up a skipped question.
+- **All in one poster** gathers the six families in matching 4 × 4 grids on a single sheet, even when browsing one family. Each illustration has a title and a two-line explanation. Tap the sheet to read a section up close. Download the PNG at 4800 × 6000 pixels on desktop or 3200 × 4000 on touch and low-memory devices. Opening the source HTML directly from disk supports printing. Use the live or standalone edition for PNG downloads.
+- [**Examples**](https://neovand.github.io/thinking-clearly/#life) shows one situation for each of the 96 ideas. Open any [scene](https://neovand.github.io/thinking-clearly/#life/confirmation/case-1) for the full illustration and story. Switch to its companion example, share a link to the exact scene, or follow the illustrated link to the idea. Try **Guess the bias** for three choices per scene, a short explanation and a running score. Your answers and reading position survive switches between the quiz and the examples. Use **Next unanswered** at the end to pick up a skipped question.
 
 [![All 96 ideas on one poster, with sixteen prints per family](docs/collection.webp)](https://neovand.github.io/thinking-clearly/#posters)
 
@@ -36,7 +36,7 @@ The six [night map illustrations and prompts](art/edition/twilight/) use gold, v
 
 Follow any family from the map, search or gallery. On either wall, focus a card and use the left and right arrow keys to move between neighbors. Each chapter opens with a question, an illustrated title and the number of ideas in that family. Switch between **Gallery** and **Index** to see full prints or a compact illustrated list. The numbers in each chapter match the full index. The links at the bottom take you to adjacent chapters or to posters and examples from that family.
 
-Press **/** to search by idea, family or situation. Try “camera” or “second opinion”. Pick an illustrated result with the arrow keys and Enter. Escape closes suggestions. In a story, use arrow keys or swipe to turn pages. On a wide screen, use the arrow beside **In real life** to switch between the two stories. Smaller screens show both. Every article has a **Test yourself** link to a hands-on experiment or a short decision with feedback.
+Press **/** to search by idea, family, situation or a name from the history notes. Try “camera” or “second opinion”. Pick an illustrated result with the arrow keys and Enter. Escape closes suggestions. In a story, use arrow keys or swipe to turn pages. On a wide screen, use the arrow beside **In real life** to switch between the two stories. Smaller screens show both. Tap either scene to enlarge it. **Try it yourself** opens a hands-on exercise or a short decision. The practical step appears after your first response.
 
 Below Research notes, **See also** connects each article to three other stories. Follow a link and use your browser’s Back button to return to the same place. **Share** gives each idea a stable public link, such as [Sunk cost fallacy](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/), with a [large illustrated preview](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/card.jpg).
 

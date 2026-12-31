@@ -57,7 +57,7 @@ for(const [group,topics] of Object.entries(outline)){
   unique('id',id,name);
   families.set(id,group);
   check(question?.length>7,name+' · question');
-  const fields={line:17,idea:48,thought:14,action:40,limit:48,note:75};
+  const fields={line:17,idea:48,thought:14,action:40,limit:48,note:75,history:62};
   for(const [key,max] of Object.entries(fields)){
     const text=e[key];
     check(text&&typeof text==='string'&&text.trim()===text&&!/\b(?:undefined|draft|TBD|Lorem|Dobelli)\b|[<>]/i.test(text),name+' · '+key);
@@ -73,7 +73,9 @@ for(const [group,topics] of Object.entries(outline)){
    validateArt(e.spots[i],a,name);
   });
   check(e.sources.length>0,name+' · research');
-  for(const [title,href] of e.sources){
+  check(e.historySources?.length>0,name+' · historical reference');
+  check(e.line.length<=83,name+' · two-line poster caption');
+  for(const [title,href] of [...e.sources,...e.historySources]){
     references++;
     check(title.length>4&&/^https:\/\//.test(href)&&URL.canParse(href),name+' · bad reference '+href);
     links.add(href);
