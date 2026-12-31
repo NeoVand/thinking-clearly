@@ -975,8 +975,8 @@
     ]
   },
   "The sleeper effect": {
-    "line": "A claim can grow more persuasive as its warning fades from memory.",
-    "idea": "You hear a striking claim from a source you distrust. Months later the claim still comes to mind, but the warning no longer comes with it. The claim can seem more convincing even without new evidence.",
+    "line": "A claim can grow more persuasive as a warning loses its influence.",
+    "idea": "An article makes a strong case, then discloses who paid for it. You’re skeptical at first. Weeks later the argument still seems strong, but the disclosure carries less weight. You might even remember the sponsor and forget which article it paid for.",
     "thought": "“I’m sure I read a study about that pillow.”",
     "cases": [
       [

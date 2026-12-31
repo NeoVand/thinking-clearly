@@ -1,0 +1,637 @@
+{
+  "planning": {
+    "title": "What if even your worst guess is too early?",
+    "paragraphs": [
+      "At the University of Waterloo, 37 students predicted when they would finish their theses. Researchers also asked how long it would take if everything went wrong. Fewer than half finished even by that pessimistic date. For the 33 students who finished before the study ended, the best guess averaged 34 days. Actual time averaged 56.[1]",
+      "Why didn’t experience rescue them? In another experiment, explicitly connecting past projects to the current prediction helped.[1] But there’s a second problem. A review found that people sometimes remember earlier jobs as shorter than they were. A perfectly sincere estimate can start from a faulty record.[2]",
+      "Try a small audit. If you remember writing a report in two days, check the date of the first draft and the last correction. Then list the steps in the next report. In experiments on formatting a document and preparing food, spelling out the parts made estimates longer and closer to the actual times.[3] A list can recover missing work. A calendar can recover missing days."
+    ],
+    "sources": [
+      [
+        "Buehler, Griffin & Ross (1994)",
+        "Thesis deadlines and the use of past experience",
+        "https://web.mit.edu/curhan/www/docs/Articles/biases/67_J_Personality_and_Social_Psychology_366%2C_1994.pdf"
+      ],
+      [
+        "Roy, Christenfeld & McKenzie (2005)",
+        "A review of memory for how long tasks took",
+        "https://pubmed.ncbi.nlm.nih.gov/16187856/"
+      ],
+      [
+        "Kruger & Evans (2004)",
+        "Breaking complex tasks into parts before estimating",
+        "https://doi.org/10.1016/j.jesp.2003.11.001"
+      ]
+    ]
+  },
+  "exponential-growth": {
+    "title": "Which is easier to guess, the size or the date?",
+    "paragraphs": [
+      "Give people the first few years of a rising pollution index and ask where it will be several years later. In a classic set of experiments, many forecasts fell far short. Plotting the numbers on a graph still left people with a difficult mental job. They had to imagine how quickly the line would bend beyond the edge of the page.[1]",
+      "In a later experiment, 459 students at Swiss universities received different versions of a hypothetical outbreak. For one fast growth scenario, the correct total after 30 days was about a million. With a percentage growth rate, the middle estimate was 15,000. With a doubling time it was 256,000. Other students answered a different question. How many days until a million? With either format, the middle answer was 30 days.[2]",
+      "Similar errors turn up in experiments with compound interest.[3] Try turning a question about size into one about time. If a photo archive doubles every year, how many doublings fit on a drive eight times its size? Three. Now ask what could change that doubling time."
+    ],
+    "sources": [
+      [
+        "Wagenaar & Sagaria (1975)",
+        "Forecasts from numbers and graphs",
+        "https://doi.org/10.3758/BF03204114"
+      ],
+      [
+        "Schonger & Sele (2020)",
+        "Randomized test of four ways to describe growth",
+        "https://doi.org/10.1371/journal.pone.0242839"
+      ],
+      [
+        "Levy & Tasoff (2016)",
+        "Measuring errors in compound growth with paid tasks",
+        "https://doi.org/10.1111/jeea.12149"
+      ]
+    ]
+  },
+  "present-bias": {
+    "title": "Does tonight count as now?",
+    "paragraphs": [
+      "Imagine being paid by phone. Would it matter whether the money arrived as you walked out of the room or at the end of the business day? In a Kenyan study of 494 people, it did. Participants divided money between earlier and later payments. The researchers detected a strong extra pull toward the earlier date only when the transfer could arrive immediately after the session.[1]",
+      "Money has a complication. A payment can arrive today and sit untouched for a week. In another experiment, students allocated tedious work, including copying meaningless Greek text, between two dates. When the first workday arrived, they tended to push more work into the future than they had planned. The effect was clearer for work than for money.[2]",
+      "A review of 28 articles found a pull toward the present on average, with considerable variation between studies.[3] That makes the time of the decision worth recording. The revealing comparison is between what you planned for this morning and what you chose when this morning arrived, assuming the job and your circumstances stayed the same."
+    ],
+    "sources": [
+      [
+        "Balakrishnan, Haushofer & Jakiela (2020)",
+        "Immediate and end-of-day payments in Kenya",
+        "https://doi.org/10.1007/s10683-019-09617-y"
+      ],
+      [
+        "Augenblick, Niederle & Sprenger (2015)",
+        "Planning work in advance and on the first workday",
+        "https://doi.org/10.1093/qje/qjv020"
+      ],
+      [
+        "Imai, Rutter & Camerer (2021)",
+        "A meta-analysis of how people divide rewards across dates",
+        "https://doi.org/10.1093/ej/ueaa115"
+      ]
+    ]
+  },
+  "procrastination": {
+    "title": "Would an earlier deadline help?",
+    "paragraphs": [
+      "Researchers invited people to complete a survey that would earn a donation for charity. Some invitations allowed a week, others a month, and some gave no deadline. The month drew the fewest responses. Without a deadline, many people answered almost immediately. One possibility is that a distant deadline gave people permission to set the request aside and forget it.[1]",
+      "That result tells us about answering an invitation. What about doing better work? A widely cited paper on deadlines and performance was retracted in 2026 over concerns about its data.[2] In a separate replication of one experiment, changing the deadlines made little difference to the three measures of performance.[3]",
+      "There are several ways to get stuck. A review drawing on 691 correlations linked procrastination to finding a task unpleasant and doubting your ability to do it, among other factors.[4] If a draft sits untouched because you don’t know what the editor wants, asking for a sample may help more than moving Friday’s deadline to Thursday."
+    ],
+    "sources": [
+      [
+        "Knowles et al. (2022)",
+        "A field experiment with survey invitations and charity donations",
+        "https://doi.org/10.1111/ecin.13042"
+      ],
+      [
+        "Psychological Science (2026)",
+        "Retraction notice for the original deadline study",
+        "https://doi.org/10.1177/09567976261488042"
+      ],
+      [
+        "Hyndman & Bisin (2026)",
+        "Replication of an experiment on deadlines and performance",
+        "https://doi.org/10.1177/09567976261460772"
+      ],
+      [
+        "Steel (2007)",
+        "A meta-analysis of factors associated with procrastination",
+        "https://pubmed.ncbi.nlm.nih.gov/17201571/"
+      ]
+    ]
+  },
+  "unfinished-tasks": {
+    "title": "A good reminder or an urge to finish?",
+    "paragraphs": [
+      "Imagine you’re interrupted halfway through a puzzle. Tomorrow, with a blank sheet of paper, can you name more of the puzzles you left unfinished? Now imagine a different test. You walk back into the room and all the pieces are still there. Do you pick up where you left off?",
+      "A 2025 review brought together experiments on these two questions. It found little support for a general memory advantage for interrupted work. People did, however, tend to resume it when given the chance.[1] A half-built puzzle can draw you back once you see it, even if you’d never have thought of it on the way home.",
+      "A 2026 review found that people thought more about work in their free time when they left more jobs unfinished.[2] In a diary study, workers also reported poorer weekend sleep.[3] Neither result can establish what caused a bad night. A narrower experiment offers a useful clue. Making a concrete plan reduced distracting thoughts during reading, even when people still felt anxious.[4]"
+    ],
+    "sources": [
+      [
+        "Ghibellini & Meier (2025)",
+        "A meta-analysis separating recall from resuming work",
+        "https://doi.org/10.1057/s41599-025-05000-w"
+      ],
+      [
+        "Wendsche, Weigelt & Syrek (2026)",
+        "A review of unfinished work and thoughts after hours",
+        "https://pubmed.ncbi.nlm.nih.gov/41554526/"
+      ],
+      [
+        "Syrek et al. (2017)",
+        "A diary study of unfinished work and weekend sleep",
+        "https://pubmed.ncbi.nlm.nih.gov/27101340/"
+      ],
+      [
+        "Masicampo & Baumeister (2011)",
+        "Experiments on specific plans and distracting thoughts",
+        "https://pubmed.ncbi.nlm.nih.gov/21688924/"
+      ]
+    ]
+  },
+  "overconfidence": {
+    "title": "How can you be too confident and too modest?",
+    "paragraphs": [
+      "Suppose you expect to get six quiz answers right and think everyone else will get eight. You score four and the others average three. You overestimated your score and underestimated your standing. In experiments, that combination was especially common on hard tasks. Easy tasks tended to produce the reverse.[1]",
+      "Then there’s a third question. How much room did you leave for surprise? Researchers asked people to set a low and a high estimate for facts such as the year of the first hot-air balloon flight. Answers fell outside the ranges far more often than the participants’ confidence warranted. The same problem was much less pronounced when people chose between two answers.[2]",
+      "An example from outside the lab involves over 13,300 forecasts by corporate executives. The ranges they supplied for market returns were meant to capture the result 80% of the time. They managed 36%.[3] Many forecasters faced the same market shocks. That figure describes the forecasts in this sample. It can’t tell you whether a particular executive habitually set the bounds too close together."
+    ],
+    "sources": [
+      [
+        "Moore & Healy (2008)",
+        "Three meanings of overconfidence and how they come apart",
+        "https://pubmed.ncbi.nlm.nih.gov/18426301/"
+      ],
+      [
+        "Soll & Klayman (2004)",
+        "How question format changes apparent confidence",
+        "https://pubmed.ncbi.nlm.nih.gov/14979805/"
+      ],
+      [
+        "Ben-David, Graham & Harvey (2013)",
+        "Ten years of executives’ forecast ranges",
+        "https://doi.org/10.1093/qje/qjt023"
+      ]
+    ]
+  },
+  "forecast-quality": {
+    "title": "Can a perfectly calibrated forecast be useless?",
+    "paragraphs": [
+      "Imagine a town where it rains on one day in five. A forecast that says “20% chance of rain” every morning can be perfectly calibrated. Across all those mornings, it rains 20% of the time. Yet that forecast can’t pick a day for your picnic. What you’d like is someone who can also distinguish the wetter days from the drier ones.[1]",
+      "One way to compare two forecasters is the Brier score. For each day, write rain as 1 and dry as 0. Subtract that outcome from the predicted probability and square the difference. On a rainy day, predicting 0.8 costs 0.04 points. Predicting 0.2 costs 0.64. Average over the same days. Lower wins.[2]",
+      "People can improve on both counts. In a two-year tournament about world events, training in probability and working in teams both helped. Participants got better at matching their odds to how often events occurred. They also gave more distinct odds to events that happened and those that didn’t.[3] For a picnic, one question remains. How much inconvenience would you accept to avoid a soaking?[4]"
+    ],
+    "sources": [
+      [
+        "Gneiting, Balabdaoui & Raftery (2007)",
+        "Calibration and how much detail a forecast offers",
+        "https://doi.org/10.1111/j.1467-9868.2007.00587.x"
+      ],
+      [
+        "Japan Meteorological Agency (2023)",
+        "Calculating and comparing Brier scores",
+        "https://www.jma.go.jp/jma/jma-eng/jma-center/nwp/outline2023-nwp/pdf/outline2023_Appendix_A.pdf#page=7"
+      ],
+      [
+        "Mellers et al. (2014)",
+        "Training and teamwork in a forecasting tournament",
+        "https://pubmed.ncbi.nlm.nih.gov/24659192/"
+      ],
+      [
+        "Murphy (1993)",
+        "The difference between forecast quality and value",
+        "https://doi.org/10.1175/1520-0434(1993)008%3C0281%3AWIAGFA%3E2.0.CO%3B2"
+      ]
+    ]
+  },
+  "limits-of-induction": {
+    "title": "What broke the link between searches and sickness?",
+    "paragraphs": [
+      "Google researchers found that certain search queries tracked the share of US doctor visits involving flu-like symptoms. Search activity was available quickly enough to estimate what was happening before routine surveillance reports arrived.[1] The appeal was obvious. A search for “fever” takes seconds. Official figures can take days to arrive.",
+      "Then the signal slipped. In early 2013, Google Flu Trends put the share of visits for flu-like illness at more than twice the official estimate. One possible culprit was the search engine itself. Changes in suggested searches could change what people typed, even if the same number felt sick. The size of that contribution was hard to establish.[2]",
+      "A later team combined the searches with recent surveillance data and regularly updated the relationship between them. In a retrospective test, their estimates tracked the official figures more closely.[3] The useful question for any familiar pattern is what connects the two things. If a shop starts suggesting products as you type, a surge in searches for umbrellas might tell you as much about the suggestions as the weather."
+    ],
+    "sources": [
+      [
+        "Ginsberg et al. (2009)",
+        "Tracking flu-like illness through search queries",
+        "https://pubmed.ncbi.nlm.nih.gov/19020500/"
+      ],
+      [
+        "Lazer et al. (2014)",
+        "The Google Flu Trends error and possible causes",
+        "https://pubmed.ncbi.nlm.nih.gov/24626916/"
+      ],
+      [
+        "Yang, Santillana & Kou (2015)",
+        "Testing a model that updates its use of search data",
+        "https://pubmed.ncbi.nlm.nih.gov/26553980/"
+      ]
+    ]
+  },
+  "hedonic-adaptation": {
+    "title": "Did the lottery winners really go back to normal?",
+    "paragraphs": [
+      "In a famous study, 22 major lottery winners reported no statistically clear advantage in current happiness over 22 people in a comparison group. The winners also gave lower ratings to ordinary pleasures.[1] A striking result, but there was a missing measurement. The researchers hadn’t asked those same winners about their happiness before they bought the winning tickets.",
+      "A larger Swedish study compared lottery players who received different prizes by chance. The team surveyed them 5 to 22 years after the draw. Players who won more were more satisfied with their lives, even a decade later. Differences in how happy they felt were considerably smaller. Financial satisfaction seemed to account for part of the lasting gain.[2]",
+      "A review of 188 publications following people through major life events also found that adjustment varied with the event and the question asked.[3] Think of finally moving into a quiet flat. The first morning of birdsong may feel extraordinary. A year later you might barely notice the birds and still be very glad you moved."
+    ],
+    "sources": [
+      [
+        "Brickman, Coates & Janoff-Bulman (1978)",
+        "The original comparison of lottery winners and other adults",
+        "https://pubmed.ncbi.nlm.nih.gov/690806/"
+      ],
+      [
+        "Lindqvist, Östling & Cesarini (2020)",
+        "Swedish lottery players’ well-being years after a draw",
+        "https://doi.org/10.1093/restud/rdaa006"
+      ],
+      [
+        "Luhmann et al. (2012)",
+        "A meta-analysis of adjustment to family and work changes",
+        "https://pubmed.ncbi.nlm.nih.gov/22059843/"
+      ]
+    ]
+  },
+  "expectations": {
+    "title": "Did the teacher spot the talent or help it grow?",
+    "paragraphs": [
+      "Suppose a teacher names five pupils likely to make rapid progress. All five do well. The teacher may have noticed that they already read far beyond the assigned pages. Or perhaps those pupils got more interesting books because the teacher expected more of them. The same five good results fit either story.[1]",
+      "To separate the possibilities, researchers gave teachers good news about children picked at random. A review of 18 such experiments found that the effect on pupils’ IQ scores tended to be smaller when teachers had known their pupils longer before receiving the tip. A stranger’s prediction may have less influence once a teacher has substantial evidence of their own.[2]",
+      "Across classroom research, self-fulfilling effects have usually been small.[1] A separate review of 19 programs found that changing teachers’ expectations and practices could improve achievement.[3] The most informative thing to watch is what happens between prediction and result. Who gets the difficult question? When a student hesitates, who gets a second chance to answer?"
+    ],
+    "sources": [
+      [
+        "Jussim & Harber (2005)",
+        "A review of prediction and influence in classrooms",
+        "https://pubmed.ncbi.nlm.nih.gov/15869379/"
+      ],
+      [
+        "Raudenbush (1984)",
+        "How teacher familiarity mattered across 18 experiments",
+        "https://doi.org/10.1037/0022-0663.76.1.85"
+      ],
+      [
+        "de Boer, Timmermans & van der Werf (2018)",
+        "Interventions aimed at changing teacher expectations",
+        "https://doi.org/10.1080/13803611.2018.1550834"
+      ]
+    ]
+  },
+  "hindsight-bias": {
+    "title": "What did you think before you knew?",
+    "paragraphs": [
+      "Before Richard Nixon visited Beijing and Moscow, researchers asked people to put odds on possible outcomes. After the visits, they unexpectedly asked for those estimates again. Participants tended to remember giving higher odds to events they now believed had happened. The researchers had kept the original answers, so they could measure exactly how far the memories had shifted.[1]",
+      "“I knew it” can conceal three different claims. I remember predicting it. I could have predicted it. It was bound to happen.[2] You might think a bridge was certain to fail once you’ve seen the hidden corrosion, yet doubt that anyone could have spotted the danger from the road.",
+      "A review of 122 studies found that the size of the effect varied with familiarity and the kind of outcome information people received.[3] In a review of a failed project, try putting the three claims to separate tests. Read the original forecast. Establish what the team could inspect at the time. Then ask what, if anything, could have changed the outcome."
+    ],
+    "sources": [
+      [
+        "Fischhoff & Beyth (1975)",
+        "Recorded and remembered forecasts of presidential visits",
+        "https://doi.org/10.1016/0030-5073(75)90002-1"
+      ],
+      [
+        "Roese & Vohs (2012)",
+        "Memory, foreseeability and inevitability",
+        "https://pubmed.ncbi.nlm.nih.gov/26168501/"
+      ],
+      [
+        "Christensen-Szalanski & Willham (1991)",
+        "How hindsight varied across 122 studies",
+        "https://doi.org/10.1016/0749-5978(91)90010-Q"
+      ]
+    ]
+  },
+  "reconstructed-memory": {
+    "title": "When two witnesses agree, how many sources do you have?",
+    "paragraphs": [
+      "Two witnesses watch a crime on video. Each sees details the other misses, because the researchers quietly gave them different versions. After discussing the event, 71% of the witnesses who talked it over reported at least one detail they could only have learned from their partner.[1] One borrowed detail was enough to count a person in that 71%.",
+      "Remembering a detail and remembering where it came from are different jobs. The image of a bicycle basket could come from the street, a photograph or a friend’s description.[2] A mistaken answer alone can’t settle whether the first memory disappeared or the witness simply chose the other account when asked.[3]",
+      "Even a late warning can help. A review of 25 studies found that warning people about unreliable information after they’d heard it reduced its influence on later answers.[4] If two stories agree, the useful follow-up question is when the witnesses first compared notes. Agreement recorded before that conversation carries different weight."
+    ],
+    "sources": [
+      [
+        "Gabbert, Memon & Allan (2003)",
+        "An experiment with two versions of one crime",
+        "https://doi.org/10.1002/acp.885"
+      ],
+      [
+        "Johnson, Hashtroudi & Lindsay (1993)",
+        "How we judge where a memory came from",
+        "https://pubmed.ncbi.nlm.nih.gov/8346328/"
+      ],
+      [
+        "McCloskey & Zaragoza (1985)",
+        "Why errors on a test cannot establish that a memory was erased",
+        "https://pubmed.ncbi.nlm.nih.gov/3156942/"
+      ],
+      [
+        "Blank & Launay (2014)",
+        "A meta-analysis of warnings given after misinformation",
+        "https://doi.org/10.1016/j.jarmac.2014.03.005"
+      ]
+    ]
+  },
+  "peak-end-rule": {
+    "title": "Why choose an extra half minute of pain?",
+    "paragraphs": [
+      "One hand went into water at 14°C for a minute. The other got the same minute, plus 30 seconds during which the water gradually warmed to 15°C. It still hurt. Given a choice of which trial to repeat, most participants chose the longer one.[1] The extra discomfort came with something the shorter trial lacked, a little relief at the end.",
+      "Would the same pattern hold for a day at the fair? A review pooling 174 statistical estimates found that the peak and the ending together predicted overall ratings well. So did the average of ratings taken throughout the experience.[2] Two different summaries can line up with the same verdict.",
+      "In a varied virtual reality experience, average ratings outperformed the peak and ending.[3] The same was true when people in three countries reconstructed the previous day. An average that gave longer activities more weight best predicted their verdict.[4] Back at the fair, a spectacular finale might be exactly what makes you glad you went. If you’re deciding whether to buy a full-day pass next time, the average hour deserves a vote too."
+    ],
+    "sources": [
+      [
+        "Kahneman et al. (1993)",
+        "Choosing between two cold-water trials",
+        "https://doi.org/10.1111/j.1467-9280.1993.tb00589.x"
+      ],
+      [
+        "Alaybek et al. (2022)",
+        "A meta-analysis comparing peaks, endings, averages and duration",
+        "https://doi.org/10.1016/j.obhdp.2022.104149"
+      ],
+      [
+        "Strijbosch et al. (2019)",
+        "Remembering a varied virtual reality experience",
+        "https://pubmed.ncbi.nlm.nih.gov/31396135/"
+      ],
+      [
+        "Miron-Shatz (2009)",
+        "How people remember a whole day in three countries",
+        "https://pubmed.ncbi.nlm.nih.gov/19348533/"
+      ]
+    ]
+  },
+  "rosy-retrospection": {
+    "title": "Which vacation do you want to repeat?",
+    "paragraphs": [
+      "Imagine asking three people for advice about a holiday. One is packing, one is halfway through the trip and one has just come home. Now imagine all three are you. In studies of a European trip, a Thanksgiving break and a bicycle tour, the travelers in the middle tended to give the least glowing reports.[1]",
+      "Students on spring break told a more complicated story. Looking back, they remembered stronger negative feelings as well as stronger positive ones compared with what they’d reported at the time. Of the three accounts, the remembered holiday was the one that directly predicted whether they wanted another like it.[2] The study measured desire to return. It didn’t track who actually bought a ticket.",
+      "Another line of research looks at the feeling attached to a particular memory. The distress associated with unpleasant events often fades faster than the pleasure associated with good ones.[3] One team found this pattern across ten cultures in a collection of more than 2,400 accounts of personal events.[4] That helps explain how you can remember every detail of a ferry crossing in a gale and still blithely book the very same route."
+    ],
+    "sources": [
+      [
+        "Mitchell et al. (1997)",
+        "Travelers’ ratings before, during and after three trips",
+        "https://pubmed.ncbi.nlm.nih.gov/9247371/"
+      ],
+      [
+        "Wirtz et al. (2003)",
+        "Spring break memories and the desire to go back",
+        "https://pubmed.ncbi.nlm.nih.gov/12930487/"
+      ],
+      [
+        "Walker, Skowronski & Thompson (2003)",
+        "A review of how feelings attached to memories fade",
+        "https://doi.org/10.1037/1089-2680.7.2.203"
+      ],
+      [
+        "Ritchie et al. (2015)",
+        "Memories of personal experiences across ten cultures",
+        "https://pubmed.ncbi.nlm.nih.gov/24524255/"
+      ]
+    ]
+  },
+  "impact-bias": {
+    "title": "How bad, how often, or all day?",
+    "paragraphs": [
+      "College football fans expected a game’s result to color their happiness well into the following week. The prediction improved when researchers first asked them to consider how much time other activities would take. Even devoted fans had lectures, meals and errands competing for their attention.[1]",
+      "But what if a fan hears “How happy will you be?” and answers “How happy will I be when I think about the game?” Studies of elections and exam grades found that people often interpreted broad questions this way. They predicted their feelings about the event itself quite well.[2] Other researchers challenged how widely that conclusion applied, pointing to conflicting studies and different ways of classifying them.[3]",
+      "A later team separated intensity, frequency and overall mood. In studies of students receiving grades and voters after an election, intensity was easier to predict than the other two.[4] You may be right that losing will hurt terribly each time you replay the final minute. The harder question is how often you’ll replay it."
+    ],
+    "sources": [
+      [
+        "Wilson et al. (2000)",
+        "Football fans predicting how long a result would matter",
+        "https://pubmed.ncbi.nlm.nih.gov/10821192/"
+      ],
+      [
+        "Levine et al. (2012)",
+        "How people interpret questions about future feelings",
+        "https://pubmed.ncbi.nlm.nih.gov/22889075/"
+      ],
+      [
+        "Wilson & Gilbert (2013)",
+        "A critique of the evidence on emotional intensity",
+        "https://pubmed.ncbi.nlm.nih.gov/24219785/"
+      ],
+      [
+        "Lench et al. (2019)",
+        "Separating the strength of a feeling from how often it returns",
+        "https://pubmed.ncbi.nlm.nih.gov/30604985/"
+      ]
+    ]
+  },
+  "projection-bias": {
+    "title": "What does today’s weather have to do with next winter?",
+    "paragraphs": [
+      "Researchers asked people to pick a snack for the following week. Some chose just after lunch, others late in the afternoon. Delivery time varied too. People took account of how hungry they expected to be when the snack arrived. Yet those choosing while hungry were also more likely to order treats over fruit.[1] You can anticipate a change in appetite and still give today’s appetite too much say.",
+      "Catalog orders offer a way to catch a possible change of heart. People who ordered cold-weather items on colder days were more likely to send them back.[2] A return is useful evidence because it gives us two decisions about the same item, separated by a few days.",
+      "Even so, the records can’t tell us exactly what someone imagined. In a study of more than 40 million vehicle transactions, unusual weather also shifted what sold.[3] Sunshine might make a convertible seem irresistible all year. Or it might simply make you notice the car on the lot. Only the first explanation requires a mistaken forecast."
+    ],
+    "sources": [
+      [
+        "Read & van Leeuwen (1998)",
+        "Choosing next week’s snack before or after eating",
+        "https://pubmed.ncbi.nlm.nih.gov/9831521/"
+      ],
+      [
+        "Conlin, O’Donoghue & Vogelsang (2007)",
+        "Order-day weather and the chance of a catalog return",
+        "https://doi.org/10.1257/aer.97.4.1217"
+      ],
+      [
+        "Busse et al. (2015)",
+        "Weather, attention and demand for cars",
+        "https://doi.org/10.1093/qje/qju033"
+      ]
+    ]
+  },
+  "gambler": {
+    "title": "Can the wheel be due and the player be hot?",
+    "paragraphs": [
+      "In Maryland’s daily lottery, the amount wagered on a number dropped sharply just after it won. Betting on that number took months to recover.[1] That’s what we’d expect if people thought the lottery avoided repeats. The records alone can’t tell us what was going through any one player’s mind.",
+      "A roulette experiment caught something stranger. People made guesses about the next result and also judged how likely they were to guess correctly. After a run of the same outcome, they tended to expect a change. After a run of successful guesses, they tended to expect their own success to continue.[2] The same person could expect a streak on the wheel to break and a personal streak to last.",
+      "Researchers have also found a tendency to alternate decisions in baseball umpiring and other settings. They couldn’t fully rule out contrast, where the last case changes how the next one looks.[3] A roulette wheel makes a cleaner test because we can specify the odds of the next spin independently of what came before."
+    ],
+    "sources": [
+      [
+        "Clotfelter & Cook (1993)",
+        "Betting on Maryland lottery numbers after a win",
+        "https://doi.org/10.1287/mnsc.39.12.1521"
+      ],
+      [
+        "Ayton & Fischer (2004)",
+        "Opposing beliefs about chance and one’s own predictions",
+        "https://pubmed.ncbi.nlm.nih.gov/15900930/"
+      ],
+      [
+        "Chen, Moskowitz & Shue (2016)",
+        "Alternating decisions in three real-world settings",
+        "https://doi.org/10.1093/qje/qjw017"
+      ]
+    ]
+  },
+  "base-rate-neglect": {
+    "title": "Why does counting the alarms help?",
+    "paragraphs": [
+      "Suppose a factory makes 1,000 parts. Ten have a crack. A scanner spots nine of those ten and mistakenly flags 99 of the 990 good parts. It sounds impressive to say that the scanner catches 90% of cracks. Now look at the inspection tray. Of the 108 parts it sent there, just nine have cracks.",
+      "Researchers tried a similar change of format with 48 physicians in Germany. They asked about four diagnostic tests. When information came as probabilities, the physicians gave correct estimates in 10% of cases. When the figures were counts drawn from a common starting group, that rose to 46%.[1] A review of two decades of experiments confirmed that such counts typically help, though many readers still struggle.[2]",
+      "It’s also possible to choose the wrong starting group. People often put more weight on a base rate when they have reason to trust it.[3] If a shipment comes from a damaged machine, last year’s crack rate for the entire factory could be a poor guide."
+    ],
+    "sources": [
+      [
+        "Hoffrage & Gigerenzer (1998)",
+        "Physicians interpreting test results in two formats",
+        "https://pubmed.ncbi.nlm.nih.gov/9609869/"
+      ],
+      [
+        "McDowell & Jacobs (2017)",
+        "A meta-analysis of reasoning with counts and probabilities",
+        "https://pubmed.ncbi.nlm.nih.gov/29048176/"
+      ],
+      [
+        "Koehler (1996)",
+        "A critical review of when people use base rates",
+        "https://doi.org/10.1017/S0140525X00041157"
+      ]
+    ]
+  },
+  "probability-neglect": {
+    "title": "What would you pay to avoid a bad smell?",
+    "paragraphs": [
+      "Students imagined paying to avoid a painful electric shock. For a 1% chance of a shock, the middle offer was $7. For a 99% chance, it was $10. Other students considered the same odds of losing $20. This time the middle offers were $1 and $18.[1] The shock was hypothetical, and each person saw only one set of odds.",
+      "Could something similar happen with real consequences? Researchers measured how much people would pay to avoid smelling something unpleasant. They used those amounts to construct comparable choices involving money. People’s choices changed less with the odds when the outcome involved an actual smell.[2]",
+      "Another team examined the information people consulted as they chose. When the outcomes stirred stronger feelings, participants paid less attention to the probabilities.[3] That leaves room for perfectly sensible caution. Paying a lot to protect an heirloom tells us how much it matters to you. What happens to your offer when the risk falls a hundredfold tells us more about how you’re weighing the odds."
+    ],
+    "sources": [
+      [
+        "Rottenstreich & Hsee (2001)",
+        "An experiment comparing hypothetical shocks and cash losses",
+        "https://www.its.caltech.edu/~squartz/files/rottenstreich.pdf#page=5"
+      ],
+      [
+        "von Helversen, Coppin & Scheibehenne (2020)",
+        "Real choices involving unpleasant odors and money",
+        "https://doi.org/10.1002/bdm.2178"
+      ],
+      [
+        "Pachur, Hertwig & Wolkewitz (2014)",
+        "Attention to probabilities when feelings run high",
+        "https://doi.org/10.1037/dec0000006"
+      ]
+    ]
+  },
+  "conjunction-fallacy": {
+    "title": "Is it a mistake in logic or a trick of language?",
+    "paragraphs": [
+      "Someone asks whether Linda is a bank teller or a bank teller active in the feminist movement. In ordinary conversation, you might hear the first option as “a teller who isn’t a feminist.” That would make the two descriptions alternatives. In one version, researchers spelled out that the broader group included active feminists too. Even then, 57% of that group of readers rated the narrower description more likely.[1]",
+      "Another team invited people to place bets and made the overlap between the events clearer. The error survived.[2] A later study of 1,032 people, with the design registered in advance, found the effect for Linda but failed to find it for a second character named James.[3] The story matters.",
+      "Here’s a way around the wording problem. Imagine two tickets with the same prize. One pays if Linda works as a teller. The other pays only if she’s also active in the feminist movement. Can you describe a day when the second ticket pays and the first doesn’t?"
+    ],
+    "sources": [
+      [
+        "Tversky & Kahneman (1983)",
+        "The Linda problem and clarified wording",
+        "https://pages.ucsd.edu/~mckenzie/TverskyKahneman1983PsychRev.pdf"
+      ],
+      [
+        "Sides et al. (2002)",
+        "Testing conjunctions with bets and explicit overlap",
+        "https://pubmed.ncbi.nlm.nih.gov/12035881/"
+      ],
+      [
+        "Chandrashekar et al. (2021)",
+        "A preregistered replication comparing Linda and James",
+        "https://doi.org/10.15626/MP.2020.2474"
+      ]
+    ]
+  },
+  "small-samples": {
+    "title": "Why do small teams crowd both ends of the table?",
+    "paragraphs": [
+      "Which hospital has more days when over 60% of newborns are boys, one with 15 births a day or one with 45? Most respondents in a classic study thought the two would come close to a tie.[1] For a simple model, give each birth independent, even odds. With exactly 15 births you need at least 10 boys, which happens about 15% of the time. With 45 you need at least 28, about 7% of the time.",
+      "The same reasoning works for unusually low rates. Small groups stand out at both ends. Yet in a series of experiments, people who saw just one sample size often expressed surprisingly similar confidence whether the result came from dozens of observations or thousands.[2]",
+      "One remedy for misleading league tables is a funnel plot. Put the number of cases along the bottom and the success rate up the side. Draw a band showing how far results might wander by chance. It narrows as the case count grows.[3] A tiny team can top the table while remaining well inside that band."
+    ],
+    "sources": [
+      [
+        "Tversky & Kahneman (1974)",
+        "The two hospitals and judgments about sample size",
+        "https://doi.org/10.1126/science.185.4157.1124"
+      ],
+      [
+        "Zhan & Savani (2023)",
+        "Six experiments on sample size and confidence",
+        "https://doi.org/10.1037/dec0000182"
+      ],
+      [
+        "Spiegelhalter (2005)",
+        "Funnel plots for comparing institutions",
+        "https://pubmed.ncbi.nlm.nih.gov/15568194/"
+      ]
+    ]
+  },
+  "misleading-averages": {
+    "title": "What happens when even the medians agree?",
+    "paragraphs": [
+      "Two cafés report an average wait of ten minutes and a median of ten minutes. At the first, five customers waited 8, 9, 10, 11 and 12 minutes. At the second, they waited 1, 1, 10, 19 and 19. Both summaries are correct.[1] If your train leaves in fifteen minutes, you probably want to know which café is which.",
+      "Statistician Francis Anscombe demonstrated how far this can go. He constructed four sets of eleven pairs of numbers. Their averages and several other statistics were nearly identical. Graphed, one set followed a curve, while in another a single point off to the side determined the slope of the fitted line.[2]",
+      "Later researchers built a collection of plots including a dinosaur, a circle and a star. Their means, standard deviations and correlations agreed to two decimal places.[3] A drawing can reveal something a table of averages hides. For the cafés, five dots along a line would do the job."
+    ],
+    "sources": [
+      [
+        "NIST/SEMATECH (2012)",
+        "How the mean and median summarize a distribution",
+        "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm"
+      ],
+      [
+        "Anscombe (1973)",
+        "Four sets of numbers that need a graph",
+        "https://doi.org/10.1080/00031305.1973.10478966"
+      ],
+      [
+        "Matejka & Fitzmaurice (2017)",
+        "Different shapes with matching summary statistics",
+        "https://doi.org/10.1145/3025453.3025912"
+      ]
+    ]
+  },
+  "the-will-rogers-phenomenon": {
+    "title": "Can a new label improve yesterday’s results?",
+    "paragraphs": [
+      "To see how powerful a label can be, leave the people and their outcomes untouched. In a study of 1,858 men diagnosed with prostate cancer in the early 1990s, a pathologist reexamined tissue slides about a decade later without seeing the original grades. The new grades tended to be higher. Using them to adjust for disease severity made the death rate look 28% lower. Exactly the same men had died.[1]",
+      "A similar puzzle arose when researchers classified 309 people under two sets of criteria for multiple sclerosis. Some people moved from a group with early symptoms into the group with a diagnosis. Their risk of reaching a particular level of disability lay between the risks of those who stayed put. Both groups now looked better.[2]",
+      "Researchers described this puzzle in cancer staging in 1985.[3] Changing the boundary can improve both groups’ figures. Simply moving the same people across that boundary can never improve the result for everyone pooled together."
+    ],
+    "sources": [
+      [
+        "Albertsen et al. (2005)",
+        "Regrading the same tissue samples years later",
+        "https://pubmed.ncbi.nlm.nih.gov/16145045/"
+      ],
+      [
+        "Sormani et al. (2008)",
+        "Two sets of diagnostic criteria applied to the same people",
+        "https://pubmed.ncbi.nlm.nih.gov/18688811/"
+      ],
+      [
+        "Feinstein, Sosin & Wells (1985)",
+        "How changes in cancer staging affect survival statistics",
+        "https://pubmed.ncbi.nlm.nih.gov/4000199/"
+      ]
+    ]
+  },
+  "clusters-and-coincidences": {
+    "title": "Your birthday or anybody’s birthday?",
+    "paragraphs": [
+      "At a party of 23 people, including you, the chance that someone else shares your birthday is about 6%. The chance that at least one pair among all 23 people shares a birthday is just over 50%. Those figures assume birthdays are independent and all 365 dates are equally likely. Actual birthdays vary by season and holiday, but the model makes the distinction easy to see.[1]",
+      "You have 22 possible matches. The whole party has 253 pairs. In a study involving psychology students and people who worked at or visited casinos, most respondents underestimated the chance of finding a shared birthday in a group. Asked the question in reverse, they tended to think it took more people than it really did.[2]",
+      "Now let the guests count shared anniversaries, matching hometowns or birthdays one day apart. Each extra way to be surprised gives the party more chances to produce a story.[3] Once someone tells it, all you hear about is the winning pair."
+    ],
+    "sources": [
+      [
+        "Cortina Borja & Haigh (2007)",
+        "The birthday problem and actual birth patterns",
+        "https://doi.org/10.1111/j.1740-9713.2007.00246.x"
+      ],
+      [
+        "Voracek, Tran & Formann (2008)",
+        "Comparing judgments about birthdays and matches with oneself",
+        "https://pubmed.ncbi.nlm.nih.gov/18459359/"
+      ],
+      [
+        "Diaconis & Mosteller (1989)",
+        "Counting the many ways coincidences can happen",
+        "https://doi.org/10.1080/01621459.1989.10478847"
+      ]
+    ]
+  }
+}

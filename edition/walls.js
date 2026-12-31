@@ -68,7 +68,7 @@
     p57: 'You bake all day and swear your dense croissants taste best. Your family tries both kinds and finishes the bakery’s first.',
     p58: 'You reject three noisy apartments. An hour after signing a lease above a bar, you tell friends you like music at bedtime.',
     p59: 'You’d pay $20 at most for a concert ticket. A friend gives you one. A minute later you refuse a $40 offer for it.',
-    p60: 'Finding a $20 bill makes you smile. Later it slips out of your wallet. The loss bothers you all evening.',
+    p60: 'A coin toss could win you $20 or cost you $20. Giving up the bill in your wallet matters more to you than gaining another.',
     p61: 'You put a jacket back because the sleeves are too short. When you hear it’s the last in your size, you reconsider.',
     p62: 'You outbid seven dealers for a sealed crate of scrap copper. Half the weight turns out to be packing material.',
     p63: 'Nobody on your trivia team would risk $60 at the start. After winning $60, everyone agrees to bet it all on a rematch.',

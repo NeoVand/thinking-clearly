@@ -19,6 +19,26 @@ const base=process.env.EDITION_URL||pathToFileURL('edition/index.html').href;
       await p.waitForFunction(id=>selected?.id===id&&document.querySelector('dialog[open] h1')?.textContent===lookup[id].name,id);
       await p.evaluate(()=>document.fonts.ready);
     };
+    // Intercept clipboard writes in the test page only.
+    await p.setViewportSize({width:390,height:844});
+    await p.goto(base+'#posters/denominator-neglect/research');
+    await selectedIdea('denominator-neglect');
+    const article=p.locator('.folio-notes details[open]');
+    await article.locator('.study-print').evaluate(img=>img.decode());
+    assert.ok(await article.locator('summary').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<8));
+    assert.deepEqual(await article.locator('.bean-grid').evaluateAll(grids=>
+      grids.map(el=>[el.childElementCount,el.querySelectorAll('i').length])),[[100,10],[100,7]]);
+    const url='https://neovand.github.io/thinking-clearly/#posters/denominator-neglect/research';
+    await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:{
+      writeText:async value=>{window.testLink=value}
+    },configurable:true}));
+    await article.locator('.copy-study').click();
+    assert.equal(await p.evaluate(()=>window.testLink),url);
+    await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:null}));
+    await article.locator('.copy-study').click();
+    assert.equal(await article.locator('.study-url').inputValue(),url);
+    await p.keyboard.press('Escape');
+    await p.locator('dialog[open]').waitFor({state:'hidden'});
     for(const [width,height] of [[1440,900],[820,1060],[390,844],[320,568]]){
       await p.setViewportSize({width,height});
       for(const start of ['all','value','life','posters']){

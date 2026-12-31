@@ -78,7 +78,7 @@
  .folio .second p,.observation dd{line-height:1.27}
 }
 
-/* A short bibliographical note, then three visual paths through the book. */
+/* The chapter’s research section stays folded until requested. */
 .folio-notes{margin:0 var(--folio-side);border-bottom:1px solid var(--rule-color)}
 .folio-notes details{border:none}
 .folio-notes summary{
@@ -95,14 +95,6 @@
 }
 .folio-notes details[open] summary:after{background-size:54% 2px,0 0}
 .folio-notes summary:hover,.folio-notes summary:focus-visible{color:var(--accent)}
-.citations{
- display:grid;grid-template-columns:1.25fr 1fr;gap:5cqw;align-items:start;
- padding:.6em 4.8cqw 2.35cqw
-}
-.citations p{font:480 clamp(19px,1.59cqw,31px)/1.31 var(--reading);letter-spacing:-.012em}
-.citations a{margin:0 0 .68em;font:580 clamp(15px,1.16cqw,23px)/1.42 DM,sans-serif;overflow-wrap:anywhere}
-.citations a:hover{color:var(--ink)}
-.citations .ink-mark{width:1em;height:1em}
 .link-print{width:75%;margin:0 auto 1.18cqw}
 .link-print img{width:100%;aspect-ratio:1;object-fit:contain}
 .folio .read-on{font-size:clamp(15px,1.24cqw,24px);padding-block:1.2cqw}
@@ -112,7 +104,6 @@
 @media(max-width:760px){
  .folio-notes{margin-inline:var(--folio-side)}
  .folio-notes summary{font-size:23px;padding:.78em 0}
- .citations{grid-template-columns:100%;gap:17px;padding:0 0 18px}
  .link-print{width:100%;margin:0}
  .folio .read-on{padding-block:11px}
  .folio .read-on a:first-child .family-mark{display:none}
@@ -121,7 +112,7 @@
  .folio .read-on a{font-size:14px;min-width:0;max-width:57%;overflow-wrap:anywhere}
 }
 @media print{
- .related,.citations,.link-idea{break-inside:avoid}
+ .related,.link-idea{break-inside:avoid}
  .related{page-break-before:auto}
  .read-on{display:none}
 }

@@ -116,8 +116,8 @@
     "thought": "“I’d pay extra just to keep my usual hour.”",
     "cases": [
       [
-        "The short windfall",
-        "You find a $20 bill on your walk and smile. Later it slips out of your wallet. You end the day with exactly as much money as you started with, but the loss bothers you all evening.",
+        "The twenty in your wallet",
+        "A friend offers a coin toss. Heads, you get another $20 bill. Tails, you hand over the one in your wallet. You can afford the bet, but giving up that bill looms larger than getting a second one. You’d want a bigger prize to play.",
         "A black wallet opens and a banknote flies out."
       ],
       [
@@ -128,7 +128,7 @@
     ],
     "action": "Compare what you’d pay to keep a benefit with what you’d pay to add that same benefit. If there’s a gap, check whether losing it would cause a specific problem.",
     "limit": "Losing the last ten minutes of court time might mean you can’t finish a match. If an extra ten minutes would go unused, those changes have different practical consequences.",
-    "note": "A large review found that losses generally carried more weight than gains. A reanalysis found little difference when gains and losses matched in size and weren’t shown in size order. We can also overestimate how much a loss will hurt.",
+    "note": "Turning down a bet alone tells us little. You might simply dislike taking risks. Across many studies of choices, losses generally carried more weight than gains, though the size of the gap depended on how the choices were presented. Predicting how a loss will feel is a separate question.",
     "sources": [
       [
         "Brown et al. (2024), estimates of loss aversion",
@@ -542,7 +542,7 @@
         "Running shoes land in a puddle, splashing mud."
       ]
     ],
-    "action": "Name the part you’re avoiding. Set a timer for two minutes and start that part, even if you only get as far as writing the first sentence of an apology.",
+    "action": "Name the part you’re avoiding. Try two minutes on just that part. For an apology, write the first sentence. If you’re stuck because the instructions are unclear, ask for an example.",
     "limit": "If you’re waiting for a client’s corrected figures to arrive at noon, sending the email after lunch can spare everyone another correction. The delay serves a purpose.",
     "note": "One explanation for procrastination is that we give immediate relief more weight than the extra trouble we’ll face later. Sometimes the work simply exceeds the time available. That calls for a different remedy, such as dropping a commitment.",
     "sources": [
@@ -565,7 +565,7 @@
   },
   "Unfinished tasks": {
     "line": "An unfinished task can keep distracting us while we do something else.",
-    "idea": "A job you mean to finish can keep coming to mind, even when you can’t work on it yet. Deciding exactly when and how you’ll return to it can help you concentrate on what you’re doing now.",
+    "idea": "An unfinished job can keep interrupting your thoughts today and still slip your mind tomorrow. If you’re trying to concentrate on something else, it can help to decide exactly when and how you’ll return to the job.",
     "thought": "“I’m trying to follow the film, but where will Aunt Rose sit?”",
     "cases": [
       [
@@ -717,7 +717,7 @@
   },
   "Hedonic adaptation": {
     "line": "A welcome change can give us less pleasure as it becomes familiar.",
-    "idea": "As a welcome change becomes familiar, the pleasure it gives you can fade. Your first night in an apartment with a sea view, you can hardly look away. A month later you close the curtains to see the television.",
+    "idea": "The pleasure of a sea view can fade. On your first night in the new apartment you can hardly look away. A month later you close the curtains to see the television. You can still be glad you moved.",
     "thought": "“I thought I’d be out here watching the sunset every night.”",
     "cases": [
       [

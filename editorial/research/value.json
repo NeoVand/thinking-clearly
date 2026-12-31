@@ -1,0 +1,627 @@
+{
+  "the-identifiable-victim": {
+    "title": "Does a photograph change what people give?",
+    "paragraphs": [
+      "An appeal for one child differs from a report about thousands in two ways. You can picture the child, and you can imagine solving the entire problem. Which part moves a donor? Tehila Kogut and Ilana Ritov varied both the number of people in need and how much donors knew about them. Identifying one person increased contributions. When the appeal was for eight people, identifying each of them made little difference.[1]",
+      "A review of 41 studies found a small effect on average, with clearer results in appeals involving one person.[2] In a field experiment, a charity sent different versions of a fundraising letter. The version built around one identifiable person brought in no clear advantage over the version that described the need in numbers.[3]",
+      "Three questions can have different answers here. Whose story stays with you? How much will you give? How much good will the gift do? A photograph might settle the first question before you’ve even considered the other two."
+    ],
+    "sources": [
+      [
+        "Kogut & Ritov (2005)",
+        "What happens when donors see one person or a group of eight",
+        "https://doi.org/10.1002/bdm.492"
+      ],
+      [
+        "Lee & Feeley (2016)",
+        "A review of 41 studies on identifying people in need",
+        "https://doi.org/10.1080/15534510.2016.1216891"
+      ],
+      [
+        "Lesner & Rasmussen (2014)",
+        "Testing two appeals in a charity’s mailing campaign",
+        "https://doi.org/10.1080/00036846.2014.962226"
+      ]
+    ]
+  },
+  "news-as-a-sample": {
+    "title": "Do readers inherit the newspaper’s blind spots?",
+    "paragraphs": [
+      "Imagine a newspaper giving each cause of death space in proportion to the number of lives it claimed. In one study of US print coverage, motor vehicles got nearly thirteen times that much space. Heart disease got about a third. The researchers counted the space devoted to each cause, so a long feature counted for more than a short report.[1]",
+      "Do readers make the same mistake? A 1978 study suggested that people overestimated dramatic causes of death and underestimated quieter ones.[2] In 2024, Thorsten Pachur went back to the original data and the studies that tried to repeat the finding. Dramatic events consistently got extra coverage. The corresponding pattern in people’s estimates showed up reliably only in the original data.[3]",
+      "That distinction matters when someone blames the headlines for a public scare. You can measure a newsroom’s priorities by counting stories. To learn what its audience believes, you still have to ask."
+    ],
+    "sources": [
+      [
+        "Frost et al. (1997)",
+        "Comparing US print coverage with mortality records",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC1381061/"
+      ],
+      [
+        "Lichtenstein et al. (1978)",
+        "How often people believe different causes of death occur",
+        "https://doi.org/10.1037/0278-7393.4.6.551"
+      ],
+      [
+        "Pachur (2024)",
+        "Reanalysis of news coverage and readers’ estimates across replications",
+        "https://pubmed.ncbi.nlm.nih.gov/38368678/"
+      ]
+    ]
+  },
+  "novelty": {
+    "title": "When is trying something new worth it?",
+    "paragraphs": [
+      "Imagine picking a picture for a chance to win a pound. In one experiment, people had seen some of the pictures before the game. The researchers assigned the odds of winning at random, with the same range of odds for familiar and unfamiliar images. Even so, people gave the unfamiliar ones an early edge in their choices.[1]",
+      "Sometimes trying the unknown earns something useful even if you lose this round. In another experiment, players chose between two options with uncertain rewards. When they had six choices ahead of them, they were more inclined to investigate the option they knew less about than when they had just one choice left.[2]",
+      "Familiar things can still hold surprises. People who went through a museum exhibit, watched a movie or played a game often underestimated how much they’d enjoy doing it again.[3] A new restaurant may be worth a gamble when you move into the neighborhood. On your last night in town, what you learn about it has fewer chances to pay off."
+    ],
+    "sources": [
+      [
+        "Wittmann et al. (2008)",
+        "Unfamiliar pictures and the chance to win money",
+        "https://pubmed.ncbi.nlm.nih.gov/18579085/"
+      ],
+      [
+        "Wilson et al. (2014)",
+        "How much time remains to use what you learn?",
+        "https://pubmed.ncbi.nlm.nih.gov/25347535/"
+      ],
+      [
+        "O’Brien (2019)",
+        "Experiments comparing predicted and actual enjoyment of repetition",
+        "https://pubmed.ncbi.nlm.nih.gov/30896242/"
+      ]
+    ]
+  },
+  "affect-heuristic": {
+    "title": "How can good news about benefits change a safety rating?",
+    "paragraphs": [
+      "Something can be enormously useful and dangerous at the same time. Yet when people rated activities and technologies, higher ratings for benefits tended to go along with lower ratings for risk. Their overall opinion of each activity helped explain the link.[1]",
+      "To see which judgment might be pulling the other along, researchers gave people information about technologies including nuclear power. Some read about the benefits. Others read about risks. Changing the impression people had of one side shifted their judgments of the other, even when they hadn’t been given new evidence about it. In a separate experiment, the link between high benefits and low risks grew stronger under time pressure.[2]",
+      "The pattern also shows up when people rate the two sides separately.[3] Consider a shortcut home. Finding out it saves twenty minutes could make a difficult crossing worth the trouble. It tells you very little about how many cars come around that bend."
+    ],
+    "sources": [
+      [
+        "Alhakami & Slovic (1994)",
+        "Overall impressions and judgments of risk and benefit",
+        "https://pubmed.ncbi.nlm.nih.gov/7846317/"
+      ],
+      [
+        "Finucane et al. (2000)",
+        "Changing one judgment by giving information about the other",
+        "https://web.stanford.edu/~knutson/jdm/finucane00.pdf"
+      ],
+      [
+        "Skagerlund et al. (2020)",
+        "How the pattern holds up across topics and ways of asking",
+        "https://doi.org/10.3389/fpsyg.2020.00970"
+      ]
+    ]
+  },
+  "the-professional-lens": {
+    "title": "Why a good move can hide a brilliant one",
+    "paragraphs": [
+      "An experienced chess player can spot a winning sequence in seconds. What happens when there’s a faster way to win elsewhere on the board? In chess problems with a familiar solution and a less familiar shortcut, the first solution could keep even strong players from finding the better one. The strongest players were less susceptible.[1]",
+      "The players said they were looking for other possibilities. An eye tracker revealed where they were doing the looking. Their gaze kept returning to the squares involved in the plan they already had.[2]",
+      "A follow-up study changed the quality of the tempting move. When it was a blunder, every expert and most beginners avoided it. A move that worked reasonably well proved harder to leave behind.[3] That’s a useful distinction when reviewing a design. Looking for flaws in an existing plan can keep your attention trained on the part of the problem it already solves."
+    ],
+    "sources": [
+      [
+        "Bilalić, McLeod & Gobet (2008)",
+        "Expertise and the search for a shorter checkmate",
+        "https://doi.org/10.1016/j.cogpsych.2007.02.001"
+      ],
+      [
+        "Bilalić, McLeod & Gobet (2008)",
+        "Eye movements during the search for an alternative",
+        "https://pubmed.ncbi.nlm.nih.gov/18565505/"
+      ],
+      [
+        "Sheridan & Reingold (2013)",
+        "Comparing a familiar move that works with one that fails",
+        "https://doi.org/10.1371/journal.pone.0075796"
+      ]
+    ]
+  },
+  "when-to-slow-down": {
+    "title": "Same player, different foot",
+    "paragraphs": [
+      "One soccer player can be an expert and a relative beginner within the same drill. Right-footed players steered a ball around a slalom course. Sometimes they paid close attention to the movements themselves. Other times they had a second task competing for their attention. Experienced players did better with that distraction when using their right foot. Switching to their weaker left foot reversed the result. Beginners benefited from concentrating on either foot.[1]",
+      "Reasoning poses a different problem. In a study of short puzzles, people who eventually clicked the correct answer sometimes steered their mouse toward a tempting wrong one first.[2] But a quick answer can also be right. In another series of experiments, many people who solved a tricky arithmetic problem had already answered correctly under tight time pressure.[3]",
+      "What about the popular advice to focus on where the ball goes instead of how you move? A review that allowed for missing, unpublished results found little average advantage for that strategy and substantial variation across studies.[4] A coach watching you practice a new stroke and play a match might reasonably give you different instructions."
+    ],
+    "sources": [
+      [
+        "Beilock et al. (2002)",
+        "Skilled movement under distraction and close attention",
+        "https://pubmed.ncbi.nlm.nih.gov/12009178/"
+      ],
+      [
+        "Travers, Rolison & Feeney (2016)",
+        "Tracing competing answers with a mouse pointer",
+        "https://pubmed.ncbi.nlm.nih.gov/26896724/"
+      ],
+      [
+        "Bago & De Neys (2019)",
+        "Comparing first and final answers to an arithmetic puzzle",
+        "https://doi.org/10.1080/13546783.2018.1507949"
+      ],
+      [
+        "McKay et al. (2024)",
+        "Reassessing the evidence on where athletes should focus",
+        "https://pubmed.ncbi.nlm.nih.gov/39480294/"
+      ]
+    ]
+  },
+  "decision-fatigue": {
+    "title": "What can a long ballot tell us about fatigue?",
+    "paragraphs": [
+      "Imagine voting on the same proposal as your neighbor across town. You encounter it near the top of the ballot. She reaches it after a dozen local contests. Differences like these in California gave researchers a way to study what happens when voters face more decisions first. Further down the ballot, people more often skipped a contest or chose the first candidate listed.[1]",
+      "A similar pattern appeared when researchers changed the order in which shoppers picked features for suits and cars. Starting with long menus of options made shoppers more likely to accept suggested choices later, even as the menus got shorter.[2]",
+      "Neither finding tells us how much willpower someone had left. A separate test across 36 laboratories found no clear drop in performance on a second self-control task in the analysis the team planned in advance.[3] We can learn something about the order of decisions without assuming we have a fixed daily allowance of good ones. Which decisions would you move to the front of the queue?"
+    ],
+    "sources": [
+      [
+        "Augenblick & Nicholson (2016)",
+        "How the same contest fared in different places on the ballot",
+        "https://doi.org/10.1093/restud/rdv047"
+      ],
+      [
+        "Levav et al. (2010)",
+        "Reordering the choices facing suit and car buyers",
+        "https://doi.org/10.1086/652463"
+      ],
+      [
+        "Vohs et al. (2021)",
+        "A preregistered test of the broader theory of self-control",
+        "https://doi.org/10.1177/0956797621989733"
+      ]
+    ]
+  },
+  "change-blindness": {
+    "title": "Could you remember both versions and miss the change?",
+    "paragraphs": [
+      "A stranger stopped a pedestrian for directions. Two people carrying a door passed between them. While the door blocked the view, another stranger took over the conversation. In the first experiment just seven of fifteen pedestrians reported noticing the switch. That fraction describes a small group in a particular encounter. It makes a poor estimate of how often a stranger could fool you.[1]",
+      "Why does an interruption matter? A change in one part of a picture usually produces a little flash of movement there. Insert a blank frame and the whole picture flashes at once. Researchers found that people could watch two versions alternate repeatedly before locating a substantial change.[2] Even a few patches flashing elsewhere on the screen could hide the change from viewers without ever covering it.[3]",
+      "Missing the change can mean missing the comparison. In a separate experiment, some observers retained information about both the old and new objects on trials where they missed the switch.[4] Recognizing each version of a document is one thing. Spotting the extra zero in the second version is another."
+    ],
+    "sources": [
+      [
+        "Simons & Levin (1998)",
+        "The door experiment with passersby",
+        "https://doi.org/10.3758/BF03208840"
+      ],
+      [
+        "Rensink, O’Regan & Clark (1997)",
+        "What a blank frame does to a changing photograph",
+        "https://www2.psych.ubc.ca/~rensink/publications/download/PsychSci97-RR.pdf"
+      ],
+      [
+        "O’Regan, Rensink & Clark (1999)",
+        "A visual interruption that leaves the change in plain sight",
+        "https://doi.org/10.1038/17953"
+      ],
+      [
+        "Mitroff, Simons & Levin (2004)",
+        "Testing memory for both objects after a missed change",
+        "https://pubmed.ncbi.nlm.nih.gov/15813193/"
+      ]
+    ]
+  },
+  "sunk-cost": {
+    "title": "Do people use things more because they paid more?",
+    "paragraphs": [
+      "Suppose people who pay full price for theater tickets attend more plays. Perhaps they simply love the theater more. In one experiment, people who had already decided to buy season tickets got different prices by chance. Full-price buyers used more tickets during the first half of the season. The difference faded later.[1]",
+      "In Zambia, households received offers to buy a water treatment product. Once a household agreed to buy, a surprise discount chosen at random determined the final price. This let researchers separate willingness to pay from money actually spent. People willing to pay more were more likely to use the product. Paying more by chance showed no consistent effect on use.[2]",
+      "A review of 98 estimates distinguished using something you already bought from putting more resources into a project. Both decisions can reflect sunk costs, and the pull of a past payment on usage tends to weaken over time.[3] The ticket in your pocket and the invitation to renew it raise different questions."
+    ],
+    "sources": [
+      [
+        "Arkes & Blumer (1985)",
+        "Discounted season tickets and theater attendance",
+        "https://doi.org/10.1016/0749-5978(85)90049-4"
+      ],
+      [
+        "Ashraf, Berry & Shapiro (2010)",
+        "Separating who buys from the influence of the price paid",
+        "https://doi.org/10.1257/aer.100.5.2383"
+      ],
+      [
+        "Roth, Robbert & Straus (2015)",
+        "Reviewing decisions to use a purchase or keep investing",
+        "https://doi.org/10.1007/s40685-014-0014-8"
+      ]
+    ]
+  },
+  "effort-justification": {
+    "title": "Would an unfinished box be worth more too?",
+    "paragraphs": [
+      "Ask a group of people to assemble a storage box and another group to inspect one that’s already built. The builders will often offer more money to keep it. In related experiments, the premium faded when people failed to finish their creations or had to take them apart again. They’d still done the work.[1]",
+      "That result complicates a simple story about justifying a struggle. In one study, five- and six-year-olds valued their own creations more than other people’s. Changing how much work the children put in made little difference to the size of that preference.[2] A later review covering more than 5,000 participants found a clear average increase in valuation after making something yourself.[3]",
+      "What the extra value means depends on the question. Your first handmade table may remind you that you can build furniture. That’s a fine reason to keep it. It gives a stranger very little reason to pay more for it."
+    ],
+    "sources": [
+      [
+        "Norton, Mochon & Ariely (2012)",
+        "How finishing or dismantling a project affects its value",
+        "https://doi.org/10.1016/j.jcps.2011.08.002"
+      ],
+      [
+        "Marsh et al. (2018)",
+        "Separating effort, ownership and creation in children",
+        "https://pubmed.ncbi.nlm.nih.gov/29080469/"
+      ],
+      [
+        "Pelled, Demetriades & Walter (2026)",
+        "A meta-analysis of how people value things they make",
+        "https://doi.org/10.1002/mar.70064"
+      ]
+    ]
+  },
+  "cognitive-dissonance": {
+    "title": "Did choosing change your mind, or reveal it?",
+    "paragraphs": [
+      "You give two prints eight out of ten. You choose the seascape to take home. Later you rate it a nine and the portrait a seven. Did you talk yourself into loving the seascape? A single number is a rough measure of taste. You might have preferred the seascape all along, and choosing it gave the researchers their first good clue.[1]",
+      "A review of 43 studies that accounted for this problem still found that making a choice can shift preferences.[2] That leaves a second question. How much of the shift comes from trying to relieve discomfort?",
+      "Another test of the theory involved writing an essay in support of a position the writer opposed. Across 39 laboratories, people who wrote such essays reported less negative attitudes than those who wrote a neutral essay. But giving them more freedom to decide whether to write it made no clear difference, contrary to a key prediction.[3] A change of heart alone can’t tell us the motive behind it."
+    ],
+    "sources": [
+      [
+        "Chen & Risen (2010)",
+        "Why repeated ratings can suggest a change that never happened",
+        "https://pubmed.ncbi.nlm.nih.gov/20658837/"
+      ],
+      [
+        "Enisman, Shpitzer & Kleiman (2021)",
+        "A review of experiments designed to separate preference from choice",
+        "https://pubmed.ncbi.nlm.nih.gov/33411557/"
+      ],
+      [
+        "Vaidis et al. (2024)",
+        "A multilab test of persuasion through writing against one’s own views",
+        "https://doi.org/10.1177/25152459231213375"
+      ]
+    ]
+  },
+  "endowment-effect": {
+    "title": "Where did all the missing trades go?",
+    "paragraphs": [
+      "Hand coffee mugs to half a room at random. By chance, some people who love mugs will have empty hands. Some who couldn’t care less will have a mug. If ownership leaves preferences unchanged and trading is easy, roughly half the mugs should change hands. In a series of experiments, far fewer did. Markets for tokens with a cash value set by the researchers behaved much as expected.[1]",
+      "Why the reluctance? Researchers who changed how they handed out goods and invited people to exchange them found the reluctance to trade could disappear. Returning to more traditional procedures brought it back.[2]",
+      "Experience matters too. In markets for sports memorabilia and collectible pins, experienced traders showed less attachment to their initial endowments.[3] Keeping what you’re handed could reflect a genuine preference, a habit of treating gifts differently from merchandise, or uncertainty about the rules. Counting trades alone can’t settle which one it is."
+    ],
+    "sources": [
+      [
+        "Kahneman, Knetsch & Thaler (1990)",
+        "Comparing markets for coffee mugs and cash-value tokens",
+        "https://doi.org/10.1086/261737"
+      ],
+      [
+        "Plott & Zeiler (2007)",
+        "How the procedure changes people’s willingness to swap",
+        "https://doi.org/10.1257/aer.97.4.1449"
+      ],
+      [
+        "List (2003)",
+        "Experience and exchange in markets for collectibles",
+        "https://doi.org/10.1162/00335530360535144"
+      ]
+    ]
+  },
+  "loss-aversion": {
+    "title": "Do losses really hurt twice as much?",
+    "paragraphs": [
+      "The familiar rule of thumb comes from models of decisions. A large review collected 607 estimates from 150 articles. On average, the models gave losses about 1.96 times the weight of gains.[1] That number describes a pattern in choices. It also hides differences among people. Car buyers who knew more about fuel economy showed less aversion to losing ground on that feature.[2]",
+      "The offers matter too. In five experiments, researchers mixed up the order of the offers and matched possible gains and losses in size. They found no clear loss aversion for small sums.[3] A reanalysis of the large review found a similar pattern. In studies with those design features, the estimate fell to 1.07, statistically indistinguishable from equal weighting.[4]",
+      "In two gambling studies, people predicted that a loss would affect their mood more than an equal gain. Once they played, the losses had less emotional impact than they’d expected.[5] The price you demand to take a risk, how you expect to feel and how you feel afterward are three different measurements."
+    ],
+    "sources": [
+      [
+        "Brown et al. (2024)",
+        "A synthesis of 607 estimates of the weight people give to losses",
+        "https://doi.org/10.1257/jel.20221698"
+      ],
+      [
+        "Mrkva et al. (2020)",
+        "How knowledge of a particular feature relates to loss aversion",
+        "https://doi.org/10.1002/jcpy.1156"
+      ],
+      [
+        "Zeif & Yechiam (2022)",
+        "Experiments with small stakes and randomly ordered offers",
+        "https://doi.org/10.1017/S193029750000930X"
+      ],
+      [
+        "Yechiam & Zeif (2025)",
+        "Reassessing estimates when stakes and presentation order change",
+        "https://doi.org/10.1016/j.joep.2025.102801"
+      ],
+      [
+        "Kermer et al. (2006)",
+        "Comparing predicted and experienced feelings after a gamble",
+        "https://pubmed.ncbi.nlm.nih.gov/16913944/"
+      ]
+    ]
+  },
+  "scarcity": {
+    "title": "What does an empty shelf tell you?",
+    "paragraphs": [
+      "One bottle sits on a shelf with room for twelve. A second bottle sits in a display built for one. Both are the last one left. Only the first display suggests that eleven bottles might already have sold. In three experiments, signs that other shoppers had depleted the stock could make an item more appealing, even when the only clue was the empty space.[1]",
+      "Scarcity can also suggest exclusivity. In experiments with wine, people looking for something unusual were particularly drawn to a limited supply. The cues had little influence on people with less interest in wine.[2]",
+      "A review covering 131 studies found that the most persuasive explanation for a shortage varied by product. Signs of strong demand worked especially well for practical goods. Limited supply had more pull for experiences.[3] These studies measured intentions to buy. A shelf can tell a convincing story without persuading anyone to open a wallet."
+    ],
+    "sources": [
+      [
+        "van Herpen, Pieters & Zeelenberg (2009)",
+        "How traces of other shoppers’ choices influence demand",
+        "https://doi.org/10.1016/j.jcps.2009.01.001"
+      ],
+      [
+        "van Herpen, Pieters & Zeelenberg (2014)",
+        "Popularity and exclusivity in the choice of wine",
+        "https://doi.org/10.1016/j.foodqual.2014.04.004"
+      ],
+      [
+        "Barton, Zlatevska & Oppewal (2022)",
+        "Which kinds of shortages affect purchase intentions?",
+        "https://doi.org/10.1016/j.jretai.2022.06.003"
+      ]
+    ]
+  },
+  "winners-curse": {
+    "title": "Why winning can be bad news about your estimate",
+    "paragraphs": [
+      "Each bidder gets a different clue to the value of the same prize. Each clue is equally good, on average. The catch is that you only pay when you win. Look back at the auctions you won and you’ll find an unusual number of overestimates. In one experiment, moving from three or four bidders to six or seven pushed average profits below zero.[1]",
+      "Turn the auction upside down and the same problem arises. Contractors win by offering the lowest price, so the winning estimate may be too low. In laboratory auctions, experienced construction executives and students both ran into trouble, especially with more competitors.[2]",
+      "How did those executives survive in business? A follow-up examined safeguards and ways of evaluating bids specific to construction. Actual contractors also differ in what a job costs them.[3] An unusually low quote could mean your crew already has equipment on site. It could also mean you left a week’s rental out of the arithmetic."
+    ],
+    "sources": [
+      [
+        "Kagel & Levin (1986)",
+        "How the number of bidders changed profits in experimental auctions",
+        "https://kylewoodward.com/blog-data/pdfs/references/kagel%2Blevin-the-american-economic-review-1986A.pdf"
+      ],
+      [
+        "Dyer, Kagel & Levin (1989)",
+        "Construction executives and students in low-bid auctions",
+        "https://doi.org/10.2307/2234207"
+      ],
+      [
+        "Dyer & Kagel (1996)",
+        "How construction firms handle the problem in practice",
+        "https://doi.org/10.1287/mnsc.42.10.1463"
+      ]
+    ]
+  },
+  "house-money-effect": {
+    "title": "What happens after an actual jackpot?",
+    "paragraphs": [
+      "In experiments with real payments, Richard Thaler and Eric Johnson found situations where people took more risk after a gain. One explanation is that people group the two bets together. Win $20 and lose $10, and the evening still looks profitable. After a loss, a new gamble could also look appealing if it offered a way to break even.[1]",
+      "The casino itself supplied a surprise. Researchers studied slot machine records from 5,169 players. After hitting a jackpot, players wagered less money. A real windfall can coincide with greater caution, even in the setting that gave the effect its name.[2]",
+      "A 2025 review found wide variation across studies of windfalls, spending and risk. After allowing for the possibility that some results were less likely to get published, the average effect was small and compatible with no effect.[3] A useful comparison is how you’d treat the same money tomorrow, after the win and the next decision feel like separate events."
+    ],
+    "sources": [
+      [
+        "Thaler & Johnson (1990)",
+        "What people risk after a win or a loss",
+        "https://doi.org/10.1287/mnsc.36.6.643"
+      ],
+      [
+        "Flepp & Rüdisser (2019)",
+        "How players bet after hitting a casino jackpot",
+        "https://doi.org/10.1016/j.econlet.2019.05.026"
+      ],
+      [
+        "Dan (2025)",
+        "A meta-analysis of windfalls, spending and risk-taking",
+        "https://doi.org/10.3389/fpsyg.2025.1549626"
+      ]
+    ]
+  },
+  "opportunity-cost": {
+    "title": "What changed when the price stayed at $14.99?",
+    "paragraphs": [
+      "A movie you like is on sale for $14.99. Would you buy the DVD? In one experiment, 75% of people said yes. When the alternative was worded to remind them that they could keep the money for other purchases, only 55% said yes. Nobody had to name a better movie, or even a specific thing they’d buy instead.[1]",
+      "Would the reminder make any difference to someone who already has to watch every dollar? In five experiments involving 2,325 people, participants on higher and lower incomes cut back their stated willingness to buy by similar amounts after a reminder.[2]",
+      "A review of 39 experiments found a smaller average effect than the original DVD study. Many choices were hypothetical.[3] There’s also a difference between changing what someone chooses and improving the choice. If that movie means an evening with a friend you rarely see, you might consider the alternatives carefully and buy it anyway."
+    ],
+    "sources": [
+      [
+        "Frederick et al. (2009)",
+        "Changing the wording of the option to pass up a purchase",
+        "https://doi.org/10.1086/599764"
+      ],
+      [
+        "Plantinga et al. (2018)",
+        "How income relates to the effect of a reminder",
+        "https://pubmed.ncbi.nlm.nih.gov/29353963/"
+      ],
+      [
+        "Maguire, Persson & Tinghög (2023)",
+        "A review of experiments on overlooked alternatives",
+        "https://doi.org/10.1007/s40881-023-00134-6"
+      ]
+    ]
+  },
+  "keeping-options-open": {
+    "title": "What exactly are you buying with more time?",
+    "paragraphs": [
+      "A click in the door game had two possible uses. You could earn money in the room you were in, or you could spend the click to open another door. People spent more clicks on doors that threatened to disappear, even when they knew what the rooms paid and the cost of switching was clear.[1]",
+      "Flexibility can have a second cost after you choose. Photography students who could exchange a print they’d picked ended up liking it less than students whose choice was final.[2] A later experiment with a hypothetical hiring decision also found lower satisfaction when people could reverse their choice. Those participants reported giving more thought to what might have happened had they chosen the other candidate.[3]",
+      "There’s a good reason to pay to hold a room until you learn how many guests are coming. But if the replies are all in, what could you learn next week that would make the other room a better fit?"
+    ],
+    "sources": [
+      [
+        "Shin & Ariely (2004)",
+        "What people paid to preserve disappearing options",
+        "https://scholars.duke.edu/publication/849902"
+      ],
+      [
+        "Gilbert & Ebert (2002)",
+        "The option to exchange a photographic print",
+        "https://pubmed.ncbi.nlm.nih.gov/11999920/"
+      ],
+      [
+        "Li et al. (2022)",
+        "Reversible hiring decisions and thoughts about the alternative",
+        "https://pubmed.ncbi.nlm.nih.gov/35990756/"
+      ]
+    ]
+  },
+  "choice-overload": {
+    "title": "Does a bigger menu change what you order?",
+    "paragraphs": [
+      "One way to study a large menu is to count how many people walk away. Another is to look closely at what the remaining customers pick. In a gambling experiment, more people chose a guaranteed $5 when it was one of eleven options than when it was one of three. A second experiment suggested that part of the appeal was how easy the option was to understand, quite apart from the risk involved.[1]",
+      "Researchers have had trouble finding a general penalty for offering more choices. One review found an average effect close to zero, with substantial differences across experiments.[2] A later review identified conditions that make a difference, including how easily you can compare the options and how clearly you know what you want.[3]",
+      "Consider two customers looking at forty shades of white. One has a paint code from the old tin. The other has a photograph taken in poor light. They face the same selection and very different amounts of work."
+    ],
+    "sources": [
+      [
+        "Iyengar & Kamenica (2010)",
+        "How a larger set of options can make simplicity attractive",
+        "https://doi.org/10.1016/j.jpubeco.2010.03.006"
+      ],
+      [
+        "Scheibehenne, Greifeneder & Todd (2010)",
+        "How much does variety hurt on average?",
+        "https://doi.org/10.1086/651235"
+      ],
+      [
+        "Chernev, Böckenholt & Goodman (2015)",
+        "When adding options makes a decision harder",
+        "https://doi.org/10.1016/j.jcps.2014.08.002"
+      ]
+    ]
+  },
+  "default-effect": {
+    "title": "What if the form made everyone answer?",
+    "paragraphs": [
+      "An employer can leave new hires out of a retirement plan unless they sign up. It can enroll everyone unless they decline. Or it can require an answer. In one study, asking new hires to make an explicit decision raised initial enrollment by 28 percentage points compared with the usual arrangement where employees had to sign up on their own.[1]",
+      "The appeal of a preset answer goes beyond the effort of changing it. Across 58 studies, defaults tended to have larger effects when people could interpret them as advice or as something that already belonged to them.[2]",
+      "An enrollment count can’t tell you how much money people will keep years later. A study of US retirement plans found that workers changed jobs, sometimes withdrew their balances and often declined scheduled increases in contributions. Accounting for those events reduced the estimated long-term impact of automatic savings policies.[3] It matters when you take the measurement."
+    ],
+    "sources": [
+      [
+        "Carroll et al. (2009)",
+        "An employer’s experience with requiring a yes or no",
+        "https://doi.org/10.1162/qjec.2009.124.4.1639"
+      ],
+      [
+        "Jachimowicz et al. (2019)",
+        "A review of 58 studies on preselected options",
+        "https://doi.org/10.1017/bpp.2018.43"
+      ],
+      [
+        "Choi et al. (2024)",
+        "An NBER working paper following savings beyond enrollment",
+        "https://doi.org/10.3386/w32828"
+      ]
+    ]
+  },
+  "anticipated-regret": {
+    "title": "Why check the winning number if you never bought a ticket?",
+    "paragraphs": [
+      "In the Dutch Postcode Lottery, your address supplies your ticket number. Even if you sit out the draw, you might see your neighbors win and know you could have won too. In another lottery, skipping the ticket also means you never get a number to check. Studies comparing the two linked that difference to how much regret people expected and whether they played.[1]",
+      "In gambling experiments, researchers varied which outcomes players would see afterward. People tended to favor the bet whose result they’d learn anyway. That way, they could avoid finding out they’d passed up a better prize. Sometimes this meant choosing the riskier bet.[2]",
+      "Anticipated regret also shows up far from lotteries. A review of 81 health studies found a stronger link with what people intended to do than with what they actually did.[3] What someone dreads imagining can help explain a plan without telling you whether they’ll carry it out."
+    ],
+    "sources": [
+      [
+        "Zeelenberg & Pieters (2004)",
+        "How two lotteries differ for people who skip the draw",
+        "https://doi.org/10.1016/j.obhdp.2003.10.001"
+      ],
+      [
+        "Zeelenberg et al. (1996)",
+        "Changing which gambling outcomes players expect to see",
+        "https://doi.org/10.1006/obhd.1996.0013"
+      ],
+      [
+        "Brewer, DeFrank & Gilkey (2016)",
+        "Anticipated regret, intentions and behavior across 81 studies",
+        "https://pubmed.ncbi.nlm.nih.gov/27607136/"
+      ]
+    ]
+  },
+  "acting-and-standing-by": {
+    "title": "What if doing nothing required pressing a button?",
+    "paragraphs": [
+      "Suppose a person could save a stranger and deliberately lets the stranger die. Does that seem less wrong than causing the same death directly? In early experiments, some readers judged harmful inaction more leniently, particularly when they felt the person who stood by had played no part in causing the outcome.[1]",
+      "Later researchers made a refusal visible. In one scenario, a person who could have saved someone pressed a button to decline the rescue. The button itself did nothing to the victim. Readers judged that person as harshly as someone who directly caused the death. The button left clear evidence of a decision.[2]",
+      "A review found a clearer difference in judgments of blame and morality than in what people chose to do themselves.[3] Imagine an unanswered request for help. A missed message and a deliberate refusal look exactly alike from the sender’s side. What we can see about the decision may shape how much blame we assign."
+    ],
+    "sources": [
+      [
+        "Spranca, Minsk & Baron (1991)",
+        "How judgments of cause relate to judgments of wrongdoing",
+        "https://doi.org/10.1016/0022-1031(91)90011-T"
+      ],
+      [
+        "DeScioli, Bruening & Kurzban (2011)",
+        "Making a refusal to intervene leave a visible trace",
+        "https://doi.org/10.1016/j.evolhumbehav.2011.01.003"
+      ],
+      [
+        "Yeung, Yay & Feldman (2022)",
+        "Comparing judgments of blame with decisions to act",
+        "https://pubmed.ncbi.nlm.nih.gov/34496694/"
+      ]
+    ]
+  },
+  "decoy-effect": {
+    "title": "Does a decoy work in a crowded shop?",
+    "paragraphs": [
+      "A laboratory can put three options in front of everyone and make the comparisons easy. Even then, the result depends on the display. In a study planned and registered in advance, changing the order of the options or showing information as numbers instead of graphics changed how strongly the decoy influenced choices.[1]",
+      "A flight search site tried adding a third recommendation alongside the cheapest and fastest itineraries. One of those two clearly beat the extra flight. Across more than 140,000 search sessions, the researchers found no consistent advantage for the flight that made the decoy look bad.[2]",
+      "An analysis of 3.6 million UK wine purchases did find a small shift toward bottles that outperformed other available wines on price and quality. The researchers had to infer what was available from other purchases at the same store that day.[3] A receipt records what someone bought. It leaves out which other bottles they even noticed."
+    ],
+    "sources": [
+      [
+        "Hasan et al. (2025)",
+        "A registered experiment varying order and presentation",
+        "https://doi.org/10.1017/jdm.2024.27"
+      ],
+      [
+        "Rafai et al. (2022)",
+        "A field experiment on an online flight search site",
+        "https://doi.org/10.1016/j.dss.2021.113672"
+      ],
+      [
+        "Devine et al. (2025)",
+        "Looking for decoys in supermarket wine purchases",
+        "https://doi.org/10.1038/s41539-025-00341-2"
+      ]
+    ]
+  },
+  "zero-price-effect": {
+    "title": "Would free still win with your wallet already open?",
+    "paragraphs": [
+      "A free chocolate saves you a small but real nuisance. You don’t have to find a coin. To test how much that mattered, researchers put chocolates beside a cafeteria checkout. Customers were already paying for their food and could add the chocolate to the bill. Even there, dropping the cheaper chocolate’s price to zero pulled customers away from the premium one.[1]",
+      "Counting customers and counting items can tell different stories. In another set of experiments, a free offer drew more takers, yet most people took only one item. At a small price, some took several.[2] A free extra can even sway a bigger purchase. In experiments, attaching a free breakfast to the cheaper hotel shifted choices toward it, even though the room still cost money.[3]",
+      "A different pattern emerged for classes. In one experiment, making a class free rather than charging a small fee raised interest in attending online but reduced interest in attending in person. Participants had more concerns about incidental costs such as the trip to class.[4] When the fee disappears, the hour on the bus may suddenly seem like the entire price."
+    ],
+    "sources": [
+      [
+        "Shampanier, Mazar & Ariely (2007)",
+        "The cafeteria experiment and the inconvenience of paying",
+        "https://doi.org/10.1287/mksc.1060.0254"
+      ],
+      [
+        "Ariely, Gneezy & Haruvy (2018)",
+        "How many people take a free offer and how many items they take",
+        "https://doi.org/10.1002/jcpy.1018"
+      ],
+      [
+        "Nicolau & Sellers (2012)",
+        "Choosing hotel rooms with a free extra",
+        "https://doi.org/10.1177/0047287511418370"
+      ],
+      [
+        "Fan, Cai & Bodenhausen (2022)",
+        "When time and effort can reverse the appeal of a free offer",
+        "https://doi.org/10.1007/s11747-022-00842-1"
+      ]
+    ]
+  }
+}

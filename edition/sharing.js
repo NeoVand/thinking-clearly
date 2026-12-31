@@ -137,8 +137,35 @@
     }
   }
 
+  // Keep the main share sheet pointed at the illustrated chapter. The
+  // bibliography has its own link that lands on the expanded research.
+  window.studyLinkButton=e=>`<button type="button" class="copy-study" data-study="${e.id}">${mark('copy')}<span aria-live="polite">Copy link to notes</span></button>`;
+  async function copyStudy(button){
+    const url=home+'#posters/'+encode(button.dataset.study)+'/research';
+    try{
+      await navigator.clipboard.writeText(url);
+      const label=button.querySelector('span');
+      label.textContent='Link copied';
+      setTimeout(()=>{label.textContent='Copy link to notes'},2500);
+    }catch{
+      if(!button.isConnected)return;
+      const field=document.createElement('input');
+      field.type='url';
+      field.value=url;
+      field.readOnly=true;
+      field.className='study-url';
+      field.setAttribute('aria-label','Link to these research notes');
+      button.replaceWith(field);
+      field.focus();
+      field.select();
+      field.addEventListener('blur',()=>field.replaceWith(button),{once:true});
+    }
+  }
+
   const expanded=()=>trigger.getAttribute('aria-expanded')==='true';
   document.addEventListener('click',event=>{
+    const study=event.target.closest('.copy-study');
+    if(study)return copyStudy(study);
     if(!kit.contains(event.target)){
       if(expanded()||notice.textContent)close();
       return;

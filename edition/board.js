@@ -194,6 +194,18 @@ const directory=()=>`<div class="columns">${sections.map(g=>`<section class="col
   <p class="index-question">${g.prompt}</p>
   ${g.articles.map(e=>`<a class="topic" href="${pathFor(e)}">${e.name}</a>`).join('')}
 </section>`).join('')}</div>`;
+// A matching study should take the reader straight to the relevant note.
+// Keep each credit beside its own description so two unrelated references
+// can't accidentally produce a match together.
+const studyIndex=new Map(atlas.map(e=>{
+  const s=window.studies[e.id];
+  const lines=[...s.sources.map(([author,topic])=>author+' · '+topic),s.title,
+    ...s.paragraphs.flatMap(p=>p.replace(/\[\d+\]/g,'').split(/(?<=[.!?])\s+/))];
+  return [e,lines.map((line,i)=>({line,text:normalize(line),source:i<s.sources.length}))];
+}));
+function studyMatch(e,terms){
+  return studyIndex.get(e).find(item=>matchesWords(item.text,terms));
+}
 const searchEntries=atlas.map(e=>({
   e,name:normalize(e.name),family:normalize(e.family),
   cases:e.cases.map(c=>normalize(c[0])),
@@ -209,9 +221,15 @@ function searchResults(query){
     if(family.startsWith(query))return 2;
     return 1;
   }
-  return searchEntries.filter(row=>matchesWords(row.text,terms))
-    .map(row=>({e:row.e,score:relevance(row)}))
-    .sort((a,b)=>b.score-a.score).map(hit=>hit.e);
+  const results=[];
+  for(const row of searchEntries){
+    if(matchesWords(row.text,terms))results.push({e:row.e,score:relevance(row)});
+    else if(query.length>=3){
+      const match=studyMatch(row.e,terms);
+      if(match)results.push({e:row.e,score:match.source?0.9:0.5});
+    }
+  }
+  return results.sort((a,b)=>b.score-a.score).map(hit=>hit.e);
 }
 // The same catalogue has two formats, an illustrated wall and a compact index.
 let compact=false,chapterCompact=false,searchRequested=false;
@@ -442,6 +460,24 @@ function render(immediate=false){
      link?.focus({preventScroll:true});
      if(bookmark.width===innerWidth)dialog.scrollTop=bookmark.scroll;
      else link?.scrollIntoView({block:'center'});
+   }else if(!scene&&location.hash.endsWith('/research')){
+     const details=dialog.querySelector('.folio-notes details');
+     const summary=details.querySelector('summary');
+     details.open=true;
+     const heading=details.querySelector('#study-title');
+     heading.tabIndex=-1;
+     heading.focus({preventScroll:true});
+     const reveal=()=>summary.scrollIntoView({block:'start',behavior:'instant'});
+     reveal();
+     const position=dialog.scrollTop;
+     // On a cold load, web fonts can change the height of the chapter above.
+     document.fonts.ready.then(()=>{
+       if(details.isConnected&&details.open&&document.activeElement===heading&&dialog.scrollTop===position)reveal();
+     });
+     details.addEventListener('toggle',()=>{
+       if(!details.open&&details.isConnected&&location.hash.endsWith('/research'))
+         history.replaceState(history.state,'',location.hash.replace(/\/research$/,''));
+     });
    }
   }else{
     if(header.parentElement!==masthead)masthead.append(header);
@@ -482,7 +518,7 @@ document.getElementById('about').addEventListener('click',()=>{
   <img class="reader" alt="A cat in red spectacles studies an open book." src="${etching('reader')}">
   <h1 id="dialog-title">Second Look</h1>
   <p>Why does a long queue make ice cream taste better before you’ve tried it? Why does a bargain feel so expensive the next morning? Start with any of the six families on the Map.</p>
-  <p>Each of the ${atlas.length} ideas includes two illustrated examples, a short history and a decision you can try. The everyday scenes are fictional. The history and research notes link to published sources.</p>
+  <p>Each of the ${atlas.length} ideas includes two illustrated examples, a short history and a decision you can try. The everyday scenes are fictional. Open Research notes for the evidence, including studies that disagree. Search for an author or <a class="study-index" href="https://neovand.github.io/thinking-clearly/Second-Look-sources.csv" download>download the source index (CSV)</a>.</p>
   <p>Use the arrow keys to turn pages, Escape to close a story and / to search. On a touchscreen, swipe across a story to turn the page.</p>
   <a href="#posters" data-dismiss class="browse">Browse the collection</a>`;
  if(!dialog.open)return openSheet(markup,true);

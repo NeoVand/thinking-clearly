@@ -266,7 +266,7 @@ const pictures = {
     "art": "A short straight ladder stands beside a long winding mountain road."
   },
   "gambler": {
-    "line": "We expect losses to make a win more likely even when the odds stay fixed.",
+    "line": "A run of losses can make a win feel overdue even when the odds stay fixed.",
     "thought": "“I’m due a six.”",
     "example": "After ten misses you feel due for a six. A fair die still gives you one chance in six.",
     "art": "An ivory die rests on vermilion paper."

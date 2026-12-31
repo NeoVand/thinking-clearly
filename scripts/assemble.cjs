@@ -13,3 +13,4 @@ fs.writeFileSync('edition/stories.js','// Generated from editorial/ by scripts/a
 console.log('Compiled',plates.length,'stories with',Object.keys(alts).length,'reviewed illustration descriptions.');
 
 require('./essays.cjs');
+require('./studies.cjs');

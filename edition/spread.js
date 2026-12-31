@@ -96,15 +96,57 @@
     view.showModal();
   }
 
+  // The bowls are an illustration. Countable marks below the example put
+  // both draws on the same scale, one dot per percentage point.
+  function beanComparison(){
+    const row=(label,n)=>`<div><span aria-hidden="true" class="bean-grid">${'<i></i>'.repeat(n)}${'<b></b>'.repeat(100-n)}</span>${label}</div>`;
+    return `<figure class="bean-comparison">
+      ${row('1 in 10 = 10%',10)}${row('7 in 100 = 7%',7)}
+      <figcaption>Chance of drawing red on one try</figcaption>
+    </figure>`;
+  }
+
   function notes(e) {
-    const references=new Map([...e.historySources,...e.sources].map(([name,url])=>[url,name]));
+    const {title,paragraphs,sources,alt}=window.studies[e.id];
+    // Every link carries its own attribution, including the small in-text ones.
+    // Keep the citation numbers local to the article, never to a search result.
+    const cite=(_,num)=>{
+      const [credit,label,href]=sources[num-1];
+      const description=escapeText(credit+' — '+label);
+      return `<sup><a class="note-ref" href="${escapeText(href)}" aria-label="Source ${num}, ${description}" title="${description}" target="_blank" rel="noreferrer">${num}</a></sup>`;
+    };
+    const sourceLinks=sources.map(([credit,label,url],i)=>
+      `<li><a href="${escapeText(url)}" target="_blank" rel="noreferrer">
+        <span class="ref-number">${i+1}</span>
+        <span><strong>${escapeText(credit)}</strong> ${escapeText(label)}&nbsp;${icon('up')}</span>
+      </a></li>`).join('');
+    // Keep the short print's additional reading, omitting works already linked
+    // in either the history or the note (which may use another edition or URL).
+    const extras=e.sources.filter(([name,url])=>
+      !e.historySources.some(([,other])=>url===other)&&
+      !sources.some(([credit,,href])=>url===href||name.startsWith(credit)));
     return `<div class="folio-notes">
       <details>
-        <summary>${spot('book')}Research notes</summary>
-        <div class="citations">
-          <p>${escapeText(e.note)}</p>
-          <div>${[...references].map(([source,name])=>`<a href="${escapeText(source)}" target="_blank" rel="noreferrer">${escapeText(name)} ${icon('up')}</a>`).join('')}</div>
-        </div>
+        <summary>${spot('book')}Research notes<span class="note-count">${sources.length} sources</span></summary>
+        <section class="citations" aria-labelledby="study-title">
+          <div class="study-article">
+            <div class="study-subject">${escapeText(e.name)}</div>
+            <h2 id="study-title">${escapeText(title)}</h2>
+            <div class="study-text">${paragraphs.map(s=>`<p>${escapeText(s).replace(/\[(\d+)\]/g,cite)}</p>`).join('')}</div>
+            ${e.id==='denominator-neglect'?beanComparison():''}
+          </div>
+          <div class="study-plate">
+            <img class="study-print" src="${asset('art/studies/'+e.id+'.webp')}" width="710" height="469" loading="lazy" decoding="async" alt="${escapeText(alt)}">
+            <div class="source-list">
+            <h3>Sources</h3>
+            <ol>${sourceLinks}</ol>
+            ${extras.length?`<div class="also-cited"><h3>Further reading</h3>
+              ${extras.map(([name,url])=>`<a target="_blank" rel="noreferrer" href="${escapeText(url)}">${escapeText(name)}&nbsp;${icon('up')}</a>`).join('')}
+            </div>`:''}
+            ${window.studyLinkButton(e)}
+            </div>
+          </div>
+        </section>
       </details>
     </div>`;
   }

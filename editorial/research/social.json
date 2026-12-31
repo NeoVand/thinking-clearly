@@ -1,0 +1,622 @@
+{
+  "social-proof": {
+    "title": "What if the same songs had eight chances to become hits?",
+    "paragraphs": [
+      "Researchers gave 14,341 people a chance to discover unfamiliar music. Some listened without seeing download counts. Others saw the choices of earlier listeners in one of eight separate versions of the same market. A lucky start in one version had no influence on listeners in the other seven.[1]",
+      "Showing people what was popular widened the gap between hits and flops. It also made the winners harder to predict across markets. Listener preferences still mattered. Songs that did best with independent listeners rarely sank to the bottom elsewhere.[1] On a social news site, a randomly added upvote raised a comment’s final score by 25% on average. An early downvote often drew a correction.[2]",
+      "Suppose you want to know whether your band has written a hit. A chart tells you what happened after listeners influenced each other. To learn what they heard in the song itself, try collecting their first impressions privately. Even on factual questions, seeing other people’s estimates can bring a group closer to agreement without improving its accuracy.[3]"
+    ],
+    "sources": [
+      [
+        "Salganik, Dodds & Watts (2006)",
+        "Popularity in eight parallel music markets",
+        "https://pubmed.ncbi.nlm.nih.gov/16469928/"
+      ],
+      [
+        "Muchnik, Aral & Taylor (2013)",
+        "A randomized experiment with votes on comments",
+        "https://pubmed.ncbi.nlm.nih.gov/23929980/"
+      ],
+      [
+        "Lorenz et al. (2011)",
+        "What happens when people see one another’s estimates",
+        "https://pubmed.ncbi.nlm.nih.gov/21576485/"
+      ]
+    ]
+  },
+  "groupthink": {
+    "title": "How can a wrong answer help a group?",
+    "paragraphs": [
+      "In a hiring experiment, 135 teams of three had to choose among four candidates. The researchers gave each person only part of the evidence. Comparing notes could reveal the strongest candidate, even when every member of the team initially favored someone else.[1]",
+      "Teams that started out backing the same wrong candidate rarely solved the puzzle. Teams that disagreed did better, even when nobody initially backed the best candidate.[1] That detail matters. Disagreement could help a team uncover an answer that no single member had brought into the room. Across 65 studies of similar puzzles, groups tended to spend more of their discussion on facts that members already shared.[2]",
+      "Silence alone can’t tell you why someone held back. A separate review found little evidence that close groups generally make worse decisions. Trouble was more apparent when the leader steered them toward an answer.[3] At a hiring meeting, a revealing opening question is “What did you learn in your interview that the rest of us haven’t heard?”"
+    ],
+    "sources": [
+      [
+        "Schulz-Hardt et al. (2006)",
+        "Disagreement before a hiring decision",
+        "https://pubmed.ncbi.nlm.nih.gov/17144766/"
+      ],
+      [
+        "Lu, Yuan & McLeod (2012)",
+        "How groups handle information only one member has",
+        "https://pubmed.ncbi.nlm.nih.gov/21896790/"
+      ],
+      [
+        "Mullen et al. (1994)",
+        "Group closeness, leadership and decision quality",
+        "https://doi.org/10.1177/1046496494252003"
+      ]
+    ]
+  },
+  "false-consensus": {
+    "title": "How much should your own vote count?",
+    "paragraphs": [
+      "Imagine estimating how many neighbors would support a late bus. You favor it. Someone across the street opposes it. When people on opposite sides estimate the vote, each side tends to predict more support for its position than the other side predicts. A review found that pattern across 115 tests.[1]",
+      "There’s a catch. If someone picked you at random from the neighborhood, your answer would be one piece of real evidence about local opinion. An estimate that moves a little toward your own vote could be perfectly reasonable. Robyn Dawes argued that a gap between the two sides’ predictions can’t, by itself, prove that anyone is biased.[2]",
+      "A sharper test gives you another person’s answer as well. In one experiment people estimated how common personality traits were. Their own answers carried more weight than the other person’s answers.[3] Back at the bus stop, ask how far you would move your forecast if an neighbor who knew as much as you cast the very same vote."
+    ],
+    "sources": [
+      [
+        "Mullen et al. (1985)",
+        "A review of 115 tests of perceived agreement",
+        "https://doi.org/10.1016/0022-1031(85)90020-4"
+      ],
+      [
+        "Dawes (1989)",
+        "What would count as statistical evidence of a bias?",
+        "https://doi.org/10.1016/0022-1031(89)90036-X"
+      ],
+      [
+        "Krueger & Clement (1994)",
+        "Comparing the weight of two people’s answers",
+        "https://pubmed.ncbi.nlm.nih.gov/7965607/"
+      ]
+    ]
+  },
+  "authority-bias": {
+    "title": "Would you read the argument differently if it affected you?",
+    "paragraphs": [
+      "College students heard a proposal for a new graduation exam. Some were told it would start the following year. Others heard it was ten years away. The researchers separately varied the strength of the arguments and the expertise of the person making them.[1]",
+      "When the exam was a distant prospect, the speaker’s credentials had more influence on students’ opinions. When the exam could affect their own graduation, the strength of the arguments mattered more.[1] A review of persuasion studies found that the effect of credibility depended in part on whether people already had a view and could judge the message for themselves.[2]",
+      "An expert’s name can even lend weight to words that barely make sense. In a study across 24 countries, people generally gave higher credibility ratings to meaningless statements credited to a scientist than to a spiritual teacher.[3] That comparison tells us which label people trusted more. It leaves open how well either source would fare if readers could inspect the underlying evidence."
+    ],
+    "sources": [
+      [
+        "Petty, Cacioppo & Goldman (1981)",
+        "Expertise and arguments about a proposed graduation exam",
+        "https://richardepetty.com/wp-content/uploads/2019/01/1981-jpsp-pettycacioppogoldman.pdf"
+      ],
+      [
+        "Kumkale, Albarracín & Seignourel (2010)",
+        "How existing views affect reliance on a source",
+        "https://doi.org/10.1111/j.1559-1816.2010.00620.x"
+      ],
+      [
+        "Hoogeveen et al. (2022)",
+        "Credibility judgments across 24 countries",
+        "https://pubmed.ncbi.nlm.nih.gov/35132171/"
+      ]
+    ]
+  },
+  "halo-effect": {
+    "title": "Did the accent really annoy you first?",
+    "paragraphs": [
+      "Students watched a university instructor give a warm interview or a chilly one. Those who saw the chilly interview found even his accent less appealing. Asked about the direction of influence, many in the second group gave the reverse explanation. They thought his irritating qualities had made them dislike him.[1]",
+      "That experiment gives us a reason to question the order in which impressions formed. It leaves room for other explanations, too. A person who speaks warmly might actually sound different. In a separate review of judgments based on appearance, the advantage given to attractive people was strongest for social skills and close to zero for integrity and concern for others.[2]",
+      "Now imagine a manager who gives an employee high marks in every category. Several skills can genuinely travel together. A large review found substantial overlap among aspects of job performance even after allowing for rating errors.[3] Look behind each mark. Can the manager describe a different piece of work that earned it?"
+    ],
+    "sources": [
+      [
+        "Nisbett & Wilson (1977)",
+        "Two interviews with the same instructor",
+        "https://web.mit.edu/curhan/www/docs/Articles/biases/35_J_Personality_Social_Psychology_250_%28Nisbett%29.pdf"
+      ],
+      [
+        "Eagly et al. (1991)",
+        "Which traits do people infer from physical attractiveness?",
+        "https://doi.org/10.1037/0033-2909.110.1.109"
+      ],
+      [
+        "Viswesvaran, Schmidt & Ones (2005)",
+        "How much different job skills have in common",
+        "https://pubmed.ncbi.nlm.nih.gov/15641893/"
+      ]
+    ]
+  },
+  "liking": {
+    "title": "What can a shared birthday sell?",
+    "paragraphs": [
+      "Imagine discovering that you and the person selling you a sofa have the same birthday. In a series of sales studies, a coincidence as small as a shared birthday or birthplace sometimes improved customers’ attitudes and their stated willingness to buy. The seller’s behavior and the prospect of dealing with that person again mattered, too.[1]",
+      "A shared birthday is easy to verify. The feeling that someone is “just like me” is harder to pin down. A review of 313 studies found that actual similarity mattered most early in an acquaintance. In established relationships, feeling similar was still associated with attraction even when measured similarity showed little connection to it.[2]",
+      "Does liking someone make their arguments more persuasive? In one experiment, readers expecting to discuss a topic paid more attention to how many arguments the speaker offered. Liking the speaker carried more weight when readers expected a different discussion.[3] It’s worth separating three questions. Would you enjoy working with this seller? Is the sofa well made? Will it fit through your door?"
+    ],
+    "sources": [
+      [
+        "Jiang et al. (2010)",
+        "Chance similarities in sales conversations",
+        "https://doi.org/10.1086/605364"
+      ],
+      [
+        "Montoya, Horton & Kirchner (2008)",
+        "Actual and perceived similarity in attraction",
+        "https://doi.org/10.1177/0265407508096700"
+      ],
+      [
+        "Chaiken (1980)",
+        "How involvement changes the influence of a likable speaker",
+        "https://fbaum.unc.edu/teaching/articles/jpsp-1980-Chaiken.pdf"
+      ]
+    ]
+  },
+  "reciprocity": {
+    "title": "Does it matter when the gift arrives?",
+    "paragraphs": [
+      "About 10,000 people received a letter asking for a donation. Some envelopes held a postcard, others a set of four, and the rest just the appeal. Recipients could keep the cards whether they gave or not. Compared with the letter alone, one card increased the share who donated by 17%. Four increased it by 75%. Those are relative increases in the response rate.[1]",
+      "Why did people give? The letters alone can’t tell us. An earlier experiment separated the effect of receiving a drink from the effect of liking the person who offered it. The favor made people more willing to buy raffle tickets. Making the seller more likable had a weaker effect.[2]",
+      "Now change the offer to “Donate and we’ll send you a thank-you gift.” In another series of studies, offers like that sometimes reduced donations.[3] The studies used different charities and procedures, so timing alone may not explain the difference. Still, a gift already in your hands and a prize you have to earn make very different requests."
+    ],
+    "sources": [
+      [
+        "Falk (2007)",
+        "One postcard, four postcards or a letter alone",
+        "https://doi.org/10.1111/j.1468-0262.2007.00800.x"
+      ],
+      [
+        "Regan (1971)",
+        "Separating the effects of a favor and liking",
+        "https://doi.org/10.1016/0022-1031(71)90025-4"
+      ],
+      [
+        "Newman & Shen (2012)",
+        "What happens when a donation earns a gift",
+        "https://doi.org/10.1016/j.joep.2012.05.002"
+      ]
+    ]
+  },
+  "in-group-favoritism": {
+    "title": "Who counts as one of us?",
+    "paragraphs": [
+      "A runner appears to hurt his ankle. Will a passing soccer fan stop? In a staged emergency, Manchester United supporters were more likely to help a runner wearing their team’s shirt than one wearing a Liverpool shirt or an unbranded top.[1]",
+      "In a second experiment the researchers drew attention to a broader identity, being a soccer fan. Now the circle of help extended to the rival shirt. The runner in the plain top still missed out.[1] Changing the boundary of a group can bring more people inside while leaving others just as far outside.",
+      "Does favoring a teammate mean wanting a rival to suffer? In a game, people could spend money to help their team or spend it to help their team and hurt the opposition. Almost all the money contributed went to the first option.[2] A wider review found that favoritism in cooperation was stronger when people depended on one another.[3] Seeing who got extra help tells us little, on its own, about hostility."
+    ],
+    "sources": [
+      [
+        "Levine et al. (2005)",
+        "Team shirts and help for an injured stranger",
+        "https://pubmed.ncbi.nlm.nih.gov/15743980/"
+      ],
+      [
+        "Halevy, Bornstein & Sagiv (2008)",
+        "A game separating help for teammates from harm to rivals",
+        "https://pubmed.ncbi.nlm.nih.gov/18399895/"
+      ],
+      [
+        "Balliet, Wu & De Dreu (2014)",
+        "Group boundaries and cooperation across studies",
+        "https://pubmed.ncbi.nlm.nih.gov/25222635/"
+      ]
+    ]
+  },
+  "status-and-envy": {
+    "title": "Which rival would you recommend?",
+    "paragraphs": [
+      "Suppose you publish more papers than anyone in your department. A candidate for a vacancy has published even more. Would you rather hire someone whose greatest strength is teaching? Researchers found a pattern like this in both hypothetical and real decisions. People with high standing were sometimes reluctant to recommend a newcomer who could surpass them on the very measure that set them apart.[1]",
+      "The tempting next step is to call every such objection envy. Yet a committee might genuinely need a better teacher. A review of workplace studies found links between envy and behaviors such as excluding or undermining colleagues. It also found reasons to be cautious about which came first, especially in the relationship between envy and perceived fairness.[2]",
+      "Another response to an outstanding colleague is to raise your own game. In one experiment, comparing yourself with a better performer prompted a form of envy associated with better subsequent performance when improvement seemed attainable.[3] The useful question for that committee is when teaching became its top priority."
+    ],
+    "sources": [
+      [
+        "Garcia, Song & Tesser (2010)",
+        "Choosing whether to recommend someone who could outrank you",
+        "https://doi.org/10.1016/j.obhdp.2010.06.002"
+      ],
+      [
+        "Li, Xu & Kwan (2023)",
+        "Workplace envy and how colleagues treat one another",
+        "https://doi.org/10.1007/s10490-021-09772-y"
+      ],
+      [
+        "Van de Ven, Zeelenberg & Pieters (2011)",
+        "When a comparison leads to greater effort",
+        "https://pubmed.ncbi.nlm.nih.gov/21383070/"
+      ]
+    ]
+  },
+  "attribution-error": {
+    "title": "Who gets to write the questions?",
+    "paragraphs": [
+      "In a quiz experiment, one student made up difficult questions and another tried to answer them. A random draw assigned the roles. The questioner could choose from the corners of the world they knew best. Contestants and people watching the game tended to rate the questioner as more knowledgeable.[1]",
+      "The game makes a lopsided comparison easy to see. Other cases are harder. If someone has to defend an assigned position, could the strength of their argument still tell us something about their beliefs? Researchers have challenged the assumption that a constraint erases every clue. Even a reluctant advocate has some choices about how to make the case.[2]",
+      "There’s also a difference between misjudging someone else and treating yourself more generously. A review of 173 studies found little overall support for the broad claim that people explain their own actions by circumstances and other people’s by character.[3] In the quiz, a better test of knowledge would give both students the same unfamiliar questions."
+    ],
+    "sources": [
+      [
+        "Ross, Amabile & Steinmetz (1977)",
+        "How a randomly assigned role changes the impression we make",
+        "https://doi.org/10.1037/0022-3514.35.7.485"
+      ],
+      [
+        "Walker, Smith & Vul (2022)",
+        "When even a constrained choice can be informative",
+        "https://www.mit.edu/~k2smith/publication/correspondence_bias/"
+      ],
+      [
+        "Malle (2006)",
+        "Do actors and observers really explain behavior differently?",
+        "https://pubmed.ncbi.nlm.nih.gov/17073526/"
+      ]
+    ]
+  },
+  "self-serving-bias": {
+    "title": "Who deserves credit for a win?",
+    "paragraphs": [
+      "Three questions come up in the locker room. Did I win because I played well? Did our team win because we played well? How much of our team’s victory was down to me? A review of 69 studies involving more than 10,000 athletes found a favorable tilt on all three. Athletes were more inclined to claim responsibility after success than after failure. The size of that gap varied, and the reviewers found signs that the published studies gave an incomplete picture.[1]",
+      "A broader review found a similar tendency across 266 studies. Children and older adults showed particularly large differences in how they explained good and bad outcomes.[2] That leaves an important question. Would we see the same pattern even if nobody were trying to protect their pride?",
+      "Two psychologists suggested that expectations alone could explain part of it.[3] Say your new serve usually works. An unexpected miss sends you looking for a gust of wind. When the ball lands perfectly, do you ever check whether the wind helped?"
+    ],
+    "sources": [
+      [
+        "Allen et al. (2020)",
+        "Responsibility for personal and team results in sport",
+        "https://pubmed.ncbi.nlm.nih.gov/31874593/"
+      ],
+      [
+        "Mezulis et al. (2004)",
+        "How explanations vary with age and culture",
+        "https://pubmed.ncbi.nlm.nih.gov/15367078/"
+      ],
+      [
+        "Miller & Ross (1975)",
+        "Why a favorable explanation can arise from expectations",
+        "https://www.gsb.stanford.edu/faculty-research/publications/self-serving-biases-attribution-causality-fact-or-fiction"
+      ]
+    ]
+  },
+  "social-loafing": {
+    "title": "When does a teammate make you work harder?",
+    "paragraphs": [
+      "Imagine cheering into a microphone while wearing headphones. You believe several other people are shouting along with you. In some trials you’re the only one making a sound. That trick let researchers tell whether one person was easing off, even when a drop in the group’s volume could have come from people shouting at different times.[1]",
+      "An important detail was whether the experimenter could tell how loud each person was. The usual drop in effort largely disappeared when people thought their individual contributions could be measured in the group. But the gap could also disappear for a much less welcome reason. When even their solo efforts were anonymous, people could ease off there too.[1]",
+      "A review of 78 studies found that the importance of the work and expectations about teammates also mattered.[2] In three experiments, people sometimes worked harder together than alone when they expected a partner to struggle on a task they cared about.[3] Knowing that a teammate needs you can make your effort feel worthwhile."
+    ],
+    "sources": [
+      [
+        "Williams, Harkins & Latané (1981)",
+        "Changing whether a single voice could be measured",
+        "https://doi.org/10.1037/0022-3514.40.2.303"
+      ],
+      [
+        "Karau & Williams (1993)",
+        "When groups lose individual effort across 78 studies",
+        "https://doi.org/10.1037/0022-3514.65.4.681"
+      ],
+      [
+        "Williams & Karau (1991)",
+        "Working harder to compensate for a teammate",
+        "https://pubmed.ncbi.nlm.nih.gov/1960649/"
+      ]
+    ]
+  },
+  "misaligned-incentives": {
+    "title": "What else changed when the numbers improved?",
+    "paragraphs": [
+      "Suppose a factory rewards the number of pieces finished. A worker can raise that number by working faster or by spending less time checking for defects. Economic models of jobs with several duties predict that paying extra for one can draw effort away from another, even when everyone follows the rules.[1]",
+      "An experiment in Chinese factories tracked both quantity and quality after researchers introduced incentives for output. Workers on a flat base wage produced more at a cost to quality. The evidence for a similar tradeoff among workers already paid by the piece was less clear.[2]",
+      "A second measure can also help distinguish impressive work from a misleading score. Researchers studying Chicago schools looked for unusual jumps in test scores alongside suspicious patterns of identical answers.[3] When selected classes took another test, scores fell sharply in the classes flagged for possible cheating. Other classes with striking gains but few warning signs largely kept those gains.[4] A big improvement alone would have cast suspicion on both."
+    ],
+    "sources": [
+      [
+        "Holmström & Milgrom (1991)",
+        "A model of incentives when a job has several duties",
+        "https://web.stanford.edu/~milgrom/publishedarticles/Multitask%20Principal%20Agent.pdf"
+      ],
+      [
+        "Hong et al. (2018)",
+        "Output and quality in a factory experiment",
+        "https://doi.org/10.1111/iere.12278"
+      ],
+      [
+        "Jacob & Levitt (2003)",
+        "Looking for unusual patterns in Chicago test results",
+        "https://pricetheory.uchicago.edu/levitt/Papers/JacobLevitt2003.pdf"
+      ],
+      [
+        "Jacob & Levitt (2003)",
+        "Checking the predictions with a second test",
+        "https://pricetheory.uchicago.edu/levitt/Papers/JacobLevittCatchingCheating2003.pdf"
+      ]
+    ]
+  },
+  "rewards-and-motivation": {
+    "title": "What happens when the prize disappears?",
+    "paragraphs": [
+      "Preschoolers who already enjoyed drawing with felt pens had a chance to earn an award. Some heard about it in advance. Others got it as a surprise. A third group drew without an award. The revealing moment came later, when the pens were simply available. Children promised the award spent less of their free time drawing than the other groups did.[1]",
+      "How far does that result travel? A review of 128 studies found that expected, tangible rewards could reduce the time people later chose to spend on an activity.[2] A competing review argued that the harm was much more limited. The authors stressed the initial appeal of the task and exactly what earned the reward. Praise could help.[3]",
+      "One reason the debate gets confusing is that people ask different questions. Across 183 studies, incentives were better at predicting how much work people produced, while interest in the task better predicted quality.[4] A prize could help you fill a sketchbook. Whether you’ll start another one is a separate question."
+    ],
+    "sources": [
+      [
+        "Lepper, Greene & Nisbett (1973)",
+        "Promised and surprise awards for drawing",
+        "https://bingschool.stanford.edu/sites/bingschool/files/1973_lepperetal.pdf"
+      ],
+      [
+        "Deci, Koestner & Ryan (1999)",
+        "Rewards and later interest across 128 studies",
+        "https://pubmed.ncbi.nlm.nih.gov/10589297/"
+      ],
+      [
+        "Cameron, Banko & Pierce (2001)",
+        "An alternative interpretation of the reward experiments",
+        "https://pubmed.ncbi.nlm.nih.gov/22478353/"
+      ],
+      [
+        "Cerasoli, Nicklin & Ford (2014)",
+        "What predicts the amount and quality of work?",
+        "https://pubmed.ncbi.nlm.nih.gov/24491020/"
+      ]
+    ]
+  },
+  "strategic-misrepresentation": {
+    "title": "What would show that someone meant to mislead?",
+    "paragraphs": [
+      "Of 258 transport projects in one study, 86% ended up costing more than estimated.[1] That imbalance calls for an explanation. It can’t tell you what any one forecaster believed. A more revealing piece of evidence came from a planner who described political pressure to revise a rail project’s projected ridership upward.[2]",
+      "To study a deliberate choice, economist Uri Gneezy gave one player information about two possible payouts. That person could tell a second player which option paid the second player more, or lie about it. When a successful lie gained the sender $1 and cost the other player $1, 36% lied. When the same gain would cost the other player $10, 17% lied.[3]",
+      "A review of experiments found that estimates of dishonesty varied with the task and the stakes.[4] Those percentages won’t tell you how often contractors lie. What the game makes clear is the missing piece in a disputed bid. What price did the bidder privately expect on the day they submitted it?"
+    ],
+    "sources": [
+      [
+        "Flyvbjerg, Holm & Buhl (2002)",
+        "Budget estimates and actual costs on transport projects",
+        "https://doi.org/10.1080/01944360208976273"
+      ],
+      [
+        "Wachs (1990)",
+        "Political pressure on professional forecasters",
+        "https://www.rff.org/publications/journal-articles/ethics-and-advocacy-in-forecasting-for-public-policy/"
+      ],
+      [
+        "Gneezy (2005)",
+        "Changing how much a lie would cost the other player",
+        "https://econweb.ucsd.edu/~jandreoni/Econ264/papers/Gneezy%20AER%202005.pdf"
+      ],
+      [
+        "Gerlach, Teodorescu & Hertwig (2019)",
+        "What changes across different tests of dishonesty?",
+        "https://pubmed.ncbi.nlm.nih.gov/30596431/"
+      ]
+    ]
+  },
+  "the-sleeper-effect": {
+    "title": "Can a warning wear off before the argument does?",
+    "paragraphs": [
+      "Imagine reading a persuasive article and then discovering that its author works for the company it praises. To show that the argument grew more persuasive with time, researchers need to measure what readers think soon after that disclosure. Remembering the headline a month later tells us very little about whether anyone’s opinion changed.",
+      "In a series of experiments, a delayed rise in persuasion appeared when readers noted the main arguments, saw a reason to doubt the source and rated the speaker’s trustworthiness.[1] The warning could still be in memory even if it no longer came to mind with the claim. A review found a stronger effect when both the argument and the warning had made a strong impression and the warning came last.[2]",
+      "That finding sometimes gets stretched into a warning against correcting false claims. In three experiments, people encountered unfamiliar falsehoods as part of a correction. A week later they showed no stronger belief in the falsehoods than people who had never seen them.[3] Revealing a speaker’s conflict of interest and explaining why a claim is false give readers different information."
+    ],
+    "sources": [
+      [
+        "Pratkanis et al. (1988)",
+        "Conditions that produced a delayed rise in persuasion",
+        "https://faculty.washington.edu/agg/pdf/Pratkanis%26GLB.JPSP.1988.pdf"
+      ],
+      [
+        "Kumkale & Albarracín (2004)",
+        "How the order of an argument and a warning matters",
+        "https://pubmed.ncbi.nlm.nih.gov/14717653/"
+      ],
+      [
+        "Ecker, Lewandowsky & Chadwick (2020)",
+        "Correcting unfamiliar misinformation and testing belief a week later",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7447737/"
+      ]
+    ]
+  },
+  "anchoring": {
+    "title": "How far can a price slider move a bid?",
+    "paragraphs": [
+      "One of the clearest demonstrations of anchoring comes from questions with a correct answer. In a study repeated at many sites, people estimated quantities including Chicago’s population and the height of Mount Everest. The groups given higher starting numbers generally gave higher estimates.[1]",
+      "What happens when people put their own money on the line? In an auction for garden supplies, buyers entered bids on a slider. Its starting position varied at random. The original study estimated that starting at the high end raised bids by 31% compared with starting at the low end. A larger follow-up with some changes to the procedure estimated only 3.4%. Its results were also compatible with no effect.[2]",
+      "An opening price in a negotiation is different again. The other person chose it for a reason. In bargaining experiments, the advantage of making the first offer disappeared when the other party focused on a target of their own or on what the first bidder could do if the deal fell through.[3]"
+    ],
+    "sources": [
+      [
+        "Klein et al. (2014)",
+        "The Many Labs project’s four estimation questions",
+        "https://stanford.edu/~knutson/jdm/klein14.pdf"
+      ],
+      [
+        "Li et al. (2025)",
+        "A larger test of how starting prices affect real bids",
+        "https://doi.org/10.1111/ecin.13279"
+      ],
+      [
+        "Galinsky & Mussweiler (2001)",
+        "What helps negotiators resist an opening offer?",
+        "https://pubmed.ncbi.nlm.nih.gov/11642352/"
+      ]
+    ]
+  },
+  "contrast-effect": {
+    "title": "Who was in the room just before you?",
+    "paragraphs": [
+      "Sixty people watched recordings of mock interviews for medical school. The researchers wanted to know how much the first two candidates’ performances would affect the rating given to a third. The order mattered most when that third performance was somewhere in the middle.[1]",
+      "Real interviews pose a harder question. What if a panel sees all the strongest candidates on the same day? A working paper examined admissions and hiring systems where assignment to interviewers and time slots was close to random. Ratings tended to fall when the other applicants assigned to the interviewer were stronger. The immediately preceding applicant stood out as particularly influential.[2]",
+      "Comparisons can also pull a judgment in the other direction. In experiments on how people judge themselves, looking for similarities brought self-ratings closer to the comparison person. Looking for differences pushed them apart.[3] For an interview panel, the telling question is whether the standard for a good answer changed between nine o’clock and ten."
+    ],
+    "sources": [
+      [
+        "Kopelman (1975)",
+        "The third applicant in a sequence of recorded interviews",
+        "https://doi.org/10.1111/j.2044-8279.1975.tb02975.x"
+      ],
+      [
+        "Radbruch & Schiprowski (2024)",
+        "Interview order in admissions and hiring, working paper",
+        "https://www.ifo.de/en/cesifo/publications/2024/working-paper/interview-sequences-and-formation-subjective-assessments"
+      ],
+      [
+        "Mussweiler, Rüter & Epstude (2004)",
+        "When comparisons bring judgments closer together",
+        "https://pubmed.ncbi.nlm.nih.gov/15598109/"
+      ]
+    ]
+  },
+  "framing": {
+    "title": "Does the word “exactly” settle the argument?",
+    "paragraphs": [
+      "Out of 600 people, a plan will save 200. Does that mean the remaining 400 will die? It depends whether you heard “exactly 200” or “at least 200.” In the second reading there’s still hope for the others. In David Mandel’s experiments, many people read the number as a minimum. Adding “exactly” appeared to weaken the usual shift in preferences.[1]",
+      "Could a simple misunderstanding explain the whole effect? Another team used worked examples and quizzes to check how people understood the numbers. Even people who understood that saving 200 meant losing 400 still tended to choose differently depending on the wording.[2] An earlier review of 136 papers found a small to moderate average effect with large differences between designs.[3]",
+      "Labels pose another puzzle. Ground beef described as 75% lean got better ratings than beef described as 25% fat. Tasting the meat reduced the difference.[4] When two descriptions sound unequal, it helps to ask both what they guarantee and what you can check directly."
+    ],
+    "sources": [
+      [
+        "Mandel (2014)",
+        "What readers take a number to mean",
+        "https://pubmed.ncbi.nlm.nih.gov/23978186/"
+      ],
+      [
+        "Chick, Reyna & Corbin (2016)",
+        "Checking what people understood before testing their choices",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4738018/"
+      ],
+      [
+        "Kühberger (1998)",
+        "How risky choices changed across 136 papers",
+        "https://pubmed.ncbi.nlm.nih.gov/9719656/"
+      ],
+      [
+        "Levin & Gaeth (1988)",
+        "Food labels before and after a taste test",
+        "https://doi.org/10.1086/209174"
+      ]
+    ]
+  },
+  "first-and-last-impressions": {
+    "title": "Can you make the last words disappear?",
+    "paragraphs": [
+      "Read a list of words and immediately say back as many as you can, in any order. The last few often come tumbling out. In a classic experiment, giving people a counting task before they could answer sharply reduced the advantage of those final words. The early words held up better.[1]",
+      "That might sound as though the last words simply wait in a short-lived store until something pushes them out. But researchers tried a twist. They gave people distracting work between the items as well as at the end. Even after the final delay, the last items once again had a clear advantage.[2]",
+      "Spacing alone won’t guarantee that result. In a study that sent people one word an hour on a smartphone, the last few words had little advantage when people could recall them in any order.[3] A pitch meeting adds one more complication. Remembering which proposal came last and deciding that it deserves the contract are two separate judgments."
+    ],
+    "sources": [
+      [
+        "Glanzer & Cunitz (1966)",
+        "What a delay does to recall at the end of a list",
+        "https://doi.org/10.1016/S0022-5371(66)80044-0"
+      ],
+      [
+        "Bjork & Whitten (1974)",
+        "Putting a distraction between every item",
+        "https://doi.org/10.1016/0010-0285(74)90009-7"
+      ],
+      [
+        "Cortis Mack et al. (2017)",
+        "A list delivered one word an hour",
+        "https://pubmed.ncbi.nlm.nih.gov/29200611/"
+      ]
+    ]
+  },
+  "salience": {
+    "title": "Can a bigger label change what goes in the basket?",
+    "paragraphs": [
+      "Researchers changed the size of Denmark’s organic logo on food packages and how much it stood out against the surrounding design. Across three kinds of food, they tracked where people looked and what they picked. Making the label larger and more conspicuous drew more attention and increased the chance that shoppers chose the product in the experiment.[1]",
+      "Attention can also change who appears to be in charge. In a study of people watching a conversation, a change of seat put one speaker in clearer view. Observers tended to give the speaker facing them more credit for steering the exchange.[2]",
+      "Yet something can stand out and still be easy to ignore. In a laboratory search task, people looked for a shape while an irrelevant color marked other items. When letters briefly appeared inside the shapes, people were particularly poor at reporting letters at the distracting locations.[3] A shopper looking for an organic label and one looking for the lowest price may see quite different things on the same shelf."
+    ],
+    "sources": [
+      [
+        "Peschel, Orquin & Mueller Loose (2019)",
+        "Tracking the eye and the final choice of a product",
+        "https://pubmed.ncbi.nlm.nih.gov/30248439/"
+      ],
+      [
+        "Taylor & Fiske (1975)",
+        "Seats, sight lines and who seems to steer a conversation",
+        "https://doi.org/10.1037/h0077095"
+      ],
+      [
+        "Lien, Ruthruff & Hauck (2022)",
+        "How people learn to ignore a distracting color",
+        "https://pubmed.ncbi.nlm.nih.gov/34561719/"
+      ]
+    ]
+  },
+  "inattentional-blindness": {
+    "title": "What does “I didn’t see it” mean?",
+    "paragraphs": [
+      "Twenty-four radiologists searched scans for lung nodules. In the last case the researchers had inserted an image of a gorilla. Twenty radiologists didn’t report it. Eye tracking showed that twelve of those twenty had looked directly at its location while it was visible.[1] The experiment measured how often experts missed a wildly unexpected visitor. It tells us little about how often they miss what they’re trained to find.",
+      "Now consider the question the researcher asks. In a 2025 study, people who said they hadn’t noticed anything unusual could still pick out some features of unexpected objects. Given a choice of two answers, the group did better than chance on questions about color, shape or location. The advantage was sometimes only a few percentage points.[2]",
+      "So failing to report an object leaves open how much information got through. The demands of the visual task matter, too. A review found more misses when people had more visual information to process.[3] An accurate count of passes gives us little reason to trust the same witness about spectators."
+    ],
+    "sources": [
+      [
+        "Drew, Võ & Wolfe (2013)",
+        "Following radiologists’ eyes during a search",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3964612/"
+      ],
+      [
+        "Nartker et al. (2025)",
+        "Testing what people can tell us after reporting no surprise",
+        "https://elifesciences.org/articles/100337"
+      ],
+      [
+        "Matias et al. (2022)",
+        "How the demands of a task affect noticing",
+        "https://pubmed.ncbi.nlm.nih.gov/34802311/"
+      ]
+    ]
+  },
+  "missing-signals": {
+    "title": "Which deck is missing a letter?",
+    "paragraphs": [
+      "Imagine two decks of cards. Every card in the first deck carries a star. Half the cards in the second deck do. A card with a star could come from either deck. A card without one tells you exactly where it came from.",
+      "In a series of experiments, students learned to tell displays apart using a single feature. They found it easier to learn when the feature appeared on the displays that earned positive feedback than when those displays lacked it.[1] A later study gave people actual frequency tables for letters printed on cards from two decks. Their guesses about which deck a card came from tracked the letters they saw much more closely than the letters they knew were absent.[2]",
+      "Explicitly telling people that a missing clue might matter reduced the difficulty in another experiment.[3] The key to applying this outside the lab is knowing what normally appears. An empty inbox means something different when you know a test message should be waiting in it."
+    ],
+    "sources": [
+      [
+        "Newman, Wolff & Hearst (1980)",
+        "Learning a rule from a feature that comes and goes",
+        "https://pubmed.ncbi.nlm.nih.gov/7437120/"
+      ],
+      [
+        "Rusconi et al. (2013)",
+        "What people use when guessing which deck a card came from",
+        "https://pubmed.ncbi.nlm.nih.gov/23560666/"
+      ],
+      [
+        "Rassin (2014)",
+        "Making the possibility of a missing clue explicit",
+        "https://pubmed.ncbi.nlm.nih.gov/24984818/"
+      ]
+    ]
+  },
+  "availability-heuristic": {
+    "title": "Can a longer list make you less sure?",
+    "paragraphs": [
+      "Try naming six occasions when you stood up for yourself. Now try twelve. The longer list gives you twice the evidence of assertiveness, if you can finish it. In a classic experiment, the people asked for twelve examples actually rated themselves as less assertive than the people asked for six. The struggle to find the last few seemed to carry weight of its own.[1]",
+      "How dependable is that reversal? A review covering 263 studies found that the feeling of ease explained part of the effect. The reviewers also found signs that studies with weaker results were missing from the published record. Adjusting for that possibility reduced the estimated effect by up to a third.[2]",
+      "A later attempt with 661 participants found no clear shift in assertiveness ratings.[3] Difficulty remembering can affect what you believe, but the two can also come apart. If an incident comes to mind instantly, ask what made it memorable. Frequency is only one candidate."
+    ],
+    "sources": [
+      [
+        "Schwarz et al. (1991)",
+        "Recalling six or twelve examples of assertiveness",
+        "https://doi.org/10.1037/0022-3514.61.2.195"
+      ],
+      [
+        "Weingarten & Hutchinson (2018)",
+        "How much the experience of recall explains judgments",
+        "https://pubmed.ncbi.nlm.nih.gov/29389178/"
+      ],
+      [
+        "Groncki, Beaudry & Sauer (2021)",
+        "A later test of assertiveness and experiments on eyewitness confidence",
+        "https://pubmed.ncbi.nlm.nih.gov/33557719/"
+      ]
+    ]
+  }
+}

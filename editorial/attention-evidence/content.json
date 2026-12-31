@@ -155,7 +155,7 @@
         "A red bicycle rolls up to a park bench."
       ]
     ],
-    "action": "After a focused check, take a second look with a different goal. If someone asks about a detail you weren’t looking for, check it directly before answering.",
+    "action": "After a focused check, take a second look with a different goal. If someone asks about a detail you weren’t tracking, “I didn’t notice” is more accurate than “It wasn’t there.”",
     "limit": "You may have counted every turn correctly. That makes you a good witness to the dancing, but it tells us little about what else you noticed onstage.",
     "note": "In a study by Simons and Chabris, viewers counted basketball passes on film. Some missed a person in a gorilla suit walking through the game. How often viewers noticed the visitor depended partly on the counting task.",
     "sources": [
@@ -214,7 +214,7 @@
     ]
   },
   "Availability heuristic": {
-    "line": "We judge how often something happens by how easily we can recall it.",
+    "line": "A story that comes to mind easily can make an event seem common.",
     "idea": "The easier an event is to bring to mind, the more common it can seem. A vivid story about one disastrous stay may come to you faster than the memory of twenty uneventful nights in hotels.",
     "thought": "“I keep hearing about bedbugs. They must be everywhere.”",
     "cases": [
@@ -284,7 +284,7 @@
     ]
   },
   "News as a sample": {
-    "line": "Unusual events get more news coverage, so they can seem more common.",
+    "line": "Headlines are a poor guide to how often an event happens.",
     "idea": "A canceled train makes the paper. Ten minutes lost at the same signal every morning rarely does. Counting headlines can mislead you about how often problems happen and how much time they cost.",
     "thought": "“Two cancellations in the paper. That must be why I’m always late.”",
     "cases": [

@@ -50,7 +50,7 @@
   }
 
   function grouped(query,terms) {
-    const families=[],ideas=[],scenes=[];
+    const families=[],ideas=[],scenes=[],research=[];
     if(!query){
       for(const id of ['confirmation','sunk-cost','gambler']){
         const e=lookup[id];
@@ -80,7 +80,12 @@
           scenario=true;
         });
         const category=normalize(e.family)===query;
-        if(title||category||detail||!scenario){
+        const note=query.length>=3&&studyMatch(e,terms);
+        if(note&&(note.source||!(title||category||scenario||detail))){
+          research.push({score:note.source?4:1,title:e.name,sub:excerpt(note.line,terms),
+            plate:e.plate,href:pathFor(e)+'/research',context:e.family});
+        }
+        if(title||category||detail||(!scenario&&!note)){
           const score=title||(category?6:detail===e.line?5:detail?3:1);
           const sub=title||category||!detail?e.line:excerpt(detail,terms);
           ideas.push({score,title:e.name,sub,plate:e.plate,href:pathFor(e),context:e.family});
@@ -91,12 +96,13 @@
     const groups=[
       {name:'Families',items:families},
       {name:query?'Ideas':'Try an idea',items:ideas},
-      {name:'In real life',items:scenes}
+      {name:'In real life',items:scenes},
+      {name:'Research notes',items:research}
     ].filter(g=>g.items.length);
     for(const g of groups)g.items.sort(order);
     groups.sort((a,b)=>order(a.items[0],b.items[0]));
     // Reserve room for at least one result of each kind.
-    let remaining=groups.length===3?4:5;
+    let remaining=groups.length>=3?4:5;
     for(const [i,g] of groups.entries()){
       g.items=g.items.slice(0,Math.min(groups.length===1?5:3,remaining-(groups.length-1-i)));
       remaining-=g.items.length;

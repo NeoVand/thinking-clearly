@@ -73,6 +73,19 @@ async function run(){
       assert.equal(count,expectedTitles);
       assert.deepEqual(mismatches,[]);
     }
+    await q.fill('Hyndman 2026');
+    await open();
+    assert.equal(await options.first().getAttribute('href'),'#posters/procrastination/research');
+    await activate(options.first());
+    const article=p.locator('.folio-notes details[open]');
+    await article.waitFor();
+    await p.evaluate(()=>document.fonts.ready);
+    assert.ok(await article.locator('summary').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<8));
+    assert.ok((await article.innerText()).includes('Hyndman'));
+    await article.locator('summary').click();
+    await p.waitForFunction(()=>location.hash==='#posters/procrastination');
+    await p.keyboard.press('Escape');
+    await p.locator('dialog[open]').waitFor({state:'hidden'});
     await q.fill('cafe');
     await open();
     assert.ok((await menu.locator('mark').allTextContents()).some(v=>v.toLowerCase()==='café'));

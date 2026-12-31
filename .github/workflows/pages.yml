@@ -67,6 +67,7 @@ jobs:
         run: |
           {
             echo "checksums<<END"
+            sha256sum Second-Look-sources.csv studies.js studies.css art/studies/{confirmation,denominator-neglect,procrastination}.webp
             sha256sum Second-Look.pdf whale.jpg poster.js art/folio/5.webp art/print-house/*.webp art/phone/print-house/*.webp art/phone/ornaments/shore.webp
             sha256sum phone*.css scenes.css phone.js art/{,phone/}atelier/confirmation.webp art/phone/nocturne/reader-confirmation.webp manifest.webmanifest icon-*.png art/phone/{sun,star}{chart,scape}.webp art/phone/{binding,seals}-{day,night}.webp art/phone/press-*.webp art/phone/motion/{night,map}0.webp
             sha256sum art/readings/*.webp collections.css spot-it.{css,js} print-room.{css,js} art/frontispieces/*.webp art/nocturne/reader-*.webp experiments.js walls.css walls.js spread.css

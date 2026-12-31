@@ -146,6 +146,15 @@ async function paint(page,entry){
     // The cover is a single lettered woodcut. Keep the original URL available
     // to crawlers with older metadata while new shares use a fresh image URL.
     fs.mkdirSync(root,{recursive:true});
+    // One row per citation. Preserve the numbers readers see in each note.
+    const rows=await page.evaluate(home=>atlas.flatMap(({family,name,id})=>{
+      const {title,sources}=window.studies[id];
+      return sources.map(([credit,label,url],i)=>
+        [family,name,title,i+1,credit,label,url,home+'#posters/'+id+'/research']);
+    }),home);
+    rows.unshift(['Family','Idea','Research question','Reference','Credit','Study topic','Source URL','Research notes URL']);
+    const csv=rows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n');
+    fs.writeFileSync(path.join(root,'Second-Look-sources.csv'),'\ufeff'+csv+'\r\n');
     for(const file of ['whale.jpg','card.jpg']){
       fs.copyFileSync('art/edition/share/whale.jpg',path.join(root,file));
     }

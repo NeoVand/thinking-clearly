@@ -161,7 +161,7 @@
     line-height:1;
     letter-spacing:-.045em;
   }
-  .folio .observation dd,.folio .second p,.folio .experiment p,.folio .citations p {
+  .folio .observation dd,.folio .second p,.folio .experiment p {
     font-size:clamp(18px,4.65cqw,21px);
     line-height:1.36;
     letter-spacing:-.01em;
@@ -222,18 +222,6 @@
   }
   .folio .exp-switch { min-height:46px }
   .folio-notes summary { min-height:66px;gap:.58em }
-  .folio-notes .citations { padding-bottom:0;gap:8px }
-  .folio .citations a {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:1em;
-    min-height:44px;
-    margin:0;
-    padding:12px 0;
-    text-wrap:pretty;
-  }
-  .folio .citations a+a { border-top:1px solid var(--rule-color) }
   .folio .read-on {
     gap:2cqw;
     border-color:var(--rule-color);

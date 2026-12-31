@@ -87,7 +87,7 @@ async function run(){
       for(let i=0;i<atlas.length;i++){
         const title=sheet.querySelector('h1').textContent;
         names.add(title);
-        const details=sheet.querySelector('details');
+        const details=sheet.querySelector('.folio-notes details');
         details.open=true;
         const plate=sheet.querySelector('.full-plate');
         if(plate){
@@ -114,6 +114,16 @@ async function run(){
         const flip=sheet.querySelector('.turn-scene');
         if(!first.clientHeight)result.push('missing first case '+title);
         const current=atlas.find(e=>e.name===title);
+        const note=window.studies[current.id];
+        const print=details.querySelector('.study-print');
+        const sources=[...details.querySelectorAll('.source-list li a')];
+        const refs=[...details.querySelectorAll('.study-text .note-ref')];
+        if(!print?.naturalWidth||!print.clientHeight||!print.alt||print.alt!==note.alt||
+           details.querySelector('#study-title')?.textContent!==note.title||
+           details.querySelectorAll('.study-text p').length!==3)result.push('research article or illustration '+title);
+        if(sources.length!==note.sources.length||sources.some((a,i)=>a.getAttribute('href')!==note.sources[i][2])||
+           refs.some(a=>a.href!==sources[Number(a.textContent)-1]?.href||!a.getAttribute('aria-label'))||
+           new Set(refs.map(a=>a.href)).size!==sources.length)result.push('research citations '+title);
         if(sheet.querySelector('.lesson p')?.textContent!==current.history ||
            sheet.querySelectorAll('.history-links a').length!==current.historySources.length)
           result.push('missing history or citations '+title);

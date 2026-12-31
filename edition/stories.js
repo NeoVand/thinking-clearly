@@ -184,7 +184,7 @@ const stories = {
         "A red bicycle rolls up to a park bench."
       ]
     ],
-    "action": "After a focused check, take a second look with a different goal. If someone asks about a detail you weren’t looking for, check it directly before answering.",
+    "action": "After a focused check, take a second look with a different goal. If someone asks about a detail you weren’t tracking, “I didn’t notice” is more accurate than “It wasn’t there.”",
     "limit": "You may have counted every turn correctly. That makes you a good witness to the dancing, but it tells us little about what else you noticed onstage.",
     "note": "In a study by Simons and Chabris, viewers counted basketball passes on film. Some missed a person in a gorilla suit walking through the game. How often viewers noticed the visitor depended partly on the counting task.",
     "sources": [
@@ -257,7 +257,7 @@ const stories = {
     "example": "Your shop normally gets six questions about deliveries by Monday lunchtime. This week there are no questions and no complaints. You send a message through the shop’s contact form. It never arrives."
   },
   "Availability heuristic": {
-    "line": "We judge how often something happens by how easily we can recall it.",
+    "line": "A story that comes to mind easily can make an event seem common.",
     "idea": "The easier an event is to bring to mind, the more common it can seem. A vivid story about one disastrous stay may come to you faster than the memory of twenty uneventful nights in hotels.",
     "thought": "“I keep hearing about bedbugs. They must be everywhere.”",
     "cases": [
@@ -341,7 +341,7 @@ const stories = {
     "example": "A video shows a boy holding out his arms. His winter coat ends at his elbows. You spend the last of the coat fund on him. Three other families had asked for coats too, but their requests were on forms without photos."
   },
   "News as a sample": {
-    "line": "Unusual events get more news coverage, so they can seem more common.",
+    "line": "Headlines are a poor guide to how often an event happens.",
     "idea": "A canceled train makes the paper. Ten minutes lost at the same signal every morning rarely does. Counting headlines can mislead you about how often problems happen and how much time they cost.",
     "thought": "“Two cancellations in the paper. That must be why I’m always late.”",
     "cases": [
@@ -2429,8 +2429,8 @@ const stories = {
     "example": "The supplier emails your builder an eight-week delivery date for the windows. Your parents arrive in six weeks. To win the job, the builder promises a finished kitchen in time for their visit. You sign and start planning the menu."
   },
   "The sleeper effect": {
-    "line": "A claim can grow more persuasive as its warning fades from memory.",
-    "idea": "You hear a striking claim from a source you distrust. Months later the claim still comes to mind, but the warning no longer comes with it. The claim can seem more convincing even without new evidence.",
+    "line": "A claim can grow more persuasive as a warning loses its influence.",
+    "idea": "An article makes a strong case, then discloses who paid for it. You’re skeptical at first. Weeks later the argument still seems strong, but the disclosure carries less weight. You might even remember the sponsor and forget which article it paid for.",
     "thought": "“I’m sure I read a study about that pillow.”",
     "cases": [
       [
@@ -2610,8 +2610,8 @@ const stories = {
     "thought": "“I’d pay extra just to keep my usual hour.”",
     "cases": [
       [
-        "The short windfall",
-        "You find a $20 bill on your walk and smile. Later it slips out of your wallet. You end the day with exactly as much money as you started with, but the loss bothers you all evening.",
+        "The twenty in your wallet",
+        "A friend offers a coin toss. Heads, you get another $20 bill. Tails, you hand over the one in your wallet. You can afford the bet, but giving up that bill looms larger than getting a second one. You’d want a bigger prize to play.",
         "A black wallet opens and a banknote flies out."
       ],
       [
@@ -2622,7 +2622,7 @@ const stories = {
     ],
     "action": "Compare what you’d pay to keep a benefit with what you’d pay to add that same benefit. If there’s a gap, check whether losing it would cause a specific problem.",
     "limit": "Losing the last ten minutes of court time might mean you can’t finish a match. If an extra ten minutes would go unused, those changes have different practical consequences.",
-    "note": "A large review found that losses generally carried more weight than gains. A reanalysis found little difference when gains and losses matched in size and weren’t shown in size order. We can also overestimate how much a loss will hurt.",
+    "note": "Turning down a bet alone tells us little. You might simply dislike taking risks. Across many studies of choices, losses generally carried more weight than gains, though the size of the gap depended on how the choices were presented. Predicting how a loss will feel is a separate question.",
     "sources": [
       [
         "Brown et al. (2024), estimates of loss aversion",
@@ -2650,7 +2650,7 @@ const stories = {
       "s120",
       "s121"
     ],
-    "example": "You find a $20 bill on your walk and smile. Later it slips out of your wallet. You end the day with exactly as much money as you started with, but the loss bothers you all evening."
+    "example": "A friend offers a coin toss. Heads, you get another $20 bill. Tails, you hand over the one in your wallet. You can afford the bet, but giving up that bill looms larger than getting a second one. You’d want a bigger prize to play."
   },
   "Scarcity": {
     "line": "When something is hard to get, we may want it more.",
@@ -3120,7 +3120,7 @@ const stories = {
         "Running shoes land in a puddle, splashing mud."
       ]
     ],
-    "action": "Name the part you’re avoiding. Set a timer for two minutes and start that part, even if you only get as far as writing the first sentence of an apology.",
+    "action": "Name the part you’re avoiding. Try two minutes on just that part. For an apology, write the first sentence. If you’re stuck because the instructions are unclear, ask for an example.",
     "limit": "If you’re waiting for a client’s corrected figures to arrive at noon, sending the email after lunch can spare everyone another correction. The delay serves a purpose.",
     "note": "One explanation for procrastination is that we give immediate relief more weight than the extra trouble we’ll face later. Sometimes the work simply exceeds the time available. That calls for a different remedy, such as dropping a commitment.",
     "sources": [
@@ -3150,7 +3150,7 @@ const stories = {
   },
   "Unfinished tasks": {
     "line": "An unfinished task can keep distracting us while we do something else.",
-    "idea": "A job you mean to finish can keep coming to mind, even when you can’t work on it yet. Deciding exactly when and how you’ll return to it can help you concentrate on what you’re doing now.",
+    "idea": "An unfinished job can keep interrupting your thoughts today and still slip your mind tomorrow. If you’re trying to concentrate on something else, it can help to decide exactly when and how you’ll return to the job.",
     "thought": "“I’m trying to follow the film, but where will Aunt Rose sit?”",
     "cases": [
       [
@@ -3330,7 +3330,7 @@ const stories = {
   },
   "Hedonic adaptation": {
     "line": "A welcome change can give us less pleasure as it becomes familiar.",
-    "idea": "As a welcome change becomes familiar, the pleasure it gives you can fade. Your first night in an apartment with a sea view, you can hardly look away. A month later you close the curtains to see the television.",
+    "idea": "The pleasure of a sea view can fade. On your first night in the new apartment you can hardly look away. A month later you close the curtains to see the television. You can still be glad you moved.",
     "thought": "“I thought I’d be out here watching the sunset every night.”",
     "cases": [
       [
@@ -3773,7 +3773,7 @@ const stories = {
     "example": "You’re sure losing Sunday’s singing contest will make you miserable all week. You come second. By Tuesday you’re laughing over dinner with friends. The loss still hurts when someone brings it up, but it no longer fills your day."
   },
   "Projection bias": {
-    "line": "We expect our future tastes to be too much like our tastes right now.",
+    "line": "Today’s appetite can color what we think we’ll want tomorrow.",
     "idea": "What you want right now can distort your guess about what you’ll want later. When you’re hungry enough to eat a whole pizza, it’s hard to imagine that two slices might be plenty tomorrow.",
     "thought": "“I could eat one of those every day.”",
     "cases": [

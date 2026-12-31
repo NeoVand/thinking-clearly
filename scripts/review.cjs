@@ -40,6 +40,35 @@ function checkPlate(e){
  plates.add(createHash('sha256').update(bytes).digest('hex'));
 }
 const {connections,essays}=vm.runInNewContext(fs.readFileSync('edition/connections.js','utf8')+'\nwindow',{window:{}});
+const {studies}=vm.runInNewContext(fs.readFileSync('edition/studies.js','utf8')+'\nwindow',{window:{}});
+const researchLinks=new Set();
+let researchCitations=0,researchWords=0;
+function checkResearch(id){
+ const study=studies[id];
+ if(!study){errors.push('Missing research note '+id);return}
+ const {title,alt,paragraphs,sources}=study;
+ check(title?.trim().length>7,id+' · research title');
+ check(alt?.trim().length>20,id+' · research illustration description');
+ unique('research title',title,id);
+ unique('research illustration description',alt,id);
+ if(!Array.isArray(paragraphs)||!Array.isArray(sources)){errors.push('Malformed research note '+id);return}
+ check(paragraphs.length===3&&paragraphs.every(p=>typeof p==='string'&&p.trim().length>0),id+' · three research paragraphs');
+ const text=paragraphs.join(' ');
+ researchWords+=text.replace(/\[\d+\]/g,'').trim().split(/\s+/).length;
+ // Number sources in the order first cited. A repeated reference reuses its number.
+ const cited=new Set([...text.matchAll(/\[(\d+)\]/g)].map(match=>match[1]));
+ check(!/[\[\]]/.test(text.replace(/\[\d+\]/g,''))&&[...cited].join()===sources.map((_,i)=>i+1).join(),id+' · research citation numbering');
+ const urls=new Set();
+ for(const source of sources){
+  if(!Array.isArray(source)||source.length!==3){errors.push('Malformed source '+id);continue}
+  const [credit,label,url]=source;
+  check(credit?.trim().length>2&&label?.trim().length>4&&/^https:\/\//.test(url)&&URL.canParse(url),id+' · research source '+url);
+  urls.add(url);
+  researchLinks.add(url);
+  researchCitations++;
+ }
+ check(sources.length>=3&&urls.size===sources.length,id+' · at least three distinct research sources');
+}
 const families=new Map();
 const summary={};
 check(sequence.map(lead=>lead.family).join()===familyNames.join(),'All six family leads in map order');
@@ -92,8 +121,10 @@ check(plates.size===features&&Object.keys(folioArt).length===folios&&
  features+' distinct feature prints');
 // A reader should be able to explore the whole book by following “See also”.
 check(Object.keys(connections).length===families.size,'One set of suggestions per story');
+check(Object.keys(studies).length===families.size,'One research note per story');
 let suggestions=0;
 for(const [id,family] of families){
+ checkResearch(id);
  const edges=connections[id]||[];
  const essay=essays[id];
  for(const [key,len] of [['title',2],['object',3],['pair',3],['links',3]]){
@@ -102,8 +133,10 @@ for(const [id,family] of families){
  check(essay.alt?.length>20,id+' · panorama description');
  unique('panorama',essay.alt,id);
  unique('comparison',essay.pair[0],id);
- for(const folder of ['endings','objects','contrasts']){
-  const bytes=fs.readFileSync('edition/art/'+folder+'/'+id+'.webp');
+ for(const folder of ['endings','objects','contrasts','studies']){
+  const file='edition/art/'+folder+'/'+id+'.webp';
+  if(!fs.existsSync(file)){errors.push('Missing '+file);continue}
+  const bytes=fs.readFileSync(file);
   check(bytes.subarray(8,12).toString()==='WEBP'&&bytes.length>1024,id+' · '+folder);
   unique('engraving',createHash('sha256').update(bytes).digest('hex'),id);
  }
@@ -135,7 +168,8 @@ for(let i=1;i<=6;i++){
   check(fs.existsSync('edition/art/faces/'+i+'.webp'),'Face '+i);
   for(let j=1;j<=6;j++)check(fs.existsSync('edition/art/rolls/'+i+'-'+j+'.webp'),'Roll '+i+'-'+j);
 }
-const report={topics:titles.size,families:summary,scenes:titles.size*2,suggestions,essays:Object.keys(essays).length,engravings:seen.get("engraving").size,illustrations:marks.size,featurePrints:plates.size,descriptionsReviewed:Object.keys(reviewed).length,references,uniqueLinks:links.size,checksPassed:checks.length,warn,errors};
+const report={topics:titles.size,families:summary,scenes:titles.size*2,suggestions,essays:Object.keys(essays).length,engravings:seen.get("engraving").size,illustrations:marks.size,featurePrints:plates.size,descriptionsReviewed:Object.keys(reviewed).length,references,uniqueLinks:links.size,
+ researchNotes:Object.keys(studies).length,researchWords,researchCitations,uniqueResearchLinks:researchLinks.size,checksPassed:checks.length,warn,errors};
 fs.mkdirSync('reports',{recursive:true});
 fs.writeFileSync('reports/edition.json',JSON.stringify(report,null,2)+'\n');
 console.log({...report,errors:errors.length});

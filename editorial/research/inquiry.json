@@ -1,0 +1,607 @@
+{
+  "confirmation": {
+    "title": "Can a good test look like a search for agreement?",
+    "paragraphs": [
+      "What rule accepts the numbers 2, 4, 6? Peter Wason let students try other triples and told them whether each one fit. Only six of 29 found the rule without first announcing a wrong one.[1] Suppose you think it’s “add two.” Testing 8, 10, 12 gets a yes. But “any three numbers that go up” predicts exactly the same yes. Try 8, 9, 15. Only the second rule predicts Wason’s yes.",
+      "Joshua Klayman and Young-Won Ha showed why testing a case you expect to pass can still be good detective work.[2] Suppose you suspect every bird in a garden is a sparrow. Inspecting a bird from that garden could turn up a robin and settle the matter. What counts is whether the test can separate plausible answers.",
+      "Choosing what to read is a different problem. A review of 91 studies found a preference for information that agreed with people’s views, though its strength varied.[3] Even the person answering can play a part. In tests of five AI assistants, responses sometimes shifted toward the user’s stated view.[4] Try leaving your own verdict out of the question."
+    ],
+    "sources": [
+      [
+        "Wason (1960)",
+        "How students tested a hidden number rule",
+        "https://doi.org/10.1080/17470216008416717"
+      ],
+      [
+        "Klayman & Ha (1987)",
+        "When testing an expected case is informative",
+        "https://psy.ucsd.edu/~mckenzie/KlaymanHaPsychReview1987.pdf"
+      ],
+      [
+        "Hart et al. (2009)",
+        "A review of selective exposure to information",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4797953/"
+      ],
+      [
+        "Sharma et al. (2024)",
+        "Agreement with users in five AI assistants",
+        "https://proceedings.iclr.cc/paper_files/paper/2024/hash/0105f7972202c1d4fb817da9f21a9663-Abstract-Conference.html"
+      ]
+    ]
+  },
+  "survivorship-bias": {
+    "title": "How much does a missing failure weigh?",
+    "paragraphs": [
+      "Suppose you could inspect every ship that came home. A shattered mast might look surprisingly common. A hole below the waterline might look rare. To tell which kind of damage is more dangerous, you also need to know how often each part was exposed to harm. Abraham Wald’s work on aircraft required assumptions about how planes were hit, as well as evidence from the ones that returned.[1]",
+      "Financial records offer a way to put some missing cases back. Mark Carhart and colleagues reconstructed US mutual fund histories including funds that disappeared. Keeping only survivors inflated average annual returns by about 0.07 percentage points over one year. For periods of 15 years or more the distortion was roughly a full percentage point a year.[2]",
+      "Time gives unsuccessful ventures more chances to vanish. A risky practice can then look like a winning strategy even if it has no overall advantage.[3] The revealing question for a retrospective is who was on the starting list."
+    ],
+    "sources": [
+      [
+        "Mangel & Samaniego (1984)",
+        "Reconstructing Wald’s aircraft survivability analysis",
+        "https://doi.org/10.1080/01621459.1984.10478038"
+      ],
+      [
+        "Carhart et al. (2002)",
+        "Fund returns with and without the funds that disappeared",
+        "https://doi.org/10.1093/rfs/15.5.1439"
+      ],
+      [
+        "Denrell (2003)",
+        "Why a risky strategy can look good among survivors",
+        "https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management"
+      ]
+    ]
+  },
+  "selection-into-a-program": {
+    "title": "What can you learn from the last student admitted?",
+    "paragraphs": [
+      "The pupils at a selective school might earn spectacular results even if the school added very little. One way to separate the school’s contribution from its entrance exam is to look closely at the smallest possible difference between two applicants. A single mark can change which school makes an offer while saying very little about the difference in ability.",
+      "In Boston and New York, researchers compared applicants on either side of exam school cutoffs. The successful applicants gained access to much higher-scoring classmates. At those thresholds, most of the gains researchers looked for on later tests were small or hard to detect. There were some exceptions.[1]",
+      "Now change the outcome. In a different school system, Charlotte-Mecklenburg, places at oversubscribed schools were allocated by lottery. Seven years later winners had fewer arrests for serious crimes, with gains concentrated among higher-risk pupils.[2] Neither result settles what a place is worth for every applicant. Which pupils, which alternative school and which later outcome all matter.[3]"
+    ],
+    "sources": [
+      [
+        "Abdulkadiroğlu, Angrist & Pathak (2014)",
+        "Applicants on either side of an exam school cutoff",
+        "https://doi.org/10.3982/ECTA10266"
+      ],
+      [
+        "Deming (2011)",
+        "Following students after a school choice lottery",
+        "https://doi.org/10.1093/qje/qjr036"
+      ],
+      [
+        "LaLonde (1986)",
+        "What changes when job training has a randomized comparison",
+        "https://ideas.repec.org/a/aea/aecrev/v76y1986i4p604-20.html"
+      ]
+    ]
+  },
+  "sampling-bias": {
+    "title": "When can a thousand replies beat a quarter of a million?",
+    "paragraphs": [
+      "In 2021 three US surveys tried to estimate the share of adults who had received a first COVID vaccine dose. One gathered roughly 250,000 answers a week. A much smaller panel gathered about 1,000. By May the larger survey’s estimate was about 17 percentage points above the public health benchmark used by the researchers. The smaller panel tracked it much more closely.[1]",
+      "Each additional reply can help pin down the views of the people answering. It does very little to tell you how those people differ from everyone else. A small link between willingness to respond and the answer itself can overwhelm a very small margin of error.[2]",
+      "That leaves two different pieces of detective work. Who could never have been invited? Who received the invitation and ignored it? An analysis of the 1936 Literary Digest election poll found trouble at both stages.[3] Mailing another million questionnaires to the same kinds of households might simply reproduce the mistake more precisely."
+    ],
+    "sources": [
+      [
+        "Bradley et al. (2021)",
+        "Three US surveys compared with a common benchmark",
+        "https://www.nature.com/articles/s41586-021-04198-4"
+      ],
+      [
+        "Meng (2018)",
+        "Why large samples can amplify confidence in a biased result",
+        "https://doi.org/10.1214/18-AOAS1161SF"
+      ],
+      [
+        "Squire (1988)",
+        "Reconstructing who answered the Literary Digest poll",
+        "https://doi.org/10.1086/269085"
+      ]
+    ]
+  },
+  "switching-groups-in-a-trial": {
+    "title": "Which race did the runners enter?",
+    "paragraphs": [
+      "A lottery assigns runners to track or hill training. Halfway through, runners struggling with the hills move to the track. Compare the two groups at the finish and hill training gets credit for losing its slowest runners. Restoring their results to the hill group preserves the comparison the lottery created. It tells you what happens when you assign people to each plan, switches included.[1]",
+      "A coach may instead want to know what would happen if everyone followed the plan. That’s a legitimate second question. Simply deleting everyone who switched leaves a group selected for its ability to stick with the hills. Researchers need information about why people switched, sometimes at several points during training, to make a fairer comparison.[2]",
+      "There’s a further catch. What if the slowest runners never came back for a final time? A review of trial reports found that even studies claiming to analyze people as assigned sometimes left participants out.[3] Ask who changed teams and whose finish time is missing. They are separate problems."
+    ],
+    "sources": [
+      [
+        "Cochrane Handbook",
+        "Distinguishing the effects of assignment and adherence",
+        "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08"
+      ],
+      [
+        "Hernán & Robins (2017)",
+        "Estimating what would happen under full adherence",
+        "https://doi.org/10.1056/NEJMsm1605385"
+      ],
+      [
+        "Hollis & Campbell (1999)",
+        "How published trials handled departures from the plan",
+        "https://doi.org/10.1136/bmj.319.7211.670"
+      ]
+    ]
+  },
+  "cherry-picking": {
+    "title": "What happened to the other results?",
+    "paragraphs": [
+      "A published study can describe every measurement it reports accurately and still give the wrong impression. An-Wen Chan and colleagues found a way to see what had disappeared. They compared trial plans filed with Danish ethics committees with the papers that came out later. In 62% of trials, at least one main outcome had been added, altered or left out. Statistically significant results were more likely to be reported in full.[1]",
+      "A change can have a good reason. One safeguard is to decide whether a question deserves publication before the answer is known. Journals do this with Registered Reports, reviewing the question and method first. In one psychology comparison, 44% of 71 such reports supported their first hypothesis, against 96% of 152 conventional papers.[2]",
+      "That gap cannot tell us how many authors hid a result. Different questions and researchers may enter each route. What a public plan gives you is a chance to ask which outcomes were promised, which were reported and what explains a change.[3]"
+    ],
+    "sources": [
+      [
+        "Chan et al. (2004)",
+        "Comparing trial protocols with the published articles",
+        "https://pubmed.ncbi.nlm.nih.gov/15161896/"
+      ],
+      [
+        "Scheel, Schijen & Lakens (2021)",
+        "Positive findings under two publication systems",
+        "https://doi.org/10.1177/25152459211007467"
+      ],
+      [
+        "Nosek et al. (2018)",
+        "Why record a prediction before seeing the data?",
+        "https://pubmed.ncbi.nlm.nih.gov/29531091/"
+      ]
+    ]
+  },
+  "untestable-promises": {
+    "title": "When is an excuse a good explanation?",
+    "paragraphs": [
+      "Suppose a forecaster says a tonic will make a tree bloom. It doesn’t. She now says the tree must be saving its strength for next spring. That revision makes another prediction. If she will accept a thriving tree, a sick tree and a dead tree as proof the tonic works, there is nothing left to test. Karl Popper used this distinction to ask what puts a scientific claim at risk.[1]",
+      "Even a precise prediction can fail for several reasons. During the 1919 eclipse, astronomers tried to measure how much the Sun’s gravity bent starlight. One telescope in Brazil lost focus. Its blurred images gave the team grounds to distrust one set of measurements.[2] The quality of the image was something they could inspect separately.",
+      "The useful distinction is whether the proposed excuse leaves a trace you can check. A faulty thermometer can be compared with another one. A revised prediction can be dated, written down and tested on fresh observations.[3]"
+    ],
+    "sources": [
+      [
+        "Stanford Encyclopedia of Philosophy",
+        "Popper on testing theories and interpreting a failed prediction",
+        "https://plato.stanford.edu/entries/popper/"
+      ],
+      [
+        "Kojevnikov (2019)",
+        "The disputed eclipse plates at Sobral",
+        "https://hist.cms.arts.ubc.ca/wp-content/uploads/sites/23/2020/01/2019Eddington-1.pdf"
+      ],
+      [
+        "Nosek et al. (2018)",
+        "Separating a new explanation from a prediction",
+        "https://pubmed.ncbi.nlm.nih.gov/29531091/"
+      ]
+    ]
+  },
+  "causal-shortcuts": {
+    "title": "Can the effect start before the cause?",
+    "paragraphs": [
+      "Here’s a way to test a tempting explanation. Find a time or place where the supposed effect should be absent. If hot days bring both ice cream buyers and swimmers to the beach, ice cream sales might even predict how many people were swimming just before the shop opened. The first sale could hardly have sent them into the water.[1]",
+      "A research team used similar logic in a study of over 72,000 older adults. Those who received a flu shot had lower death rates during flu season. The gap was even larger before the season began, when protection against circulating flu could hardly explain it. Healthier people appeared more likely to get vaccinated in the first place.[2]",
+      "Researchers call this kind of comparison a negative control. It needs to share the same sources of distortion as the main comparison.[3] A surprising result is a warning about the size of the apparent effect. It doesn’t establish what the true effect is."
+    ],
+    "sources": [
+      [
+        "Penn State",
+        "How a third factor can create an association",
+        "https://online.stat.psu.edu/stat100/Lesson02"
+      ],
+      [
+        "Jackson et al. (2006)",
+        "A comparison before, during and after flu season",
+        "https://pubmed.ncbi.nlm.nih.gov/16368725/"
+      ],
+      [
+        "Lipsitch, Tchetgen Tchetgen & Cohen (2010)",
+        "How negative controls can reveal hidden differences",
+        "https://pubmed.ncbi.nlm.nih.gov/20335814/"
+      ]
+    ]
+  },
+  "narrative-bias": {
+    "title": "What changes when the facts stay put?",
+    "paragraphs": [
+      "In a mock trial, researchers arranged the same material in two ways. In one, the events unfolded in the order they were supposed to have happened. In the other, listeners heard what each witness had to say, one witness at a time. When the prosecution got the easy-to-follow sequence and the defense got the witness order, 78% voted guilty. Reverse the advantage and that figure fell to 31%.[1]",
+      "You might expect the easier account simply to stick in memory. Yet the researchers found similar memory for the evidence across conditions. Their explanation was that listeners had to build a story that made sense of the pieces. The order made one story easier to construct.[2]",
+      "The process can run backwards too. In another study, students’ ratings of individual arguments shifted to fit the verdict they were forming.[3] If a detail suddenly looks decisive, see how much weight you gave it before you knew which account it would support."
+    ],
+    "sources": [
+      [
+        "Pennington & Hastie (1993)",
+        "The four arrangements of testimony and their verdicts",
+        "https://www.marcellodibello.com/legal-probabilism/readings/Hastie-story-model.pdf#page=23"
+      ],
+      [
+        "Pennington & Hastie (1992)",
+        "Testing the story model of juror decisions",
+        "https://doi.org/10.1037/0022-3514.62.2.189"
+      ],
+      [
+        "Holyoak & Simon (1999)",
+        "How an emerging verdict changes the weight of evidence",
+        "https://reasoninglab.psych.ucla.edu/wp-content/uploads/sites/273/2021/04/HolyoakSimon.99.pdf"
+      ]
+    ]
+  },
+  "associations-and-contagion": {
+    "title": "What does a wash leave behind?",
+    "paragraphs": [
+      "Imagine watching a dead cockroach touch a glass of juice. The researchers have sterilized the insect. Would you drink? In a classic series of experiments, people liked the drink less after contact. Even a clean shirt could lose appeal when its previous wearer was someone they disliked.[1] The history of the object mattered after the obvious reason for avoiding it had been addressed.",
+      "Contact can add value too. At auctions of belongings of Marilyn Monroe, John F. Kennedy and Jacqueline Onassis, items judged to have been in closer contact with the owners tended to fetch more. The researchers grouped the Kennedy and Onassis items together. For Bernie Madoff’s belongings there was a hint of the reverse, though the evidence was inconclusive.[2]",
+      "An auction can’t isolate why a particular jacket sold. An admirer may value the story it lets them tell. In ordinary shops even clues that another customer has touched a product can put people off.[3] There’s a difference between thinking an object has changed physically and deciding that knowing its history changes how much you’d enjoy it."
+    ],
+    "sources": [
+      [
+        "Rozin, Millman & Nemeroff (1986)",
+        "Disgust after contact with a sterilized insect",
+        "https://doi.org/10.1037/0022-3514.50.4.703"
+      ],
+      [
+        "Newman & Bloom (2014)",
+        "The price of contact with a famous owner",
+        "https://faculty.som.yale.edu/georgenewman/documents/37NewmanandBloomPNAS2014.pdf"
+      ],
+      [
+        "Argo, Dahl & Morales (2006)",
+        "How shoppers respond to products handled by others",
+        "https://doi.org/10.1509/jmkg.70.2.081"
+      ]
+    ]
+  },
+  "the-forer-effect": {
+    "title": "How personal is a perfect score?",
+    "paragraphs": [
+      "Bertram Forer gave his 39 students a personality sketch made up of the same 13 statements. First they judged how well the whole sketch fitted. Then they checked the individual lines. Some gave the sketch a perfect rating even though they endorsed only eight of its 13 claims.[1] A glowing review of a test could conceal five misses.",
+      "Think about a description that says you enjoy company but sometimes need to be alone. You have a lifetime of evenings to search for a match. In one study people estimated they displayed both a behavior and its opposite more often than an acquaintance did.[2] It may simply be easier to find examples in your own history.",
+      "Favorable wording and the suggestion that a description was prepared especially for you can also help it land.[3] A more demanding test is whether you could pick your own description out of a pile written for other people."
+    ],
+    "sources": [
+      [
+        "Forer (1949)",
+        "Comparing overall approval with individual matches",
+        "https://criticalthinkingtext.wordpress.com/wp-content/uploads/2015/04/forer_the-fallacy-of-personal-validation_1949.pdf"
+      ],
+      [
+        "Johnson et al. (1985)",
+        "Why a description can feel especially true of you",
+        "https://doi.org/10.1037/0022-3514.49.5.1378"
+      ],
+      [
+        "Dickson & Kelly (1985)",
+        "When people accept a general profile",
+        "https://doi.org/10.2466/pr0.1985.57.2.367"
+      ]
+    ]
+  },
+  "the-limits-of-introspection": {
+    "title": "Can you explain a choice you never made?",
+    "paragraphs": [
+      "Shoppers were asked to pick the best of four identical pairs of stockings. The pair on the far right was chosen almost four times as often as the one on the far left. When people explained their choices, nobody volunteered the position of the stockings as a reason.[1] That pattern across shoppers still can’t tell us why any particular shopper chose a pair.",
+      "To make the puzzle sharper, researchers showed volunteers two photographs and asked which face they preferred. On some trials the experimenter quietly handed back the other picture. People who missed the switch sometimes gave detailed reasons for preferring the face they had just rejected.[2]",
+      "At a supermarket tasting, a team tried switching jams and teas. Shoppers detected at most a third of the switches overall.[3] You may be able to say exactly what you like about the taste in front of you. How you came to choose it is a different question."
+    ],
+    "sources": [
+      [
+        "Nisbett & Wilson (1977)",
+        "Position and reports of what influenced a choice",
+        "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Social_Cognition/Nisbett_Wilson_1977_Telling_more_than_we_can_know.pdf"
+      ],
+      [
+        "Johansson et al. (2005)",
+        "Substituting the rejected photograph",
+        "https://pubmed.ncbi.nlm.nih.gov/16210542/"
+      ],
+      [
+        "Hall et al. (2010)",
+        "Testing choice blindness with taste and smell",
+        "https://pubmed.ncbi.nlm.nih.gov/20637455/"
+      ]
+    ]
+  },
+  "fluent-explanations": {
+    "title": "What’s left when the speaker stops?",
+    "paragraphs": [
+      "Students watched a lecturer deliver the same material in two different ways. In one video the instructor spoke smoothly and looked at the audience. In the other the instructor hesitated and looked at notes. The fluent delivery raised predictions of how much students would remember. Their subsequent test scores showed no clear benefit.[1]",
+      "Now put the lecturer aside. How well do you understand a zipper? In a series of studies people rated their understanding of familiar mechanisms, tried to explain them step by step, and rated themselves again. Describing how the parts worked together exposed gaps that were easy to overlook when all anyone asked for was a rating.[2]",
+      "These tasks measure different things. You can remember a term perfectly and still struggle to explain a mechanism. Match the check to the job. For vocabulary, practice recalling the word from a prompt. In one experiment, repeated recall after the first correct answer improved later memory far more than repeated reading did.[3]"
+    ],
+    "sources": [
+      [
+        "Carpenter et al. (2013)",
+        "Predicted and actual recall after a fluent lecture",
+        "https://pubmed.ncbi.nlm.nih.gov/23645413/"
+      ],
+      [
+        "Rozenblit & Keil (2002)",
+        "How much can people explain about familiar devices?",
+        "https://doi.org/10.1207/s15516709cog2605_1"
+      ],
+      [
+        "Karpicke & Roediger (2008)",
+        "Testing vocabulary after the first successful attempt",
+        "https://pubmed.ncbi.nlm.nih.gov/18276894/"
+      ]
+    ]
+  },
+  "empty-reasons": {
+    "title": "Does the word “because” open doors?",
+    "paragraphs": [
+      "A stranger asks to go first at a photocopier. Does it help to add “because I have to make copies”? In one study it depended on the size of the favor. When the stranger had fewer pages than the person waiting, 60% agreed without a reason and 93% with that empty reason. For larger requests both figures fell to 24%.[1]",
+      "That small favor has had a very long life in advice about persuasion. A follow-up by Valerie Folkes found that two attempts to reproduce the original pattern failed.[2] Even the first experiment changed the length and wording of the request along with the reason. It cannot tell us how much work a single word did.",
+      "Consider a different setting. Among 280 people who opted into text reminders to wear activity monitors, adding a rationale produced no clear increase in wear time.[3] Whether someone grants a favor and whether the explanation gives you any new information are two questions worth keeping apart."
+    ],
+    "sources": [
+      [
+        "Langer, Blank & Chanowitz (1978)",
+        "Small and large requests in a copier queue",
+        "https://jamesclear.com/wp-content/uploads/2015/03/copy-machine-study-ellen-langer.pdf"
+      ],
+      [
+        "Folkes (1985)",
+        "A partial replication and further tests at the copier",
+        "https://doi.org/10.1037/0022-3514.48.3.600"
+      ],
+      [
+        "Heino et al. (2018)",
+        "A randomized comparison of two reminder messages",
+        "https://link.springer.com/article/10.1186/s12889-018-6121-2"
+      ]
+    ]
+  },
+  "transfer-of-learning": {
+    "title": "Why put two examples side by side?",
+    "paragraphs": [
+      "A general can’t send a whole army down one road to a fortress. Small groups can travel safely on different roads and converge at the same moment. Now imagine a doctor trying to concentrate rays on a target without damaging the tissue on the way. Would the general’s solution occur to you?",
+      "In a series of experiments, readers often needed help spotting this kind of connection. Comparing two stories that shared the same underlying solution helped them extract a principle they could use in a different problem.[1] A study of negotiation found a similar advantage. Students who compared cases were more likely to carry the strategy into a face-to-face negotiation.[2]",
+      "There’s a bigger leap from recognizing a pattern to improving a general ability. Reviews of chess, music and memory training found smaller benefits on unrelated tasks when the comparison group also did an engaging activity.[3] The useful question is which specific move the two tasks share."
+    ],
+    "sources": [
+      [
+        "Gick & Holyoak (1983)",
+        "Recognizing a shared solution in different stories",
+        "https://doi.org/10.1016/0010-0285(83)90002-6"
+      ],
+      [
+        "Gentner, Loewenstein & Thompson (2003)",
+        "Comparing cases before a live negotiation",
+        "https://doi.org/10.1037/0022-0663.95.2.393"
+      ],
+      [
+        "Sala & Gobet (2017)",
+        "How far the benefits of specialized practice travel",
+        "https://doi.org/10.1177/0963721417712760"
+      ]
+    ]
+  },
+  "information-bias": {
+    "title": "What did you buy when you paid for an answer?",
+    "paragraphs": [
+      "Imagine a ferry with one seat left. You can pay to learn whether there’s a window beside it. If you’d buy the ticket either way, the answer has no value for choosing a ticket. In studies of diagnostic reasoning, people sometimes wanted a test even when every possible result pointed to the same action.[1]",
+      "The act of asking can itself change a decision. In one set of experiments, people considering a course could wait to find out who would teach it. When they pursued that detail, it carried more weight than it did for people who had been told the same thing at the outset.[2]",
+      "There are other reasons to pay. In two experiments people spent real money to learn lottery results early even though the information could do nothing to improve their winnings.[3] If what you want is a quiet evening without wondering, that’s a real benefit. It just belongs in a different column from making a better choice."
+    ],
+    "sources": [
+      [
+        "Baron, Beattie & Hershey (1988)",
+        "Questions that cannot change the best decision",
+        "https://doi.org/10.1016/0749-5978(88)90021-0"
+      ],
+      [
+        "Bastardi & Shafir (1998)",
+        "How seeking a detail can change its influence",
+        "https://pubmed.ncbi.nlm.nih.gov/9686449/"
+      ],
+      [
+        "Bennett et al. (2016)",
+        "Paying to learn a result early",
+        "https://pubmed.ncbi.nlm.nih.gov/27416034/"
+      ]
+    ]
+  },
+  "regression-to-the-mean": {
+    "title": "What if the comparison group gets better too?",
+    "paragraphs": [
+      "A care program in Camden, New Jersey, sought out people who had been in hospital unusually often. Look only at the people offered extra support and their hospital records seem to tell a remarkable story. Comparing six months before enrollment with six months after suggests a drop of 38 percentage points in the share with an admission.[1]",
+      "But the researchers had randomly assigned 800 people to the program or usual care. Admissions fell by a similar amount in the comparison group. The trial found no clear reduction in readmissions from the extra support.[1] That’s a much narrower conclusion than saying the support had no value.",
+      "The timing matters. To enter the study you had to be having an exceptionally difficult stretch. Some of what made that stretch exceptional could pass on its own.[2] A comparison group picked by the same rule at the same time helps account for that tendency and for changes affecting everyone.[3]"
+    ],
+    "sources": [
+      [
+        "Finkelstein et al. (2020)",
+        "A randomized evaluation of care coordination in Camden",
+        "https://pubmed.ncbi.nlm.nih.gov/31914242/"
+      ],
+      [
+        "Bland & Altman (1994)",
+        "Why selecting extremes changes the next average",
+        "https://doi.org/10.1136/bmj.309.6957.780"
+      ],
+      [
+        "Barnett, van der Pols & Dobson (2005)",
+        "Designed comparisons that account for regression",
+        "https://pubmed.ncbi.nlm.nih.gov/15333621/"
+      ]
+    ]
+  },
+  "luck-and-skill": {
+    "title": "Could you pick the winner in advance?",
+    "paragraphs": [
+      "Winning a poker tournament requires surviving the hands that could have knocked you out. A portrait of the winner can make every risky bet look inspired. Steven Levitt and Thomas Miles changed the question. They identified highly skilled players before the 2010 World Series of Poker began. Those players earned a much higher average return than the rest of the field.[1]",
+      "Another team tracked online players over 76.9 million hands. Players in the most profitable tenth during one period were more likely to finish near the top in the next.[2] That’s evidence of a repeatable advantage. It gives you much less certainty about who will win tonight.",
+      "Even a record result can be misleading. In models where an erratic strategy produces the biggest wins and the biggest losses, the very top score may tell you more about volatility than ability.[3] The distinction is easiest to see if you keep the losing games on the record too."
+    ],
+    "sources": [
+      [
+        "Levitt & Miles (2014)",
+        "Identifying skilled players before a tournament",
+        "https://doi.org/10.1177/1527002512449471"
+      ],
+      [
+        "Potter van Loon, van den Assem & van Dolder (2015)",
+        "Following the same players over time",
+        "https://pubmed.ncbi.nlm.nih.gov/25729862/"
+      ],
+      [
+        "Denrell & Liu (2012)",
+        "Conditions under which the highest score can mislead",
+        "https://pubmed.ncbi.nlm.nih.gov/22645350/"
+      ]
+    ]
+  },
+  "illusion-of-control": {
+    "title": "Is the ticket worth more, or more likely to win?",
+    "paragraphs": [
+      "Suppose I offer to buy your raffle ticket. If you chose the number yourself, you might ask for more money. Would you also give it a higher chance of winning? Ellen Langer’s well-known lottery study measured the price people would accept.[1] You could value keeping a favorite number even with a perfect grasp of the odds.",
+      "In 17 experiments with 10,825 participants, researchers asked directly about confidence. Choosing between options with identical chances rarely made people feel more likely to win. Sometimes people already believed one option was better and chose accordingly. The belief could explain the choice.[2]",
+      "Repeated action poses a different puzzle. If you press a button almost all the time, most successes will follow a press, even when it does nothing. Experiments have linked frequent action to judgments of control.[3] To find out what the button changes, you need some stretches when you leave it alone."
+    ],
+    "sources": [
+      [
+        "Langer (1975)",
+        "The asking price of a chosen ticket",
+        "https://nuovoeutile.it/wp-content/uploads/2014/10/Langer1975_IllusionofControl.pdf"
+      ],
+      [
+        "Klusowski, Small & Simmons (2021)",
+        "Does choosing actually raise confidence?",
+        "https://pubmed.ncbi.nlm.nih.gov/33400628/"
+      ],
+      [
+        "Blanco, Matute & Vadillo (2011)",
+        "How acting frequently can change perceived control",
+        "https://pubmed.ncbi.nlm.nih.gov/21432736/"
+      ]
+    ]
+  },
+  "outcome-bias": {
+    "title": "How much can a goalpost change a verdict?",
+    "paragraphs": [
+      "A shot hits the post. A few centimeters can send the ball into the net or back onto the pitch. Researchers compared shots from similar positions that hit the woodwork and went different ways. The lucky bounce mattered for player ratings and managers’ subsequent decisions.[1] Even this unusually close comparison can’t make two real shots identical.",
+      "Written cases let researchers hold the decision itself fixed. Jonathan Baron and John Hershey gave readers descriptions of decisions involving uncertain outcomes. A good result raised ratings of the decision maker’s thinking even when readers knew the odds available at the time.[2]",
+      "In a preregistered follow-up with 692 participants, different readers saw different outcomes. The pattern persisted even among those who said the result shouldn’t affect their judgment.[3] For a revealing comparison, stop the replay just before the ball touches the post. Was a teammate in a better position? That question has the same answer whichever way the ball bounces."
+    ],
+    "sources": [
+      [
+        "Gauriot & Page (2019)",
+        "Performance ratings after a shot hits the post",
+        "https://ideas.repec.org/a/tpr/restat/v101y2019i4p658-666.html"
+      ],
+      [
+        "Baron & Hershey (1988)",
+        "Changing outcomes while keeping the decision fixed",
+        "https://pubmed.ncbi.nlm.nih.gov/3367280/"
+      ],
+      [
+        "Aiyer et al. (2023)",
+        "A preregistered replication with separate groups",
+        "https://doi.org/10.5334/irsp.751"
+      ]
+    ]
+  },
+  "ambiguity-aversion": {
+    "title": "Would you still prefer the familiar urn on its own?",
+    "paragraphs": [
+      "One urn contains equal numbers of red and black balls. A second contains the same total, in unknown proportions. Suppose you prefer the first for a bet on red. Perhaps you suspect the second contains mostly black. Now suppose you also prefer the first for a bet on black. No single guess about the mixture explains both strict preferences. That’s the puzzle Daniel Ellsberg posed.[1]",
+      "How people encounter the bets matters. Craig Fox and Amos Tversky found that a preference for clear odds could be pronounced when people priced both bets together, yet largely disappear when different groups valued each one alone.[2]",
+      "Another team changed the known chance until a person would take either bet. On that measure they found less avoidance of uncertain odds than they expected.[3] Having to pick between two urns can reveal which one you prefer. It tells us little about how much you would give up to avoid the other."
+    ],
+    "sources": [
+      [
+        "Ellsberg (1961)",
+        "How bets on opposite colors expose a puzzle",
+        "https://doi.org/10.2307/1884324"
+      ],
+      [
+        "Fox & Tversky (1995)",
+        "Pricing bets together and separately",
+        "https://doi.org/10.2307/2946693"
+      ],
+      [
+        "Binmore, Stewart & Voorhoeve (2012)",
+        "Measuring the strength of a preference",
+        "https://doi.org/10.1007/s11166-012-9155-3"
+      ]
+    ]
+  },
+  "rare-shocks": {
+    "title": "How much can a quiet decade teach you?",
+    "paragraphs": [
+      "Imagine a town with an independent one-in-a-hundred chance of flooding each year. The chance of ten straight dry years is 0.99 multiplied by itself ten times, about 90%. A decade without water in the basement is exactly what most towns facing that risk would see. Real floods needn’t have constant or independent odds.",
+      "In laboratory choices, volunteers who could sample the results of different bets often behaved as though rare outcomes mattered less than they did for people given the odds in writing.[1] A review of more than 70,000 choices identified one important reason. When people decided for themselves when to stop sampling, they often stopped before encountering every possible outcome.[2]",
+      "After major US floods, insurance take-up rose sharply the following year and then faded. Even nearby communities that escaped flooding but shared the same television market showed a smaller rise.[3] A change in what people have seen can shift behavior even outside the flood zone."
+    ],
+    "sources": [
+      [
+        "Hertwig et al. (2004)",
+        "Learning odds from descriptions or experience",
+        "https://pubmed.ncbi.nlm.nih.gov/15270998/"
+      ],
+      [
+        "Wulff, Mergenthaler-Canseco & Hertwig (2018)",
+        "How sampling shapes risky choices across studies",
+        "https://pubmed.ncbi.nlm.nih.gov/29239630/"
+      ],
+      [
+        "Gallagher (2014)",
+        "Tracking insurance purchases after regional floods",
+        "https://doi.org/10.1257/app.6.3.206"
+      ]
+    ]
+  },
+  "denominator-neglect": {
+    "title": "Why would anyone choose seven winners over one?",
+    "paragraphs": [
+      "One bowl holds a single red bean and nine white ones. Another holds seven red and 93 white. Imagine reaching in without looking. There are seven ways to win in the bigger bowl. It’s easy to picture a hand closing around one of them. But the white beans have multiplied even faster.",
+      "In experiments with jelly beans and a cash prize, some people picked a larger bowl despite knowing it offered a smaller chance of winning.[1] How often this happens is disputed. A later team found little sign of the preference once it accounted for the order of the choices and made the consequences clearer.[2]",
+      "One useful way to display the comparison is to draw two grids of a hundred dots. Color ten on the first and seven on the second. This shows both the successes and the opportunities for success. In separate experiments with treatment risks, diagrams that made the whole group visible helped people compare groups of different sizes.[3]"
+    ],
+    "sources": [
+      [
+        "Denes-Raj & Epstein (1994)",
+        "When a preferred bowl offered worse odds",
+        "https://pubmed.ncbi.nlm.nih.gov/8014830/"
+      ],
+      [
+        "Lefebvre, Vieider & Villeval (2011)",
+        "Testing the roles of order and incentives",
+        "https://doi.org/10.1007/s11238-010-9212-9"
+      ],
+      [
+        "Garcia-Retamero, Galesic & Gigerenzer (2010)",
+        "Making the size of the whole group visible",
+        "https://pubmed.ncbi.nlm.nih.gov/20484088/"
+      ]
+    ]
+  },
+  "simpsons-paradox": {
+    "title": "Which admissions figures answer the question?",
+    "paragraphs": [
+      "In the fall of 1973 a smaller share of women than men gained admission to graduate study at Berkeley. When researchers looked at the departments receiving the applications, the picture changed. Women had applied more often to departments that admitted few applicants of either sex. Taking department into account produced a small difference in the opposite direction.[1]",
+      "Both calculations use the same applications. The overall rates give each department a weight set by how many people in each group applied there. If most of your applications go to the toughest departments, your overall rate can be low even with good chances relative to others applying to those departments.[2]",
+      "Which comparison matters depends on what you’re investigating. For decisions inside a department, compare applicants there and ask what else differed between them. For barriers along the entire route into graduate school, ask what steered people toward different departments in the first place.[3] The reversal alone settles neither question."
+    ],
+    "sources": [
+      [
+        "Bickel, Hammel & O’Connell (1975)",
+        "The Berkeley data by department",
+        "https://pubmed.ncbi.nlm.nih.gov/17835295/"
+      ],
+      [
+        "Simpson (1951)",
+        "How pooling observations changes an association",
+        "https://doi.org/10.1111/j.2517-6161.1951.tb00088.x"
+      ],
+      [
+        "Pearl (2014)",
+        "Why the causal question determines what to adjust for",
+        "https://doi.org/10.1080/00031305.2014.876829"
+      ]
+    ]
+  }
+}

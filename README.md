@@ -6,6 +6,12 @@
 
 An illustrated field guide to 96 ways we fool ourselves. Six illustrations lead to families of thinking traps. Each family leads to 16 ideas. Each entry opens with a plain-language explanation and includes two illustrated examples, a short history, an optional exercise and research notes. Historical accounts identify early evidence or a documented milestone. The name of an idea often came later.
 
+## Explore the evidence
+
+Open **Research notes** in any idea. Try [Confirmation bias](https://neovand.github.io/thinking-clearly/#posters/confirmation/research), [Procrastination](https://neovand.github.io/thinking-clearly/#posters/procrastination/research) or [Denominator neglect](https://neovand.github.io/thinking-clearly/#posters/denominator-neglect/research). Each illustration accompanies a question, a reading of the evidence and numbered links to the sources. Search for an author such as “Wason”, or use **Copy link to notes** to share a particular reading.
+
+[Download the source index (CSV)](https://neovand.github.io/thinking-clearly/Second-Look-sources.csv) · [Research methods and editorial decisions](editorial/research)
+
 ## On a phone
 
 [![The star chart, poster gallery, examples and reading view on a phone](docs/phone.webp)](https://neovand.github.io/thinking-clearly/#map)
