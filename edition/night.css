@@ -113,7 +113,7 @@ html.eclipse::view-transition-old(root){z-index:1;mix-blend-mode:normal;animatio
    to reveal the same fine variation on indigo paper, even inside the reader. */
 @media screen{
   html[data-theme=dark] :is(body,.compass,.wall .wall-tools,.index .ribbon,
-       .index .search,dialog.about,dialog.detail,.folio .spread,.folio .glance){
+       .index .search,dialog.about,dialog.detail,.folio,.folio .glance){
     background-image:var(--grain),linear-gradient(#eedcc8,#eedcc8);
     background-blend-mode:difference,normal;
     background-size:560px auto,auto;

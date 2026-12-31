@@ -18,9 +18,7 @@
   'atelier/map-title':['lettering',520,1110,'(max-width:550px) 47vw, 30vw',512],
   'atelier/mist0':['mist'],'atelier/mist1':['cirrus'],'atelier/mist2':['mist']
  };
- for(const name of ['attention','evidence','time','value','chance','influence']){
-   editions['atelier/horizon-'+name]=['coast'];
- }
+ const horizons=new Map(sequence.map(({family},i)=>['atelier/horizon-'+family.toLowerCase(),i]));
  const handset=matchMedia('(max-width: 695px)');
  // These engravings carry their own transparency, including in the offline
  // edition where blob URLs do not identify the active rendition.
@@ -47,6 +45,10 @@
      const format=handset.matches?'-small':'';
      return {src:asset('art/'+id+format+(theme==='dark'?'-night':'-day')+'.webp')};
    }
+   if(horizons.has(id)){
+     const print=theme==='dark'?'night':'shore';
+     return {src:asset((phoneMap.matches?'art/phone/':'art/')+'print-house/'+print+'-'+horizons.get(id)+'.webp')};
+   }
    if(id.startsWith('press-map')){
      const path=theme==='dark'?id.replace('press-map','press-night'):id;
      return {src:asset((phoneMap.matches?'art/phone/':'art/')+path+'.webp')};
@@ -54,7 +56,7 @@
    const [name,small,large,sizes,daySize]=editions[id]||[];
    const night=theme==='dark'&&name;
    const path=night?'nocturne/'+name:id;
-   if(phoneMap.matches && id.startsWith('atelier/mist')){
+   if(phoneMap.matches && (id.startsWith('atelier/mist')||id==='ornaments/shore')){
      return {src:asset('art/phone/'+path+'.webp')};
    }
    const file=suffix=>asset('art/'+path+suffix+'.webp');

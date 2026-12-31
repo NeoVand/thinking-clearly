@@ -142,6 +142,11 @@ async function run(){
             await img.decode();
             const plate=id+(innerWidth<=695?'-small':'')+(document.documentElement.dataset.theme==='dark'?'-night':'-day');
             if(!new URL(img.currentSrc).pathname.endsWith('/frontispieces/'+plate+'.webp'))bad.push('wrong plate');
+            const foot=document.querySelector('.chapter-foot');
+            const shore=document.documentElement.dataset.theme==='dark'?'night':'shore';
+            const folder=phoneMap.matches?'/art/phone/':'/art/';
+            if(!new URL(foot.src).pathname.endsWith(folder+'print-house/'+shore+'-'+group.index+'.webp'))bad.push('wrong chapter landscape');
+            if(phoneMap.matches&&getComputedStyle(foot).mixBlendMode!=='normal')bad.push('blended pocket landscape');
             if(img.parentElement.textContent!==group.family)bad.push('missing accessible name');
             if(!document.querySelector('header nav a[href="#posters"][aria-current=page]'))bad.push('wrong section');
             if(document.querySelector('.wall-topics [aria-current=true]')?.hash!=='#'+id)bad.push('wrong family');

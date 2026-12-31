@@ -15,6 +15,41 @@ async function run(){
     p.setDefaultTimeout(15000);
     p.on('pageerror',e=>errors.push(e.message));
     await p.goto(home+'#posters');
+    // The web print and guide use the same artwork and reading copy. The
+    // PDF adds navigation. Measure both at their natural size, before zoom.
+    const issues=await p.evaluate(async()=>{
+      await posterPage.ready();
+      const ctx=document.createElement('canvas').getContext('2d'), bad=[];
+      const overlap=(a,b)=>Math.min(a.r,b.r)>Math.max(a.x,b.x)+1&&
+        Math.min(a.b,b.b)>Math.max(a.y,b.y)+1;
+      for(const e of atlas){
+        const book=posterPage.plan(e,{guide:true}),print=posterPage.plan(e);
+        const content=print.lines.map(l=>l.s).join(' ');
+        const expected=[e.name,e.idea,e.thought,e.history,e.note,e.question,e.action,
+          ...e.cases.flatMap(c=>c.slice(0,2))];
+        if(expected.some(s=>!content.includes(s)))bad.push(e.id+' copy');
+        const path=e.id==='inattentional-blindness'?'ornaments/whale':'folio/'+e.plate;
+        if(!print.images.some(m=>m.path===path&&m.h>550&&m.alt)||
+           !e.cases.every(c=>print.images.some(m=>m.alt===c[2]&&m.mask)))bad.push(e.id+' cuts');
+        if(!book.lines.some(l=>l.href==='#posters/'+e.id)||
+           book.lines.filter(l=>l.href.startsWith('#item-')).length!==3)bad.push(e.id+' links');
+        for(const page of [book,print]){
+          const boxes=page.images.map(m=>({x:m.x+3,y:m.y+4,r:m.x+m.w-3,b:m.y+m.h-4}));
+          for(const {s,t,x,y} of page.lines){
+            ctx.font=(t.italic?'italic ':'')+t.weight+' '+t.size+'px '+t.family+', Georgia, serif';
+            ctx.letterSpacing=t.tracking+'px';
+            const m=ctx.measureText(s);
+            const box={x:x-m.actualBoundingBoxLeft,r:x+m.actualBoundingBoxRight,
+              y:y-m.actualBoundingBoxAscent,b:y+m.actualBoundingBoxDescent};
+            if(box.x<8||box.r>952||box.y<8||box.b>1432||boxes.some(b=>overlap(box,b)))
+              bad.push([e.id,s]);
+            boxes.push(box);
+          }
+        }
+      }
+      return bad;
+    });
+    assert.deepEqual(issues,[],'Poster contents or spacing: '+JSON.stringify(issues.slice(0,5)));
     const buttons=p.locator('.print-card .view-print');
     const viewer=p.getByRole('dialog',{name:'Poster preview'});
     const ready=()=>viewer.locator('[aria-busy=false] canvas:visible').waitFor();
@@ -65,12 +100,21 @@ async function run(){
     // Record the actual prints on the full-resolution sheet. Its accessible
     // label can list all titles even when a drawing is missing or repeated.
     await p.evaluate(()=>{
-      const ids=new Map(Array.from(document.querySelectorAll('.broadside'),a=>[a.querySelector('img').src,a.hash.split('/')[1]]));
-      const ctx=CanvasRenderingContext2D.prototype,draw=ctx.drawImage,write=ctx.fillText,painted=[],captions=[];
+      const ids=new Map(atlas.map(e=>{
+        const path=e.id==='inattentional-blindness'?'ornaments/whale':'folio/'+e.plate;
+        return [new URL(asset('art/'+path+'.webp'),document.baseURI).href,e.id];
+      }));
+      const ctx=CanvasRenderingContext2D.prototype,draw=ctx.drawImage,write=ctx.fillText,box=ctx.strokeRect;
+      const painted=[],captions=[],frames=[];
+      ctx.strokeRect=function(...args){
+        if(this.canvas.matches('.collection-room .print-original'))frames.push(args);
+        return box.apply(this,args);
+      };
       ctx.drawImage=function(image,...args){
         if(this.canvas.matches('.collection-room .print-original')&&ids.has(image.src)){
           const [x,y,w,h]=args;
-          painted.push({id:ids.get(image.src),x,y,w,h});
+          painted.push({id:ids.get(image.src),x,y,w,h,center:x+w/2,
+            aspect:image.naturalWidth/image.naturalHeight,blend:this.globalCompositeOperation});
         }
         return draw.call(this,image,...args);
       };
@@ -87,7 +131,9 @@ async function run(){
       window.readPrint=()=>{
         ctx.drawImage=draw;
         ctx.fillText=write;
-        return {painted,captions,copy:atlas.map(e=>[e.name,e.line]),expected:atlas.map(e=>e.id)};
+        ctx.strokeRect=box;
+        const areas=document.querySelector('.collection-room .print-original').plates;
+        return {painted,captions,areas,frames,copy:atlas.map(e=>[e.name,e.line]),expected:atlas.map(e=>e.id)};
       };
     });
     await p.locator('.wall-topics [data-group="evidence"]').click();
@@ -105,23 +151,29 @@ async function run(){
     await p.locator('#collection-print').click();
     await all.locator('[aria-busy=false] canvas:visible').waitFor();
     if(online)assert.equal(attempts,2,'The print should recover from a failed chapter image');
-    const {painted,expected,captions,copy}=await p.evaluate(()=>window.readPrint());
+    const {painted,expected,captions,copy,areas,frames}=await p.evaluate(()=>window.readPrint());
     assert.equal(painted.length,ideaCount);
+    assert.deepEqual(frames,[],'No boxes around the hatched portraits');
     assert.deepEqual(painted.map(a=>a.id),expected,'All family illustrations should print once in reading order');
     // Check geometry independently of the renderer. All six chapters must
     // repeat the same square grid, with no overlaps or shortened last rows.
     const side=Math.sqrt(perFamily),first=painted[0];
     assert.ok(Number.isInteger(side));
-    const dx=painted[1].x-first.x,dy=painted[side].y-first.y;
-    const across=painted[perFamily].x-first.x,down=painted[3*perFamily].y-first.y;
-    assert.ok(first.w>0&&first.w===first.h&&dx>first.w&&dy>first.h);
+    const dx=painted[1].center-first.center,dy=painted[side].y-first.y;
+    const across=painted[perFamily].center-first.center,down=painted[3*perFamily].y-first.y;
+    assert.ok(first.w>0&&first.w<first.h&&dx>first.w&&dy>first.h);
     assert.ok(across>dx*(side-1)+first.w&&down>dy*(side-1)+first.h);
     for(const [i,print] of painted.entries()){
       const chapter=Math.floor(i/perFamily),slot=i%perFamily;
-      const x=first.x+chapter%3*across+slot%side*dx;
+      const x=first.center+chapter%3*across+slot%side*dx;
       const y=first.y+Math.floor(chapter/3)*down+Math.floor(slot/side)*dy;
-      assert.deepEqual([print.x,print.y,print.w,print.h],[x,y,first.w,first.h],print.id+' is off the grid');
+      assert.ok(Math.abs(print.center-x)<.01&&print.y===y&&print.h===first.h,print.id+' is off the grid');
+      assert.equal(print.blend,'multiply',print.id+' should blend with the paper');
+      assert.ok(print.w<dx&&Math.abs(print.w/print.h-print.aspect)<.001,print.id+' is cropped or distorted');
       const rows=captions[i],text=rows.map(r=>r.text);
+      const link=areas[i];
+      assert.ok(link.id===print.id&&link.x<=print.x&&link.y<=y&&link.width<=dx&&link.height<=dy&&
+        link.x+link.width>=print.x+print.w&&link.y+link.height>=rows.at(-1).y,print.id+' cover link');
       assert.equal(text.slice(0,-2).join(' '),copy[i][0],print.id+' title');
       assert.equal(text.slice(-2).join(' '),copy[i][1],print.id+' two-line explanation');
       assert.ok(rows.every(r=>r.width<dx && r.y<print.y+dy-8),print.id+' text outside cell');

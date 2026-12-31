@@ -65,7 +65,7 @@ for(const [group,topics] of Object.entries(outline)){
     if(text.split(/\s+/g).length>max)warn.push(name+' · '+key+' · longer than '+max+' words');
   }
   validateArt(e.plate,e.art,name);
-  if(id!=='gambler')checkPlate(e);
+  checkPlate(e);
   check(e.cases.length===2&&e.spots.length===2,name+' · two scenes');
   e.cases.forEach(([k,v,a],i)=>{
    check(k?.length>2&&v?.length>35,name+' · case '+i);
@@ -85,8 +85,8 @@ for(const [group,topics] of Object.entries(outline)){
 check(titles.size===ideaCount&&families.size===ideaCount&&Object.keys(stories).length===nonLeads,'Full coverage');
 const images=ideaCount*3; // The cover and both scene illustrations.
 check(marks.size===images&&read.size===images,'All '+images+' unique illustrations');
-// The die is interactive, and the whale uses a dedicated engraving.
-const features=ideaCount-1,folios=features-1;
+// Every print includes a portrait, even the interactive die. The whale lives with the ornaments.
+const features=ideaCount,folios=features-1;
 check(plates.size===features&&Object.keys(folioArt).length===folios&&
  fs.readdirSync('edition/art/folio').filter(f=>f.endsWith('.webp')).length===folios,
  features+' distinct feature prints');

@@ -26,7 +26,10 @@ async function checkPages(page){
   const ids=await page.evaluate(()=>atlas.map(e=>e.id));
   assert.equal(ids.length,ideaCount);
   assert.equal(new Set(ids).size,ideaCount,'unique article URLs');
-  await checkImage('card.jpg');
+  await checkImage('whale.jpg');
+  const cover=fs.readFileSync(path.join(output,'whale.jpg'));
+  assert.ok(cover.equals(fs.readFileSync('art/edition/share/whale.jpg')),'published cover');
+  assert.ok(cover.equals(fs.readFileSync(path.join(output,'card.jpg'))),'legacy cover URL');
   const pages=[];
   for(const id of ids){
     const prefix='ideas/'+id+'/';
@@ -37,7 +40,16 @@ async function checkPages(page){
   const failures=await page.evaluate(({pages,home})=>{
     const failures=[];
     const meta=(doc,key)=>doc.querySelector('meta[property="'+key+'"],meta[name="'+key+'"]')?.content;
-    if(meta(document,'og:image')!==home+'card.jpg'||meta(document,'twitter:card')!=='summary_large_image')failures.push('homepage');
+    const front={
+      'og:image':home+'whale.jpg','og:image:secure_url':home+'whale.jpg',
+      'og:image:width':'1200','og:image:height':'630','og:image:type':'image/jpeg',
+      'twitter:image':home+'whale.jpg','twitter:card':'summary_large_image',
+      'og:title':'Second Look — How We Fool Ourselves',
+      'twitter:title':meta(document,'og:title'),'twitter:description':meta(document,'og:description'),
+      'twitter:image:alt':meta(document,'og:image:alt')
+    };
+    for(const [key,value] of Object.entries(front))if(!value||meta(document,key)!==value)failures.push('homepage '+key);
+    if(!/How We Fool Ourselves.*ship.*whale/.test(meta(document,'og:image:alt')))failures.push('homepage cover description');
     for(const [i,source] of pages.entries()){
       const doc=new DOMParser().parseFromString(source,'text/html');
       const e=atlas[i],title=e.name+' — Second Look',url=home+'ideas/'+e.id+'/';
@@ -70,7 +82,7 @@ async function checkPages(page){
       }
       let file=url.pathname.slice(new URL(home).pathname.length);
       if(!file||file.endsWith('/'))file+='index.html';
-      const base=file.startsWith('ideas/')||file==='card.jpg'?output:site;
+      const base=file.startsWith('ideas/')||file==='card.jpg'||file==='whale.jpg'?output:site;
       return route.fulfill({path:path.join(base,file)});
     });
     await page.addInitScript(()=>{

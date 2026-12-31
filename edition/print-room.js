@@ -4,11 +4,7 @@
   const save = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V15M6.5 10L12 15.5 17.5 10M3 15.5V21H21V15.5"/></svg>';
   const printer = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V2H18V8M6 17H2V8H22V17H18M6 13H18V22H6ZM18 10.5H19"/></svg>';
   const local = location.protocol==='file:' && !window.resolvePlate;
-  const ink = '#20170e', red = '#a72b13', brass = '#936324', stock = '#fff4da';
-  const palette = {
-    marigold:'#ffce1c', rose:'#fab3a4', straw:'#feebc9', cyan:'#9bcee5',
-    vermilion:'#c52a0c', marine:'#04585c', midnight:'#0d2639'
-  };
+  const ink = '#20170e', red = '#a72b13', stock = '#fff4da';
   const fonts = ['italic 765 100px News','italic 700 35px Print','800 42px AlegreyaSC',
     '500 36px News','735 64px Print'];
   async function load(path) {
@@ -27,7 +23,6 @@
     }
     return image;
   }
-  const illustration = e => load((String(e.plate).startsWith('p')?'prints/':'press-')+e.plate);
   function surface(canvas,width,height,scale,paper) {
     canvas.width = Math.round(width*scale);
     canvas.height = Math.round(height*scale);
@@ -83,41 +78,6 @@
     }
     throw Error('Text did not fit the print');
   }
-  function stroke(c,x,y,w,h,color=ink,weight=2) {
-    c.strokeStyle=color;
-    c.lineWidth=weight;
-    c.strokeRect(x,y,w,h);
-  }
-  function diamond(c,x,y,r,color=red){
-    c.save();
-    c.translate(x,y);c.scale(r/10,r/10);
-    c.fillStyle=color;
-    c.fill(new Path2D('M0 -10Q1 -2 12 0Q1 2 0 10Q-1 2 -12 0Q-1 -2 0 -10Z'));
-    c.restore();
-  }
-  function rule(c,x,y,length,weight) {
-    c.fillStyle=brass;
-    c.fillRect(x-length/2,y-weight/2,length,weight);
-    diamond(c,x,y,weight*4);
-    diamond(c,x-14*weight,y,weight*1.9,brass);
-    diamond(c,x+14*weight,y,weight*1.9,brass);
-  }
-  function frame(c,w,h,inset) {
-    stroke(c,inset,inset,w-2*inset,h-2*inset,ink,.13*inset);
-    stroke(c,inset*1.28,inset*1.28,w-2.56*inset,h-2.56*inset,brass,.073*inset);
-    for(const i of [0,1,2,3]){
-      c.save();
-      c.translate(i===1||i===2?w:0,i>1?h:0);
-      c.rotate(i*Math.PI/2);
-      c.scale(inset/20,inset/20);
-      c.fillStyle=stock;
-      c.fill(new Path2D('M18 18H60Q33 28 18 60Z'));
-      c.fillStyle=ink;
-      c.fill(new Path2D('M18 62V18H62Q28 23 18 62ZM22 22V39Q27 28 39 22Z'));
-      diamond(c,33,33,6);
-      c.restore();
-    }
-  }
   function signature(c,x,y,size){
     c.save();
     type(c,'italic 700 * Print',size,-.045);
@@ -135,78 +95,57 @@
     c.restore();
   }
   async function single(canvas,e,paper) {
-    const image=await illustration(e);
+    const {ready,plan,draw}=window.posterPage;
+    await ready();
     if(!canvas.isConnected)return;
-    const c=surface(canvas,900,1350,2400/900,paper);
-    frame(c,900,1350,19);
-    signature(c,450,57,34);
-    c.fillStyle=red;
-    type(c,'800 * AlegreyaSC',30,.03);
-    c.textAlign='left'; c.fillText(e.family,53,66);
-    c.textAlign='right'; c.fillText('Nº '+String(wall.indexOf(e)+1).padStart(2,'0'),847,66);
-    c.textAlign='center';
-    rule(c,260,56,84,1.6); rule(c,640,56,84,1.6);
-    const color=posterInk(e);
-    c.fillStyle=palette[color];
-    c.fillRect(50,91,800,950);
-    c.save();
-    c.globalCompositeOperation='multiply';
-    c.globalAlpha=.65;
-    c.fillStyle=c.createPattern(paper,'repeat');
-    c.fillRect(50,891,800,150);
-    c.restore();
-    c.drawImage(image,50,91,800,800);
-    stroke(c,50,91,800,950,ink,3);
-    stroke(c,44,85,812,962,brass,1.3);
-    c.fillStyle=['marine','midnight','vermilion'].includes(color)?stock:ink;
-    c.fillRect(50,890,800,1.5);
-    lettering(c,e.thought,450,965,750,124,'italic 765 * News',95,2,1.04,-.018);
-    c.fillStyle=ink;
-    lettering(c,e.name,450,1095,784,78,'735 * Print',61,1,1,-.042);
-    c.fillStyle=red;
-    diamond(c,450,1141,6);
-    c.fillStyle=ink;
-    lettering(c,e.idea,450,1224,766,141,'500 * News',32,4,1.13,-.005);
-    rule(c,450,1306,290,1.6);
+    const sheet=plan(e);
+    canvas.setAttribute('aria-label',[e.name,e.art,e.thought,e.idea,...e.cases.flatMap(c=>c.slice(0,2)),
+      e.history,e.note,e.question,e.action].join(' '));
+    await draw(surface(canvas,960,1440,2.5,paper),sheet,load);
   }
 
-  // Six chapters, each topped by its own engraving. Keep the type the
-  // same size when a short row needs to be centered.
-  function panel(c,g,index,banner,art){
-    const x=870+(index%3)*1530,y=index<3?630:3120;
+  // The six chapter engravings carry the hierarchy without a ruled grid.
+  // Multiply the cuts into the stock so their hand-hatched edges show.
+  function panel(c,g,index,banner,ornament,art){
+    const x=840+(index%3)*1560,y=index<3?540:3035;
     c.save();
     c.globalCompositeOperation='multiply';
-    c.drawImage(banner,x-728,y,1456,363);
-    c.restore();
+    c.drawImage(banner,x-720,y,1440,358);
     type(c,'italic 765 * News',58,-.015);
     c.fillStyle=red;
-    c.fillText(g.prompt,x,y+430);
-    const line=(1340-c.measureText(g.prompt).width)/2;
-    for(const dir of [-1,1])rule(c,x+dir*(720-line/2),y+412,line,3);
+    c.fillText(g.prompt,x,y+416);
+    const gap=690-c.measureText(g.prompt).width/2;
+    const flourish=Math.min(390,gap-34),rise=flourish*ornament.naturalHeight/ornament.naturalWidth;
+    for(const direction of [-1,1]){
+      c.save();
+      c.translate(x+direction*(690-gap/2),y+397);
+      c.scale(direction,1);
+      c.drawImage(ornament,-flourish/2,-rise/2,flourish,rise);
+      c.restore();
+    }
     const rows=4, cols=Math.ceil(g.articles.length/rows);
     const stride=1460/cols;
-    // Keep the illustrations and both lines of explanation on the same
-    // baselines, including under a name that needs a second line.
-    const size=Math.min(294,Math.floor(stride*.85));
+    // Preserve each plate's natural proportions. The last nine cuts are
+    // slightly taller and narrower than the originals.
+    const height=329,pitch=497;
     let i=0;
     for(let row=0;row<rows;row++){
       const n=Math.ceil((g.articles.length-i)/(rows-row));
-      const top=y+480+row*477+(294-size)/2;
+      const top=y+444+row*pitch;
       for(let col=0;col<n;col++,i++){
         const center=x+(col-(n-1)/2)*stride;
-        const left=center-size/2;
-        c.drawImage(art[i],left,top,size,size);
-        stroke(c,left,top,size,size,ink,3);
-        stroke(c,left-6,top-6,size+12,size+12,brass,1.8);
+        const width=height*art[i].naturalWidth/art[i].naturalHeight;
+        c.drawImage(art[i],center-width/2,top,width,height);
         c.fillStyle=ink;
         const entry=g.articles[i];
         // The guide links each print and both lines of type to its article.
         // Record the actual positions so its cover follows the print layout.
-        c.canvas.plates.push({id:entry.id,x:center-stride/2,y:top-7,width:stride,height:470});
-        lettering(c,entry.name,center,top+size+52,stride-10,74,'735 * Print',35,2,1.02,-.035);
-        lettering(c,entry.line,center,top+size+121,stride-16,54,'500 * News',23,2,1.11,-.01);
+        c.canvas.plates.push({id:entry.id,x:center-stride/2,y:top-5,width:stride,height:pitch-8});
+        lettering(c,entry.name,center,top+height+45,stride-10,74,'735 * Print',35,2,1.02,-.035);
+        lettering(c,entry.line,center,top+height+112,stride-16,54,'500 * News',23,2,1.11,-.01);
       }
     }
+    c.restore();
   }
   async function collection(canvas,paper,report) {
     // Stay below the smaller canvas limits of touch devices. Print directly
@@ -218,25 +157,21 @@
     if(!canvas.isConnected)return;
     c.save();
     c.globalCompositeOperation='multiply';
-    c.drawImage(ship,94,93,1380,462);
-    c.drawImage(lighthouse,3326,93,1380,462);
-    c.drawImage(shore,72,5460,4656,464);
+    c.drawImage(ship,60,21,1392,464);
+    c.drawImage(lighthouse,3348,21,1392,464);
+    c.drawImage(shore,0,5511,4800,489);
     c.restore();
-    signature(c,2400,265,244);
+    signature(c,2400,215,244);
     c.fillStyle=red;
-    lettering(c,'An illustrated guide to '+atlas.length+' thinking traps',2400,479,2010,105,'italic 765 * News',90,1,1,-.02);
-    rule(c,2400,580,4540,4);
-    rule(c,2400,3050,4540,4);
-    c.fillStyle=brass;
-    for(const x of [1635,3165])for(const y of [636,3130])c.fillRect(x-1.5,y,3,2340);
-    frame(c,4800,6000,50);
+    lettering(c,'An illustrated guide to '+atlas.length+' thinking traps',2400,425,2010,105,'italic 765 * News',90,1,1,-.02);
     for(const [index,g] of sections.entries()){
       report(g.family);
-      const [banner,...art]=await Promise.all([
-        load('frontispieces/'+g.id+'-day'), ...g.articles.map(illustration)
+      const [banner,ornament,...art]=await Promise.all([
+        load('frontispieces/'+g.id+'-day'),load('print-house/ornament-'+index),
+        ...g.articles.map(e=>load(window.posterPortrait(e)))
       ]);
       if(!canvas.isConnected)return;
-      panel(c,g,index,banner,art);
+      panel(c,g,index,banner,ornament,art);
     }
   }
 
@@ -331,7 +266,7 @@
     easel.onlostpointercapture=()=>{drag=null};
     easel.onclick=e=>{
       if(moved||e.target!==visible())return;
-      const reading=full?3950:760;
+      const reading=full?3950:990;
       size(zoom>1?1:Math.max(1.5,reading/e.target.clientWidth),e.clientX,e.clientY);
     };
     const resize=new ResizeObserver(()=>size(zoom));

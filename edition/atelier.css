@@ -63,20 +63,16 @@
 .folio .second .lesson,.folio .second .exception{padding-inline:0}
 .folio .lesson p,.folio .exception p{letter-spacing:-.011em}
 .folio .second .case h3{font:italic 700 clamp(21px,1.82cqw,33px)/1.08 var(--display);letter-spacing:-.04em}
-.folio .casebook .case{background:none;padding-top:.81cqw}
+.folio .casebook .case{background:none}
 .folio .jump{font-family:var(--caps);font-weight:800;font-size:clamp(16px,1.24cqw,23px);letter-spacing:.025em}
 .case-title .turn-scene{padding-inline-start:.36em}
 .turn-scene .ink-mark{width:1.65em;height:1.65em}
 @media(max-width:1040px){
  .folio .second .lessons h3{font-size:clamp(21px,2.7cqw,28px)}
- .folio .casebook .case{padding-top:1.6cqw}
  .folio .second .case h3{font-size:clamp(21px,2.85cqw,30px)}
- .folio .spread{padding-bottom:9cqw}
 }
 @media(max-width:760px){
- .folio .casebook .case{padding-top:3.2cqw}
- .folio .spread{padding-bottom:15cqw}
- .folio .spread:after{height:13.5cqw}
+ .folio .spread:after{inset-inline:0}
  .folio .lessons{gap:5.5cqw}
  .folio .first>p:first-letter{font-size:2.19em}
  .folio .second p,.observation dd{line-height:1.27}

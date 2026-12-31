@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
 process.chdir(path.resolve(__dirname,'../..'));
-const {ideaCount}=require('./catalogue.cjs');
+const {ideaCount,familyNames}=require('./catalogue.cjs');
 const pkg=name=>require(require.resolve(name,{paths:[
   process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
 ]}));
@@ -13,6 +13,20 @@ const home='https://reader.test/';
 const url=home+'?theme=dark#posters/';
 
 (async()=>{
+  // A straight cut through the last scanline leaves a visible rule between
+  // the landscape and the exercise. Check the actual desktop and phone art.
+  for(const i of familyNames.keys()){
+    for(const folder of ['','phone/']){
+      for(const plate of folder?['shore','night']:['shore','night','ornament']){
+        const file='edition/art/'+folder+'print-house/'+plate+'-'+i+'.webp';
+        const image=sharp(file),{height,width}=await image.metadata();
+        const edge=image.extract({top:height-1,left:0,width,height:1});
+        const row=await (folder?edge.extractChannel('alpha'):edge.removeAlpha()).raw().toBuffer();
+        const ground=folder||plate==='night'?0:255;
+        assert.ok(row.every(n=>Math.abs(n-ground)<16),file+' has a clipped bottom edge');
+      }
+    }
+  }
   const browser=safari?await webkit.launch():await chromium.launch({channel:'chrome'});
   try{
     const p=await browser.newPage({reducedMotion:'reduce'});
@@ -47,19 +61,24 @@ const url=home+'?theme=dark#posters/';
     await p.setViewportSize({width:1440,height:1100});
     await open('confirmation');
     assert.equal(await css('.hero-plate','mixBlendMode'),'normal');
+    assert.equal(await css('.full-plate','mixBlendMode'),'normal');
     assert.match(await css('.full-plate','maskImage'),/reader-impression/);
-    assert.match(await css('.spread','backgroundImage','::after'),/coast/);
+    assert.match(await css('.spread','backgroundImage','::after'),/print-house\/night-0\.webp/);
+    assert.equal(await css('.spread','backgroundSize','::after'),'contain');
+    assert.match(await css('.casebook','backgroundImage','::before'),/print-house\/ornament-0\.webp/);
     assert.match(await css('.swift','content'),/reader-swallow/);
     for(const name of ['book','scope','quotes','quill','rose']){
       assert.ok((await css('.spot.'+name,'content')).includes('reader-'+name+'.webp'),name);
       assert.equal(await css('.spot.'+name,'filter'),'none');
     }
-    assert.match(await css('.spread','backgroundImage'),/paper.webp/);
+    assert.match(await css('.folio','backgroundImage'),/paper.webp/);
+    assert.equal(await css('.spread','backgroundImage'),'none','The grain should continue through the divider');
     assert.equal(await css('.full-plate','backgroundPositionY'),'0%');
     await visibleInk('.full-plate');
     await p.locator('#theme').click();
+    assert.match(await css('.spread','backgroundImage','::after'),/print-house\/shore-0\.webp/);
     assert.equal(await css('.full-plate','maskImage'),'none');
-    assert.equal(await css('.hero-plate','mixBlendMode'),'multiply');
+    assert.equal(await css('.full-plate','mixBlendMode'),'multiply');
     await p.locator('#theme').click();
     await p.locator('.share-toggle').click();
     assert.equal(await css('.share-options','backgroundColor'),await css('dialog.detail','backgroundColor'));
@@ -76,6 +95,9 @@ const url=home+'?theme=dark#posters/';
     for(const [width,height,id] of customExercises){
       await p.setViewportSize({width,height});
       await open(id);
+      const landscape=await css('.spread','backgroundImage','::after');
+      assert.equal(landscape.includes('/phone/print-house/'),width<=680,id);
+      assert.equal(await css('.spread','mixBlendMode','::after'),width<=680?'normal':'screen',id);
       assert.ok((await css('.exercise-print','content')).includes('reader-'+id+'.webp'),id);
       assert.equal(await css('.exercise-print','filter'),'none');
       const answer=p.locator('.exp-answer');

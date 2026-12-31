@@ -66,15 +66,16 @@ async function convert(name,{film=false,maxWidth}={}) {
 }
 
 async function run() {
+  for(const id of ['ornaments/shore','nocturne/coast'])await convert(id,{maxWidth:1200});
+  for(let i=0;i<6;i++)for(const plate of ['shore','night']){
+    await convert('print-house/'+plate+'-'+i,{maxWidth:1200});
+  }
+  if(process.argv.includes('--dividers'))return;
   for(const id of ['quotes','scope','book','swift','quill','rose','confirmation','social-proof',
     'anchoring','sunk-cost','planning']){
     await convert('atelier/'+id);
     await convert('nocturne/reader-'+(id==='swift'?'swallow':id));
   }
-  for(const family of ['evidence','influence','attention','time','chance','value']){
-    await convert('atelier/horizon-'+family,{maxWidth:1200});
-  }
-  await convert('nocturne/coast',{maxWidth:1200});
   for(const id of ['atelier/astrolabe','ornaments/radiant-eye'])await convert(id,{maxWidth:576});
   for(const id of ['atelier/mist0','atelier/mist1','atelier/mist2','nocturne/mist','nocturne/cirrus']){
     await convert(id,{maxWidth:640});

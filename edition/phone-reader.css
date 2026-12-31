@@ -1,6 +1,23 @@
 /* A pocket edition. The portrait opens the story and the smaller moving
    impression sits next to the caption, where it has room to play. */
 .folio-chapter .turn-page { display:none }
+/* Mobile compositors can lose multiply/screen during scroll. Pocket
+   landscapes have transparent paper so they also work in their own layer. */
+@media screen and (max-width:680px),screen and (max-width:960px) and (max-height:500px) and (orientation:landscape) {
+  .folio .spread:after,.folio.vignette-page:after {
+    background-image:var(--pocket-shore);
+    mix-blend-mode:normal;
+  }
+  html[data-theme=dark] .folio .spread:after,
+  html[data-theme=dark] .folio.vignette-page:after {
+    background-image:var(--pocket-night);
+    mix-blend-mode:normal;
+  }
+  .wall .coast.etching { mix-blend-mode:normal }
+  /* The gallery coast reaches the page edge on desktop. On a phone the
+     bottom bar sits below it, so let the surf recede into the paper. */
+  .wall .coast:not(.chapter-foot) { mask-image:linear-gradient(to top,transparent,black 14%) }
+}
 @media screen and (max-width:680px) {
   dialog.detail { --folio-side:max(5.4vw,(100vw - 536px) / 2) }
   .folio .spread {
@@ -63,8 +80,7 @@
     --cloud:var(--day-mist);
     --cirrus:var(--day-cirrus);
   }
-  .folio .full-plate { inset:0;mix-blend-mode:multiply }
-  html[data-theme=dark] .folio .full-plate { mix-blend-mode:normal }
+  .folio .full-plate { inset:0 }
   html[data-theme=dark] .folio .hero-plate {
     --cloud:var(--dusk-mist);
     --cirrus:var(--dusk-cirrus);
@@ -103,8 +119,6 @@
     background-blend-mode:multiply;
   }
   html[data-theme=dark] .folio.frontispiece .hero-plate { background:transparent }
-  .folio .spread:after { background-image:var(--day-horizon);mix-blend-mode:normal }
-  html[data-theme=dark] .folio .spread:after { background-image:var(--dusk-horizon);mix-blend-mode:normal }
   .folio .spot { content:var(--day-spot);mix-blend-mode:normal }
   html[data-theme=dark] .folio img.spot { content:var(--dusk-spot);mix-blend-mode:normal }
   .folio .first>p {

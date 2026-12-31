@@ -5,6 +5,7 @@ window.folioArt = {
   "2": "One red goose faces the viewer in a flock of black geese all looking the other way.",
   "3": "An iron anchor hangs from a red hot-air balloon over the waves.",
   "4": "A red car faces a winding mountain road beside a ladder to the summit.",
+  "5": "A single ivory die tumbles past gold stars on a field of vermilion ink.",
   "p0": "A mouse casts the shadow of an enormous cat.",
   "p1": "Two profiles in black leave a red goblet in the space between them.",
   "p2": "Only the first and last matches in a row are burning.",

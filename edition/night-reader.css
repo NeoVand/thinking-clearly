@@ -15,13 +15,21 @@
   html[data-theme=dark] .folio .full-plate {
     mask:var(--night-portrait) no-repeat center / contain;
     filter:brightness(.93) saturate(.95);
+    mix-blend-mode:normal;
   }
-  html[data-theme=dark] .folio .spread:after {
-    background-image:var(--night-coast);
+  html[data-theme=dark] .folio .spread:after,
+  html[data-theme=dark] .folio.vignette-page:after {
+    background-image:var(--dusk-horizon);
     mix-blend-mode:screen;
   }
   html[data-theme=dark] .folio .first>p:first-letter { color:var(--accent) }
-  html[data-theme=dark] .folio :is(.lessons,.lessons h2,.case,.read-on) { border-color:var(--rule-color) }
+  html[data-theme=dark] .folio :is(.lessons,.read-on) { border-color:var(--rule-color) }
+  html[data-theme=dark] .casebook:before,
+  html[data-theme=dark] .scene-idea:before {
+    /* Print the woodcut in the same warm gold as the reading key. */
+    filter:invert(1) sepia(1) saturate(2.7) hue-rotate(-10deg);
+    mix-blend-mode:screen;
+  }
   html[data-theme=dark] .folio .case h3 { color:var(--accent) }
 
   /* Print the gold border behind the observations, leaving the type untouched. */

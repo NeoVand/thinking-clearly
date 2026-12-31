@@ -64,7 +64,7 @@ function landing(e){
 `;
 }
 
-const template=(logo,front)=>`<!doctype html>
+const template=logo=>`<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <style>
 @font-face{font-family:Print;src:url(fonts/fraunces.woff2);font-weight:100 900}
@@ -101,7 +101,7 @@ img{position:absolute;object-fit:contain;mix-blend-mode:multiply}
 .vignette #horizon{mask-image:none}
 </style>
 <header>${logo}Second Look<i></i><b>Field guide</b></header>
-<main><h1>${escape(front.name)}</h1><p>${escape(front.line)}</p></main>
+<main><h1></h1><p></p></main>
 <img id="horizon"><img id="print">
 </html>`;
 
@@ -112,7 +112,7 @@ async function paint(page,entry){
     $('header b').textContent=e.family;
     title.textContent=e.name.replace('Will Rogers','Will\u00a0Rogers');
     caption.textContent=e.line;
-    document.body.classList.toggle('vignette',!e.id||e.id==='gambler');
+    document.body.classList.toggle('vignette',e.id==='gambler');
     $('#print').src='art/'+e.image+'.webp';
     $('#horizon').src='art/atelier/horizon-'+e.horizon+'.webp';
     const images=Array.from(document.images).map(img=>img.decode());
@@ -143,15 +143,20 @@ async function paint(page,entry){
     }));
     if(entries.length!==ideaCount||new Set(entries.map(e=>e.id)).size!==ideaCount||
        familyNames.some(name=>entries.filter(e=>e.family===name).length!==perFamily))throw Error('Incomplete atlas');
-    const front={name:'How we fool ourselves',family:'Field guide',horizon:'attention',line:entries.length+' illustrated ideas for thinking more clearly.',image:'atelier/reader'};
-    await page.setContent(template(logo,front));
-    for(const e of [front,...entries]){
-      if(e!==front&&(!/^[a-z0-9-]+$/.test(e.id)||!e.alt))throw Error('Invalid article '+e.name);
-      const dir=e.id?path.join(root,'ideas',e.id):root;
+    // The cover is a single lettered woodcut. Keep the original URL available
+    // to crawlers with older metadata while new shares use a fresh image URL.
+    fs.mkdirSync(root,{recursive:true});
+    for(const file of ['whale.jpg','card.jpg']){
+      fs.copyFileSync('art/edition/share/whale.jpg',path.join(root,file));
+    }
+    await page.setContent(template(logo));
+    for(const e of entries){
+      if(!/^[a-z0-9-]+$/.test(e.id)||!e.alt)throw Error('Invalid article '+e.name);
+      const dir=path.join(root,'ideas',e.id);
       fs.mkdirSync(dir,{recursive:true});
       await paint(page,e);
       await page.screenshot({path:path.join(dir,'card.jpg'),type:'jpeg',quality:90});
-      if(e.id)fs.writeFileSync(path.join(dir,'index.html'),landing(e));
+      fs.writeFileSync(path.join(dir,'index.html'),landing(e));
     }
     await page.close();
     await require('./guide.cjs')(browser,root,home);

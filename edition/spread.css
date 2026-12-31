@@ -13,8 +13,10 @@ dialog.detail {
   overflow:auto;
   box-shadow:none;
 }
+/* One sheet of paper from the first paragraph through the research notes.
+   Restarting the grain beneath a divider leaves a visible horizontal seam. */
 dialog.detail,
-.folio .spread {
+.folio {
   background-color:var(--paper);
   background-image:var(--grain);
   background-size:620px auto;
@@ -44,19 +46,18 @@ dialog.detail,
   grid-template-areas:"intro picture side" "glance picture side";
   gap:1.65cqw 2.15cqw;
   align-items:start;
-  padding:2.46cqw var(--folio-side) 8cqw;
+  padding:2.46cqw var(--folio-side) 15.5cqw;
   position:relative;
-  isolation:isolate;
 }
-.folio .spread:after {
+.folio .spread:after,
+.folio.vignette-page:after {
   content:"";
   position:absolute;
-  inset:auto 0 0;
-  height:8cqw;
-  background:var(--shore) no-repeat center bottom / 100% 100%;
+  inset:auto 2cqw 0;
+  height:13cqw;
+  background:var(--day-horizon) no-repeat center / contain;
   pointer-events:none;
   mix-blend-mode:multiply;
-  z-index:-1;
 }
 .folio .spread .first,
 .folio .spread .second { padding:0;background:none;min-width:0;text-align:left }
@@ -100,11 +101,14 @@ dialog.detail,
 .hero-plate .die-game { text-align:center }
 .hero-plate .die-game .main-art { width:84%;margin:0 auto 1.5rem }
 .hero-plate .die-game .odds { margin-bottom:0 }
-.frontispiece .hero-plate { position:relative }
+/* Blend the drawing itself. Safari clips a parent figure's blend at the
+   edge of its grid cell, leaving a white strip behind the loose hatching. */
+.frontispiece .hero-plate { position:relative;mix-blend-mode:normal }
 .full-plate {
   position:absolute;
   inset:-1.5cqw -1cqw -3cqw -1.6cqw;
   background:no-repeat center / contain;
+  mix-blend-mode:multiply;
 }
 
 /* The short boxed reading key. */
@@ -163,7 +167,7 @@ dialog.detail,
   font-weight:740;
   line-height:1;
 }
-.lessons h2,.lessons { border-bottom:1px solid #34261891;padding-bottom:1.05cqw }
+.lessons { padding-bottom:.6cqw }
 .folio .second .lesson,.folio .second .exception {
   position:relative;
   padding-left:0;
@@ -173,6 +177,19 @@ dialog.detail,
 .folio .jump svg { flex:none }
 .case-title { display:flex;align-items:center;justify-content:space-between;gap:.6cqw;margin:1.05cqw 0 .8cqw }
 .case-title h2 { white-space:nowrap }
+/* Each family has its own engraved tailpiece. It separates the history
+   from the examples, and the full example from its parent idea. */
+.casebook:before,
+.scene-idea:before {
+  content:"";
+  grid-column:1/-1;
+  display:block;
+  width:min(70%,clamp(176px,17cqw,312px));
+  aspect-ratio:7;
+  margin-inline:auto;
+  background:var(--tailpiece) no-repeat center / contain;
+  mix-blend-mode:multiply;
+}
 .turn-scene {
   color:var(--accent);
   gap:.37em;
@@ -187,9 +204,6 @@ dialog.detail,
 .casebook .case {
   display:block;
   margin:0;
-  padding:.55cqw .55cqw 1cqw;
-  border:1px solid #6956417a;
-  border-radius:1.3cqw;
 }
 .case-print {
   position:relative;
@@ -215,7 +229,7 @@ dialog.detail,
     grid-template-columns:43% minmax(0,1fr);
     grid-template-areas:"intro picture" "glance picture" "side side";
     gap:2.4cqw 4cqw;
-    padding:3.5cqw var(--folio-side) 7cqw;
+    padding:3.5cqw var(--folio-side) 15.5cqw;
   }
   .folio .first>p { font-size:clamp(21px,6.7cqw,29px) }
   .folio .chapter-link { margin-bottom:0 }
@@ -230,7 +244,7 @@ dialog.detail,
   .turn-scene { display:none }
   .case-title { margin:3cqw 0 1.75cqw }
   .scenes { display:grid;grid-template-columns:1fr 1fr;gap:3cqw }
-  .casebook .case { display:flex;flex-direction:column;padding:1.6cqw 1.6cqw 2cqw;border-radius:1.8cqw }
+  .casebook .case { display:flex;flex-direction:column }
   .case-print { width:58% }
   .casebook .case-text { padding:1.4cqw .5cqw 0 }
   .full-plate { inset:-2cqw -2cqw -2cqw -3cqw }
@@ -240,7 +254,7 @@ dialog.detail,
   .folio .spread {
     grid-template-columns:minmax(0,1fr);
     grid-template-areas:"intro" "picture" "glance" "side";
-    padding-block:5cqw 9cqw;
+    padding-block:5cqw 16cqw;
     gap:5cqw;
     max-width:570px;
     margin:auto;
@@ -260,7 +274,7 @@ dialog.detail,
   .lessons h2 { margin:0 }
   .case-title { margin:5cqw 0 4cqw }
   .scenes { grid-template-columns:minmax(0,1fr);gap:5cqw }
-  .casebook .case { display:grid;grid-template-columns:30% minmax(0,1fr);gap:4.5cqw;padding:3.2cqw;border-radius:14px }
+  .casebook .case { display:grid;grid-template-columns:30% minmax(0,1fr);gap:4.5cqw }
   .case-print { width:100%;margin:0 }
   .casebook .case-text { padding:0 }
 
@@ -294,9 +308,7 @@ dialog.detail,
    column-gap:2.1cqw;
    min-height:60cqw;
  }
- .folio .casebook .case{
-   display:flow-root;padding:.9cqw .93cqw 1cqw;border-radius:.36cqw;
- }
+ .folio .casebook .case{display:flow-root}
  .casebook .case-print{width:39%;float:left;margin:0 .84cqw .34cqw 0}
  .casebook .case-text{padding:0}
  .folio .casebook .case h3{text-wrap:pretty;font-size:clamp(20px,1.65cqw,32px)}

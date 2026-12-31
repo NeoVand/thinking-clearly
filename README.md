@@ -26,9 +26,9 @@ The six [night map illustrations and prompts](art/edition/twilight/) use gold, v
 
 ## Explore the guide
 
-- [**Posters**](https://neovand.github.io/thinking-clearly/#posters) pairs each print with a thought, a name and a plain-language explanation. Filter by family or switch to **Index**. Open an illustration to read the article, or choose **View print** to zoom, print or save an individual poster at 2400 × 3600 pixels.
+- [**Posters**](https://neovand.github.io/thinking-clearly/#posters) pairs each print with a thought, a name and a plain-language explanation. Filter by family or switch to **Index**. Open an illustration to read the article. **View print** sets the full portrait, both examples, history, references and a practical question on one sheet. Zoom, print or save the 2400 × 3600 PNG.
 - **All in one poster** gathers the six families in matching 4 × 4 grids on a single sheet, even when browsing one family. Each illustration has a title and a two-line explanation. Tap the sheet to read a section up close. Download the PNG at 4800 × 6000 pixels on desktop or 3200 × 4000 on touch and low-memory devices. Opening the source HTML directly from disk supports printing. Use the live or standalone edition for PNG downloads.
-- The [**illustrated guide**](https://neovand.github.io/thinking-clearly/Second-Look.pdf) opens with the poster. Choose any print to read that idea, its two examples, history, sources and a practical question. Use **Back to poster** to return. On the site, choose **Guide PDF** in the full poster preview to save the book.
+- The [**illustrated guide**](https://neovand.github.io/thinking-clearly/Second-Look.pdf) opens with the poster. Choose any print to read that idea, its two examples, history, sources and a practical question. Use **Back to poster** to return. The book and individual posters share [one layout](edition/poster.js). The book replaces the printed web address with clickable navigation and a link to the exercise. On the site, choose **Guide PDF** in the full poster preview to save the book.
 - [**Examples**](https://neovand.github.io/thinking-clearly/#life) shows one situation for each of the 96 ideas. Open any [scene](https://neovand.github.io/thinking-clearly/#life/confirmation/case-1) for the full illustration and story. Switch to its companion example, share a link to the exact scene, or follow the illustrated link to the idea. Try **Guess the bias** for three choices per scene, a short explanation and a running score. Your answers and reading position survive switches between the quiz and the examples. Use **Next unanswered** at the end to pick up a skipped question.
 
 [![All 96 ideas on one poster, with sixteen prints per family](docs/collection.webp)](https://neovand.github.io/thinking-clearly/#posters)
@@ -78,7 +78,7 @@ The six chapters, Posters and Examples use [32 illustrated headings](edition/art
 
 The [map and reader illustrations](art/edition/atelier) include a hand-lettered title, six chapter scenes, six horizons and a set of small engravings. Each cloud has its own wind speed, vertical drift and response to the pointer. A small WebGL canvas adds reflected light to the water. The complete print remains in place when WebGL is unavailable.
 
-The [reading edition](art/edition/folio) adds 95 portrait illustrations. Each pairs a large still image with a smaller moving print. [Gambler’s fallacy](https://neovand.github.io/thinking-clearly/#chance/gambler) keeps its interactive die. The large eye on the Map follows the pointer, glances at taps and blinks when motion is enabled.
+The [reading edition](art/edition/folio) and prints share 95 portraits. [Gambler’s fallacy](https://neovand.github.io/thinking-clearly/#chance/gambler) pairs the interactive die with a separate engraving on paper. The [printed edition](art/edition/print-house) adds a different decorative motif and a pair of day and night landscapes to each chapter. The large eye on the Map follows the pointer, glances at taps and blinks when motion is enabled.
 
 [![Six animated prints from Second Look](docs/second-look.gif)](https://neovand.github.io/thinking-clearly/)
 

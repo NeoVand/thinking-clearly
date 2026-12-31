@@ -2,6 +2,14 @@
 // Use a path in the local edition and the same drawing as a blob offline.
 ;(() => {
   const printURL = file => "url('"+asset('art/'+file+'.webp')+"')";
+  // The full story and either example share their chapter's landscape.
+  // Theme changes swap the impression in CSS without turning the page.
+  const chapterInk = index =>
+    `--day-horizon:${printURL('print-house/shore-'+index)};`+
+    `--dusk-horizon:${printURL('print-house/night-'+index)};`+
+    `--pocket-shore:${printURL('phone/print-house/shore-'+index)};`+
+    `--pocket-night:${printURL('phone/print-house/night-'+index)};`+
+    `--tailpiece:${printURL('print-house/ornament-'+index)};`;
   // Matte-free mobile prints stay transparent when a phone puts the
   // scrolling reader on a separate compositing layer. The original URLs
   // remain the desktop sources and the portable edition uses blob URLs.
@@ -76,7 +84,7 @@
   window.printExample = function(e,index) {
     const [title,scene,alt]=e.cases[index];
     const [other]=e.cases[1-index];
-    const coast=pocket('horizon','horizon-'+slug(e.family),'coast');
+    const coast=chapterInk(byGroup[slug(e.family)].index);
     return `<article class="folio vignette-page" style="${coast}">
       <div class="scene-nav">
         <button class="return" data-dismiss>${icon('back')} Back</button>
@@ -112,9 +120,8 @@
     const feature = e.id!=='gambler';
     const art = whale ? printURL('ornaments/whale') : feature && printURL('folio/'+e.plate);
     const alt = whale ? 'An enormous whale rises out of the surf beside a tiny lighthouse.' : window.folioArt[e.plate];
-    const background = `--frame:${printURL('ornaments/cartouche')};--shore:${printURL('atelier/horizon-'+parent.id)};`;
-    const scenery = pocket('mist','mist0','mist')+pocket('cirrus','mist1','cirrus')+
-      pocket('horizon','horizon-'+parent.id,'coast');
+    const background = `--frame:${printURL('ornaments/cartouche')};`+chapterInk(parent.index);
+    const scenery = pocket('mist','mist0','mist')+pocket('cirrus','mist1','cirrus');
     const trial = feature&&typeof e.plate==='number' ? pocket('spot',e.id,'reader-'+e.id) : '';
     const experiment = window.experiments.markup(e.id);
     return `<article class="t${parent.index} folio${feature?' frontispiece':''}" style="${background}${scenery}${trial}--title-size:${titleSize}cqw">

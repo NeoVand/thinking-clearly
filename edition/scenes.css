@@ -10,7 +10,7 @@
   font:800 clamp(16px,1.35cqw,23px)/1.13 var(--caps);letter-spacing:.015em
 }
 .history-links a,.folio .lessons .jump{
-  min-height:38px;display:inline-flex;gap:.25em;color:var(--accent);align-items:center
+  min-height:38px;display:inline-flex;gap:.25em;color:var(--accent);align-items:center;border:0
 }
 .history-links a{font-size:clamp(15px,1.12cqw,20px);margin-right:.4em;color:var(--lake)}
 .history-links a:hover,.scene-nav :is(a,button):hover,.folio .lessons .jump:hover{text-decoration:underline}
@@ -41,16 +41,12 @@
 }
 /* A full moving illustration, the complete scene and a link to its idea. */
 .folio.vignette-page{
-  --coast-height:clamp(52px,8vw,160px);
+  --coast-height:clamp(44px,13vw,250px);
   position:relative;min-height:calc(100svh - var(--bar));
   padding:clamp(4px,1.3vh,16px) max(var(--folio-side),50% - 690px) var(--coast-height);
   display:flex;flex-direction:column
 }
-.folio.vignette-page:after{
-  content:"";position:absolute;inset:auto 0 0;height:var(--coast-height);pointer-events:none;
-  background:var(--day-horizon) center bottom/100% 100% no-repeat
-}
-[data-theme=dark] .folio.vignette-page:after{background-image:var(--dusk-horizon)}
+.folio.vignette-page:after{height:var(--coast-height)}
 .scene-nav{
   display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
   padding-block:0 .5em;border-bottom:1px solid var(--rule-color)
@@ -77,9 +73,8 @@
   font:470 clamp(19px,2.02cqw,29px)/1.31 var(--reading);letter-spacing:-.012em
 }
 .scene-idea{
-  display:grid;grid-template-columns:18% 1fr;align-items:center;gap:4%;
-  padding:clamp(14px,1.75cqw,28px) 0;margin-top:clamp(22px,2.75cqw,42px);
-  border-block:1px solid var(--rule-color)
+  display:grid;grid-template-columns:18% 1fr;align-items:center;gap:clamp(14px,1.75cqw,28px) 4%;
+  margin-top:clamp(16px,1.75cqw,28px)
 }
 .scene-idea h2{
   color:var(--accent);margin:0 0 .23em;font:715 clamp(21px,2.14cqw,32px)/1.06 var(--display);
