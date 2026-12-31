@@ -162,6 +162,7 @@ async function run(){
     const dx=painted[1].center-first.center,dy=painted[side].y-first.y;
     const across=painted[perFamily].center-first.center,down=painted[3*perFamily].y-first.y;
     assert.ok(first.w>0&&first.w<first.h&&dx>first.w&&dy>first.h);
+    assert.ok(first.h>=420&&first.h/dy>=.75,'Reserve three quarters of each row for the artwork');
     assert.ok(across>dx*(side-1)+first.w&&down>dy*(side-1)+first.h);
     for(const [i,print] of painted.entries()){
       const chapter=Math.floor(i/perFamily),slot=i%perFamily;
@@ -181,9 +182,13 @@ async function run(){
     assert.equal(await all.locator('.collection-title').textContent(),'All '+ideaCount+' ideas');
     assert.ok(await all.getByRole('img').evaluate(el=>atlas.every(e=>el.getAttribute('aria-label').includes(e.name+'. '+e.line))));
     const width=await all.getByRole('img').evaluate(el=>el.clientWidth);
+    assert.ok(width>=1400,'Use the available window width for the full collection');
+    assert.equal(await all.locator('.print-easel').evaluate(el=>el.scrollTop),0);
     await all.getByRole('button',{name:'Zoom in'}).click();
     assert.ok(await all.getByRole('img').evaluate(el=>el.clientWidth)>width);
     await p.keyboard.press('0');
+    assert.ok(await all.getByRole('img').evaluate(el=>el.clientWidth)<width);
+    await all.getByRole('button',{name:'Fit poster to width'}).click();
     assert.equal(await all.getByRole('img').evaluate(el=>el.clientWidth),width);
     await all.getByRole('img').click();
     assert.ok(await all.locator('.print-easel').evaluate(el=>el.scrollWidth>el.clientWidth));
@@ -195,6 +200,27 @@ async function run(){
       assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g).length,1);
       assert.ok(pdf.includes('/Width 4800')&&pdf.includes('/Height 6000'));
     }
+    // An illustration can be reached from the whole wall or a chapter.
+    await p.setViewportSize({width:390,height:844});
+    const chapters=all.locator('.print-chapters button');
+    await chapters.first().waitFor();
+    for(let i=0;i<6;i++){
+      await chapters.nth(i).click();
+      const framed=await all.getByRole('img').evaluate(img=>{
+        const view=img.parentElement.getBoundingClientRect(),r=img.getBoundingClientRect();
+        const cuts=img.parentElement.querySelector('.print-original').plates;
+        const inside=cuts.filter(cut=>r.left+cut.x*r.width/4800>=view.left-2&&
+          r.left+(cut.x+cut.width)*r.width/4800<=view.right+2&&
+          r.top+cut.y*r.height/6000>=view.top-2&&
+          r.top+(cut.y+cut.height)*r.height/6000<=view.bottom+2);
+        return inside.map(a=>a.id);
+      });
+      assert.deepEqual(framed,expected.slice(i*perFamily,(i+1)*perFamily));
+    }
+    await p.mouse.click(140,350);
+    assert.ok(await all.getByRole('img').evaluate(el=>el.clientWidth)>4000);
+    await all.getByRole('button',{name:'Fit poster to screen'}).click();
+    assert.ok(await all.getByRole('img').evaluate(el=>el.clientWidth)<=390);
     await p.keyboard.press('Escape');
     await all.waitFor({state:'detached'});
     assert.ok(await p.locator('#collection-print').evaluate(b=>document.activeElement===b));

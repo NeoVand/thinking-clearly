@@ -1,5 +1,5 @@
-// A1 reading sheet. Pair the six chapter banners with eight rows of two
-// stories each, for larger, searchable captions on a physical wall.
+// Four by four portraits per chapter, with selectable captions and live
+// links to the articles. A1 paper has more height than the web cover.
 const fs=require('node:fs'),path=require('node:path');
 const {familyNames,perFamily,ideaCount}=require('./catalogue.cjs');
 const {chromium}=require(require.resolve('playwright',{paths:[process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]}));
@@ -10,34 +10,34 @@ const stylesheet=`
  *{box-sizing:border-box}
  html,body{width:594mm;height:840.8mm;margin:0}
  body{--ink:#23170e;--red:#ab2d12;--paper:#fff5de;display:flex;flex-direction:column;
-   padding:26px 48px 0;background:var(--paper) no-repeat 0 0/100% 100%;color:var(--ink);font:480 17px/1.19 News,Georgia,serif;
+   padding:19px 24px 0;background:var(--paper) no-repeat 0 0/100% 100%;color:var(--ink);font:475 12px/1.13 News,Georgia,serif;
    letter-spacing:-.01em;print-color-adjust:exact}
  img{display:block;object-fit:contain}
  a{color:inherit;text-decoration:none}
  h1,h2,h3,p,figure{margin:0}
- header,.brand,.heading p,figure,footer{display:flex;align-items:center}
- header{justify-content:space-between;position:relative;text-align:center}
- header>img{width:29%}
- .brand{justify-content:center;gap:20px;font:italic 750 98px/1 Print,Georgia;letter-spacing:-.042em;word-spacing:.04em}
- .brand svg{width:140px;margin-top:-14px}
- h1{margin-top:16px;font:italic 750 38px/1.05 News,Georgia;letter-spacing:-.016em;color:var(--red)}
- section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:30px 44px;flex:1;min-height:0;margin:22px 0}
+ header,.brand,.heading p,footer{display:flex;align-items:center}
+ header{justify-content:space-evenly;position:relative;text-align:center}
+ header>img{height:158px;width:29%}
+ .brand{justify-content:center;gap:18px;font:italic 750 95px/1 Print,Georgia;letter-spacing:-.042em;word-spacing:.04em}
+ .brand svg{width:132px;margin-top:-14px}
+ h1{margin-top:13px;font:italic 750 37px/1.05 News,Georgia;letter-spacing:-.016em;color:var(--red)}
+ section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:18px 23px;flex:1;min-height:0;margin:12px 0}
  main{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
- .heading h2 img{width:100%}
- .heading p{justify-content:center;font:italic 750 31px/1.2 News,Georgia;color:var(--red);letter-spacing:-.02em;gap:20px;margin:5px 0 12px}
- .heading p img{width:21%;height:25px}
+ .heading h2 img{width:100%;height:173px}
+ .heading p{justify-content:center;font:italic 750 27px/1.1 News,Georgia;color:var(--red);letter-spacing:-.02em;gap:17px;margin:4px 0 6px}
+ .heading p img{width:24%;height:26px}
  .heading p img:first-child{transform:scaleX(-1)}
- article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(${perFamily/2},minmax(0,1fr));gap:11px 23px;min-height:0}
+ article{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:10px 4px;min-height:0}
  article a{display:block;min-height:0}
- figure{gap:12px;height:100%}
- figure img{width:29%;height:100%}
- figcaption{min-width:0}
- h3{font:695 22px/1.04 Print,Georgia;letter-spacing:-.019em;word-spacing:.055em;text-wrap:balance}
- figcaption p{margin-top:7px;text-wrap:pretty}
- footer{position:relative;gap:32px;justify-content:space-between;align-items:start;padding-top:6px;min-height:330px}
- footer p{width:calc((100% - 160px)/6);font:italic 670 22px/1.1 News,Georgia;text-align:center;text-wrap:balance}
- footer b{font:800 21px/1 AlegreyaSC,Georgia;color:var(--red);display:block;margin-bottom:10px}
- footer img{position:absolute;bottom:0;left:-48px;width:calc(100% + 96px)}
+ figure{display:grid;grid-template-rows:minmax(0,1fr) 65px;height:100%;text-align:center}
+ figure img{width:100%;height:100%;min-height:0}
+ figcaption{display:grid;grid-template-rows:34px 28px;gap:3px;align-items:center}
+ h3{font:720 16px/1.03 Print,Georgia;letter-spacing:-.024em;word-spacing:.06em;text-wrap:balance}
+ figcaption p{text-wrap:balance;font-optical-sizing:none;letter-spacing:-.024em;word-spacing:.045em;margin-inline:1px}
+ footer{gap:22px;justify-content:space-between;align-items:start;padding:9px 0 20px}
+ footer p{width:calc((100% - 110px)/6);font:italic 670 21px/1.1 News,Georgia;text-align:center;text-wrap:balance}
+ footer b{font:800 19px/1 AlegreyaSC,Georgia;color:var(--red);display:block;margin-bottom:6px}
+ footer img{width:82%;height:29px;margin:0 auto 6px}
 `;
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true});
@@ -63,7 +63,7 @@ const stylesheet=`
    const html=`<header>${cut('ornaments/ship')}<div><a class="brand" href="${home}">${medallion}</a>
      <h1>An illustrated guide to ${atlas.length} thinking traps</h1></div>${cut('ornaments/lighthouse')}</header>
     <section>${sections.map(chapter).join('')}</section>
-    <footer>${prompts.map((text,i)=>`<p><b>${sections[i].family}</b>${text}</p>`).join('')}${cut('ornaments/shore')}</footer>`;
+    <footer>${prompts.map((text,i)=>`<p>${cut('print-house/ornament-'+i)}<b>${sections[i].family}</b>${text}</p>`).join('')}</footer>`;
    document.title='Second Look — How we fool ourselves';
    document.querySelectorAll('link[rel="stylesheet"]').forEach(s=>s.remove());
    const style=document.createElement('style');
@@ -97,24 +97,32 @@ const stylesheet=`
   },stylesheet);
   await p.emulateMedia({media:'print'});
   const counts=await p.evaluate(()=>{
-    const bad=[];
-    for(const h of document.querySelectorAll('h3')){
-      let size=parseFloat(getComputedStyle(h).fontSize);
-      const box=h.closest('figure');
-      while((h.scrollWidth>h.clientWidth||h.parentNode.offsetHeight>box.clientHeight-6)&&size>15){size-=.3;h.style.fontSize=size+'px'}
-      if(h.scrollWidth>h.clientWidth+1||h.parentNode.offsetHeight>box.clientHeight-4)bad.push(h.textContent);
-    }
-    const shore=document.querySelector('footer img').getBoundingClientRect().top;
-    for(const prompt of document.querySelectorAll('footer p')){
-      if(prompt.getBoundingClientRect().bottom>shore)bad.push(prompt.textContent);
+    const bad=[],sizes=[],plates=[];
+    for(const figure of document.querySelectorAll('figure')){
+      const h=figure.querySelector('h3'),cut=figure.querySelector('img');
+      const ratio=cut.naturalWidth/cut.naturalHeight;
+      // Measure the visible illustration itself, excluding any space around
+      // the contained image. A text change must not crowd out the artwork.
+      const height=Math.min(cut.clientHeight,cut.clientWidth/ratio);
+      plates.push(height);
+      for(const [el,limit] of [[h,13],[figure.querySelector('p'),9]]){
+        let size=parseFloat(getComputedStyle(el).fontSize);
+        const fits=()=>el.scrollWidth<=el.clientWidth&&el.getBoundingClientRect().height<=parseFloat(getComputedStyle(el).lineHeight)*2+.6;
+        while(!fits()&&size>limit){
+          size=Math.max(limit,size-.25);
+          el.style.fontSize=size+'px';
+        }
+        if(!fits()||(el!==h&&el.offsetHeight<=parseFloat(getComputedStyle(el).lineHeight)+1))bad.push(h.textContent);
+        if(el!==h)sizes.push(size);
+      }
     }
     const chapters=Array.from(document.querySelectorAll('main article'),el=>el.querySelectorAll('figure').length);
     const cuts=new Set(Array.from(document.querySelectorAll('figure img'),el=>el.src)).size;
-    return {cuts,chapters,overflow:bad,footer:document.querySelector('footer').getBoundingClientRect().bottom};
+    return {cuts,chapters,minPortrait:Math.min(...plates),minCaption:Math.min(...sizes),overflow:bad,footer:document.querySelector('footer').getBoundingClientRect().bottom};
   });
   console.log(counts);
   if(counts.cuts!==ideaCount||counts.chapters.length!==familyNames.length||counts.chapters.some(n=>n!==perFamily)||
-     counts.overflow.length||counts.footer>3178)throw Error('Inspect the poster before release');
+     counts.minPortrait<215||counts.overflow.length||counts.footer>3178)throw Error('Inspect the poster before release');
   const pdf=await p.pdf({path:'output/Second-Look-Poster.pdf',printBackground:true,preferCSSPageSize:true,tagged:true});
   if(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length!==1)throw Error('Expected a single A1 print');
  }finally{await b.close()}

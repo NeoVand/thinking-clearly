@@ -74,7 +74,7 @@
       if(h>height)continue;
       const first=y-h/2+metrics[0].actualBoundingBoxAscent;
       result.forEach((line,i)=>c.fillText(line,x,first+i*step));
-      return;
+      return result.length;
     }
     throw Error('Text did not fit the print');
   }
@@ -107,31 +107,34 @@
   // The six chapter engravings carry the hierarchy without a ruled grid.
   // Multiply the cuts into the stock so their hand-hatched edges show.
   function panel(c,g,index,banner,ornament,art){
-    const x=840+(index%3)*1560,y=index<3?540:3035;
+    const x=826+(index%3)*1574,y=index<3?390:3050;
+    // Keep the zoom target with the engraving it describes. Fractions work
+    // at both the print resolution and the smaller mobile backing size.
+    c.canvas.chapters.push({x:x/4800,y:(y+1320)/6000,w:1574/4800,h:2660/6000});
     c.save();
     c.globalCompositeOperation='multiply';
-    c.drawImage(banner,x-720,y,1440,358);
+    c.drawImage(banner,x-652,y,1304,1304*banner.naturalHeight/banner.naturalWidth);
     type(c,'italic 765 * News',58,-.015);
     c.fillStyle=red;
-    c.fillText(g.prompt,x,y+416);
+    c.fillText(g.prompt,x,y+379);
     const gap=690-c.measureText(g.prompt).width/2;
     const flourish=Math.min(390,gap-34),rise=flourish*ornament.naturalHeight/ornament.naturalWidth;
     for(const direction of [-1,1]){
       c.save();
-      c.translate(x+direction*(690-gap/2),y+397);
+      c.translate(x+direction*(690-gap/2),y+360);
       c.scale(direction,1);
       c.drawImage(ornament,-flourish/2,-rise/2,flourish,rise);
       c.restore();
     }
     const rows=4, cols=Math.ceil(g.articles.length/rows);
-    const stride=1460/cols;
+    const stride=1504/cols;
     // Preserve each plate's natural proportions. The last nine cuts are
     // slightly taller and narrower than the originals.
-    const height=329,pitch=497;
+    const height=425,pitch=560;
     let i=0;
     for(let row=0;row<rows;row++){
       const n=Math.ceil((g.articles.length-i)/(rows-row));
-      const top=y+444+row*pitch;
+      const top=y+400+row*pitch;
       for(let col=0;col<n;col++,i++){
         const center=x+(col-(n-1)/2)*stride;
         const width=height*art[i].naturalWidth/art[i].naturalHeight;
@@ -141,8 +144,8 @@
         // The guide links each print and both lines of type to its article.
         // Record the actual positions so its cover follows the print layout.
         c.canvas.plates.push({id:entry.id,x:center-stride/2,y:top-5,width:stride,height:pitch-8});
-        lettering(c,entry.name,center,top+height+45,stride-10,74,'735 * Print',35,2,1.02,-.035);
-        lettering(c,entry.line,center,top+height+112,stride-16,54,'500 * News',23,2,1.11,-.01);
+        const lines=lettering(c,entry.name,center,top+height+39,stride-10,65,'735 * Print',36,2,1.01,-.035);
+        lettering(c,entry.line,center,top+height+(lines===1?89:99),stride-16,50,'500 * News',24,2,1.09,-.01);
       }
     }
     c.restore();
@@ -153,17 +156,19 @@
     const compact=matchMedia('(pointer: coarse)').matches || navigator.deviceMemory<4;
     const c=surface(canvas,4800,6000,compact?2/3:1,paper);
     canvas.plates=[];
+    canvas.chapters=[];
     const [ship,lighthouse,shore]=await Promise.all(['ship','lighthouse','shore'].map(n=>load('ornaments/'+n)));
     if(!canvas.isConnected)return;
     c.save();
     c.globalCompositeOperation='multiply';
-    c.drawImage(ship,60,21,1392,464);
-    c.drawImage(lighthouse,3348,21,1392,464);
-    c.drawImage(shore,0,5511,4800,489);
+    c.drawImage(ship,111,-13,1272,424);
+    c.drawImage(lighthouse,3417,-13,1272,424);
+    // Let the foreground rocks bleed off the paper below the last row.
+    c.drawImage(shore,0,5610,4800,489);
     c.restore();
-    signature(c,2400,215,244);
+    signature(c,2400,157,224);
     c.fillStyle=red;
-    lettering(c,'An illustrated guide to '+atlas.length+' thinking traps',2400,425,2010,105,'italic 765 * News',90,1,1,-.02);
+    lettering(c,'An illustrated guide to '+atlas.length+' thinking traps',2400,323,2010,98,'italic 765 * News',82,1,1,-.02);
     for(const [index,g] of sections.entries()){
       report(g.family);
       const [banner,ornament,...art]=await Promise.all([
@@ -187,7 +192,7 @@
     proof.setAttribute('role','img');
     const visible=()=>proof.isConnected?proof:original();
     const limit=full?18:5;
-    let zoom=1;
+    let zoom=1,fillWidth=false,chapter=null;
     // WebKit can drop fine strokes when scaling a 6,000px print directly
     // to a small viewport. Halve in stages, then fit the physical pixels.
     function show(sheet,width) {
@@ -234,23 +239,43 @@
       if(!sheet)return;
       const frame=easel.getBoundingClientRect();
       const box=visible().getBoundingClientRect();
-      const width=Math.min(easel.clientWidth-22,(easel.clientHeight-12)*sheet.width/sheet.height);
+      const available=easel.clientWidth-12;
+      const width=Math.min(available,(easel.clientHeight-6)*sheet.width/sheet.height);
+      const wide=available/width;
+      chapter=typeof to==='object'?to:null;
+      if(chapter)to=Math.min(wide/chapter.w,(easel.clientHeight-8)*sheet.width/(sheet.height*width*chapter.h));
       const left=(x ?? frame.left+easel.clientWidth/2);
       const top=(y ?? frame.top+easel.clientHeight/2);
       const u=(left-box.left)/box.width,v=(top-box.top)/box.height;
-      zoom=Math.min(limit,Math.max(1,to));
+      fillWidth=to==='width';
+      zoom=Math.min(limit,Math.max(1,fillWidth?wide:to));
       viewer.classList.toggle('enlarged',zoom>1);
       show(sheet,width*zoom);
       const resized=visible().getBoundingClientRect();
-      easel.scrollBy({left:resized.left+u*resized.width-left,top:resized.top+v*resized.height-top,behavior:'instant'});
+      easel.scrollBy({left:resized.left+(chapter?.x??u)*resized.width-left,
+        top:resized.top+(chapter?.y??v)*resized.height-top,behavior:'instant'});
       minus.disabled=zoom===1;
       plus.disabled=zoom===limit;
-      fit.textContent=zoom===1?'Fit':Math.round(zoom*100)+'%';
+      const canWiden=zoom===1&&wide>1.02;
+      fit.disabled=zoom===1&&!canWiden;
+      fit.textContent=canWiden?'Width':zoom===1?'100%':'Fit';
+      fit.title=canWiden?'Fit poster to width':'Fit poster to screen';
+      fit.setAttribute('aria-label',fit.title);
     }
     minus.onclick=()=>size(zoom/1.6);
     plus.onclick=()=>size(zoom*1.6);
+    viewer.querySelectorAll('.print-chapters button').forEach((button,i)=>button.onclick=()=>{
+      const target=original()?.chapters?.[i];
+      if(target)size(target);
+    });
     const reset=()=>size(1);
-    fit.onclick=reset;
+    fit.onclick=()=>size(zoom===1?'width':1);
+    function start(){
+      // The whole wall can be tiny in a wide window. Start at the masthead
+      // with one vertical scroll. Fit and the 0 key still show the full sheet.
+      size(full?'width':1);
+      easel.scrollTo({left:0,top:0,behavior:'instant'});
+    }
     let drag,moved;
     easel.onpointerdown=e=>{
       moved=false;
@@ -266,12 +291,36 @@
     easel.onlostpointercapture=()=>{drag=null};
     easel.onclick=e=>{
       if(moved||e.target!==visible())return;
+      // On phones, enlarge a whole chapter first. Tap again to read a print.
+      if(full&&zoom===1&&easel.clientWidth<850){
+        const r=e.target.getBoundingClientRect();
+        const col=Math.floor(3*(e.clientX-r.left)/r.width);
+        const chapters=original().chapters;
+        const row=(e.clientY-r.top)/r.height>=chapters[3].y-chapters[3].h/2?1:0;
+        size(chapters[row*3+Math.min(col,2)]);
+        return;
+      }
       const reading=full?3950:990;
-      size(zoom>1?1:Math.max(1.5,reading/e.target.clientWidth),e.clientX,e.clientY);
+      if(chapter&&!chapter.single){
+        const r=e.target.getBoundingClientRect();
+        const x=4800*(e.clientX-r.left)/r.width,y=6000*(e.clientY-r.top)/r.height;
+        const cut=original().plates.find(p=>x>=p.x&&x<p.x+p.width&&y>=p.y&&y<p.y+p.height);
+        if(cut){
+          size({single:true,x:(cut.x+cut.width/2)/4800,y:(cut.y+cut.height/2)/6000,
+            w:cut.width/4800,h:cut.height/6000});
+          return;
+        }
+      }
+      if(zoom===1||fillWidth||chapter&&!chapter.single)size(zoom*Math.max(1.5,reading/e.target.clientWidth),e.clientX,e.clientY);
+      else size(full?'width':1,e.clientX,e.clientY);
     };
-    const resize=new ResizeObserver(()=>size(zoom));
+    const resize=new ResizeObserver(()=>{
+      const atTop=easel.scrollTop===0;
+      size(chapter||(fillWidth?'width':zoom));
+      if(atTop&&!chapter)easel.scrollTop=0;
+    });
     resize.observe(easel);
-    return {reset,destroy:()=>resize.disconnect(),get zoom(){return zoom}};
+    return {start,reset,destroy:()=>resize.disconnect(),get zoom(){return zoom}};
   }
 
   let room;
@@ -299,6 +348,9 @@
         <button type="button" autofocus class="print-close" aria-label="Close preview">${inkIcon('close')}</button>
       </div>
       <div class="print-easel" aria-busy="true"></div>
+      ${full?'<div class="print-chapters" role="group" aria-label="Zoom to a chapter">'+
+        sections.map(g=>'<button type="button" disabled aria-label="Zoom to '+g.family+'">'+
+          familyLabel(g.family)+'</button>').join('')+'</div>':''}
       <div class="print-actions">
         ${guide?'<a class="print-read guide-download" download>'+save+'<span>Guide PDF</span></a>':''}
         ${full?'':'<a class="print-read">Read the idea '+inkIcon('next')+'</a>'}
@@ -361,8 +413,8 @@
         easel.setAttribute('aria-busy','false');
         print.disabled=false;
         if(download)download.disabled=false;
-        viewer.querySelector('.zoom-fit').disabled=false;
-        zoom.reset();
+        viewer.querySelectorAll('.print-chapters button').forEach(b=>b.disabled=false);
+        zoom.start();
         say(full?'Collection poster ready.':e.name+', '+count.textContent);
       }catch{
         if(!sheet.isConnected)return;

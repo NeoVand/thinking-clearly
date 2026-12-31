@@ -81,6 +81,30 @@ dialog.print-room::backdrop{
 .print-room .print-actions svg{width:1.12em;height:1.12em;stroke-width:2.1}
 .collection-room .print-actions:has(.guide-download){width:calc(100% - 18px)}
 .print-room .print-actions .ink-mark{stroke:none}
+.print-room .print-chapters{display:none}
+/* A tall phone has room below the sheet for six chapter shortcuts. */
+@media screen and (max-width:640px) and (min-height:610px) and (max-aspect-ratio:27/50){
+  dialog.collection-room[open]{grid-template-rows:auto minmax(0,1fr) auto auto}
+  .print-room .print-chapters{
+    --ink:var(--lit);--paper:var(--press);
+    display:grid;grid-template-columns:repeat(3,1fr);
+    width:min(100% - 10px,460px);margin:0 auto 8px;
+    font:750 clamp(16px,4.6vw,21px)/1 AlegreyaSC,Georgia,serif
+  }
+  .print-room .print-chapters button{
+    justify-content:center;gap:.28em;min-height:44px;padding:0
+  }
+  .print-room .print-chapters button:is(:hover,:focus-visible){color:var(--gold)}
+  .print-room .print-chapters .family-mark{width:1.25em;height:1.25em}
+}
+@media screen and (min-width:365px) and (max-width:640px) and (max-aspect-ratio:27/50){
+  .print-room .print-chapters{
+    grid-template-columns:repeat(6,1fr);width:min(100% - 8px,520px);
+    font:italic 670 clamp(12px,3.28vw,17px)/1 var(--reading)
+  }
+  .print-room .print-chapters button{flex-direction:column;gap:5px;letter-spacing:-.01em}
+  .print-room .print-chapters .family-mark{width:1.85em;height:1.85em}
+}
 .print-room button:disabled{opacity:.4;cursor:default}
 .print-room .print-save:enabled:hover,.print-room .press-tools button:enabled:hover{
   background:var(--gold);color:var(--press);border-color:var(--gold);box-shadow:none;
@@ -91,6 +115,23 @@ dialog.print-room::backdrop{
   position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;
   max-width:90%;width:max-content;padding:.7em 1em;color:var(--lit);text-align:center;
   font:italic 620 1.35em/1.15 var(--reading);background:var(--press);border:3px double var(--faint)
+}
+/* Give the extra row of screen space back to the paper. Keep the tools
+   within reach while the wall scrolls vertically at the window width. */
+@media screen and (min-width:1000px) and (min-height:491px){
+  dialog.print-room[open]{
+    grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);
+    padding:9px 0 5px;gap:6px 0;font-size:clamp(15px,1.1vw,18px)
+  }
+  .print-room .print-easel{grid-column:1/-1;grid-row:2}
+  .print-room .press-tools,.print-room.collection-room .press-tools{
+    width:auto;margin:0 0 0 22px;align-self:center
+  }
+  .print-room .zoom-tools{margin:auto}
+  .print-room .press-tools .print-close{position:absolute;top:9px;right:18px}
+  .print-room .print-actions,.collection-room .print-actions:has(.guide-download){
+    width:auto;grid-column:2;grid-row:1;margin:0 88px 0 0;gap:28px
+  }
 }
 @media(max-width:474px){
   .print-room .print-actions{gap:11px;font-size:14px}
@@ -126,7 +167,8 @@ dialog.print-room::backdrop{
   @keyframes print-resolve{from{opacity:.55}}
 }
 @media print{
-  body:has(dialog.print-room[open]){background:white!important}
+  @page poster{margin:4mm}
+  body:has(dialog.print-room[open]){page:poster;background:white!important}
   body:has(dialog.print-room[open])>*:not(.print-room),body:has(dialog.print-room[open])::after,
   .view-print,.print-room .press-tools,.print-room .print-actions,.print-room .print-status{display:none!important}
   dialog.print-room[open],.print-room .print-easel{
