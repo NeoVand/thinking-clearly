@@ -92,7 +92,14 @@ const url = pathToFileURL(offline?'output/Second-Look-Complete.html':'edition/in
       const box=await lens.boundingBox();
       assert.ok(box.x>=0&&box.x+box.width<=width+1,'eye margin at '+width);
       assert.equal(await lens.locator('.night-dial').count(),1);
+      if(width<=680)await page.locator('.pocket-chart:not([src^="data:"]):not([data-waiting])').waitFor();
       const registered=await page.locator('.sea-stack .seascape').evaluate(async img=>{
+        if(innerWidth<=680){
+          const chart=document.querySelector('.pocket-chart');
+          await chart.decode();
+          return chart.naturalWidth>700 && getComputedStyle(chart).visibility==='visible'
+            && getComputedStyle(img.parentNode,'::after').opacity==='0';
+        }
         await img.decode();
         const moon=getComputedStyle(img.parentNode,'::after');
         return moon.backgroundImage.includes(img.currentSrc)&&

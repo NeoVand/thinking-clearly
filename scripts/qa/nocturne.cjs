@@ -57,9 +57,14 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     await expectTheme('dark');
     assert.match(await p.locator('.seascape').getAttribute('src'),/nocturne/);
     const checkMap=async prefix=>{
+      const phone=p.viewportSize().width<=680;
       const results=await p.locator('.door .cameo>img:not([data-playing])').evaluateAll(nodes=>
-        Promise.all(nodes.map(async i=>{await i.decode();return new URL(i.currentSrc).pathname.split('/').at(-1)})));
-      assert.deepEqual(results,Array.from({length:6},(_,i)=>'press-'+prefix+i+'.webp'));
+        Promise.all(nodes.map(async i=>{await i.decode();return new URL(i.currentSrc).pathname})));
+      const folder=phone?'/art/phone/':'/art/';
+      assert.deepEqual(results,Array.from({length:6},(_,i)=>folder+'press-'+prefix+i+'.webp'));
+      const chart=await p.locator('.pocket-chart').evaluate(async i=>{await i.decode();return i.currentSrc});
+      if(phone)assert.equal(new URL(chart).pathname,folder+(prefix==='night'?'starchart':'sunchart')+'.webp');
+      else assert.match(chart,/^data:image\//);
     };
     await checkMap('night');
     for(let i=0;i<6;i++){
@@ -136,7 +141,14 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       await p.setViewportSize({width,height});
       for(const section of ['map','posters','life',...chapters]){
         await open(section);
-        if(section!=='map')await checkTitle(section,'night');
+        if(section==='map'){
+          if(width===390){
+            await p.locator('#theme').click();await expectTheme('light');
+            await checkMap('map');
+            await p.locator('#theme').click();await expectTheme('dark');
+          }
+          await checkMap('night');
+        }else await checkTitle(section,'night');
         const problems=await p.evaluate(async()=>{
           await Promise.all([...document.querySelectorAll('img[data-scene]')].filter(i=>!i.loading||i.loading!=='lazy').map(i=>i.decode()));
           const issues=[];

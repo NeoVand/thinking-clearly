@@ -54,6 +54,7 @@ const url=pathToFileURL('edition/index.html').href+'#map';
       assert.notDeepEqual(one,two,'reflection was still');
       for(const [width,height] of [[1440,900],[820,1180],[390,844],[320,568]]){
         await p.setViewportSize({width,height});
+        await p.locator('.seascape:not([data-waiting])').waitFor();
         const valid=await light.evaluate(el=>{
           const box=el.getBoundingClientRect(),sea=el.parentElement.querySelector('img').getBoundingClientRect();
           return el.width<=1024&&el.height<=220&&getComputedStyle(el).pointerEvents==='none'&&
@@ -75,6 +76,7 @@ const url=pathToFileURL('edition/index.html').href+'#map';
       };
       await p.emulateMedia({reducedMotion:'reduce'});await still();
       await p.emulateMedia({reducedMotion:'no-preference'});await play();
+      await p.locator('#more').click();
       await p.locator('#about').click();await still();
       await p.keyboard.press('Escape');await play();
       await p.emulateMedia({reducedMotion:'reduce'});await still();

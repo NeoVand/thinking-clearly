@@ -22,6 +22,8 @@ const home=process.env.EDITION_PORT?'http://127.0.0.1:'+process.env.EDITION_PORT
         const icon=a.querySelector('svg').getBoundingClientRect();
         return [a.hash,Math.round(b.left),Math.round(b.top),Math.round(b.width),icon.width>0];
       }));
+      const phone=width<=680;
+      await p.waitForFunction(mobile=>document.querySelector('#phone-tools').contains(document.querySelector('#about'))===mobile,phone);
       const initial=await signature();
       assert.deepEqual(initial.map(i=>i[0]),['#map','#posters','#life']);
       assert.ok(initial.every(i=>i[4]),'missing nav icons');
@@ -29,15 +31,29 @@ const home=process.env.EDITION_PORT?'http://127.0.0.1:'+process.env.EDITION_PORT
         if(view.includes('/')||view==='attention')await p.goto(home+'#'+view);
         else await p.locator('header nav [href="#'+view+'"]').click();
         await p.waitForFunction(view=>document.body.dataset.mode===view.split('/')[0]&&!!document.querySelector('dialog[open]')===view.includes('/'),view);
-        assert.deepEqual(await signature(),initial,view+' '+width);
+        if(phone){
+          assert.equal(await p.locator('#share').isVisible(),view.includes('/'));
+          await p.locator('#more').click();
+          assert.equal(await p.locator('#more').getAttribute('aria-expanded'),'true');
+        }
+        const tabs=await signature();
+        if(phone&&view.includes('/')){
+          assert.deepEqual(tabs.map(i=>i[0]),initial.map(i=>i[0]));
+          assert.ok(tabs.every(i=>i[4]&&i[1]>=0&&i[1]+i[3]<=width&&i[3]>=44),'small reader links');
+        }else assert.deepEqual(tabs,initial,view+' '+width);
         const active=view.startsWith('attention')?'posters':view;
         assert.equal(await p.locator('header nav a[aria-current=page]').getAttribute('href'),'#'+active);
         assert.equal(await p.locator('[data-switch-motion], #motion').count(),0);
         assert.ok(await p.locator('header #share').isVisible());
+        if(phone&&view!=='attention/anchoring'){
+          await p.keyboard.press('Escape');
+          assert.ok(await p.locator('#phone-tools').isHidden());
+        }
         assert.equal(await p.locator('header #share').getAttribute('aria-label'),view.includes('/')?'Share this idea':'Share this page');
       }
     }
     await p.goto(home+'#attention/anchoring');
+    await p.locator('#more').click();
     await p.locator('#about').click();
     await p.locator('dialog.about[open]').waitFor();
     await p.keyboard.press('Escape');
@@ -48,6 +64,7 @@ const home=process.env.EDITION_PORT?'http://127.0.0.1:'+process.env.EDITION_PORT
     await p.locator('input[type=search]').fill('sunk-cost');
     await p.keyboard.press('Enter');
     await p.waitForURL(home+'#posters/sunk-cost');
+    await p.locator('#more').click();
     await p.locator('header nav [href="#map"]').click();
     await p.locator('.compass').waitFor();
     await p.setViewportSize({width:1440,height:900});

@@ -1,0 +1,189 @@
+#more,#phone-tools[hidden],.map-question,.pocket-chart{display:none}
+@media screen and (max-width:680px),screen and (min-width:510px) and (max-width:960px) and (max-height:500px) and (orientation:landscape){
+ :root{
+   --bar:calc(clamp(48px,6.65svh,62px) + env(safe-area-inset-top));
+   --phone-dock:calc(clamp(55px,7.8svh,72px) + env(safe-area-inset-bottom));
+   --chart-gold:#9c6528;
+   scroll-padding-bottom:var(--phone-dock);
+ }
+ :root[data-theme=dark]{--chart-gold:#e5b66c}
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ header{
+   gap:0;grid-template-columns:1fr auto;grid-template-rows:1fr;
+   padding:env(safe-area-inset-top) max(2vw,env(safe-area-inset-right)) 0 max(4vw,env(safe-area-inset-left));
+   z-index:10;
+ }
+ header .brand{
+   font-size:clamp(22px,6.65vw,34px);min-height:44px;letter-spacing:-.064em;gap:.26em
+ }
+ header .brand .seal{width:1.56em}
+ header .actions{gap:.42vw}
+ header .actions :is(#theme,#find,#more,#share){
+   width:clamp(44px,11.5vw,56px);height:44px;font-size:clamp(18px,4.8vw,22px)
+ }
+ header #more{display:inline-flex}
+ header #more[aria-expanded=true]{color:var(--accent)}
+ header .actions :is(#theme,#find,#more,#share) .ink-mark{width:1.21em;height:1.21em}
+ #phone-tools{
+   position:absolute;right:max(3vw,env(safe-area-inset-right));top:calc(100% - 2px);
+   background:var(--paper);box-shadow:0 7px 32px #030d1b44;
+   border:1px solid var(--chart-gold);border-radius:14px;
+   padding:7px 13px;max-height:calc(100dvh - var(--bar) - var(--phone-dock) - 12px);
+   overflow:auto;overscroll-behavior:contain
+ }
+ #phone-tools :is(#theme,#share,#about,#surprise){
+   display:flex;align-items:center;justify-content:start;gap:.65em;
+   padding:0 .4em;height:48px;min-width:184px;width:100%;
+   background:none;box-shadow:none;border-radius:0;color:var(--ink);
+   font:italic 630 19px/1.1 var(--display);letter-spacing:-.03em
+ }
+ #phone-tools :is(#theme,#share,#about),#phone-tools nav{border-top:1px solid var(--rule-color)}
+ #phone-tools #surprise span{display:block}
+ #phone-tools #surprise svg,#phone-tools #about svg{color:var(--accent)}
+ #phone-tools #share:after{content:"Share this page"}
+ #phone-tools #theme:after{content:"Night mode"}
+ #phone-tools #theme[aria-pressed=true]:after{content:"Day mode"}
+ #phone-tools #about:after{content:"About the guide"}
+ #phone-tools nav{border:0;border-bottom:1px solid var(--rule-color);padding:0 0 7px;border-radius:0;width:min(83vw,330px)}
+ #phone-tools nav a{min-width:44px;min-height:48px;font-size:16px}
+ #phone-tools .share-notice{top:10px}
+ /* Three equal destinations, above the home indicator. */
+ #masthead header>nav{
+   position:fixed;inset:auto 0 0;z-index:2;
+   display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+   height:var(--phone-dock);
+   border:0;border-radius:0;padding:0 2vw env(safe-area-inset-bottom);
+   background:var(--paper) var(--grain) center / 620px auto;
+   background-blend-mode:multiply;
+   box-shadow:0 -1px var(--chart-gold)
+ }
+ [data-theme=dark] #masthead header>nav{
+   background-image:var(--grain),linear-gradient(#eedcc8,#eedcc8);
+   background-blend-mode:difference,normal;background-size:560px auto,auto
+ }
+ #masthead header>nav a{
+   height:100%;flex-direction:column;align-items:center;gap:.19em;padding-bottom:3px;
+   font:italic 650 clamp(16px,4.42vw,22px)/1 var(--display);letter-spacing:-.028em
+ }
+ #masthead header>nav svg.ink-mark{width:1.31em;height:1.31em}
+ #masthead header>nav a:after{left:32%;right:32%;height:2.5px;bottom:8%}
+ #masthead header>nav a+a:before{
+   content:"";position:absolute;left:-4px;top:calc(50% - 8px);
+   width:8px;height:16px;background:var(--chart-gold);
+   clip-path:polygon(50% 0,62% 41%,100% 50%,62% 59%,50% 100%,38% 59%,0 50%,38% 41%)
+ }
+ #masthead header>nav a:active{color:var(--accent)}
+ #masthead header>nav a:focus-visible{outline-offset:-4px}
+
+ /* The plate has its own horizon, lettering and compass rose. Its live
+    engravings always sit on alpha, even on composited iOS animation layers. */
+ .compass{
+    width:100%;max-height:none;height:calc(100dvh - var(--bar) - var(--phone-dock));
+    min-height:max(452px,115vw);padding:0;
+    grid-template:22.7% repeat(3,minmax(0,1fr)) 14.5% / repeat(2,minmax(0,1fr));
+    gap:0;margin:0
+ }
+ body[data-mode=map] main{padding-bottom:var(--phone-dock)}
+ html[data-theme] .compass :is(.print,.cameo,.sky,.etching,.hub h1,.sun-eye,.sun-eye img){mix-blend-mode:normal}
+ .compass .sky{mask-image:none}
+ .pocket-chart{
+   display:block;position:absolute;inset:0;width:100%;height:100%;
+   mask-image:linear-gradient(transparent,#000 min(16px,3.2cqh))
+ }
+ .compass .hub .browse,.compass .sky:before,.compass .sky:after,
+ .compass .sky :is(.mist2,.mist3,.mist4,.mist5){display:none}
+ .compass .sky :is(.mist0,.mist1){display:block}
+ html[data-theme=dark] .compass svg.star-atlas{z-index:1;opacity:.58}
+ .compass:has(.pocket-chart:not([data-waiting])) .hub h1 span{position:absolute;inset:0;overflow:hidden}
+ .pocket-chart[data-waiting]{visibility:hidden}
+ .compass .sky .sea-stack{height:14cqh}
+ .compass .seascape,html[data-theme=dark] .compass .sky .moon-risen:after{opacity:0}
+ html[data-theme] .compass .sky :is(.mist0,.mist1){top:20.4cqh;width:14cqw;height:3.6cqh;opacity:.58;--reach:.55}
+ .compass .sky .mist0{left:.88cqw}
+ .compass .sky .mist1{right:.88cqw}
+ .compass .hub{align-self:stretch;flex-direction:column;justify-content:flex-start;padding:0;gap:0}
+ .compass .hub .sun-eye{width:min(43cqw,19.9cqh);margin:-.35cqh 0 0}
+ .compass .hub h1{position:absolute;top:13cqh;width:98%;font-size:7.25cqw}
+ .compass .hub h1 .calligraphy{display:none}
+ .compass:has(.pocket-chart:not([data-waiting])) .hub h1{clip-path:inset(50%)}
+ .compass:has(.pocket-chart[data-waiting]) .hub h1 span{
+   position:static;display:block;clip-path:none;font-size:inherit;white-space:nowrap
+ }
+ .compass .door:nth-of-type(n){
+    grid-column:auto;align-items:center;justify-content:center;
+    padding:0;gap:.22cqh;flex-direction:column;outline-offset:-4px
+ }
+ .compass .door .print{width:min(35cqw,calc(20.45cqh - clamp(42px,11cqw,62px)));align-self:center}
+ html[data-theme] .compass .door .cameo{width:100%}
+ .compass .door:is(.t0,.t1) .print{width:min(34cqw,calc(19.8cqh - clamp(40px,10.8cqw,60px)));margin-top:.46cqh}
+ .compass .door:nth-of-type(n) .legend{margin:0;padding:0;max-width:none;flex:none;width:100%}
+ .compass .door .legend :is(p,.family-mark){display:none}
+ .compass .door .legend .count{position:absolute;inset:0 auto auto 0;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .compass .door:nth-of-type(n) h2{
+   display:flex;justify-content:center;font:italic 710 clamp(20px,min(6.15cqw,4.2cqh),34px)/1.04 var(--display);
+   letter-spacing:-.046em
+ }
+ .map-question{
+   display:block;margin-top:.18em;letter-spacing:-.018em;
+   font:500 clamp(14px,min(4.1cqw,2.8cqh),22px)/1.04 var(--reading)
+ }
+ html[data-theme=dark] .map-question{color:#fae5c1}
+ @media(prefers-reduced-motion:no-preference){
+   .compass .door .print{transition:scale .18s ease-out}
+   .compass .door:active .print{scale:.94}
+ }
+}
+
+/* In landscape the thumb rail shares the top line. The six links flank
+   a separately cut panoramic plate, leaving its central lettering clear. */
+@media screen and (min-width:510px) and (max-width:960px) and (max-height:500px) and (orientation:landscape){
+ :root{--phone-dock:0px;--bar:calc(49px + env(safe-area-inset-top))}
+ header{
+    grid-template-columns:auto 1fr auto;
+    padding-inline:max(2vw,env(safe-area-inset-left)) max(1vw,env(safe-area-inset-right))
+ }
+ .detail header{grid-template-columns:1fr auto}
+ header .brand{font-size:clamp(18px,3vw,26px)}
+ header .actions{gap:0}
+ header .actions :is(#theme,#find,#more,#share){width:44px;font-size:17px}
+ html[data-theme] #masthead header>nav{
+    position:static;background:none;box-shadow:none;padding:0;
+    display:flex;justify-self:center;height:44px;grid-area:1/2;
+    gap:clamp(8px,2vw,22px)
+ }
+ #masthead header>nav a{flex-direction:row;min-width:44px;min-height:44px;font-size:clamp(15px,2.3vw,20px);padding-bottom:0}
+ #masthead header>nav a+a:before{content:none}
+ #masthead header>nav a:after{left:0;right:0}
+ #masthead header>nav svg.ink-mark{width:1.04em;height:1.04em}
+ .compass{
+   min-height:238px;grid-template:4% repeat(3,minmax(0,1fr)) 12% / 35% 30% 35%;
+   height:calc(100dvh - var(--bar))
+ }
+ .compass .hub{grid-column:2;grid-row:2/5}
+ .compass .hub .sun-eye{width:min(25cqw,64cqh);margin:1.4cqh auto 0}
+ .compass .hub h1{top:49cqh;font-size:3.85cqw;white-space:normal}
+ .compass:has(.pocket-chart[data-waiting]) .hub h1 span{white-space:normal}
+ .compass .door:nth-of-type(n){
+   flex-direction:row;gap:1cqw;text-align:left;padding:0;
+   justify-content:flex-end
+ }
+ .compass .door:is(.t0,.t1){grid-row:2}
+ .compass .door:is(.t2,.t3){grid-row:3}
+ .compass .door:is(.t4,.t5){grid-row:4}
+ .compass .door:nth-of-type(odd){grid-column:1}
+ .compass .door:nth-of-type(even){grid-column:3;flex-direction:row-reverse;text-align:right}
+ .compass .door:nth-of-type(odd){padding-left:env(safe-area-inset-left)}
+ .compass .door:nth-of-type(even){padding-right:env(safe-area-inset-right)}
+ .compass .door:nth-of-type(n) .print{width:min(11cqw,25.4cqh);margin:0;flex-shrink:1}
+ .compass .door:nth-of-type(n) .legend{width:19.8cqw}
+ .compass .door:nth-of-type(n) h2{font-size:clamp(19px,min(3cqw,7cqh),30px);justify-content:start}
+ .compass .door:nth-of-type(even) h2{justify-content:end}
+ .map-question{font-size:clamp(14px,min(2.1cqw,5.2cqh),20px);text-wrap:balance}
+ html[data-theme] .compass .sky :is(.mist0,.mist1){top:1.4cqh;width:13cqw;height:5.7cqh;opacity:.58}
+ .compass .sky .mist0{left:22cqw}
+ .compass .sky .mist1{right:22cqw}
+ .compass .sky .sea-stack{height:25cqh}
+}
+@media screen and (min-width:510px) and (max-width:639px) and (max-height:500px) and (orientation:landscape){
+ #masthead header>nav svg.ink-mark{display:none}
+}

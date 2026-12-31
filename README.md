@@ -4,7 +4,15 @@
 
 [![The map, the octopus gallery, a reading spread and the harborside Examples page](docs/reading-edition.webp)](https://neovand.github.io/thinking-clearly/#posters)
 
-An illustrated field guide to 96 ways we fool ourselves. Six illustrations lead to families of thinking traps. On the Map, each family shows one familiar example and leads to 16 ideas. Each entry opens with a plain-language definition, followed by two everyday scenes, an exception, a practical check and research notes.
+An illustrated field guide to 96 ways we fool ourselves. Six illustrations lead to families of thinking traps. Each family leads to 16 ideas. Each entry opens with a plain-language definition, followed by two everyday scenes, an exception, a practical check and research notes.
+
+## On a phone
+
+[![The star chart, poster gallery, examples and reading view on a phone](docs/phone.webp)](https://neovand.github.io/thinking-clearly/#map)
+
+Tap a drawing to follow its question. The map has four [illustrated skies](art/edition/mobile), one for each combination of portrait or landscape and daylight or night. On small screens the six moving prints use transparent WebP frames. Map, Posters and Examples sit at the bottom in portrait and beside the brand in landscape. In an article, open **More** for those links or tap **Next** to keep reading.
+
+The web manifest and eye icon support a Home Screen shortcut. Run `node scripts/phone-icon.cjs` to render the icons from the masthead, and `node scripts/motion/phone.cjs` to export transparent artwork after changing the source prints.
 
 ## After dark
 

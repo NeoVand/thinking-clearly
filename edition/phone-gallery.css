@@ -1,0 +1,157 @@
+/* A thumb-sized filter replaces the seven-link rail on compact screens. */
+.wall .family-picker,.phone-print-label{display:none}
+@media screen and (max-width:680px){
+  .wall.wrap{--indent:clamp(12px,4vw,24px);padding-bottom:var(--phone-dock)}
+  .wall .intro{margin-top:4px}
+  /* Composite the plates on opaque stock. On a separately accelerated
+     layer iOS can otherwise show the black base of a night engraving. */
+  .wall .intro h1,.family-sheet{
+    isolation:isolate;
+    background:var(--paper) var(--grain) 0 0 / 620px auto;
+    background-blend-mode:multiply
+  }
+  [data-theme=dark] :is(.wall .intro h1,.family-sheet){
+    background-image:var(--grain),linear-gradient(#eedcc8,#eedcc8);
+    background-blend-mode:difference,normal;background-size:560px auto,auto
+  }
+  .wall .voyage .search input{font-size:clamp(16px,4.5vw,22px)}
+  .chapter .family-title{margin-top:7px;gap:.45em;font-size:clamp(18px,5.25vw,27px)}
+  .chapter .family-title::before,.chapter .family-title::after{display:none}
+  .wall .wall-tools{
+    justify-content:space-between;flex-wrap:nowrap;
+    gap:5px;padding:clamp(10px,2.9vw,16px) 0 clamp(13px,3.8vw,22px)
+  }
+  .wall .wall-tools .wall-topics,.wall .wide-print-label{display:none}
+  .wall .phone-print-label{display:inline}
+  .wall .wall-tools :is(.family-picker,.index-toggle,.spot-toggle),.wall .wall-tools #collection-print{
+    font:800 clamp(15px,4.12vw,19px)/1 var(--caps);letter-spacing:0;
+    display:inline-flex;gap:.34em;min-height:44px;padding:.32em .65em
+  }
+  .wall .wall-tools .index-toggle{padding-inline:.12em;min-width:44px}
+  .wall .family-picker{border:1px solid var(--binding);border-radius:3em}
+  .wall .family-picker span{display:flex;align-items:center;gap:.3em}
+  .wall .family-picker .family-mark{width:1.32em;height:1.32em}
+  .wall .family-picker>svg{width:.82em;height:auto;color:var(--accent);stroke-width:2.25}
+  .wall .spot-toggle[aria-pressed=false]{border-color:#92511a;box-shadow:none}
+  [data-theme=dark] .wall .spot-toggle[aria-pressed=false]{box-shadow:none}
+  .wall :is(.print-card,.cut,.topic,.vignette,.spot-card button,.wall-top){
+    scroll-margin-bottom:12px
+  }
+
+  /* The same links open on a sheet with their own illustrations and prompts.
+     Keep the close button within reach when the viewport is short. */
+  dialog.family-sheet{
+    width:min(100%,510px);margin:auto auto 0;inset:auto 0 0;
+    max-height:calc(100dvh - 58px - env(safe-area-inset-top));
+    padding:0 5vw calc(12px + env(safe-area-inset-bottom));overflow:auto;
+    border-radius:22px 22px 0 0;
+    border-top:1px solid var(--rule-color)
+  }
+  .family-sheet .family-heading{
+    display:flex;align-items:center;justify-content:space-between;gap:1em;
+    position:sticky;top:0;z-index:1;background:inherit;background-blend-mode:inherit;padding:10px 0 6px;
+    border-bottom:1px solid var(--rule-color)
+  }
+  .family-sheet .family-heading h2{font:750 clamp(25px,7.3vw,32px)/1.1 var(--reading);outline:none}
+  .family-sheet .family-heading button{width:44px;height:44px;margin-right:-8px}
+  .family-sheet .wall-topics a{
+    display:grid;grid-template-columns:auto auto 1fr;grid-template-rows:auto auto;
+    gap:2px 6px;padding:clamp(7px,1.2dvh,12px) 0;min-height:50px;
+    text-decoration:none;font:730 clamp(20px,5.8vw,24px)/1.1 var(--reading)
+  }
+  .family-sheet .wall-topics a+a{border-top:1px solid var(--rule-color)}
+  .family-sheet .wall-topics a:not([aria-current=true]):hover{color:var(--ink)}
+  .family-sheet .wall-topics a .family-mark{align-self:end;width:1.1em;height:1.1em}
+  .family-sheet .wall-topics a span{align-self:end}
+  .family-sheet .wall-topics a:not(:first-child)::before{
+    content:'';grid-row:1/3;width:clamp(50px,7.5dvh,64px);aspect-ratio:1;
+    background:var(--sample) center / cover;border-radius:4px;margin-right:7px
+  }
+  .family-sheet .wall-topics a::after{
+    content:attr(data-prompt);grid-column:2/-1;align-self:start;letter-spacing:-.01em;
+    font:italic 490 clamp(16px,4.5vw,19px)/1.2 var(--reading)
+  }
+  .family-sheet .wall-topics a:first-child{display:flex;justify-content:flex-start;gap:.5em}
+  .family-sheet .wall-topics a:first-child::after{align-self:center}
+  .family-sheet .wall-topics a[aria-current=true]{
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23de5d2c' d='M1 13L4 10L10 15L21 2L23 4L10 21Z'/%3E%3C/svg%3E") right 6px center / 22px no-repeat;
+  }
+
+  /* A wide print introduces each set of five. The other four form two pairs.
+     The changing accent colours come straight from the original press plates. */
+  .wall.index #shelf .deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 3vw}
+  .wall .broadside,.wall .broadside:hover{border:0;background:transparent;box-shadow:none;padding:0}
+  .wall .broadside .impression{border:0;outline:none;border-radius:3px;overflow:hidden}
+  .wall .broadside .impression .corners{display:none}
+  .wall .broadside .impression .quote{gap:7px;padding:4.2cqi 4cqi 7cqi;min-height:0;justify-content:space-evenly}
+  .wall .broadside .quote h2{min-height:24cqi;line-height:1}
+  .wall .broadside .quote b{
+    text-transform:none;font:770 clamp(15px,9.5cqi,23px)/1.05 var(--reading);
+    letter-spacing:-.03em
+  }
+  .wall .broadside .caption:not(.concise){display:none}
+  .wall .broadside .caption.concise{
+    display:block;font-size:clamp(14px,8.5cqi,19px);line-height:1.2;text-wrap:balance
+  }
+  .wall .print-mark{padding:0;color:var(--ink)}
+  .wall .print-card .view-print{padding-right:1px}
+  /* A last, unpaired search result gets the whole line, too. */
+  .wall .print-card:nth-child(5n+1),
+  .wall .print-card:last-child:is(:nth-child(5n+2),:nth-child(5n+4)){grid-column:1/-1}
+  @container (width > 70vw){
+    .wall .broadside .impression{flex-direction:row;align-items:center}
+    .wall .impression img,.wall .impression.at-press::before{width:49%}
+    .wall .broadside .impression .quote{
+      padding:2cqi 2.5cqi;gap:2cqi;justify-content:center;min-width:0;align-self:stretch
+    }
+    .wall .broadside .quote h2{font-size:clamp(19px,6.4cqi,36px);min-height:0}
+    .wall .broadside .quote h2:is(.long,.longest){font-size:5.5cqi}
+    .wall .broadside .quote b{font-size:clamp(15px,4.8cqi,26px)}
+    .wall .broadside .caption.concise{font-size:clamp(14px,4.25cqi,23px)}
+  }
+
+  /* Illustrations and stories share the paper instead of each having a frame. */
+  [data-mode=life] .wall .deck{gap:0}
+  [data-mode=life] .wall .deck .vignette{
+    background:none;border:0;box-shadow:none;
+    padding:clamp(17px,4.6vw,26px) 0;grid-template-columns:36% minmax(0,1fr);column-gap:4%;
+    border-top:1px solid var(--hairline)
+  }
+  .wall .vignette::before,.wall .vignette::after{display:none}
+  [data-mode=life] .wall .vignette .incident{padding:0;gap:7px}
+  .wall .vignette h2{font-size:clamp(22px,6.6cqi,31px)}
+  .wall .vignette p{font-size:clamp(16px,4.58cqi,21px);line-height:1.23}
+  .wall a.vignette b{
+    margin:0;font:770 clamp(15px,4.5cqi,20px)/1.15 var(--reading);
+    text-transform:none;letter-spacing:-.015em
+  }
+  [data-mode=life] .wall .deck .spot-card{border-color:var(--binding);padding-inline:2px;row-gap:16px}
+  .wall .spot-options,.wall .spot-result{--row:max(48px,10.2cqi)}
+  .wall.index .topic{font-size:18px;min-height:44px;align-content:center}
+  .chapter #shelf .register .cut>div{padding:0;border:none}
+  .chapter #shelf .register .corners{display:none}
+  dialog.print-room[open]{
+    padding-top:max(10px,env(safe-area-inset-top));
+    padding-bottom:max(12px,env(safe-area-inset-bottom))
+  }
+  .print-room .press-tools button{min-height:44px}
+  .print-room .press-tools .print-close{min-width:44px;height:44px}
+  .print-room .print-actions .print-paper{justify-content:center;min-width:44px}
+}
+@media screen and (max-width:499px){
+  .index #shelf .columns{grid-template-columns:minmax(0,1fr)}
+  .index #shelf .cover h2{font-size:26px}
+  .index #shelf .index-question{font-size:20px}
+}
+@media screen and (max-width:475px){
+  .wall .wall-tools :is(.family-picker,.spot-toggle),.wall .wall-tools #collection-print{padding-inline:.61em}
+  .wall.index .family-picker .family-mark{display:none}
+}
+@media screen and (max-width:390px){
+  .wall .wall-tools .index-toggle svg{display:none}
+  .wall .wall-tools #collection-print{gap:.3em}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .family-sheet[open]{animation:open-families .23s cubic-bezier(.22,.65,.35,1)}
+  @keyframes open-families{from{translate:0 44px;opacity:.4}}
+}

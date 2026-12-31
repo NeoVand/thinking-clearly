@@ -31,6 +31,8 @@ async function run(){
         const r=box.getBoundingClientRect(),f=document.querySelector('.search').getBoundingClientRect();
         if(r.left<0||r.right>innerWidth+1||box.scrollWidth>box.clientWidth+1)return 'too wide';
         if(r.top<0||r.bottom>innerHeight+1||r.top<f.bottom&&r.bottom>f.top)return 'overlap';
+        const tabs=document.querySelector('header nav');
+        if(getComputedStyle(tabs).position==='fixed' && r.bottom>tabs.getBoundingClientRect().top)return 'overlaps navigation';
         if(!box.querySelector('[role=group]'))return 'missing group';
         return '';
       });
@@ -84,6 +86,8 @@ async function run(){
     assert.equal(await options.first().getAttribute('href'),'#posters/anchoring/case-1');
     assert.ok(await p.locator('.broadside').count()>0);
     if(!safari)await p.screenshot({path:dest+(mobile?'phone':'desktop')+'.jpg',quality:92});
+    // A matching poster may sit directly under an open autocomplete panel.
+    if(mobile)await activate(menu.locator('.finder-all'));
     await activate(p.locator('.broadside').first());
     await p.locator('dialog[open]').waitFor();
     await p.keyboard.press('Escape');

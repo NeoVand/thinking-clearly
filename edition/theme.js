@@ -22,18 +22,41 @@
    editions['atelier/horizon-'+name]=['coast'];
  }
  const handset=matchMedia('(max-width: 695px)');
+ // These engravings carry their own transparency, including in the offline
+ // edition where blob URLs do not identify the active rendition.
+ const sideways=matchMedia('(min-width:510px) and (max-width:960px) and (max-height:500px) and (orientation:landscape)');
+ const phoneMap=window.phoneMap=matchMedia('(max-width:680px),'+sideways.media);
+ // The pocket chart includes its own title and horizon. Keep the unused
+ // plates in the layout for rotation and the reflection canvas, with no I/O.
+ // A former srcset density can round a single blank pixel down to zero
+ // on rotation. Give the clear plate a nonzero size at every density.
+ const blank="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'/%3E";
  function source(id,theme){
+   if(id==='pocket-chart'){
+     if(!phoneMap.matches)return {src:blank};
+     return {src:asset('art/phone/'+(theme==='dark'?'star':'sun')+(sideways.matches?'scape':'chart')+'.webp')};
+   }
+   if(phoneMap.matches){
+     if(id==='atelier/map-title'||id==='atelier/map-sunset')return {src:blank};
+     // At night the live SVG dial replaces both daylight plates.
+     if(id==='atelier/astrolabe'||id==='ornaments/radiant-eye'){
+       return {src:theme==='dark'?blank:asset('art/phone/'+id+'.webp')};
+     }
+   }
    if(id.startsWith('frontispieces/')){
      const format=handset.matches?'-small':'';
      return {src:asset('art/'+id+format+(theme==='dark'?'-night':'-day')+'.webp')};
    }
    if(id.startsWith('press-map')){
      const path=theme==='dark'?id.replace('press-map','press-night'):id;
-     return {src:asset('art/'+path+'.webp')};
+     return {src:asset((phoneMap.matches?'art/phone/':'art/')+path+'.webp')};
    }
    const [name,small,large,sizes,daySize]=editions[id]||[];
    const night=theme==='dark'&&name;
    const path=night?'nocturne/'+name:id;
+   if(phoneMap.matches && id.startsWith('atelier/mist')){
+     return {src:asset('art/phone/'+path+'.webp')};
+   }
    const file=suffix=>asset('art/'+path+suffix+'.webp');
    const src=file('');
    if(!small||(!night&&!daySize))return {src};
@@ -78,6 +101,8 @@
  }
  refresh(root.dataset.theme);
  handset.addEventListener('change',()=>refresh(root.dataset.theme));
+ phoneMap.addEventListener('change',()=>refresh(root.dataset.theme));
+ sideways.addEventListener('change',()=>refresh(root.dataset.theme));
  function choose(){
   const theme=(pending||root.dataset.theme)==='dark'?'light':'dark';
   preview=null;

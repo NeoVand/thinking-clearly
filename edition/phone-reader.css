@@ -1,0 +1,333 @@
+/* A pocket edition. The portrait opens the story and the smaller moving
+   impression sits next to the caption, where it has room to play. */
+.folio-chapter .turn-page { display:none }
+@media screen and (max-width:680px) {
+  dialog.detail { --folio-side:max(5.4vw,(100vw - 536px) / 2) }
+  .folio .spread {
+    max-width:none;
+    overflow:clip;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    grid-template-rows:auto;
+    grid-template-areas:
+      "back   chapter next"
+      "title  title   title"
+      "picture picture picture"
+      "intro  intro   intro"
+      "glance glance  glance"
+      "side   side    side";
+    gap:0;
+    padding-top:0;
+  }
+  .folio .spread .first,
+  .folio .folio-chapter { display:contents }
+  .folio .return { grid-area:back;justify-self:start }
+  .folio .chapter-link {
+    grid-area:chapter;
+    min-height:44px;
+    font-size:clamp(16px,4.5cqw,21px);
+    letter-spacing:.035em;
+  }
+  .folio .folio-chapter .family-mark { display:block;width:1.15em;height:1.15em;font-size:inherit }
+  .folio-chapter .turn-page { display:inline-flex;grid-area:next;justify-self:end }
+  .folio .return,.folio .turn-page {
+    gap:.32em;
+    min-height:44px;
+    font:620 clamp(16px,4vw,19px)/1 var(--reading);
+    color:var(--ink);
+    letter-spacing:-.02em;
+  }
+  .folio-chapter :is(.turn-page,.return) .ink-mark { width:1em;height:1em;color:var(--accent) }
+  .detail .folio .first h1 {
+    grid-area:title;
+    font-size:min(13cqw,calc(var(--title-size) * .88),62px);
+    text-align:center;
+    line-height:.99;
+    margin:.2em auto .31em;
+    width:100%;
+  }
+
+  .frontispiece .hero-plate {
+    --portrait-height:clamp(234px,min(98cqw,43svh),500px);
+    /* Half the width of a 3:4 cut keeps the day clouds off the ink. */
+    --clearance:calc(var(--portrait-height) * .375);
+    height:var(--portrait-height);
+    aspect-ratio:auto;
+    align-self:center;
+  }
+  /* A wash of sky at either edge frees the portrait from the rectangular
+     margins of a desktop column. The clouds never veil the artwork. */
+  .folio .hero-plate {
+    position:relative;
+    isolation:isolate;
+    mix-blend-mode:normal;
+    --cloud:var(--day-mist);
+    --cirrus:var(--day-cirrus);
+  }
+  .folio .full-plate { inset:0;mix-blend-mode:multiply }
+  html[data-theme=dark] .folio .full-plate { mix-blend-mode:normal }
+  html[data-theme=dark] .folio .hero-plate {
+    --cloud:var(--dusk-mist);
+    --cirrus:var(--dusk-cirrus);
+    --clearance:28cqw;
+  }
+  .folio .hero-plate:before,.folio .hero-plate:after {
+    content:"";
+    position:absolute;
+    width:48cqw;
+    height:12cqw;
+    top:21%;
+    right:calc(50% + var(--clearance,28cqw));
+    pointer-events:none;
+    z-index:-1;
+    background:var(--cloud) center / contain no-repeat;
+    transform:scaleX(-1);
+  }
+  .folio .hero-plate:after {
+    left:calc(50% + var(--clearance,28cqw) + 2cqw);
+    width:54cqw;
+    top:59%;
+    background-image:var(--cirrus);
+    transform:none;
+  }
+  html[data-theme=dark] .folio .hero-plate:after {
+    left:calc(50% + 18cqw);
+    width:48cqw;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html[data-motion=on] .folio .hero-plate:before { animation:reader-breeze 9s ease-in-out infinite alternate }
+    html[data-motion=on] .folio .hero-plate:after { animation:reader-breeze 13s ease-in-out -5s infinite alternate-reverse }
+    @keyframes reader-breeze { to { translate:-2cqw -1cqw } }
+  }
+  .folio.frontispiece .hero-plate {
+    background:var(--paper) var(--grain) center / 620px auto;
+    background-blend-mode:multiply;
+  }
+  html[data-theme=dark] .folio.frontispiece .hero-plate { background:transparent }
+  .folio .spread:after { background-image:var(--day-horizon);mix-blend-mode:normal }
+  html[data-theme=dark] .folio .spread:after { background-image:var(--dusk-horizon);mix-blend-mode:normal }
+  .folio .spot { content:var(--day-spot);mix-blend-mode:normal }
+  html[data-theme=dark] .folio img.spot { content:var(--dusk-spot);mix-blend-mode:normal }
+  .folio .first>p {
+    grid-area:intro;
+    font-size:clamp(20px,5.38cqw,25px);
+    line-height:1.3;
+    margin:.85em 0 0;
+    letter-spacing:-.015em;
+  }
+  .folio .first>p:first-letter { font-size:2.33em }
+  .folio .hero-plate .die-game .main-art { width:min(58vw,29svh);margin-bottom:14px }
+  .folio .die-game #roll { min-height:46px }
+  .folio .die-game .odds { font:560 17px/1.26 var(--reading) }
+  .folio .margin-print {
+    width:min(29cqw,142px);
+    grid-area:glance;
+    z-index:2;
+    justify-self:end;
+    align-self:start;
+    margin-top:calc(7cqw + 22px);
+  }
+  .folio .glance,html[data-theme=dark] .folio .glance {
+    z-index:auto;
+    margin:7cqw 0 0;
+    padding:22px 0 0;
+    background:none;
+    mix-blend-mode:normal;
+    border-top:1px solid var(--rule-color);
+  }
+  html[data-theme=dark] .folio .glance:before,.folio .glance h2:after { content:none }
+  .folio .glance h2 {
+    font:735 clamp(23px,6.5cqw,31px)/1.05 var(--display);
+    color:var(--ink);
+    letter-spacing:-.04em;
+    margin-bottom:.42em;
+  }
+  .folio.frontispiece .glance :is(h2,.observation:first-child) {
+    padding-right:calc(min(29cqw,142px) + 4cqw);
+  }
+  .folio .observation:first-child { padding-left:0;min-height:0 }
+  .folio .observation:first-child dt {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+  }
+  .folio .observation:first-child dd {
+    font:italic 590 clamp(19px,5cqw,25px)/1.18 var(--reading);
+    text-wrap:pretty;
+  }
+  .folio.frontispiece .observation:first-child { min-height:calc(min(29cqw,142px) - 1.9em) }
+  .folio .observation dt { margin-bottom:.32em }
+  .folio .glance dl { gap:20px }
+  .folio .spread .second { margin-top:6cqw }
+  .folio .second h2 {
+    font-size:clamp(31px,8cqw,41px);
+    line-height:1;
+    letter-spacing:-.045em;
+  }
+  .folio .observation dd,.folio .second p,.folio .experiment p,.folio .citations p {
+    font-size:clamp(18px,4.65cqw,21px);
+    line-height:1.36;
+    letter-spacing:-.01em;
+  }
+  .folio .lessons { gap:18px;padding:6cqw 0;border-color:var(--rule-color) }
+  .folio .second .lessons h3 { font-size:clamp(21px,5.35cqw,27px);margin-bottom:.35em }
+  .folio .lesson .jump {
+    font:italic 720 19px/1.1 var(--reading);
+    min-height:44px;
+    margin:5px 0 0;
+    border:none;
+    padding:0;
+    letter-spacing:-.01em;
+    text-transform:none;
+  }
+  .folio .case-title { margin:6cqw 0 5cqw }
+  .folio .scenes { gap:6cqw }
+  .folio .casebook .case {
+    display:flow-root;
+    padding:0;
+    border:0;
+    border-radius:0;
+  }
+  .folio .casebook .case-print {
+    width:37%;
+    float:left;
+    margin:0 4cqw 2cqw 0;
+  }
+  .folio .case:nth-child(even) .case-print {
+    float:right;
+    margin:0 0 2cqw 4cqw;
+  }
+  .folio .second .case h3 {
+    font-size:clamp(24px,6cqw,31px);
+    line-height:1.03;
+    margin:.08em 0 .32em;
+    color:var(--accent);
+    text-wrap:pretty;
+  }
+  /* Search focuses a story heading. A margin rule marks its whole story
+     without drawing a focus box through the floated illustration. */
+  .folio .case h3[tabindex="-1"]:focus { outline:none }
+  .folio .case:has(h3[tabindex="-1"]:focus) { position:relative }
+  .folio .case:has(h3[tabindex="-1"]:focus):before {
+    content:"";
+    position:absolute;
+    inset:0 auto 0 -2.8cqw;
+    width:2px;
+    background:var(--accent);
+  }
+  .folio .experiment { padding-block:6cqw }
+  .folio .experiment h2 { font-size:clamp(26px,6.8cqw,35px);line-height:1.06;margin-bottom:.38em }
+  .folio .exp-choices { gap:.4em;grid-template-columns:1fr }
+  .folio .exp-choices button {
+    line-height:1.2;
+    min-height:48px;
+    font-size:clamp(19px,4.6cqw,23px);
+  }
+  .folio .exp-switch { min-height:46px }
+  .folio-notes summary { min-height:66px;gap:.58em }
+  .folio-notes .citations { padding-bottom:0;gap:8px }
+  .folio .citations a {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1em;
+    min-height:44px;
+    margin:0;
+    padding:12px 0;
+    text-wrap:pretty;
+  }
+  .folio .citations a+a { border-top:1px solid var(--rule-color) }
+  .folio .related { max-width:none;padding-block:7cqw 0 }
+  .folio .link-idea h3 { font-size:clamp(21px,5.7cqw,29px) }
+  .folio .link-idea h3 .ink-mark { display:none }
+  .folio .link-idea p { line-height:1.25;font-size:clamp(17px,4.45cqw,21px) }
+  .folio .read-on {
+    gap:2cqw;
+    border-color:var(--rule-color);
+    padding-bottom:max(12px,env(safe-area-inset-bottom));
+    font:650 clamp(16px,4.4cqw,21px)/1.19 var(--reading);
+  }
+  .folio .read-on a {
+    min-height:48px;
+    min-width:min-content;
+    max-width:none;
+    font-size:inherit;
+    hyphens:manual;
+    overflow-wrap:normal;
+    text-wrap:balance;
+  }
+
+  /* Share sits in the masthead in a story and in the tools menu on the
+     map. Make both versions reachable with the same thumb and keep the
+     dismissal target outside the share kit. */
+  dialog.detail:has(.share-options),body:has(.share-options) { overflow:hidden }
+  header:has(.actions>.share-kit .share-options):before,#phone-tools:has(.share-options):before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:29;
+    background:#0913217a;
+  }
+  .share-kit .share-options {
+    position:fixed;
+    inset:auto 0 0;
+    z-index:30;
+    margin:auto;
+    width:min(100%,510px);
+    max-height:calc(100dvh - 52px - env(safe-area-inset-top));
+    padding:0 clamp(16px,5vw,26px) calc(15px + env(safe-area-inset-bottom));
+    border:0;
+    border-top:1px solid var(--rule-color);
+    border-radius:22px 22px 0 0;
+    box-shadow:0 -8px 24px #09132129;
+  }
+  html[data-theme=dark] .share-kit .share-options {
+    border:0;
+    border-top:1px solid var(--rule-color);
+    background-blend-mode:soft-light;
+    box-shadow:none;
+  }
+  .share-options .share-heading {
+    position:sticky;
+    top:0;
+    background:inherit;
+    background-blend-mode:inherit;
+    z-index:1;
+    padding-block:7px 4px;
+  }
+  .share-options .share-heading h2 { font:750 clamp(26px,7.2vw,32px)/1 var(--reading) }
+  .share-options .share-heading button[data-share=close] { width:44px;margin-right:-9px }
+  .share-options .share-heading .ink-mark { width:19px;height:19px }
+  .share-options .share-links {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:0;
+  }
+  .share-options .share-links :is(a,button[data-share=copy]) {
+    justify-content:center;
+    flex-direction:column;
+    gap:.35em;
+    min-height:clamp(62px,9dvh,77px);
+    font:630 clamp(16px,4.55vw,20px)/1 var(--reading);
+  }
+  .share-links .ink-mark { width:1.26em;height:1.26em }
+  .share-options button[data-share=share] { min-height:50px }
+  .share-options .share-status { text-align:center }
+  .share-options input { min-height:46px }
+  #phone-tools .share-kit { position:relative }
+  #phone-tools .share-notice:not(:empty) {
+    inset:1px 0 0;
+    display:flex;
+    align-items:center;
+    gap:.6em;
+    border-radius:0;
+    background:var(--paper);
+    color:var(--lake);
+    font:italic 630 19px/1 var(--display);
+  }
+  #phone-tools .share-notice:before { color:inherit }
+  @media (prefers-reduced-motion:no-preference) {
+    html[data-motion=on] .share-kit .share-options { animation:share-up .21s ease-out }
+    @keyframes share-up { from { opacity:0;translate:0 30px } }
+  }
+}

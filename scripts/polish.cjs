@@ -12,7 +12,7 @@ const serve=http.createServer((req,res)=>{
     const key=decodeURIComponent(new URL(req.url,'http://localhost').pathname.slice(1)||'index.html');
     const file=key==='proof.html'?path.resolve('output/Second-Look-Complete.html'):path.resolve(folder,key);
     if(key!=='proof.html'&&!file.startsWith(folder+path.sep))throw Error();
-    const type={'.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css','.gif':'image/gif','.woff2':'font/woff2','.webp':'image/webp','.html':'text/html'}[path.extname(file)];
+    const type={'.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css','.gif':'image/gif','.woff2':'font/woff2','.png':'image/png','.webmanifest':'application/manifest+json','.webp':'image/webp','.html':'text/html'}[path.extname(file)];
     if(!type||!fs.statSync(file).isFile())throw Error();
     res.writeHead(200,{'Content-Type':type,'Content-Length':fs.statSync(file).size});
     fs.createReadStream(file).pipe(res);
@@ -46,7 +46,7 @@ serve.listen(0,'127.0.0.1',async()=>{
      await run('scripts/qa/devices.cjs','--webkit');
      await run('scripts/qa/families.cjs');
      await run('scripts/qa/families.cjs','--webkit');
-     for(const test of ['gaze','walls','connections','finder','light','masthead','clouds','nocturne','night-sky','night-reader','turn','print-room','spot-it']){
+     for(const test of ['gaze','walls','connections','finder','light','masthead','phone','clouds','nocturne','night-sky','night-reader','turn','print-room','spot-it']){
        await run('scripts/qa/'+test+'.cjs');
        await run('scripts/qa/'+test+'.cjs','--webkit');
      }

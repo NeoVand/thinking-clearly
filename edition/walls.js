@@ -140,13 +140,62 @@
     });
   };
 
+  const familyName = id=>byGroup[id] ? familyLabel(byGroup[id].family) : 'All ideas';
   window.familyRail = (life,family=wallFamily()) => {
     const href=id=>life ? wallURL(id) : '#'+(id||'posters');
-    return `<nav class="wall-topics" aria-label="Filter ${life?'examples':'posters'}">
+    return `<button class="family-picker" type="button" aria-haspopup="dialog" aria-expanded="false">
+      <span>${familyName(family)}</span><svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg>
+    </button>
+    <nav class="wall-topics" aria-label="Filter ${life?'examples':'posters'}">
       <a data-group="" href="${href('')}" aria-current="${!family}" aria-label="Show all ${life?'examples':'posters'}">All</a>
-      ${sections.map(g=>`<a href="${href(g.id)}" data-group="${g.id}" aria-current="${family===g.id}">${familyIcon(g.family)}<span>${g.family}</span></a>`).join('')}
+      ${sections.map(g=>`<a href="${href(g.id)}" data-group="${g.id}" aria-label="${g.family}" aria-current="${family===g.id}">${familyIcon(g.family)}<span>${g.family}</span></a>`).join('')}
     </nav>`;
   };
+
+  // Keep the same links, active state and destinations at every width.
+  // The phone guide borrows the navigation while the sheet is open.
+  document.addEventListener('click',event=>{
+    const picker=event.target.closest('.family-picker');
+    if(!picker)return;
+    const rail=picker.nextElementSibling;
+    const sheet=document.createElement('dialog');
+    sheet.className='family-sheet';
+    sheet.setAttribute('aria-label',rail.getAttribute('aria-label'));
+    sheet.innerHTML=`<div class="family-heading"><h2 tabindex="-1" autofocus>Choose a family</h2>
+      <button type="button" aria-label="Close filter">${icon('close')}</button></div>`;
+    for(const link of rail.querySelectorAll('a')){
+      const group=byGroup[link.dataset.group];
+      if(!group){
+        link.dataset.prompt=atlas.length+' ideas';
+        continue;
+      }
+      link.dataset.prompt=group.prompt;
+      link.style.setProperty('--sample','url("'+asset('art/press-'+group.lead.plate+'.webp')+'")');
+    }
+    const phone=matchMedia('(max-width:680px)');
+    function dismiss(){
+      window.removeEventListener('hashchange',dismiss,true);
+      phone.removeEventListener('change',dismiss);
+      picker.after(rail);
+      picker.setAttribute('aria-expanded','false');
+      sheet.close();
+      sheet.remove();
+    }
+    sheet.onclick=e=>{
+      if(e.target.closest('button,a'))return dismiss();
+      if(e.target!==sheet)return;
+      const r=sheet.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();
+    };
+    sheet.oncancel=e=>{e.preventDefault();dismiss()};
+    sheet.onkeydown=e=>e.stopPropagation();
+    phone.addEventListener('change',dismiss);
+    window.addEventListener('hashchange',dismiss,true);
+    picker.setAttribute('aria-expanded','true');
+    document.body.appendChild(sheet);
+    sheet.appendChild(rail);
+    sheet.showModal();
+  });
   window.toTop = () => `<button type="button" class="wall-top">${icon('next')} Back to top</button>`;
   document.addEventListener('click',ev=>{
     if(ev.target.closest('.wall-top')){
@@ -209,6 +258,7 @@
     const family = wallFamily();
     activeList = wallEntries();
     const count = activeList.length + ' examples';
+    root.querySelector('.family-picker span').innerHTML=familyName(family);
     for (const link of root.querySelectorAll('.wall-topics a')) {
       link.setAttribute('aria-current', String(link.dataset.group === family));
     }

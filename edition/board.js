@@ -128,10 +128,12 @@ function drawMap(){
    <a href="#${id}" class="door t${index}">
      <div class="print"><span class="cameo"><img data-motion="map${index}" class="${lead.id}" ${sceneSource('press-map'+index)} alt="${(document.documentElement.dataset.theme==='dark'?nightSubjects:mapSubjects)[index]}" draggable="false"></span></div>
      <div class="legend"><h2>${familyLabel(family)}</h2><span class="count">${articles.length} ideas</span>
+     <span class="map-question">${questions[family]}</span>
      <p><strong>${lead.name}.</strong> <span class="full-line">${lead.line}</span><span class="brief-line">${shortLines[index]}</span></p></div>
    </a>`).join('');
   main.innerHTML=`<section class="compass" aria-label="Six families of thinking traps">
     <div class="sky" aria-hidden="true">
+      <img class="pocket-chart" data-waiting fetchpriority="high" ${sceneSource('pocket-chart')} alt="">
       <svg width="0" height="0" style="position:absolute">
         <filter id="gilt" color-interpolation-filters="sRGB">
           <feColorMatrix values="1.12 0 0 0 0  0 1.1 0 0 0  0 0 1.25 0 0  0 0 -1.58 1.47 0"/>
@@ -217,7 +219,7 @@ function galleryRibbon(group){
         <path d="M2 1H28V33H2Z" stroke="currentColor" stroke-width="2" />
         <path stroke="currentColor" stroke-width="2" d="M6 6H24M6 10H24M6 25H11M13 25H17M19 25H24M6 29H11M13 29H17M19 29H24"/>
         <path fill="#ffcc61" d="M6 13h5v8H6zM13 13h4v8h-4zM19 13h5v8h-5z"/>
-      </svg>All in one poster
+      </svg><span class="wide-print-label">All in one poster</span><span class="phone-print-label">Full poster</span>
     </button>
   </div>`;
 }
@@ -413,6 +415,7 @@ function render(immediate=false){
   }
   document.title=selected?selected.name+' — Second Look':(mode==='map'?'Second Look — How we fool ourselves':label()+' — Second Look');
   window.syncShare(selected);
+  window.syncPocket(!!selected);
   if(selected){
    if(!dialog.open)lastFocus=document.activeElement;
    openSheet(study(selected));

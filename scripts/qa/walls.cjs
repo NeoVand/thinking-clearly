@@ -40,10 +40,11 @@ async function run(){
             if(el.scrollWidth > el.clientWidth+1) bad.push([el.tagName,el.className,el.textContent.trim().slice(0,35),'overflow',el.scrollWidth-el.clientWidth].join(' '));
           };
           document.querySelectorAll('.deck h2,.deck b,.deck p,.deck a,.quote,.wall-tools,.wall-tools>*,.wall-topics a').forEach(check);
-          const controls=[...document.querySelectorAll('.wall-topics a,.spot-toggle,.index-toggle,#collection-print')]
+          const controls=[...document.querySelectorAll('.family-picker,.wall-topics a,.spot-toggle,.index-toggle,#collection-print')]
             .map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height);
-          if(innerWidth>800&&Math.max(...controls.map(r=>r.top))>=Math.min(...controls.map(r=>r.bottom)))
+          if((innerWidth>800||innerWidth<=680)&&Math.max(...controls.map(r=>r.top))>=Math.min(...controls.map(r=>r.bottom)))
             bad.push('wall controls split across rows');
+          if(innerWidth<=680 && controls.some(r=>r.height<44||r.width<44))bad.push('undersized phone control');
           document.querySelectorAll('.deck a').forEach((a,i)=>{
             all.add(a.hash);
             if(!a.clientHeight||a.hash!==pathFor(wall[i]))bad.push(a.hash+' missing or reordered');
@@ -51,6 +52,10 @@ async function run(){
             if(a.clientHeight<a.scrollHeight-1)bad.push(a.hash+' vertical overflow');
             const quote=a.querySelector('.quote');
             if(quote&&(!quote.querySelector('.caption')?.textContent.trim()||!quote.querySelector('b')?.textContent.trim()))bad.push(a.hash+' missing explanation');
+            if(innerWidth<=680&&quote){
+              const print=a.querySelector('img').getBoundingClientRect();
+              if(Math.abs(print.width-print.height)>1)bad.push(a.hash+' cropped phone print');
+            }
           });
           for(const label of document.querySelectorAll('.spot-toggle span,#collection-print')){
             const text=document.createRange();
@@ -64,7 +69,19 @@ async function run(){
         });
         failures.forEach(e=>errors.add(route+' '+width+' '+e));
       }
+      // Keep the filter's close control and the backdrop available even on
+      // a short landscape display. Rotating back restores the inline rail.
+      const picker=p.locator('.family-picker'),sheet=p.locator('.family-sheet[open]');
+      await p.setViewportSize({width:568,height:320});
+      await picker.click();
+      await sheet.waitFor();
+      await p.mouse.click(100,12);
+      await sheet.waitFor({state:'detached'});
+      await picker.click();
+      await sheet.waitFor();
       await p.setViewportSize({width:1280,height:800});
+      await sheet.waitFor({state:'detached'});
+      await family.waitFor();
       // Walk across an old page break, then open the idea at the very end.
       const size=route==='life'?6:8;
       await cards.nth(size-1).press('ArrowRight');

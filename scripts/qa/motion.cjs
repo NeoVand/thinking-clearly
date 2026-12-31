@@ -89,6 +89,7 @@ async function staticPrints(p) {
     const bad = [];
     for (const img of images) {
       const url = img.currentSrc || img.src;
+      if(img.matches('.pocket-chart,.calligraphy,.seascape,.sun-eye img') && url.startsWith('data:image/svg+xml,') && !url.includes('animate') && img.naturalWidth>0 && img.naturalWidth<=32)continue;
       let still = /\.webp(?:[?#]|$)/i.test(url) && !/\/(tumble|rolls\/)/.test(url);
       if (offline && url.startsWith('blob:')) {
         const file = await (await fetch(url)).blob();
@@ -244,6 +245,45 @@ async function replay(browser) {
   } finally {await p.context().close()}
 }
 
+// A mobile compositor can isolate a picture from the page's blend layer.
+// Both the print and every moving replacement must stand on their own.
+async function phoneMap(browser){
+  const p=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'reduce'});
+  p.setDefaultTimeout(6500);
+  p.on('pageerror',e=>errors.add(e.message));
+  async function transparent(img){
+    await img.decode();
+    const canvas=document.createElement('canvas');
+    canvas.width=img.naturalWidth;
+    canvas.height=img.naturalHeight;
+    const ctx=canvas.getContext('2d');
+    ctx.drawImage(img,0,0);
+    const corners=[[0,0],[0,canvas.height-1],[canvas.width-1,0],[canvas.width-1,canvas.height-1]];
+    return corners.every(([x,y])=>ctx.getImageData(x,y,1,1).data[3]<10);
+  }
+  try{
+    for(const theme of ['light','dark']){
+      await p.goto(base+'?theme='+theme+'#map',{waitUntil:'domcontentloaded',timeout:30000});
+      await p.addStyleTag({content:'.compass,.compass *{mix-blend-mode:normal!important}'});
+      const prints=p.locator('.cameo img[data-motion]:not([data-playing])');
+      await prints.last().waitFor();
+      assert.equal(await prints.count(),6);
+      for(const img of await prints.all())assert.ok(await img.evaluate(transparent),theme+' map print has a visible matte');
+      await p.emulateMedia({reducedMotion:'no-preference'});
+      for(let i=0;i<6;i++){
+        const door=p.locator('.door.t'+i);
+        await door.focus();
+        const layer=door.locator('img[data-playing]');
+        assert.ok(await layer.evaluate(transparent),theme+' map film '+i+' has a visible matte');
+        assert.equal(await layer.evaluate(i=>getComputedStyle(i.previousElementSibling).opacity),'0','Double exposure');
+      }
+      await p.emulateMedia({reducedMotion:'reduce'});
+      await p.locator('[data-playing]').waitFor({state:'detached'});
+      assert.ok(await prints.evaluateAll(images=>images.every(i=>getComputedStyle(i).opacity==='1')));
+    }
+  }finally{await p.context().close()}
+}
+
 async function touch(browser,width,height){
   const p = await browser.newPage({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'no-preference'});
   p.setDefaultTimeout(6500);
@@ -277,6 +317,7 @@ async function run() {
     await normal(browser);
     await reduced(browser);
     if(!offline && !local)await check('A replay paints the first frame and retires cleanly',()=>replay(browser));
+    if(!offline && !local)await check('Phone map prints and films have their own transparency',()=>phoneMap(browser));
     await touch(browser,390,844);
     await touch(browser,820,1180);
   } finally {

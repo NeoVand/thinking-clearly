@@ -182,6 +182,7 @@ async function run(){
  await q.fill('zzzz');
  expect(await p.locator('.results').innerText().then(x=>x.startsWith('0 ')),'zero results');
  await q.fill('camera');
+ await p.locator('.finder-all').click();
  await p.locator('.broadside').first().click();
  await p.waitForSelector('dialog[open]');
  await p.keyboard.press('Escape');
@@ -222,9 +223,11 @@ async function run(){
  await p.waitForFunction(()=>!document.getElementById('roll'));
  await p.locator('button[data-dismiss]').click();
  await p.waitForSelector('.family-title');
+ await p.locator('#more').click();
  await p.locator('#about').click();
  await p.waitForSelector('dialog.about[open]');
  await p.keyboard.press('Escape');
+ await p.locator('#more').click();
  await p.locator('#surprise').click();
  await p.waitForSelector('dialog.detail[open]');
  await check('surprise');

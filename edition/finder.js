@@ -133,7 +133,11 @@
 
     function place(reveal=false){
       if(!field.isConnected||dialog.open){close();return}
-      const top=viewport?.offsetTop||0, bottom=top+(viewport?.height||innerHeight);
+      const top=viewport?.offsetTop||0;
+      // Stop at whichever is higher, the keyboard or the fixed phone tabs.
+      const dock=document.querySelector('#masthead header>nav');
+      const edge=dock && getComputedStyle(dock).position==='fixed'?dock.getBoundingClientRect().top:Infinity;
+      const bottom=Math.min(top+(viewport?.height||innerHeight),edge);
       let b=form.getBoundingClientRect();
       if(reveal&&(bottom-b.bottom<225||b.top<top+8)&&Math.abs(b.top-top-15)>1){
         window.scrollBy({top:b.top-top-15,behavior:'instant'});

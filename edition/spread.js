@@ -2,7 +2,15 @@
 // Use a path in the local edition and the same drawing as a blob offline.
 ;(() => {
   const printURL = file => "url('"+asset('art/'+file+'.webp')+"')";
-  const spot = name=>`<img class="spot ${name}" src="${etching(name)}" alt="" aria-hidden="true">`;
+  // Matte-free mobile prints stay transparent when a phone puts the
+  // scrolling reader on a separate compositing layer. The original URLs
+  // remain the desktop sources and the portable edition uses blob URLs.
+  const pocket = (key,day,night) =>
+    `--day-${key}:${printURL('phone/atelier/'+day)};--dusk-${key}:${printURL('phone/nocturne/'+night)};`;
+  const spot = name=>{
+    const night = name==='swift' ? 'reader-swallow' : 'reader-'+name;
+    return `<img class="spot ${name}" src="${etching(name)}" style="${pocket('spot',name,night)}" alt="" aria-hidden="true">`;
+  };
   const row = (symbol,title,text)=>`<div class="observation"><dt>${symbol}${title}</dt><dd>${escapeText(text)}</dd></div>`;
 
   function also(e) {
@@ -69,14 +77,18 @@
     const art = whale ? printURL('ornaments/whale') : feature && printURL('folio/'+e.plate);
     const alt = whale ? 'An enormous whale rises out of the surf beside a tiny lighthouse.' : window.folioArt[e.plate];
     const background = `--frame:${printURL('ornaments/cartouche')};--shore:${printURL('atelier/horizon-'+parent.id)};`;
+    const scenery = pocket('mist','mist0','mist')+pocket('cirrus','mist1','cirrus')+
+      pocket('horizon','horizon-'+parent.id,'coast');
+    const trial = feature&&typeof e.plate==='number' ? pocket('spot',e.id,'reader-'+e.id) : '';
     const experiment = window.experiments.markup(e.id);
-    return `<article class="t${parent.index} folio${feature?' frontispiece':''}" style="${background}--title-size:${titleSize}cqw">
+    return `<article class="t${parent.index} folio${feature?' frontispiece':''}" style="${background}${scenery}${trial}--title-size:${titleSize}cqw">
       <div class="spread">
         <div class="first">
           <div class="folio-chapter">
             <button type="button" class="return" data-dismiss aria-label="Back to ${label()}" title="Back to ${label()} (Esc)">${icon('back')} Back</button>
             ${feature ? `<div class="margin-print">${img(e.plate,e.art,'main-art')}</div>` : ''}
             <a class="chapter-link" href="#${parent.id}">${familyLabel(parent.family)}</a>
+            ${list.length>1?`<button type="button" class="turn-page" aria-label="Next idea, ${escapeText(next.name)}">Next ${icon('next')}</button>`:''}
           </div>
           <h1 id="dialog-title">${escapeText(e.name)}</h1>
           <p>${escapeText(e.idea)}</p>
@@ -119,6 +131,10 @@
   };
 
   document.querySelector('dialog').addEventListener('click',event=>{
+    if(event.target.closest('.turn-page')){
+      turnBy(1);
+      return;
+    }
     const button=event.target.closest('.turn-scene');
     if(!button)return;
     const second=button.closest('.casebook').classList.toggle('other-scene');

@@ -90,6 +90,8 @@ async function checkPages(page){
     const share=page.getByRole('button',{name:'Share this idea',exact:true});
     const panel=page.locator('.share-options');
     const copy=panel.getByRole('button',{name:'Copy link'});
+    const more=page.locator('#more');
+    const nextButton=page.locator('.folio .turn-page');
     for(const [width,height] of [[1440,900],[820,1180],[390,844],[320,568],[844,390]]){
       await page.setViewportSize({width,height});
       await share.click();
@@ -103,6 +105,14 @@ async function checkPages(page){
       const rect=await panel.boundingBox();
       assert.ok(rect.x>=0&&rect.y>=0&&rect.x+rect.width<=width+1&&rect.y+rect.height<=height+1,'panel placement '+width);
       assert.ok(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'panel overflow '+width);
+      assert.equal(await nextButton.isVisible(),width<=680,'compact reader control '+width);
+      if(width<=680){
+        assert.ok(Math.abs(rect.y+rect.height-height)<=1,'share sheet rests at bottom '+width);
+        assert.ok(await panel.locator('a,button').evaluateAll(targets=>targets.every(el=>{
+          const {width,height}=el.getBoundingClientRect();
+          return width>=44&&height>=44;
+        })),'phone share tap targets '+width);
+      }
       const links=await panel.locator('a').evaluateAll(as=>as.map(a=>decodeURIComponent(a.href)));
       assert.equal(links.length,5);
       assert.ok(links.every(href=>href.includes(url)),'incorrect link');
@@ -133,6 +143,10 @@ async function checkPages(page){
     await page.mouse.click(4,260);
     await panel.waitFor({state:'detached'});
     const next=await page.locator('.read-on a:last-child').evaluate(a=>a.hash);
+    await nextButton.click();
+    await page.waitForURL(home+next);
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForURL(home+'#posters/'+id);
     await page.keyboard.press('ArrowRight');
     await page.waitForURL(home+next);
     await share.click();
@@ -140,15 +154,22 @@ async function checkPages(page){
     assert.equal(await panel.locator('input').inputValue(),home+'ideas/'+next.split('/')[1]+'/');
     await page.keyboard.press('Escape');
     await page.locator('.folio button[data-dismiss]').click();
-    const sharePage=page.getByRole('button',{name:'Share this page',exact:true});
-    await sharePage.click();
+    const sharePage=async()=>{
+      if(await more.getAttribute('aria-expanded')!=='true')await more.click();
+      const tools=page.locator('#phone-tools');
+      await tools.getByRole('button',{name:'Share this page',exact:true}).click();
+    };
+    await sharePage();
     assert.equal(await panel.locator('input').inputValue(),home+'#posters');
     await page.keyboard.press('Escape');
+    await panel.waitFor({state:'detached'});
+    await page.keyboard.press('Escape');
+    assert.equal(await more.getAttribute('aria-expanded'),'false');
     await page.evaluate(()=>window.blockCopy=false);
     for(const destination of ['map','life/page-1/evidence','evidence','life','posters']){
       await page.goto(home+'#'+destination);
       await page.waitForFunction(route=>document.body.dataset.mode===route,destination.split('/')[0]);
-      await sharePage.click();
+      await sharePage();
       assert.equal(await page.locator('.share-notice').textContent(),'Link copied');
       assert.ok(await page.locator('.share-notice').evaluate(el=>{
         const r=el.getBoundingClientRect();
@@ -159,10 +180,10 @@ async function checkPages(page){
     await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async data=>window.sent.push(data)}));
     await page.goto(home+'#chance');
     await page.waitForFunction(()=>document.body.dataset.mode==='chance');
-    await sharePage.click();
+    await sharePage();
     assert.deepEqual(await page.evaluate(()=>window.sent.at(-1)),{title:await page.title(),url:home+'#chance'});
     await page.evaluate(()=>Object.defineProperty(navigator,'share',{value:async()=>{throw new DOMException('Cancelled','AbortError')}}));
-    await sharePage.click();
+    await sharePage();
     assert.equal(await page.locator('.share-notice').textContent(),'');
     assert.equal(await page.evaluate(()=>window.copied.at(-1)),home+'#posters');
 

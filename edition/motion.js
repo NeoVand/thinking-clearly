@@ -43,7 +43,8 @@
   async function source(run){
     const name=run.el.dataset.motion;
     const reel=document.documentElement.dataset.theme==='dark'?name.replace(/^map/,'night'):name;
-    const path='art/motion/'+reel+'.gif';
+    run.transparent=window.phoneMap.matches && /^map[0-5]$/.test(name);
+    const path=run.transparent ? 'art/phone/motion/'+reel+'.webp' : 'art/motion/'+reel+'.gif';
     if(!window.resolvePlate && location.protocol === 'file:'){
       // Browsers generally block fetch() between local files.
       return path + '?play=' + (++serial);
@@ -66,6 +67,7 @@
       run.layer.removeAttribute('src');
     }
     if(run.restore) run.restore();
+    if(run.stillOpacity!==undefined)run.el.style.opacity=run.stillOpacity;
     if(run.url) URL.revokeObjectURL(run.url);
     if(run.resolve) run.resolve();
   }
@@ -84,6 +86,12 @@
   function retire(){
     const run = active;
     if(!run || run.done) return run?.done;
+    if(run.transparent){
+      active=null;
+      release(run);
+      queue(390);
+      return;
+    }
     clearTimeout(run.timer);
     run.layer.style.opacity = '0';
     run.done = new Promise(resolve => {run.resolve = resolve});
@@ -132,6 +140,14 @@
     }else{
       window.addEventListener('resize',align);
       run.unwatch = () => window.removeEventListener('resize',align);
+    }
+    if(run.transparent){
+      // A transparent film would otherwise show both poses at once. Swap
+      // the decoded layer and its matching still in the same paint.
+      layer.style.transition='none';
+      run.stillOpacity=el.style.opacity;
+      // Override an entrance dissolve if a late still just finished loading.
+      el.style.setProperty('opacity','0','important');
     }
     layer.style.opacity = '1';
     // The last pose is held for the handoff back to the unchanged print.
@@ -262,6 +278,13 @@
     else query.addListener(fn);
   }
   watch(preference,restart);
+  // A browser can coalesce media changes while it captures the reader.
+  // Reconcile the final preference once the page turn releases the view.
+  new MutationObserver(()=>{
+    if(!document.documentElement.hasAttribute('data-reader-turn') &&
+       (document.documentElement.dataset.motion==='off')!==preference.matches)restart();
+  }).observe(document.documentElement,{attributeFilter:['data-reader-turn']});
+  watch(window.phoneMap,()=>{if(main.querySelector('.compass'))restart()});
   // The map has two separately engraved sets of films. Retire the previous
   // decoder before changing inks, even in the middle of a hover.
   new MutationObserver(()=>{if(main.querySelector('.compass'))restart()})

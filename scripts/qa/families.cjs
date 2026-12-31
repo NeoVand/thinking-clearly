@@ -25,6 +25,23 @@ async function run(){
       errors.push('Expected '+perFamily+' ideas per family, got '+JSON.stringify(groups));
     const counts=await page.locator('.door .count').allTextContents();
     if(counts.length!==names.length||counts.some(text=>text.trim()!==perFamily+' ideas'))errors.push('incorrect map counts');
+    const picker=page.locator('.family-picker'),sheet=page.locator('.family-sheet[open]');
+    async function openFilters(){
+      if(page.viewportSize().width>680)return;
+      await picker.click();
+      await sheet.waitFor();
+      const samples=await sheet.locator('.wall-topics a:not([data-group=""])').evaluateAll(links=>links.map(link=>{
+        const art=getComputedStyle(link,'::before').backgroundImage;
+        return link.dataset.prompt && link.getBoundingClientRect().height>=44 && art!=='none'?art:'';
+      }));
+      if(samples.includes('') || new Set(samples).size!==names.length)errors.push('missing artwork or prompts on phone filters');
+    }
+    async function closeFilters(){
+      if(page.viewportSize().width>680)return;
+      await page.keyboard.press('Escape');
+      await sheet.waitFor({state:'detached'});
+      if(await picker.getAttribute('aria-expanded')!=='false')errors.push('filter still expanded');
+    }
     for (const [width,height] of sizes) {
       await page.setViewportSize({width,height});
       const check = async (view,selector) => {
@@ -40,6 +57,21 @@ async function run(){
               continue;
             }
             paths.add(symbol.innerHTML);
+            // On phones the moving engraving is the family symbol. A question
+            // replaces the small count and the repeated icon in the heading.
+            if(innerWidth<=680 && a.matches('.door')){
+              const question=a.querySelector('.map-question');
+              const art=a.querySelector('.cameo img');
+              const box=a.getBoundingClientRect();
+              const print=art.getBoundingClientRect(),prompt=question.getBoundingClientRect();
+              if(!art.alt || print.width<50 || print.height<50 || print.top<box.top-1 ||
+                 print.bottom>prompt.top || prompt.bottom>box.bottom+1 ||
+                 prompt.bottom>document.querySelector('header nav').getBoundingClientRect().top ||
+                 !question.textContent.endsWith('?') || question.scrollWidth>question.clientWidth+1 ||
+                 prompt.height<14 || prompt.height>parseFloat(getComputedStyle(question).lineHeight)+1)
+                failures.push(expected[i]+' illustration or question');
+              continue;
+            }
             const rect = symbol.getBoundingClientRect();
             const bounds = a.getBoundingClientRect();
             if (rect.width<16 || rect.left<bounds.left-1 || rect.right>bounds.right+1) failures.push(expected[i]+' icon');
@@ -63,6 +95,7 @@ async function run(){
       await page.locator('header [href="#posters"]').click();
       const toggle=page.locator('.index-toggle');
       if((await toggle.textContent()).trim()==='Gallery')await toggle.click();
+      await openFilters();
       await check('gallery','.wall-topics a:not([data-group=""])');
       const gallery = await page.locator('#shelf .broadside').evaluateAll((cards,total)=>cards.length===total && cards.every((card,i)=>
         card.hash==='#posters/'+wall[i].id && card.querySelector('img')?.alt &&
@@ -72,6 +105,7 @@ async function run(){
       for (const name of names) {
         if (await nav.getByRole('link',{name,exact:true}).count()!==1) errors.push(width+' link '+name);
       }
+      await closeFilters();
       const search = page.getByRole('combobox',{name:'Search ideas or situations'});
       await search.fill('planning');
       const matches = page.locator('.print-mark');
@@ -81,9 +115,11 @@ async function run(){
       await search.fill('');
       await page.getByRole('button',{name:'Index',exact:true}).click();
       await check('directory','.cover');
-      await page.getByRole('link',{name:'Attention',exact:true}).click();
+      await page.locator('.cover[href="#attention"]').click();
       await page.locator('.family-title .family-mark').waitFor();
+      await openFilters();
       await check('chapter','.wall-topics a:not([data-group=""])');
+      await closeFilters();
     }
     // Walk the same path as a reader, including all four illustrations of each
     // family. The layouts must share their link targets and their saved place.
@@ -96,7 +132,9 @@ async function run(){
         }
         for(const name of names){
           const id=name.toLowerCase();
+          await openFilters();
           await page.locator('.wall-topics a[href="#'+id+'"]').click();
+          await sheet.waitFor({state:'detached'});
           await page.locator('body[data-mode="'+id+'"] .chapter h1 img:not([data-waiting])').waitFor({timeout:6000});
           const failures=await page.evaluate(async id=>{
             const bad=[], group=byGroup[id];
@@ -137,8 +175,10 @@ async function run(){
     await page.locator('dialog.detail[open]').waitFor({state:'detached'});
     if(!await card.evaluate(a=>document.activeElement===a))errors.push('lost focus on return');
     await page.locator('.chapter-turn a[href="#life/page-1/evidence"]').click();
+    await openFilters();
     await page.locator('.wall-topics [data-group=evidence][aria-current=true]').waitFor();
     if(await page.locator('.wall-topics [aria-current=true]').getAttribute('data-group')!=='evidence')errors.push('lost examples filter');
+    await closeFilters();
   } finally {
     await browser.close();
   }

@@ -53,7 +53,7 @@
       +' '+fixed(103*x+2*y)+' '+fixed(103*y-2*x)+'Z';
   });
 
-  window.frontispiece = () => `<div class="sun-eye" aria-hidden="true"><img src="${etching('astrolabe')}" class="meridian" alt="">${ornament('radiant-eye')}
+  window.frontispiece = () => `<div class="sun-eye" aria-hidden="true"><img ${sceneSource('atelier/astrolabe')} class="meridian" alt="">${ornament('radiant-eye')}
     <svg class="lens" viewBox="0 0 1050 700" fill="${ink}">
       <defs>
         <clipPath id="map-aperture"><path d="${rest.opening}"/></clipPath>
@@ -139,7 +139,10 @@
     }
     // Aim directly at close targets. As the pointer travels further away,
     // the globe turns towards the corners without pushing the pupil under a lid.
-    targetX=dx/Math.hypot(1,dx/158,dy/110);
+    // The central eye is directly above the destinations on a phone.
+    // Preserve a visible sideways glance even toward the bottom two links.
+    const reach=window.phoneMap.matches?146:110;
+    targetX=dx/Math.hypot(1,dx/158,dy/reach);
     targetY=dy/Math.hypot(1,dx/252,dy/49)*(1-.65*(targetX/158)**2);
     wake();
   }
