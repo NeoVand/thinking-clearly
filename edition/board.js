@@ -31,7 +31,8 @@ for(const [name,key] of Object.entries({impression:'reader-impression',swallow:'
   document.documentElement.style.setProperty('--night-'+name,'url("'+nightPrint(key)+'")');
 }
 const icon=window.inkIcon;
-const printCorners='<span aria-hidden="true" class="corners"><i></i><i></i><i></i><i></i></span>';
+// The matte is applied to the parent of the still and its playing frame.
+document.documentElement.style.setProperty('--cameo','url("'+asset('art/readings/cut.webp')+'")');
 const searchLeaf=`<svg class="crest" aria-hidden="true" viewBox="0 0 154 76">
   <path d="M152 56Q128 79 92 55C64 36 56 21 21 29C7 32 1 29 1 29Q11 12 30 17C32 8 49 2 66 13C55 17 55 23 68 28Q79 7 93 13C80 22 85 43 107 49Q83 19 109 6C133 -6 148 21 129 27C116 30 113 14 125 16C119 9 104 23 123 40Q135 45 151 38Z"/>
   <path d="M118 61Q89 79 69 61C49 46 36 45 30 50Q49 46 56 63Q31 56 15 62Q20 48 32 43Q46 34 73 48Q48 25 24 34Q49 18 93 51C98 56 105 61 118 61Z"/>
@@ -183,7 +184,7 @@ function wordStart(text,term,from=0){
 const matchesWords=(s,terms)=>terms.every(t=>wordStart(s,t)!==-1);
 function tile(e,showFamily=false){
  return `<a href="${pathFor(e)}" class="cut">
-   <div>${img(e.plate,e.art,'thumbnail')}${printCorners}</div>
+   <div>${img(e.plate,e.art,'thumbnail')}</div>
    ${showFamily?`<b>${familyLabel(e.family)}</b>`:''}
    <h3>${e.name}</h3><p>${e.line}</p>
   </a>`;

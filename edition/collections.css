@@ -168,42 +168,21 @@
     mask-image:var(--sides);
   }
 }
-/* The ornamental corners use one small engraving, reflected around the four edges.
-   They sit outside the animation layer, so the frame stays steady on hover. */
-:root{
- --corner:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ffefca' stroke='%23513213' stroke-width='1.75' d='M.8 62V1H62C37 4 27 9 23 19L19 23Q6 28 .8 62Z'/%3E%3Cpath fill='%238d541d' d='M4 4Q21 5 21 12Q19 17 15 12Q17 10 19 12Q16 8 8 7Q12 9 17 17Q9 12 7 8Q8 16 12 19Q10 17 12 15Q17 19 12 21Q5 21 4 4M23 6Q26 9 22 13Q24 9 20 7ZM6 23Q9 26 13 22Q9 24 7 20ZM6 25L9 26L4 33ZM25 6L26 9L33 4Z'/%3E%3C/svg%3E");
-}
+/* Let the grain show through the unprinted edges. */
 .index #shelf .cuts{
   column-gap:var(--gutter);row-gap:clamp(22px,2.24cqw,45px)
 }
 .index .cuts:not(.text-only) .cut{
   display:flex;flex-direction:column;align-items:stretch;
 }
-.index .cut>div{
-  background-color:var(--edge-paper);border:1px solid var(--binding);
-  padding:1.4%;border-radius:1%;clip-path:none;position:relative;isolation:isolate;
-}
+.index .cut>div{position:relative}
 .index .cut>div img{aspect-ratio:1;object-fit:contain}
-.index .cut>div:after,.wall .broadside .impression:after{
-  display:none
-}
-.index .cut>div .corners,.wall .impression .corners{
-  position:absolute;pointer-events:none;z-index:1;inset:1.25%;
-  box-shadow:inset 0 0 0 1.25px #422b16;
-}
-.corners i{
-  display:block;position:absolute;width:22%;aspect-ratio:1;
-  background:var(--corner) no-repeat center / contain
-}
-.corners i:nth-child(2){right:0;transform:scaleX(-1)}
-.corners i:nth-child(3){bottom:0;transform:rotate(-90deg)}
-.corners i:nth-child(4){right:0;bottom:0;transform:rotate(180deg)}
 .index .cut h3{
   text-wrap:balance;font:760 clamp(21px,1.98cqw,43px)/1 var(--reading);
   letter-spacing:-.037em;margin-top:.54em;
 }
 .index .cut p{line-height:1.2;margin-top:.34em;font-size:clamp(17px,1.38cqw,26px);padding-inline:.16em}
-.index .cut:is(:hover,:focus-visible)>div{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+
 .index .cut:is(:hover,:focus-visible) p .ink-mark{transform:translateX(.15em)}
 .index .cut:is(:hover,:focus-visible):after{background-color:var(--accent)}
 .index .cut b{font:800 clamp(15px,1.2cqw,23px)/1.14 var(--caps);letter-spacing:.025em}
@@ -212,7 +191,7 @@
 .index .try-search{text-align:center;font:italic 500 22px var(--reading)}
 .try-search button{font:700 1em var(--caps);margin:0 .18em;text-decoration:underline;text-underline-offset:.18em;color:var(--accent)}
 .index #shelf .columns{margin:0;column-gap:var(--gutter);counter-reset:idea}
-.index .cover img{border:1px solid var(--binding);padding:2px}
+.index .cover img{border:0}
 .index .cover h2{font:740 clamp(18px,1.89cqw,38px)/1 var(--reading)}
 .index .index-question{
   font:italic 510 clamp(17px,1.31cqw,25px)/1.13 var(--reading);
@@ -233,17 +212,15 @@
 
 /* A print can be read as an article or opened on the easel. */
 .wall.index .deck{gap:clamp(14px,1.56cqw,32px)}
-.wall .broadside{
- flex-direction:column;border:1px solid var(--binding);
- background-color:var(--edge-paper);padding:clamp(4px,.46vw,10px) clamp(4px,.46vw,10px) 0;
- box-shadow:0 2px 0 #76521a25;
+.wall .broadside{flex-direction:column}
+.wall .broadside:is(:hover,:focus-visible) .print-mark{color:var(--accent)}
+.wall .broadside .impression:after{display:none}
+html:not([data-local-files]) .wall .broadside .impression{
+  mask-image:linear-gradient(black,black),var(--cut,var(--edge8));
+  mask-size:100% 100%;mask-composite:exclude;
 }
-.wall .broadside:is(:hover,:focus-visible){box-shadow:0 0 0 1px var(--binding),0 3px 0 #76521a25}
-.wall .broadside .impression{
- border:1px solid #543a20;clip-path:none;outline:1px solid #6f532c;outline-offset:2px;
-}
-.wall .broadside .impression .corners{inset:0;box-shadow:none}
-.wall .impression .corners i{width:17%}
+.wall .print-card:nth-child(3n+2){--cut:var(--edge1)}
+.wall .print-card:nth-child(3n){--cut:var(--edge4)}
 .wall .broadside .impression .quote{
   justify-content:start;gap:2.9cqi;min-height:0;padding:3.5cqi 5.1cqi 5cqi;
   border-top:0
@@ -282,31 +259,22 @@
  .wall .broadside .quote b{letter-spacing:.025em}
 }
 
-/* Small stories. The outer line is drawn as a ticket with clipped corners;
-   the tiny leaf in each corner keeps the frame separate from the image. */
-[data-mode=life] .wall .deck{gap:clamp(14px,1.24cqw,27px);padding:0}
-[data-mode=life] .wall .vignette{
-  padding:clamp(11px,.96vw,22px);gap:1em;
-  background:color-mix(in srgb,var(--paper) 70%,transparent);
-  border:1px solid var(--binding);border-radius:2px;
-  box-shadow:inset 0 0 0 3px var(--edge-paper),inset 0 0 0 4px var(--hairline)
+/* Group each story with its illustration through space and type alone. */
+[data-mode=life] .wall .deck{gap:clamp(28px,3.1cqw,62px) clamp(26px,2.15cqw,44px);padding:1cqw 0}
+[data-mode=life] .wall a.vignette{
+  grid-template-columns:41% minmax(0,1fr);gap:4.4%;padding:0;
+  border:0;border-radius:0;background:none;box-shadow:none;
 }
-[data-mode=life] .wall a.vignette{grid-template-columns:41% 1fr;column-gap:3.8%}
-.wall .vignette:before,.wall .vignette:after{
- content:'';position:absolute;pointer-events:none;width:21px;height:21px;z-index:1;
- background:var(--corner) 0 0 / 100% 100% no-repeat;
-}
-.wall .vignette:before{top:3px;left:3px}
-.wall .vignette:after{bottom:3px;right:3px;transform:rotate(180deg)}
-.wall .vignette .example-print{
- align-self:center;clip-path:polygon(7% 0,93% 0,100% 7%,100% 93%,93% 100%,7% 100%,0 93%,0 7%);
-}
+.wall .vignette .example-print{align-self:center}
 .wall a.vignette .incident{padding:1.16cqi 1.14cqi 1.1cqi 0;gap:1.55cqi}
 .wall .vignette h2{font:770 clamp(21px,6.34cqi,39px)/1 var(--reading);letter-spacing:-.035em}
 .wall .vignette p{font:490 clamp(16px,4.08cqi,25px)/1.16 var(--reading);letter-spacing:-.005em}
 .wall a.vignette b{margin-top:auto;padding-top:.23em;font-size:clamp(14px,4.05cqi,25px);gap:.24em;letter-spacing:.02em}
 .wall a.vignette b svg.ink-mark{width:1.06em;height:1.06em;flex:none}
-[data-mode=life] .wall a.vignette:is(:hover,:focus-visible){border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--edge-paper),inset 0 0 0 4px var(--accent)}
+[data-mode=life] .wall a.vignette:is(:hover,:focus-visible) h2{color:var(--accent)}
+[data-mode=life] .wall a.vignette b{margin-top:0}
+.wall .vignette .incident{align-self:center}
+
 @media(max-width:1250px){
  [data-mode=life] .wall .deck{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

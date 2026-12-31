@@ -153,7 +153,7 @@ async function run(){
             if(!document.querySelector('.family-title').textContent.includes(group.prompt))bad.push('missing question');
             const correct=()=>{const cards=[...document.querySelectorAll('#shelf .broadside,#shelf .register .cut')];
             return cards.length===group.articles.length && cards.every((a,i)=>
-              a.hash==='#'+id+'/'+group.articles[i].id && a.querySelector('.corners') &&
+              a.hash==='#'+id+'/'+group.articles[i].id && !a.querySelector('.corners') && getComputedStyle(a).boxShadow==='none' &&
               a.querySelector('img')?.alt && a.scrollWidth<=a.clientWidth+2)};
             if(!correct())bad.push('wrong gallery contents');
             const list=document.querySelector('.index-toggle');

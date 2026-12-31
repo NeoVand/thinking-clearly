@@ -82,7 +82,6 @@
   .wall.index #shelf .deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 3vw}
   .wall .broadside,.wall .broadside:hover{border:0;background:transparent;box-shadow:none;padding:0}
   .wall .broadside .impression{border:0;outline:none;border-radius:3px;overflow:hidden}
-  .wall .broadside .impression .corners{display:none}
   .wall .broadside .impression .quote{gap:7px;padding:4.2cqi 4cqi 7cqi;min-height:0;justify-content:space-evenly}
   .wall .broadside .quote h2{min-height:24cqi;line-height:1}
   .wall .broadside .quote b{
@@ -129,7 +128,6 @@
   .wall .spot-options,.wall .spot-result{--row:max(48px,10.2cqi)}
   .wall.index .topic{font-size:18px;min-height:44px;align-content:center}
   .chapter #shelf .register .cut>div{padding:0;border:none}
-  .chapter #shelf .register .corners{display:none}
   dialog.print-room[open]{
     padding-top:max(10px,env(safe-area-inset-top));
     padding-bottom:max(12px,env(safe-area-inset-bottom))

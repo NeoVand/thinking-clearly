@@ -51,7 +51,16 @@ async function visibleImages(p) {
       const box = i.getBoundingClientRect();
       return box.width && box.height && box.top < innerHeight && box.bottom > 0;
     });
-    return visible.length && visible.every(i => i.complete && i.naturalWidth > 0);
+    if(visible.length)return visible.every(i => i.complete && i.naturalWidth > 0);
+    // The reduced-motion pocket edition opens with an engraved background
+    // that can fill the entire viewport before any <img> scrolls into view.
+    const portrait=root.querySelector('.full-plate');
+    if(!portrait?.offsetWidth || portrait.getBoundingClientRect().top>=innerHeight)return false;
+    const src=getComputedStyle(portrait).backgroundImage.match(/^url\("(.+)"\)$/)?.[1];
+    if(!src)return false;
+    const image=new Image();
+    image.src=src;
+    return image.decode().then(()=>image.naturalWidth>0,()=>false);
   });
 }
 
@@ -294,8 +303,17 @@ async function touch(browser,width,height){
       await playing(p,'.broadside img');
       await p.locator('.broadside[href="#posters/confirmation"]').tap();
       await playing(p,'dialog[open] .main-art');
+      if(width<=680){
+        const frame=await p.locator('dialog[open] .margin-print').boundingBox();
+        assert(frame && frame.width>=width*.68 && frame.y>=0 && frame.y+frame.height<=height,
+          'the opening animation should be large and entirely in view');
+      }
       await p.emulateMedia({reducedMotion:'reduce'});
       await staticPrints(p);
+      if(width<=680){
+        assert(await p.locator('dialog[open] .full-plate').isVisible());
+        assert(await p.locator('dialog[open] .margin-print').isHidden());
+      }
       await p.emulateMedia({reducedMotion:'no-preference'});
       await playing(p,'dialog[open] .main-art');
       await p.locator('dialog button[data-dismiss]').tap();

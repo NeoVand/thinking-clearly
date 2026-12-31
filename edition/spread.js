@@ -9,7 +9,8 @@
     `--dusk-horizon:${printURL('print-house/night-'+index)};`+
     `--pocket-shore:${printURL('phone/print-house/shore-'+index)};`+
     `--pocket-night:${printURL('phone/print-house/night-'+index)};`+
-    `--tailpiece:${printURL('print-house/ornament-'+index)};`;
+    `--tailpiece:${printURL('print-house/ornament-'+index)};`+
+    `--history-cut:${printURL('readings/history-'+index)};`;
   // Matte-free mobile prints stay transparent when a phone puts the
   // scrolling reader on a separate compositing layer. The original URLs
   // remain the desktop sources and the portable edition uses blob URLs.
@@ -58,9 +59,14 @@
     return e.historySources.map(([label,url],i,all)=>{
       const credit=label.match(/^([^,(]+?)(?:, .*?)? \((\d{4})\)/);
       const fallback=all.length>1?'Source '+(i+1):'Source';
-      const short=credit&&credit[1].length<=20?credit[1]+' · '+credit[2]:fallback;
+      const author=label.split(/,| \(/)[0].replace(' and colleagues',' et al.')
+        .replace('Stanford Encyclopedia of Philosophy','Stanford Encyclopedia')
+        .replace('American Psychological Association','APA');
+      const short=credit&&author.length<=24?author+' · '+credit[2]:
+        author==='Stanford Encyclopedia'&&all.length>1&&all.every(([s])=>s.startsWith(author))?
+          author+' · '+(i+1):author.length<26?author:fallback;
       return `<a href="${escapeText(url)}" target="_blank" rel="noreferrer"
-        aria-label="${escapeText(label)}" title="${escapeText(label)}">${escapeText(short)} ${icon('up')}</a>`;
+        aria-label="${escapeText(label)}" title="${escapeText(label)}">${escapeText(short)}</a>`;
     }).join('');
   }
 
@@ -75,7 +81,8 @@
       <div class="scenes" aria-live="polite" aria-atomic="true">
         ${e.cases.map(([title,story,alt],j)=>`<a class="case" href="${pathFor(e)}/case-${j+1}">
           <div class="case-print">${img(e.spots[j],alt)}</div>
-          <div class="case-text"><h3>${escapeText(title)}&nbsp;${icon('up')}</h3><p>${escapeText(story)}</p></div>
+          <div class="case-text"><h3>${escapeText(title)}</h3><p>${escapeText(story)}</p></div>
+          <span class="open-scene">${spot('book')}Read the story</span>
         </a>`).join('')}
       </div>
     </section>`;
@@ -111,7 +118,8 @@
     const next=list[(list.indexOf(e)+1)%list.length];
     // Fit the longest words to the type area without splitting them.
     const titleSize = {
-      'rosy-retrospection':14.8, 'denominator-neglect':15.1,
+      'the-will-rogers-phenomenon':13.9, 'the-professional-lens':15.2,
+      'switching-groups-in-a-trial':14.2, 'rosy-retrospection':14.8, 'denominator-neglect':15.1,
       'strategic-misrepresentation':11.9, 'reconstructed-memory':14.5,
       procrastination:13.9, overconfidence:13.9, 'house-money-effect':15.7,
       'cherry-picking':14.6, 'inattentional-blindness':16.5, confirmation:16.4
@@ -134,7 +142,7 @@
             ${list.length>1?`<button type="button" class="turn-page" aria-label="Next idea, ${escapeText(next.name)}">Next ${icon('next')}</button>`:''}
           </div>
           <h1 id="dialog-title">${escapeText(e.name)}</h1>
-          <p>${escapeText(e.idea)}</p>
+          <p class="${e.idea.length>168?'long-lead':''}">${escapeText(e.idea)}</p>
         </div>
         <figure class="hero-plate">
           ${feature ? `<div class="full-plate" role="img" aria-label="${escapeText(alt)}" style="background-image:${art}"></div>` : `<div class="plate-ink">${dieExperiment()}</div>`}
@@ -149,7 +157,7 @@
         </section>
         <aside class="second">
           <section class="lessons">
-            <h2>${spot('quill')}History</h2>
+            <h2>${spot('quill')}History<span class="history-cut" aria-hidden="true"></span></h2>
             <div class="lesson">
               <p>${escapeText(e.history)}</p>
               <div class="history-links">${historyLinks(e)}</div>

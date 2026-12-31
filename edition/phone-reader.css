@@ -1,5 +1,4 @@
-/* A pocket edition. The portrait opens the story and the smaller moving
-   impression sits next to the caption, where it has room to play. */
+/* A pocket edition. The opening print plays without needing hover. */
 .folio-chapter .turn-page { display:none }
 /* Mobile compositors can lose multiply/screen during scroll. Pocket
    landscapes have transparent paper so they also work in their own layer. */
@@ -132,47 +131,30 @@
   .folio .hero-plate .die-game .main-art { width:min(58vw,29svh);margin-bottom:14px }
   .folio .die-game #roll { min-height:46px }
   .folio .die-game .odds { font:560 17px/1.26 var(--reading) }
+  /* The full moving study opens the pocket reader. The tall portrait
+     remains the print and reduced-motion edition of the same illustration. */
   .folio .margin-print {
-    width:min(29cqw,142px);
-    grid-area:glance;
-    z-index:2;
-    justify-self:end;
-    align-self:start;
-    margin-top:calc(7cqw + 22px);
+    grid-area:picture;z-index:2;place-self:center;
+    width:min(84cqw,41svh,430px);aspect-ratio:1;
   }
-  .folio .glance,html[data-theme=dark] .folio .glance {
-    z-index:auto;
-    margin:7cqw 0 0;
-    padding:22px 0 0;
-    background:none;
-    mix-blend-mode:normal;
-    border-top:1px solid var(--rule-color);
+  html[data-motion=on] .frontispiece:not(.no-study) .hero-plate {
+    height:min(84cqw,41svh,430px);
+    --clearance:min(38cqw,19svh,196px);
   }
-  html[data-theme=dark] .folio .glance:before,.folio .glance h2:after { content:none }
+  html[data-motion=on] .frontispiece:not(.no-study) .hero-plate .full-plate,
+  .folio.no-study .margin-print,
+  html[data-motion=off] .folio .margin-print{display:none}
+  .folio .glance {
+    margin:6cqw -1cqw 0;
+    padding:clamp(24px,7.2cqw,42px) clamp(21px,7cqw,48px);
+  }
   .folio .glance h2 {
-    font:735 clamp(23px,6.5cqw,31px)/1.05 var(--display);
-    color:var(--ink);
-    letter-spacing:-.04em;
-    margin-bottom:.42em;
+    font:800 clamp(18px,5.2cqw,25px)/1.1 var(--caps);
+    margin-bottom:1em;
   }
-  .folio.frontispiece .glance :is(h2,.observation:first-child) {
-    padding-right:calc(min(29cqw,142px) + 4cqw);
-  }
-  .folio .observation:first-child { padding-left:0;min-height:0 }
-  .folio .observation:first-child dt {
-    position:absolute;
-    width:1px;
-    height:1px;
-    overflow:hidden;
-    clip-path:inset(50%);
-  }
-  .folio .observation:first-child dd {
-    font:italic 590 clamp(19px,5cqw,25px)/1.18 var(--reading);
-    text-wrap:pretty;
-  }
-  .folio.frontispiece .observation:first-child { min-height:calc(min(29cqw,142px) - 1.9em) }
   .folio .observation dt { margin-bottom:.32em }
-  .folio .glance dl { gap:20px }
+  .folio .glance dl { gap:clamp(14px,4.3cqw,24px) }
+  .folio .glance .observation { --mark:clamp(33px,10.3cqw,52px) }
   .folio .spread .second { margin-top:6cqw }
   .folio .second h2 {
     font-size:clamp(31px,8cqw,41px);
@@ -184,7 +166,7 @@
     line-height:1.36;
     letter-spacing:-.01em;
   }
-  .folio .lessons { gap:18px;padding:6cqw 0;border-color:var(--rule-color) }
+  .folio .lessons { gap:12px;padding:0 0 3cqw;border:0 }
   .folio .second .lessons h3 { font-size:clamp(21px,5.35cqw,27px);margin-bottom:.35em }
   .folio .lesson .jump {
     font:italic 720 19px/1.1 var(--reading);
@@ -204,7 +186,7 @@
     border-radius:0;
   }
   .folio .casebook .case-print {
-    width:37%;
+    width:40%;
     float:left;
     margin:0 4cqw 2cqw 0;
   }

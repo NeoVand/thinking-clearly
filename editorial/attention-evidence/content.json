@@ -1,7 +1,7 @@
 {
   "Contrast effect": {
-    "line": "What you just saw can make the next thing seem more different than it is.",
-    "idea": "An ordinary room can look huge after a cramped one. That contrast can fool you into thinking the second room is big enough for your furniture.",
+    "line": "A terrible option can make an ordinary one look unusually good.",
+    "idea": "We often judge the next thing against whatever came just before it. After a cramped studio, an ordinary room can feel huge. That comparison won’t tell you whether your sofa fits.",
     "thought": "“There’s plenty of room for our sofa.”",
     "cases": [
       [
@@ -15,7 +15,7 @@
         "A slice of lemon tart disappears bite by bite, leaving only crumbs."
       ]
     ],
-    "action": "Before you reject something that seems extreme, try it again on its own. Take a short break first so the previous option has less influence.",
+    "action": "Take a break, then try the second option on its own. If you can measure what matters, do it. Will the door swing past the arm of the sofa?",
     "limit": "If the guests will eat the caramel and the tart together, taste them that way. The contrast is part of what you’re serving.",
     "note": "In a study of scholarship interviews, candidates tended to get lower ratings if they followed a strong applicant. The difference was greatest when the two applicants had similar backgrounds.",
     "sources": [
@@ -24,7 +24,7 @@
         "https://iza.org/en/publications/dp/14799/interview-sequences-and-the-formation-of-subjective-assessments"
       ]
     ],
-    "history": "At the Gobelins tapestry works in Paris, weavers complained that their black yarn looked muddy. Chemist Michel Eugène Chevreul traced the effect to neighboring colors. In 1839 he published a book showing how placing colors side by side could change their appearance.",
+    "history": "At the Gobelins tapestry works in Paris, weavers complained that their black yarn looked muddy. Chemist Michel Eugène Chevreul traced the effect to the colors woven beside it. His 1839 book described how a color can look different when its neighbors change.",
     "historySources": [
       [
         "University of Michigan Library, Chevreul and the Gobelins weavers",
@@ -33,31 +33,31 @@
     ]
   },
   "Framing": {
-    "line": "Describing the same outcome as a success or a failure can change your choice.",
-    "idea": "A courier who delivers 95% of parcels on time also delivers 5% late. You may happily accept the first description and hesitate at the second, even though the service is identical.",
+    "line": "A change in wording can change a decision even when the facts stay the same.",
+    "idea": "A service can sound dependable when you hear how often it succeeds and risky when you hear how often it fails. You may feel differently about the offer even though the numbers tell the same story.",
     "thought": "“Five late deliveries? We can’t afford that.”",
     "cases": [
       [
         "The courier’s promise",
-        "A courier says 95% of its deliveries arrive on time. You’re ready to sign. Your partner points out that you ship a hundred parcels a week, so that rate would mean about five late deliveries each week. Now you hesitate.",
+        "A courier reports that 95% of parcels arrive on time. You’re ready to sign. Your partner reads the same figure aloud as “five late deliveries in every hundred.” Now you hesitate. Neither of you has learned anything new about the courier.",
         "A red ribbon unties itself and the parcel springs open."
       ],
       [
         "Peach season",
-        "One grower says nine peaches in ten arrive unbruised. Another says one in ten arrives bruised. You pay extra for the first basket, even though you can expect the same amount of good fruit from either grower.",
+        "Two growers sell boxes of twenty peaches. One says eighteen in each box are unbruised. The other says two in each box are bruised. You pay extra for the first box. Both have eighteen good peaches.",
         "Peaches tumble into a wicker basket until it overflows."
       ]
     ],
     "action": "Put both offers in the same words. For the quantity you plan to buy, count how many successes and how many failures each offer implies.",
     "limit": "If you deliver flowers for weddings, a late shipment can ruin an entire order. Once you know the numbers, it makes sense to give the cost of a failure special attention.",
-    "note": "In an experiment, people rated ground beef more favorably when its label described how lean it was instead of how much fat it contained. The wording had less influence after people tasted the beef.",
+    "note": "In a study of ground beef, people rated a product labeled “75% lean” more favorably than one labeled “25% fat.” The labels described the same proportions. The wording mattered less after people tasted the beef.",
     "sources": [
       [
         "Levin & Gaeth (1988), framing product information",
         "https://doi.org/10.1086/209174"
       ]
     ],
-    "history": "In 1981, Amos Tversky and Daniel Kahneman asked people to imagine an outbreak threatening 600 lives. Most preferred a certain outcome when it meant 200 people would live. When the same outcome meant 400 would die, most preferred to take a chance.",
+    "history": "In 1981, Amos Tversky and Daniel Kahneman described a choice between a sure outcome and a gamble in an outbreak threatening 600 lives. Most people chose the sure outcome when told it would save 200. When another group heard that 400 would die, most chose the gamble.",
     "historySources": [
       [
         "Tversky & Kahneman (1981), framing decisions",
@@ -67,7 +67,7 @@
   },
   "First and last impressions": {
     "line": "We often remember the start and end of a list better than the middle.",
-    "idea": "Right after you’ve heard a series of pitches, the first and last may be easiest to recall. A useful idea from the middle can lose out simply because no one remembers who proposed it.",
+    "idea": "You hear six pitches. Minutes later you can still quote the first and last, while the ones in between are a blur. The easiest pitches to remember can end up on the shortlist by default.",
     "thought": "“Who was the third candidate again?”",
     "cases": [
       [
@@ -77,20 +77,20 @@
       ],
       [
         "Six little bottles",
-        "You try six perfumes. The first smells of roses and the last smells smoky. You want the one that reminded you of your grandmother’s garden. You can’t remember which of the four middle bottles it came from.",
+        "You try six perfumes. The first smells of roses, the last of woodsmoke. You want the one that reminded you of your grandmother’s garden. Was it the second bottle or the fifth?",
         "A puff of perfume drifts from a bottle with a red squeeze bulb."
       ]
     ],
     "action": "Give each option a score and jot down one reason as soon as you see it. Compare your notes when you’ve finished.",
     "limit": "If you’re giving a short talk, the beginning and end are good places to put the message you most want people to remember.",
-    "note": "In experiments with lists of words presented close together, people often recalled the first and last words best. When researchers spaced the words an hour apart, that advantage weakened, especially for the last words.",
+    "note": "The pace matters. People often recall the last few words especially well when they hear a list in quick succession. In experiments with one word per hour, the advantage for the last few words was much weaker when people could recall them in any order.",
     "sources": [
       [
         "Cortis Mack et al. (2017), timing and recall",
         "https://repository.essex.ac.uk/20096/1/1-s2.0-S0749596X17300554-main.pdf"
       ]
     ],
-    "history": "In the 1870s, Francis Nipher noticed that when he wrote down numbers read aloud, he made more mistakes in the middle than at either end. In 1962, Bennet Murdock showed a similar pattern for lists of words people could recall in any order.",
+    "history": "In the 1870s, physicist Francis Nipher studied mistakes in remembering six-digit numbers. He made more errors in the middle than at the ends. In 1962, psychologist Bennet Murdock reported a similar pattern when people recalled lists of words in any order.",
     "historySources": [
       [
         "Stigler (1978), Nipher’s early memory experiments",
@@ -104,7 +104,7 @@
   },
   "Salience": {
     "line": "The thing that catches your eye can seem more important than it is.",
-    "idea": "A loud complaint or a bright warning draws attention. If you take that as a sign of importance, you may spend hours fixing a small problem while a much bigger one goes unnoticed.",
+    "idea": "One angry voice can drown out dozens of quieter requests. The mistake is to let the loudest complaint set the day’s priorities before you know what else has gone wrong.",
     "thought": "“Everyone’s talking about the logo. We have to change it.”",
     "cases": [
       [
@@ -114,13 +114,13 @@
       ],
       [
         "Tea for twelve",
-        "You spot a chip in a teacup and spend ten minutes negotiating a discount on a tea set for twelve. At home you count the pieces. You saved six dollars on the chipped cup and now need to buy four missing saucers.",
+        "You spend ten minutes negotiating a discount for a chip in one teacup. You save six dollars on the set for twelve. At home you count the saucers. Eight.",
         "A floral cup tips over and spills tea across its saucer."
       ]
     ],
-    "action": "Before fixing the problem that stands out, list the other problems. Compare how often each happens, how much harm it causes and how urgently you need to act.",
+    "action": "Read a sample of the quieter complaints before you decide what comes first. For each problem, ask how many people it affects, how badly and how soon you need to act.",
     "limit": "One report of a kettle catching fire can justify taking it off the shelf while you investigate. A serious risk can matter even if you’ve heard about it only once.",
-    "note": "Researchers changed how much an organic label stood out on three types of food packaging. People looked more at labels that stood out, and the change also influenced which products they chose.",
+    "note": "Researchers changed the size and visibility of the Danish organic logo on food packages. A larger, more conspicuous label attracted more attention and affected which products people chose. The label could draw the eye without the food itself changing.",
     "sources": [
       [
         "Peschel, Orquin & Mueller Loose (2019), labels and food choice",
@@ -141,7 +141,7 @@
   },
   "Inattentional blindness": {
     "line": "Focusing on one task can make you miss something in plain sight.",
-    "idea": "You can be looking straight at a scene and still miss an unexpected event. If you’re busy counting, checking or searching for one thing, you may notice very little else.",
+    "idea": "You can look right at a scene and miss something unexpected. Counting, searching or checking one detail takes attention that might otherwise go to whatever else is happening.",
     "thought": "“I watched the whole thing. How did I miss the dog?”",
     "cases": [
       [
@@ -151,12 +151,12 @@
       ],
       [
         "A familiar face",
-        "You scan the park benches for your friend’s red hat. She calls to ask if her bike is still there. You’re about to say no because you just looked. When you look for a bike, you see it chained to the nearest bench.",
+        "You scan the park benches for your friend’s red hat. She calls to ask if she left her bike there. You almost say no. Then you look again, this time for a bike. It’s chained to the nearest bench.",
         "A red bicycle rolls up to a park bench."
       ]
     ],
     "action": "After a focused check, take a second look with a different goal. If someone asks about a detail you weren’t looking for, check it directly before answering.",
-    "limit": "If all you need is a count of the dancer’s turns, concentrating on the dancer is useful. The count tells you little about what else happened onstage.",
+    "limit": "You may have counted every turn correctly. That makes you a good witness to the dancing, but it tells us little about what else you noticed onstage.",
     "note": "In a study by Simons and Chabris, viewers counted basketball passes on film. Some missed a person in a gorilla suit walking through the game. How often viewers noticed the visitor depended partly on the counting task.",
     "sources": [
       [
@@ -164,7 +164,7 @@
         "https://pubmed.ncbi.nlm.nih.gov/10694957/"
       ]
     ],
-    "history": "In 1979, Ulric Neisser described a film in which people tracking a ball often missed a woman walking through the game with an open umbrella. Arien Mack and Irvin Rock popularized the name “inattentional blindness” in their 1998 book of that title.",
+    "history": "In 1979, Ulric Neisser described viewers who tracked a ball on film and missed a woman walking through the game with an open umbrella. Arien Mack and Irvin Rock explored similar gaps in perception in their 1998 book Inattentional Blindness.",
     "historySources": [
       [
         "Simons (2010), Neisser’s umbrella demonstration",
@@ -178,7 +178,7 @@
   },
   "Missing signals": {
     "line": "We can miss a useful clue when something we expected doesn’t happen.",
-    "idea": "An empty inbox might mean your customers are happy. If the usual delivery questions have also stopped, the silence could be a sign that messages aren’t getting through.",
+    "idea": "It’s easy to welcome a week without complaints. Would you also notice that the usual delivery questions had stopped? If both disappear at once, the empty inbox may tell you more about your contact form than your customer service.",
     "thought": "“No complaints this week. We must be doing something right.”",
     "cases": [
       [
@@ -188,11 +188,11 @@
       ],
       [
         "The long rehearsal",
-        "You’ll stop violin practice when the cuckoo clock strikes six. You’ve played the concerto twice and still haven’t heard the bird. It’s seven thirty. The clock stopped at a quarter to five.",
+        "You plan to stop violin practice when the cuckoo clock strikes six. You’ve played the concerto twice and still haven’t heard the bird. Your phone says half past seven. The clock stopped at a quarter to five.",
         "A blue bird pops out of a wooden cuckoo clock."
       ]
     ],
-    "action": "If a message you normally get stops coming, test the route it takes. For example, send yourself a question through the same form your customers use.",
+    "action": "List a signal you would normally expect even on a good day. If it’s missing too, test the system. Send a question through your own contact form.",
     "limit": "If orders are steady, the contact form works and the usual delivery questions are coming in, fewer complaints could be a real sign of better service.",
     "note": "In a learning experiment, people found it harder to spot a pattern when the absence of a clue mattered. Asking them to consider what was missing reduced that difference.",
     "sources": [
@@ -201,7 +201,7 @@
         "https://pubmed.ncbi.nlm.nih.gov/24984818/"
       ]
     ],
-    "history": "In 1967, Sainsbury and Jenkins described a puzzle in animal learning. Pigeons learned faster when a distinctive mark meant a reward than when the missing mark meant a reward. In 1980, Newman, Wolff and Hearst reported a similar pattern in college students.",
+    "history": "In the 1960s, Sainsbury and Jenkins found that pigeons learned faster when a distinctive mark meant a reward than when its absence meant a reward. In 1980, Newman, Wolff and Hearst reported a similar pattern in college students.",
     "historySources": [
       [
         "Tufts University, the feature-positive effect",
@@ -215,7 +215,7 @@
   },
   "Availability heuristic": {
     "line": "We judge how often something happens by how easily we can recall it.",
-    "idea": "A frightening experience may come to mind much faster than dozens of ordinary ones. That can make the frightening event seem more common than it really is.",
+    "idea": "The easier an event is to bring to mind, the more common it can seem. A vivid story about one disastrous stay may come to you faster than the memory of twenty uneventful nights in hotels.",
     "thought": "“I keep hearing about bedbugs. They must be everywhere.”",
     "cases": [
       [
@@ -225,20 +225,20 @@
       ],
       [
         "The long walk",
-        "A broken chain once left you pushing a bike six miles home. You remember that walk as you make room for a spare chain by leaving your patch kit behind. Your repair log shows one broken chain and five flat tires.",
+        "A broken chain once left you pushing your bike six miles home. The memory persuades you to pack a spare chain instead of a tire patch kit. Then you check last year’s repair log. One snapped chain, five flats.",
         "A bicycle chain snaps, scattering broken links."
       ]
     ],
     "action": "Check a record that includes ordinary days. Count how often each problem actually happened over the same period before you decide which one to prepare for.",
     "limit": "If you make the same trip every day and remember routine trips as well as the delays, your first guess about a typical journey may be quite good.",
-    "note": "People heard lists of men’s and women’s names. One group had more famous names but one fewer name overall. People remembered the famous names more easily, and most thought the group with more celebrities was larger.",
+    "note": "In one experiment, a list included 19 famous women and 20 less famous men. Other lists reversed the roles. People more easily recalled the famous names and often judged the group with the celebrities to be larger.",
     "sources": [
       [
         "Tversky & Kahneman (1973), estimating frequency from memory",
         "https://www.sciencedirect.com/science/article/pii/0010028573900339"
       ]
     ],
-    "history": "In 1973, Amos Tversky and Daniel Kahneman described a shortcut they called availability. People found it easier to think of words starting with certain letters than words with those letters in third place. That ease could mislead them about which position was more common.",
+    "history": "In 1973, Amos Tversky and Daniel Kahneman described a shortcut they called availability. Is K more common at the start of a word or in third place? Many people picked the start. In the word count the researchers used, the third position was more common.",
     "historySources": [
       [
         "Tversky & Kahneman (1973), judging frequency from memory",
@@ -252,7 +252,7 @@
   },
   "The identifiable victim": {
     "line": "We may give more help to someone whose face or story we know.",
-    "idea": "Seeing one person in trouble can make us eager to act. When help is limited, that can leave someone in greater need waiting just because we know less about them.",
+    "idea": "One child’s name and photograph can make a need feel urgent. A child with the same need can slip down the waiting list simply because all you know about them is a number on a form.",
     "thought": "“Can we get that boy a coat today?”",
     "cases": [
       [
@@ -262,20 +262,20 @@
       ],
       [
         "Meet Pickle",
-        "The shelter posts a photo of Pickle with a bandaged paw. You ask the shelter to spend your entire gift on him. Three puppies with injuries just as painful are still waiting for someone to take their pictures.",
+        "Pickle looks up from the shelter’s appeal, one bandaged paw in the air. You ask the shelter to spend your entire gift on him. Three other puppies need treatment just as much. Nobody’s taken their pictures yet.",
         "A puppy sits up and offers a bandaged paw."
       ]
     ],
-    "action": "Choose a priority, such as who needs care most urgently. Compare everyone’s needs using that same rule before deciding which request to fund.",
+    "action": "Decide what matters most before looking at the appeals. If it’s urgency, ask how long each person can wait. Would a missing photograph change your answer?",
     "limit": "A photo can give you information that a form left out. Seeing where a child’s sleeves end can help you work out how much bigger the next coat should be.",
-    "note": "Across 41 studies, identifying the person in need led to a small increase in help on average. The effect was clearer in some types of appeals, including those featuring a single child.",
+    "note": "A review of 41 studies found that identifying someone in need increased help only slightly on average. The effect was clearer in some situations, including appeals for a single child. A name or photograph doesn’t guarantee a larger gift.",
     "sources": [
       [
         "Lee & Feeley (2016), review of the identifiable victim effect",
         "https://www.tandfonline.com/doi/full/10.1080/15534510.2016.1216891"
       ]
     ],
-    "history": "In 1968, economist Thomas Schelling asked why a plea for one little girl’s operation might draw so many donations. He contrasted helping a person whose identity we know with paying to prevent deaths when we don’t yet know who will be saved.",
+    "history": "In 1968, economist Thomas Schelling imagined donations pouring in for one little girl’s operation. Would people be as willing to pay for a safety measure that could save a life if nobody yet knew whose life it would be?",
     "historySources": [
       [
         "Medical Decision Making, Schelling’s distinction between identified and statistical lives",
@@ -285,7 +285,7 @@
   },
   "News as a sample": {
     "line": "Unusual events get more news coverage, so they can seem more common.",
-    "idea": "Reporters choose stories worth telling. An event that makes the front page every time it happens may still cost you less time or money than an everyday problem that rarely makes the news.",
+    "idea": "A canceled train makes the paper. Ten minutes lost at the same signal every morning rarely does. Counting headlines can mislead you about how often problems happen and how much time they cost.",
     "thought": "“Two cancellations in the paper. That must be why I’m always late.”",
     "cases": [
       [
@@ -295,20 +295,20 @@
       ],
       [
         "Rough water",
-        "The sailing club newsletter puts torn sails on the cover whenever there’s a storm. You vote to buy spare sails. Then you read the repair log. Most of the boats sitting idle are waiting for new ropes.",
+        "The sailing club newsletter puts torn sails on the cover after every storm. You vote to stock spare sails. Then you check the log. Boats spend two days a season waiting for sails and thirty waiting for new ropes.",
         "A sail tears as a red boat pitches through heavy seas."
       ]
     ],
     "action": "Find a record that includes ordinary days. Compare the total time or money lost to each problem over the same period before deciding what to fix first.",
     "limit": "If you need to know which problems passengers have heard about, news coverage can help. To find out how often trains actually run late, check the arrival records.",
-    "note": "Researchers compared a year of US news coverage with records of deaths. Some causes received far more coverage than their share of deaths would suggest. The comparison alone can’t tell us what readers believed.",
+    "note": "In a study of US print news, motor vehicle deaths received far more coverage than their share of deaths, while heart disease received much less. The study measured what readers were shown. It couldn’t establish how they interpreted it.",
     "sources": [
       [
         "Frost et al. (1997), comparing news coverage with public records",
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC1381061/"
       ]
     ],
-    "history": "In Public Opinion (1922), Walter Lippmann argued that reporting individual events leaves readers with only part of the picture. In 1979, Barbara Combs and Paul Slovic measured one such gap. Two US newspapers gave violent deaths far more coverage than their frequency would suggest.",
+    "history": "In Public Opinion (1922), Walter Lippmann drew a distinction between reporting events and explaining how they fit together. In 1979, Barbara Combs and Paul Slovic found a striking gap. Two US newspapers gave violent deaths far more space than their frequency would suggest.",
     "historySources": [
       [
         "Lippmann (1922), Public Opinion, chapter XXIV",
@@ -322,7 +322,7 @@
   },
   "Novelty": {
     "line": "The excitement of trying something new can make us overrate its lasting value.",
-    "idea": "An unfamiliar feature can feel worth paying for during a demonstration. Once the excitement wears off, you might rarely use it.",
+    "idea": "The first time you try a feature, much of the pleasure may come from discovering it. When you decide what it’s worth, it’s easy to count that first thrill as a benefit you’ll get every day.",
     "thought": "“I’d love a scale that sends every measurement to my phone.”",
     "cases": [
       [
@@ -332,11 +332,11 @@
       ],
       [
         "The fern upgrade",
-        "You try all seven spray settings on the watering can in the shop. At home, your whole garden is one fern on the windowsill. You keep watering it from a saucer.",
+        "In the shop, you try all seven spray settings on a new watering can. A month later the can is in the cupboard. Your whole garden is one fern, and you still water it from a saucer.",
         "A potted fern spreads its fronds as a watering can pours."
       ]
     ],
-    "action": "Before buying an upgrade, try it during your normal routine. Give the excitement time to wear off, then check which features you still use.",
+    "action": "Try the upgrade during an ordinary week. If you can borrow it for a month, count which features you use in the last week. Would you still pay extra for them?",
     "limit": "Trying something unfamiliar can be fun in its own right. A low-cost trial can also reveal a useful feature you’d never have thought to look for.",
     "note": "In a laboratory experiment, people favored unfamiliar options even when being new gave no clue about the reward. In daily life, a new product may also have genuine advantages.",
     "sources": [
@@ -345,7 +345,7 @@
         "https://pubmed.ncbi.nlm.nih.gov/18579085/"
       ]
     ],
-    "history": "In 1970, Daniel Berlyne studied how people rated colored shapes as they became familiar. Simple shapes tended to lose their appeal faster than complex ones. In 2015, Yun Jie and Ye Li reported that shoppers would pay more for newer products even when quality was identical.",
+    "history": "In 1970, Daniel Berlyne reported that the appeal of simple colored shapes faded faster with repetition than that of complex ones. In 2015, Yun Jie and Ye Li found that people said they would pay more for newer products even when quality was identical.",
     "historySources": [
       [
         "Berlyne (1970), novelty and the appeal of shapes",
@@ -358,8 +358,8 @@
     ]
   },
   "Affect heuristic": {
-    "line": "When we like something, we may overestimate its benefits and overlook risks.",
-    "idea": "A beautiful view can make a house feel like a good investment. That feeling can influence how seriously you take a crack in the wall, even though the view tells you nothing about the repair bill.",
+    "line": "What we like can look safer. What we dislike can look riskier.",
+    "idea": "A lovely view can make a crack in the wall seem less serious. A gloomy room can make the same crack look alarming. Your feelings about the house have changed. What have you learned about the repair bill?",
     "thought": "“I love this house. That crack is probably nothing.”",
     "cases": [
       [
@@ -373,9 +373,9 @@
         "A red and white parachute billows open above a skydiver."
       ]
     ],
-    "action": "Write down the risk you’re worried about before the sales pitch. If you feel safer afterward, identify the new fact that changes the risk. If you can’t, check the risk directly.",
+    "action": "Write down the risk before the sales pitch. If you feel safer afterward, ask what you learned about that risk. A beautiful skydiving film can’t tell you when someone last checked the equipment.",
     "limit": "Enjoying an orchard can be a good reason to pay more for a house. You can include that pleasure in your decision and still ask an inspector about the crack.",
-    "note": "In a study of how people judge risks and benefits, people who saw large benefits often judged the risks to be small. The pattern was stronger under time pressure. An activity can have both large benefits and substantial risks.",
+    "note": "When people rated activities under time pressure, the ones they saw as especially beneficial tended to look safer too. That link was weaker when people had more time. A choice can offer large benefits and still carry substantial risks.",
     "sources": [
       [
         "Finucane et al. (2000), feelings and perceived risk",
@@ -395,8 +395,8 @@
     ]
   },
   "The professional lens": {
-    "line": "Expertise can steer us toward familiar solutions and hide other causes.",
-    "idea": "When something goes wrong, you often look first for a problem you know how to fix. If you design signs, you might redesign a perfectly good sign before checking whether people can see it.",
+    "line": "A familiar solution can keep us from seeing a simpler one.",
+    "idea": "A sign designer might redraw an arrow before checking whether anyone can see the sign. Practice makes a familiar solution come to mind quickly. It can also make other explanations harder to see.",
     "thought": "“We need a bigger arrow.”",
     "cases": [
       [
@@ -406,11 +406,11 @@
       ],
       [
         "The mysterious buzz",
-        "You repair violins for a living. When yours starts buzzing during rehearsal, you check it for a loose seam. The pianist asks you to take off your necklace. The buzzing stops. The pendant was touching the violin.",
+        "You repair violins. When yours starts buzzing during rehearsal, you check every seam. At the pianist’s suggestion, you take off your necklace and play the same passage. The buzz is gone. The pendant had been touching the violin.",
         "A musician draws a bow across a red violin."
       ]
     ],
-    "action": "Before using your usual fix, name one possible cause outside your specialty. Change just that one thing and see whether the problem goes away.",
+    "action": "Name a cause outside your specialty and change just that one thing. Take off the necklace and play the same passage. If the buzz stops, put the necklace back on and try again.",
     "limit": "If the hedge is low, visitors can see the sign and the arrow points at the loading dock, your sign design skills are exactly what’s needed.",
     "note": "Chess experts searching for a better move kept looking back at squares involved in their first solution. Their eye movements showed how a familiar answer could keep directing their attention even as they searched for alternatives.",
     "sources": [
@@ -419,7 +419,7 @@
         "https://pubmed.ncbi.nlm.nih.gov/18565505/"
       ]
     ],
-    "history": "In 1942, Abraham Luchins gave people a series of puzzles involving water jars. After several puzzles that required the same calculation, many kept using it even when a simpler solution became available. Success with one method could make another harder to see.",
+    "history": "In 1942, psychologist Abraham Luchins asked people to measure water using jars of different sizes. After several puzzles that called for the same calculation, many went on using it even when a shorter solution was available.",
     "historySources": [
       [
         "British Journal of General Practice, Luchins and the water jars",
@@ -429,12 +429,12 @@
   },
   "When to slow down": {
     "line": "Slow checks can catch errors but can also disrupt a well-practiced skill.",
-    "idea": "Pausing to check a calculation can save you money. During a familiar performance, consciously directing every movement can interfere with a skill you usually carry out smoothly.",
+    "idea": "A pause can help when you’re comparing prices or checking a calculation. But once you know a piano piece by heart, checking where to put each finger as you play can break your rhythm.",
     "thought": "“Wait, which finger goes first?”",
     "cases": [
       [
         "The audition",
-        "At home you can play the opening bars of a piano piece while holding a conversation. At the audition you start thinking about where each finger should go. You miss the first chord.",
+        "At home you can play the opening bars of a piano piece while chatting. At the audition, you start asking yourself exactly where each finger should land. You miss the first chord.",
         "A grand piano opens and a ripple runs along the keys."
       ],
       [
@@ -443,9 +443,9 @@
         "Olive oil pours from a round jug into a tall bottle."
       ]
     ],
-    "action": "When a price looks low, pause and compare the cost per liter or kilogram. When you perform a familiar piano piece, focus on how the music sounds as a whole.",
+    "action": "For a purchase, slow down long enough to compare prices for the same quantity. For a piece you know by heart, try listening to the phrase you’re playing instead of naming each finger movement.",
     "limit": "If you’re still learning a chord, paying attention to one finger at a time can help. What works in practice may change as the movement becomes familiar.",
-    "note": "In sports drills, paying attention to individual movements helped beginners and sometimes hindered skilled players. In separate reasoning experiments, people sometimes began to choose a tempting wrong answer before arriving at the right one.",
+    "note": "In a soccer drill, focusing on foot movements helped beginners. Skilled players also benefited when using their weaker foot, but did worse with their stronger one. In a different kind of task, people solving reasoning puzzles sometimes corrected a tempting first response.",
     "sources": [
       [
         "Beilock et al. (2002), attention and practiced movement",
@@ -456,7 +456,7 @@
         "https://pubmed.ncbi.nlm.nih.gov/26896724/"
       ]
     ],
-    "history": "In 1890, William James described how practice lets a pianist play while thinking about something else. In 2001, Sian Beilock and Thomas Carr found that skilled golfers recalled surprisingly little about individual putts. They suggested that experts can perform without consciously directing every movement.",
+    "history": "In 1890, William James described how a pianist could play while thinking about something else. In 2001, Sian Beilock and Thomas Carr found that expert golfers recalled surprisingly little about individual putts. They suggested that experts needn’t consciously direct every movement.",
     "historySources": [
       [
         "James (1890), the role of habit",
@@ -470,12 +470,12 @@
   },
   "Decision fatigue": {
     "line": "After many demanding choices, we may accept the easiest option without checking.",
-    "idea": "Each decision takes attention. By the end of a long shopping trip, you might accept whatever the salesperson suggests, even on an expensive purchase you’d usually consider carefully.",
+    "idea": "After a string of difficult choices, “whatever you recommend” can sound wonderfully reasonable. That’s worth noticing if the next item is the most expensive one on your list.",
     "thought": "“Fine. Let’s just get the one in the picture.”",
     "cases": [
       [
         "The last appliance",
-        "You’ve chosen the kitchen tiles, taps and handles. By the time you get to the oven, you’re ready to accept the one in the drawing. On Sunday you discover that your favorite roasting pan sticks out by an inch.",
+        "You’ve chosen the tiles, taps and handles. When the designer asks about the oven, you point to the one in the drawing. On Sunday you find out that your favorite roasting pan sticks out by an inch.",
         "A steaming roast slides out of an oven in a red pan."
       ],
       [
@@ -484,16 +484,16 @@
         "Red boots with wool cuffs splash through slush."
       ]
     ],
-    "action": "Make important choices early. If you’re tired and ready to accept anything, keep your shortlist and come back after a break to check which option fits your needs.",
+    "action": "Decide which purchases deserve a careful check. If you catch yourself saying “anything will do” about one of them, keep your shortlist and come back later with the measurements you need.",
     "limit": "A drawer handle that takes five minutes to replace may deserve a quick decision. Save your attention for choices that are expensive or difficult to undo.",
-    "note": "In studies of people choosing features for suits and cars, putting complex choices first made customers more likely to accept some preselected options later. The order changed decisions. That alone doesn’t tell us how tired any buyer felt.",
+    "note": "When shoppers chose features for suits and cars, the order of the choices affected how often they accepted a suggested option. The study measured what shoppers bought. It can’t tell us how tired they felt or how many decisions someone can make in a day.",
     "sources": [
       [
         "Levav et al. (2010), the order of choices in a purchase",
         "https://business.columbia.edu/faculty/research/order-product-customization-decisions-evidence-field-experiments"
       ]
     ],
-    "history": "In 2008, Kathleen Vohs and colleagues reported that people who made many choices gave up sooner on later tasks than people who simply considered the options. In 2021, a study across 36 laboratories found no clear support in its main analysis for the broader theory that self-control gets depleted.",
+    "history": "In 2008, Kathleen Vohs and colleagues found that people who made many choices gave up sooner on later tasks than people who considered the same options. In 2021, a study across 36 labs tested a broader theory. Its main analysis found no clear evidence that exercising self-control weakened it on the next task.",
     "historySources": [
       [
         "Vohs and colleagues (2008), repeated choices and persistence",
@@ -507,7 +507,7 @@
   },
   "Survivorship bias": {
     "line": "Studying only successes can make a common habit look like the key to success.",
-    "idea": "If all the thriving businesses you know use the same strategy, it’s tempting to copy it. To judge how well it works, find out how many businesses tried it and failed.",
+    "idea": "The bakeries still in business all sell sourdough. Did that help them survive? If the shops that closed sold it too, looking only at the survivors could lead you to copy a habit that made no difference.",
     "thought": "“Every successful bakery here sells sourdough. We should too.”",
     "cases": [
       [
@@ -521,16 +521,16 @@
         "A black case opens to reveal a guitar nestled in red velvet."
       ]
     ],
-    "action": "Start with everyone who tried, including those who stopped. Compare the share who succeeded among people who used the strategy with the share who succeeded among those who didn’t.",
+    "action": "Look for the missing bakeries. Of all the shops that sold sourdough, what share stayed open? Compare that with the share among shops that didn’t sell it.",
     "limit": "If you’re looking for a good loaf to buy today, visiting only bakeries that are still open makes perfect sense.",
-    "note": "Denrell used a model of business survival to show how risky practices can look profitable among surviving firms even when they offer no advantage overall. The result depends on which firms disappear from view.",
+    "note": "Jerker Denrell showed how a risky strategy can look profitable if the firms it ruined disappear from the sample. Even a practice with no overall benefit could look like the secret to success.",
     "sources": [
       [
         "Denrell (2003), what surviving businesses can teach us",
         "https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management"
       ]
     ],
-    "history": "Around 45 BCE, Cicero told of a skeptic looking at pictures of sailors who had survived storms. Where were the pictures of the people who drowned? In 1943, Abraham Wald faced a similar gap when he estimated how vulnerable aircraft were by studying only planes that returned.",
+    "history": "Around 45 BCE, Cicero told how a friend showed Diagoras pictures of sailors whose vows to the gods seemed to have saved them in a storm. Where were the pictures of those who drowned? In 1943, Abraham Wald faced a similar problem with damage reports from planes that made it home.",
     "historySources": [
       [
         "Cicero, On the Nature of the Gods, book III",
@@ -544,7 +544,7 @@
   },
   "Selection into a program": {
     "line": "A course can get credit for skills its students had before enrolling.",
-    "idea": "Selective programs often admit people who already perform well. Impressive work at graduation tells you what the students can do, but you need a comparison to tell how much the program helped.",
+    "idea": "A school can turn out excellent painters simply by admitting excellent painters. To judge the teaching, you need to know how much students improved and how far they might have come elsewhere.",
     "thought": "“Look what they learned in just one week!”",
     "cases": [
       [
@@ -554,11 +554,11 @@
       ],
       [
         "Prize slippers",
-        "Several medal winners wear the same brand of ballet slippers. Before buying a pair, you check the company’s sponsorship program. A dancer gets free slippers after winning a national medal. The prize came first.",
+        "The dancers in red slippers all have scholarships, and every one has won a medal. You credit the extra coaching. Then you read the rules for the scholarship. Only medalists can apply.",
         "A dancer rises onto tiptoe and leaps, red ribbons flying."
       ]
     ],
-    "action": "Ask what students could do before the course. Compare their progress with the progress of equally skilled applicants who didn’t get a place.",
+    "action": "Ask to see work from before and after the course. If places went by lottery, compare the progress of applicants who won a place with those who didn’t.",
     "limit": "If your goal is for your child to paint alongside accomplished young artists, the quality of the work required for admission is useful information.",
     "note": "Researchers compared pupils just above and below entrance exam cutoffs in Boston and New York. With some exceptions, they found little overall gain in test scores for students near those cutoffs. The comparison tells us less about students far above them.",
     "sources": [
@@ -567,7 +567,7 @@
         "https://www.nber.org/papers/w17264"
       ]
     ],
-    "history": "In 1979, economist James Heckman explained how the way people enter a study can distort its results. In 1986, Robert LaLonde showed what that meant for job training. Many estimates of its effect on earnings missed the result of a randomized experiment.",
+    "history": "In 1979, economist James Heckman showed how the way people enter a sample can distort an estimate. In 1986, Robert LaLonde compared estimates of how much a training program raised earnings. Many were wide of the mark when he checked them against a randomized trial.",
     "historySources": [
       [
         "Heckman (1979), sample selection bias",
@@ -581,12 +581,12 @@
   },
   "Sampling bias": {
     "line": "Who gets included in a survey can distort what the results tell us.",
-    "idea": "If the people you ask have different experiences from those you leave out, the answers can be misleading. Asking more people from the same narrow group won’t close that gap.",
+    "idea": "A survey can tell you a great deal about the people who answered and very little about everyone else. A million replies won’t fix the problem if a whole group is missing and would answer differently.",
     "thought": "“We asked everyone who came in.”",
     "cases": [
       [
         "The library vote",
-        "A library asks lunchtime visitors if it should stay open later than five. Hardly anyone sees a need. The people who finish work at six never got a chance to answer.",
+        "At noon the librarian asks everyone in the building whether the library should stay open past five. Almost everyone says no. The people who can only come after work have yet to cast a vote.",
         "Books drop one by one onto a growing stack."
       ],
       [
@@ -597,14 +597,14 @@
     ],
     "action": "Name the people the decision will affect. Ask who had no chance to take part in the survey, then choose another place or time to reach them.",
     "limit": "If the library wants music suggestions for a lunchtime event, the people who already visit at noon are a good group to ask.",
-    "note": "Survey researchers call it “undercoverage” when some of the people a survey aims to describe have no chance of being included. The results can be distorted if those people would answer differently from the people reached.",
+    "note": "A survey can miss people in two ways. Some never get an invitation. Others receive one but don’t reply. Either gap can distort the result if the missing people would have answered differently.",
     "sources": [
       [
         "Statistics Canada, coverage and other survey errors",
         "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch6/nse-endae/5214806-eng.htm"
       ]
     ],
-    "history": "In 1895, Norwegian statistician Anders Kiaer argued that a carefully chosen sample could represent a whole population. The Literary Digest showed the danger of relying on size alone in 1936. Despite 2.4 million replies, its poll drew on a narrow mailing list and predicted the wrong presidential winner.",
+    "history": "In 1895, Norwegian statistician Anders Kiaer argued that a well-chosen sample could represent a population. In 1936, the Literary Digest collected about 2.4 million replies and wrongly predicted Alf Landon would beat Franklin Roosevelt. Part of the problem was who chose to mail the ballots back.",
     "historySources": [
       [
         "Statistics Canada, the representative method",
@@ -621,13 +621,13 @@
     ]
   },
   "Switching groups in a trial": {
-    "line": "Comparing groups after people switch can make a program look better than it is.",
-    "idea": "If struggling students leave one class for another, the first class may look stronger even if no one improved. To judge the effect of offering each class, compare students according to their original assignments.",
+    "line": "When people switch groups, one group can look better even if nobody improves.",
+    "idea": "A lottery can give two classes a fair mix of beginners and experts. If beginners then leave one class for the other, the first may look better even if no one learned a thing.",
     "thought": "“The runners who trained on hills finished fastest. Let’s all do that.”",
     "cases": [
       [
         "Hill practice",
-        "A coach draws names to assign runners to hills or the track. The runners who find hills hardest switch to the track. The hill group wins on race day, partly because the slower runners have moved to the other group.",
+        "A coach draws lots to assign runners to hills or the track. Several slower runners switch from hills to the track. On race day the hill group has the faster average time. Was it the hills, or who stayed?",
         "Red running shoes jog along a path through the hills."
       ],
       [
@@ -636,7 +636,7 @@
         "A ball of red yarn rolls up to a pair of knitting needles."
       ]
     ],
-    "action": "To compare the original offers, include each person in the group they were first assigned to. Keep collecting results from people who switch or drop out.",
+    "action": "To judge the original offer, keep each runner’s time with the group they drew. Follow up with runners who switched or stopped training, too.",
     "limit": "When buying yarn for tomorrow’s class, count the people who will actually be there. Students who switched from video lessons will need yarn too.",
     "note": "Comparing groups as originally assigned helps estimate the effect of offering each program. Estimating the effect of completing a program requires additional assumptions, especially when the reasons for switching are tied to how well people are doing.",
     "sources": [
@@ -645,7 +645,7 @@
         "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08"
       ]
     ],
-    "history": "In 1941, Joseph Bell described how he kept children in their originally assigned groups when analyzing a vaccine trial, even if they didn’t receive the assigned treatment. In 1961, Austin Bradford Hill used the phrase “intention to treat” for this way of preserving a fair comparison.",
+    "history": "In 1941, Joseph Bell reported on a whooping cough vaccine trial. He kept children in their assigned groups for comparison, even if they never received the assigned treatment. In 1961, Austin Bradford Hill called this the “intention-to-treat” principle.",
     "historySources": [
       [
         "James Lind Library, Bell’s 1941 comparison",
@@ -659,17 +659,17 @@
   },
   "Cherry-picking": {
     "line": "Showing only favorable results can make a poor record look good.",
-    "idea": "Every number on a chart can be accurate while the chart itself misleads you. Someone who chooses the dates after seeing the results can leave out the months that would change your conclusion.",
+    "idea": "The numbers can all be genuine. By choosing only dates, attempts or measurements that favor a conclusion, someone can make an ordinary result look remarkable.",
     "thought": "“Let’s start the chart on our slowest day.”",
     "cases": [
       [
         "Grand reopening",
-        "A café owner tells a buyer that sales doubled after the renovation. The chart starts when scaffolding blocked the door. An extra month of records shows that sales have simply returned to their previous level.",
+        "A café owner shows a buyer a chart of sales doubling after a renovation. The chart starts the week scaffolding blocked the door. The buyer asks to see the month before that. Sales have simply returned to normal.",
         "Scaffolding goes up across a café entrance."
       ],
       [
         "A perfect round",
-        "You shoot ten rounds at archery practice and send your coach a photo of your best round. She moves you up a class based on three perfect shots. The other nine rounds, including the one where you missed the target altogether, stay on your phone.",
+        "You shoot ten rounds of three arrows each. You text your coach a photo of the one round with three bull’s-eyes. She moves you up a class. The other nine photos stay on your phone.",
         "Three arrows land together at the center of a target."
       ]
     ],
@@ -682,7 +682,7 @@
         "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-08"
       ]
     ],
-    "history": "In 1620, Francis Bacon described how people remember predictions that come true and ignore failures. In 1830, Charles Babbage described a deliberate version he called “cooking.” A scientist could make a hundred measurements look remarkably precise by publishing only the few that agreed.",
+    "history": "In 1620, Francis Bacon described how people remember predictions that come true and forget the failures. In 1830, Charles Babbage described a deliberate trick he called “cooking.” Take a hundred measurements and publish just the fifteen or twenty that agree.",
     "historySources": [
       [
         "Bacon (1620), Novum Organum, book I",
@@ -696,7 +696,7 @@
   },
   "Untestable promises": {
     "line": "A claim is impossible to test if every outcome counts as success.",
-    "idea": "A promise needs a clear way to tell whether it was kept. If someone can explain any result as evidence that their product works, you can’t use those results to judge it.",
+    "idea": "A seller says the product works. What would failure look like? If the seller can point to every possible result as proof of success, there’s no way to test the promise.",
     "thought": "“No calls yet? That just means people are thinking it over.”",
     "cases": [
       [
@@ -706,12 +706,12 @@
       ],
       [
         "The lemon tonic",
-        "A seller promises new leaves if you use his lemon tree tonic. When the old leaves fall off, he says the tree must be growing stronger roots. He never says how to check the roots or what would count as a failed treatment.",
+        "A seller promises his tonic will help your lemon tree. New leaves mean it’s working. If the leaves fall off, he says the tree is putting its energy into its roots. You ask him what the tree would look like if the tonic did nothing.",
         "A seedling grows into a lemon tree laden with fruit."
       ]
     ],
     "action": "Before paying, agree on the result you’ll measure, what you’ll compare it with and when you’ll check. Write down which outcome would mean the promise failed.",
-    "limit": "A gardener who predicts a month of bare branches followed by new buds gives you a reason to wait and a clear date to check for growth.",
+    "limit": "A gardener who predicts a month of bare branches followed by new buds gives you a reason to wait and a date to check for growth.",
     "note": "Philosophers call a claim “falsifiable” if some possible observation could count against it. A failed prediction is a reason to investigate. A faulty measurement, for instance, could also explain an unexpected result.",
     "sources": [
       [
@@ -719,7 +719,7 @@
         "https://plato.stanford.edu/entries/popper/"
       ]
     ],
-    "history": "In the 1930s, philosopher Karl Popper proposed a test for scientific theories. A theory should rule out some possible observation, so evidence could count against it. He also recognized that a surprising result may call for checking the experiment before abandoning the theory.",
+    "history": "In the 1930s, philosopher Karl Popper argued that a scientific theory should tell us what we would never see if it were true. An unexpected observation calls for investigation. It might expose a flaw in the theory or a fault in the experiment.",
     "historySources": [
       [
         "Stanford Encyclopedia of Philosophy, Popper’s criterion for science",
@@ -729,7 +729,7 @@
   },
   "Causal shortcuts": {
     "line": "When two things change together, we may wrongly assume one caused the other.",
-    "idea": "An increase in sidewalk seating might appear to explain a jump in lemonade sales. Hot weather could explain both. Look for other things that changed before giving the extra seats credit.",
+    "idea": "Lemonade sales jump the day a café puts out tables. The tables might help. But a heat wave could be the reason for both the new seating and the extra orders.",
     "thought": "“Sales doubled when we added tables. Let’s order ten more.”",
     "cases": [
       [
@@ -739,13 +739,13 @@
       ],
       [
         "The spring eggs",
-        "You switch to more expensive chicken feed and the hens start laying more eggs. You’re ready to recommend the new feed. But the days have also been getting longer, and extra daylight can increase egg production.",
+        "You switch to a more expensive feed in spring and your hens start laying more eggs. Just as you’re about to recommend it, you check last year’s records. The same surge came in April, on the old feed.",
         "A white hen rises to reveal the eggs beneath her."
       ]
     ],
-    "action": "Name another change that could explain the result. Then compare situations where that factor stays the same, such as equally hot days with and without sidewalk tables.",
+    "action": "Try to separate the two changes. Compare equally hot days with and without outdoor tables. Do sales still rise on the days you put them out?",
     "limit": "If you toss a coin to decide whether to set out tables on many comparable days and sales consistently rise with the tables, you have stronger evidence that the seating helps.",
-    "note": "An outside factor can influence both the suspected cause and the outcome. Researchers call this “confounding.” Comparing situations where that outside factor stays the same can help rule it out, although other differences may remain.",
+    "note": "When another factor influences both the suspected cause and the result, researchers call it a confounder. Comparing days with similar temperatures helps account for the heat. A difference in weekend traffic could still affect the comparison.",
     "sources": [
       [
         "Penn State, comparative studies and confounding",
@@ -766,7 +766,7 @@
   },
   "Narrative bias": {
     "line": "A convincing story can make an unproven explanation sound certain.",
-    "idea": "When events fit neatly into a story, we can believe we know what caused them. A date or detail left out of the telling may change the explanation entirely.",
+    "idea": "A good story connects events so neatly that we stop checking the links. It’s easy to mistake a satisfying explanation for evidence of what actually happened.",
     "thought": "“That rainy weekend was when I started my novel.”",
     "cases": [
       [
@@ -776,13 +776,13 @@
       ],
       [
         "The broken cup",
-        "The club newsletter says a rival cracked the trophy, inspiring the team’s comeback. A video shows the captain dropping the trophy during the victory parade. The team had already won.",
+        "The club newsletter says a rival smashed the trophy and an angry team rallied to win it back. A video shows the captain dropping the cup during the victory parade. A broken trophy makes a better opening than an ending.",
         "A gold trophy cracks down the middle and splits in two."
       ]
     ],
-    "action": "Put the key events in date order using records made at the time. Check whether the supposed cause actually came before the result.",
+    "action": "Make a timeline from records kept at the time. Could the supposed cause have come first? If so, what else might explain the result?",
     "limit": "A story can help you remember a long sequence of events. If you need to explain why something happened, check the records and look for other possible causes.",
-    "note": "In a mock trial, researchers changed the order in which people heard the same evidence. Making one side’s story easier to follow influenced the verdicts. The experiment shows how the order of presentation can matter in that setting.",
+    "note": "Mock jurors heard the same evidence in different orders. When the prosecution told its story in sequence and the defense presented testimony witness by witness, 78% voted guilty. When the two sides swapped ways of presenting the evidence, 31% voted guilty.",
     "sources": [
       [
         "Pennington & Hastie, how mock jurors build a story",
@@ -803,7 +803,7 @@
   },
   "Associations and contagion": {
     "line": "Our feelings about a person can change how we judge an object they owned.",
-    "idea": "A favorite player’s glove might feel lucky. We can value an object for its connection to someone and then mistakenly assume some of that person’s skill will come with it.",
+    "idea": "A desk that belonged to an old enemy might suddenly feel unpleasant to use. A champion’s glove might feel lucky. We sometimes act as if a little of the owner stayed behind.",
     "thought": "“She’ll catch better with a champion’s glove.”",
     "cases": [
       [
@@ -813,11 +813,11 @@
       ],
       [
         "A lucky catch",
-        "Two baseball gloves fit your daughter equally well. Your favorite pitcher once wore one. You pay double for it because you think it will help her catch more balls. She was hoping for lessons.",
+        "A champion once wore one of two identical baseball gloves. You pay twice as much for that one, hoping your daughter will catch more balls. She was hoping for lessons.",
         "A baseball glove snaps shut around a flying ball."
       ]
     ],
-    "action": "Decide what the item is worth for its practical use. Then ask how much extra you’d pay just for the connection to the previous owner.",
+    "action": "Price the object twice. What would you pay to use an identical glove with no famous owner? How much extra is the connection to the player worth to you?",
     "limit": "For a collector, proof that a favorite player once wore the glove may be the whole reason to buy it. The connection itself can be worth paying for.",
     "note": "At several celebrity auctions, belongings thought to have had more physical contact with an admired owner fetched higher prices. For one notorious owner the pattern reversed. Auction prices alone can’t reveal every buyer’s motive.",
     "sources": [
@@ -826,7 +826,7 @@
         "https://faculty.som.yale.edu/georgenewman/documents/37NewmanandBloomPNAS2014.pdf"
       ]
     ],
-    "history": "In the 1911 edition of The Golden Bough, James Frazer described the belief that objects remain connected after touching. In 1986, Paul Rozin, Linda Millman and Carol Nemeroff found a familiar example. People were less willing to wear a clean shirt once worn by someone they disliked.",
+    "history": "In the 1911 edition of The Golden Bough, James Frazer described a belief that things once in contact stay connected. In 1986, Paul Rozin, Linda Millman and Carol Nemeroff asked people to imagine wearing a freshly washed shirt. The prospect was less appealing if the previous owner was someone they disliked.",
     "historySources": [
       [
         "Frazer (1911), the law of contagion",
@@ -840,7 +840,7 @@
   },
   "The Forer effect": {
     "line": "A description that fits almost anyone can feel written just for you.",
-    "idea": "A vague personality report can seem surprisingly accurate because you supply the examples from your own life. Other people can read exactly the same words and feel just as understood.",
+    "idea": "“You like company but sometimes need time alone.” You can probably think of an evening that proves it. So can almost everyone else. The detail that makes the description feel personal came from you.",
     "thought": "“How did she know about my canoe?”",
     "cases": [
       [
@@ -856,14 +856,14 @@
     ],
     "action": "Before reading a personality report, ask someone to mix it with several others and hide the names. See if you can identify yours from the descriptions alone.",
     "limit": "A description can help you reflect even if many people recognize themselves in it. To judge whether a report is personal, look for specific details that distinguish you from others.",
-    "note": "In Forer’s classroom demonstration, students generally rated their personal profiles as accurate even though everyone received the same text. Recognizing yourself in a description says little about whether it distinguishes you from anyone else.",
+    "note": "Forer asked students to judge the sketch as a whole, then to mark which statements fit them. A glowing overall rating could hide several misses. The same words had felt personal to people with quite different answers.",
     "sources": [
       [
         "Forer (1949), a classroom test of personal validation",
         "https://www.astronomy.com/wp-content/uploads/2024/01/Forer-fallacy-of-personal-validation-1949.pdf"
       ]
     ],
-    "history": "In 1949, Bertram Forer reported that some students gave a personality sketch a perfect rating even though they accepted only eight of its thirteen statements. Everyone had received the same sketch. In 1956, Paul Meehl proposed the name “Barnum effect” for the apparent accuracy of such broad descriptions.",
+    "history": "In 1949, Bertram Forer described giving every student the same personality sketch. Some called it perfect even though they accepted only eight of its thirteen statements. In 1956, psychologist Paul Meehl proposed the term “Barnum effect” for the apparent accuracy of descriptions that could fit almost anyone.",
     "historySources": [
       [
         "Forer (1949), the classroom experiment and individual ratings",
@@ -877,7 +877,7 @@
   },
   "The limits of introspection": {
     "line": "We can be certain about a choice and mistaken about why we made it.",
-    "idea": "We know which shoes we bought. We don’t always know what tipped the balance. After deciding, we can come up with a convincing explanation that overlooks what actually influenced us.",
+    "idea": "You know which shoes you chose. Do you know what tipped the balance? We can give a sincere, convincing reason for a choice while missing something that swayed us.",
     "thought": "“I always go to that café for the soup.”",
     "cases": [
       [
@@ -887,20 +887,20 @@
       ],
       [
         "The softer sole",
-        "You pick the blue running shoes because the soles feel softer. The clerk shows you that the red pair has identical soles. You wore thicker socks when you tried the blue pair. In the same socks, both feel equally comfortable.",
+        "You tell the clerk the blue shoes have softer soles than the red ones. Then you notice you tried the blue pair in thicker socks. You try both pairs again in the same socks. The difference vanishes.",
         "A red running shoe and a blue one race side by side."
       ]
     ],
     "action": "Turn your explanation into a prediction. If you think one pair of shoes has softer soles, try both pairs again with the same socks and see if you still feel a difference.",
     "limit": "If you set a price limit before shopping and rejected every pair above it, your actions give you evidence that price played a part in your choice.",
-    "note": "After people chose between two photographs of faces, researchers sometimes showed them the photo they’d rejected. Some people missed the switch and gave reasons for preferring that face. This experiment involved a simple choice between two photographs.",
+    "note": "People chose between two faces in photographs. Sometimes the researchers handed them the picture they had rejected. Some participants missed the switch and gave reasons for preferring that face. You can explain a choice quite fluently even when you never made it.",
     "sources": [
       [
         "Johansson et al. (2005), choice blindness",
         "https://pubmed.ncbi.nlm.nih.gov/16210542/"
       ]
     ],
-    "history": "In 1890, William James warned that observing our own minds leaves room for error. In 1977, Richard Nisbett and Timothy Wilson described shoppers choosing among four identical pairs of stockings. They favored the rightmost pair, yet almost everyone denied that position influenced their choice.",
+    "history": "In 1890, William James warned that observing our own minds leaves room for error. In 1977, Richard Nisbett and Timothy Wilson described shoppers choosing among four identical pairs of stockings. The rightmost pair was nearly four times as popular as the leftmost. Almost everyone denied that position mattered.",
     "historySources": [
       [
         "James (1890), the limits of introspective observation",
@@ -913,24 +913,24 @@
     ]
   },
   "Fluent explanations": {
-    "line": "An easy lesson can make us think we can do more on our own than we can.",
-    "idea": "A clear demonstration makes each step seem obvious as you watch. You may feel ready to do the task yourself because you haven’t had to choose the next step without help.",
+    "line": "A smooth demonstration can make us overestimate what we can do alone.",
+    "idea": "While you watch an expert, each step seems obvious. The expert has already decided what to do next. That may be the very part you’ll find difficult on your own.",
     "thought": "“That looked easy. I’m ready to try it on the silk.”",
     "cases": [
       [
         "An afternoon swim",
-        "A guide explains how to read a tide table. You volunteer to plan tomorrow’s swim. Back at the cottage you open tomorrow’s table and realize you can’t tell which beach will still have sand at four.",
+        "A guide shows you how to read a tide table. You follow every step and volunteer to plan tomorrow’s swim. Back at the cottage, you open the next day’s table and can’t tell what time the tide will be highest that afternoon.",
         "A wave swallows a striped beach umbrella."
       ],
       [
         "A simple stitch",
-        "The instructor sews a perfect seam while explaining how to adjust the thread tension. You skip the practice fabric and go straight to the silk. When the thread tangles, you can repeat the instructions but can’t remember which dial to turn.",
+        "Your instructor threads the sewing machine in seconds. You skip your turn to practice and go straight to the silk. When the thread breaks, you discover just how many little hooks it could go through.",
         "A spool rolls away, leaving loops of red thread behind."
       ]
     ],
     "action": "Close the lesson and try a fresh example without hints. When you get stuck, make a note of that step and ask for help with it.",
     "limit": "A clear explanation can make it easier to get started. If you can then do the task without help, you have good evidence that the teaching worked.",
-    "note": "In experiments with video lectures, students rated a polished speaker more highly and sometimes expected to remember more. On later tests, students who saw the smoother delivery showed no clear advantage.",
+    "note": "Students watched the same lesson delivered smoothly or haltingly. Those who saw the fluent version expected to remember more. Their test scores showed no clear advantage. A useful check is what you can recall after the speaker stops.",
     "sources": [
       [
         "Carpenter et al. (2013), lecture delivery and learning",
@@ -951,23 +951,23 @@
   },
   "Empty reasons": {
     "line": "A reason that just repeats a claim can sound like a real explanation.",
-    "idea": "“We need a larger hall because ours is too small” says the same thing twice. It gives you no new information about how many people need a seat or whether a larger hall is worth the extra rent.",
-    "thought": "“That sounds reasonable. Let’s book it.”",
+    "idea": "A sentence can have a “because” in the middle and still explain nothing. If the supposed reason just repeats the claim in different words, you’re no closer to knowing whether it’s true.",
+    "thought": "“Of course we need more room. There isn’t enough space.”",
     "cases": [
       [
         "Standing room",
-        "The committee chair says the club needs a bigger hall because the current hall is too small. Everyone nods. Before voting to double the rent, you ask how many people stood at the last meeting and how many chairs went unused.",
+        "“We need a bigger hall because this one’s too small,” says the chair. Everyone nods. The new hall costs twice as much. Before voting, you ask a question nobody thought to check. How many people had to stand last time?",
         "Rows of empty chairs fold up beneath red stage curtains."
       ],
       [
         "The bread knife",
-        "A baker recommends an expensive bread knife. He says it cuts better because it gives you a superior slice. You ask to try both knives on the same loaf to see which one crushes fewer slices.",
+        "A baker recommends the more expensive of two bread knives. “It cuts better because it gives you a superior slice.” You try both on the same warm loaf and count how many slices each knife crushes.",
         "A knife cuts a thick slice from a loaf of bread."
       ]
     ],
     "action": "Ask what new fact the explanation gives you. If it repeats the claim, request something you can check, such as the number of people who attended and how many seats were available.",
     "limit": "If everyone at the meeting saw people standing in the corridor and every seat taken, a brief reminder may be enough. You already have the evidence.",
-    "note": "In one experiment, giving an empty reason helped people get ahead in a copier queue for a small job. Later experiments failed to reproduce that pattern. The word “because” alone isn’t a reliable way to persuade someone.",
+    "note": "In one study, an empty reason helped a stranger jump the copier queue for a small job. Two follow-up experiments failed to reproduce the finding. Being persuaded by a reason and checking whether it adds information are separate questions.",
     "sources": [
       [
         "Langer, Blank & Chanowitz (1978), requests at a copier",
@@ -987,13 +987,13 @@
     ]
   },
   "Transfer of learning": {
-    "line": "A skill learned in one setting can be hard to recognize and use in another.",
-    "idea": "You might solve a problem in class because the lesson tells you which rule to use. Outside class, you have to recognize when that same rule applies.",
+    "line": "A familiar skill can be hard to use when the setting changes.",
+    "idea": "In a lesson, the heading tells you which rule to use. In daily life you have to spot the connection yourself. You may know exactly how to solve a problem once someone tells you which kind it is.",
     "thought": "“I got every question right in the training session.”",
     "cases": [
       [
         "Special delivery",
-        "You spot every fake email in a training quiz. On your way home, a text says you missed a parcel. You tap the link without thinking. In the quiz, the heading “Spot the fake” reminded you to check every message.",
+        "You spot every fake email in a training quiz. On the way home, a text says you missed a parcel. You tap the link. The quiz had given you a clue the text didn’t. Every question began with “Spot the fake.”",
         "An envelope sealed with red wax lands on a parcel."
       ],
       [
@@ -1002,7 +1002,7 @@
         "A pizza splits into six wedges that slide apart."
       ]
     ],
-    "action": "Practice the same rule with different examples. To find a third, divide the total by three. Try it with pizza slices, minutes on a clock and money in a budget.",
+    "action": "Practice the rule in a few different settings. To find a third, divide by three. Try it with six pizza slices, an hour of practice time and a grocery budget.",
     "limit": "If the job always uses the same equipment and steps, practicing that exact routine can be a good use of time. Add variety when you’ll need to adapt.",
     "note": "A review of research on learning found that varying the examples can help people apply an idea in a new setting. It also matters whether learners understand what the examples have in common.",
     "sources": [
@@ -1011,7 +1011,7 @@
         "https://www.nationalacademies.org/read/9853/chapter/6"
       ]
     ],
-    "history": "In 1890, William James reported that after memorizing the first book of Paradise Lost, he was no faster at learning new lines of Victor Hugo. In 1901, Edward Thorndike and Robert Woodworth found that practice estimating the area of rectangles helped less when the shapes or sizes changed.",
+    "history": "In 1890, William James reported spending 38 days memorizing the first book of Paradise Lost. He was no quicker at learning new lines of Victor Hugo afterward. In 1901, Edward Thorndike and Robert Woodworth found that practice judging areas carried over unevenly to new shapes and sizes.",
     "historySources": [
       [
         "James (1890), his own memory test, note 24",
@@ -1025,7 +1025,7 @@
   },
   "Information bias": {
     "line": "We sometimes seek extra facts even when no answer would change our decision.",
-    "idea": "Research can feel productive while it delays a choice. If only one ferry gets you to a wedding on time, learning what the other boats serve for lunch won’t help you pick a sailing.",
+    "idea": "Extra information can cost time without helping you choose. If only one ferry gets you to a wedding on time, comparing all three lunch menus might cost you a seat on the boat you need.",
     "thought": "“Before I book, let me check all three menus.”",
     "cases": [
       [
@@ -1035,13 +1035,13 @@
       ],
       [
         "The flower show",
-        "The flower show opens in ten minutes and the tulips have wilted. You search the delivery records for the exact time they arrived. When the first visitors walk in, you have the answer. The wilted tulips are still in the entrance hall.",
+        "The flower show opens in ten minutes. Your tulips have wilted and a vase of roses is ready backstage. You spend the ten minutes finding out when the tulips were delivered. The doors open on a vase of wilted flowers.",
         "Three red tulips wilt and droop over the rim of a vase."
       ]
     ],
     "action": "Before looking something up, name an answer that would change your next move. If you’d do the same thing either way, leave that question for later.",
     "limit": "Delivery records might help you plan next year’s flower order. You can check them once you’ve replaced the wilted tulips.",
-    "note": "In experiments, people sometimes sought details that made little difference when provided at the start. After people went looking for those same details, the answers could influence their choices.",
+    "note": "In experiments, people gave a detail little weight when it was supplied at the start. When they had to seek out the same detail, it sometimes changed their decisions. The effort of finding an answer can make it feel important.",
     "sources": [
       [
         "Bastardi & Shafir (1998), seeking irrelevant information",

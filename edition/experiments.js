@@ -25,9 +25,9 @@
         ${status('Which visit would test the complaint?')}`,
       mount(el, answer) {
         const feedback = [
-          'You already know it can be quiet at noon. Visiting then again leaves the complaint untested.',
-          'Six is closer to bedtime, but the music starts at ten. This visit could still give you false reassurance.',
-          'At eleven you can hear what the neighbors hear. If the music carries into the bedroom, you’ve found a reason to reconsider.'
+          'You already know the apartment can be quiet at noon. The tenants are worried about late nights.',
+          'A quiet apartment at six tells you little about what happens after ten, when the tenants hear music.',
+          'At eleven you can check how much music reaches the bedroom during the hours the tenants mentioned.'
         ]
         const choices = el.querySelectorAll('button')
         choices.forEach((choice, i) => choice.addEventListener('click', () => {
@@ -81,7 +81,7 @@
     }],
     ['sunk-cost', {
       title: 'Does the old bill matter?',
-      question: 'Repair your radio for $90 or buy an equally good one for $70. Move the slider to change your past spending. Does it change the cheaper choice?',
+      question: 'Repair your radio for $90 or buy an equally good one for $70. Move the slider to change your past spending. Which option costs less today?',
       controls: `
         <label class="exp-bill">
           <span>Already spent</span>
@@ -96,13 +96,13 @@
           const cost = Number(slider.value)
           bill.textContent = '$' + cost
           slider.setAttribute('aria-valuetext', bill.textContent)
-          answer.textContent = `You spent $${cost} either way. Today, repair costs $90 and replacement costs $70. You still save $20 by replacing it.`
+          answer.textContent = `Past spending is now $${cost}. You still save $20 today by buying the $70 replacement instead of paying $90 for repairs.`
         })
       }
     }],
     ['planning', {
       title: 'Can you finish by noon?',
-      question: 'You start a birthday cake at 11 am. It bakes for 30 minutes. Last time you also had to mix, cool and frost it. Add those steps to find the real finish time.',
+      question: 'You start a birthday cake at 11 am. It bakes for 30 minutes. Last time you also had to mix, cool and frost it. Add those steps to estimate when you’ll finish.',
       controls: `
         <div class="exp-steps" role="group" aria-label="Include steps in the baking plan">
           ${[['Mix', 15], ['Cool', 20], ['Frost', 10]].map(([name, minutes]) =>
@@ -147,7 +147,7 @@
       'That comparison starts with the $50 rental. If you only need one hour, the $30 trip would save you $20.'),
     'zero-price-effect': ask(
       'The airport shuttle',
-      'The fast bus costs $2. The slow shuttle is free. Which price change lets you test the appeal of “free” while keeping the cost of a faster trip the same?',
+      'The fast bus costs $2. The slow shuttle is free. Which price change lets you test the appeal of “free” while keeping the gap between fares the same?',
       '$2.25 for the bus and 25¢ for the shuttle', '$2 for the bus and 25¢ for the shuttle',
       'Both prices rise by a quarter. You still pay $2 extra for the faster ride. Would you choose differently now?',
       'Now the fast ride costs only $1.75 extra. Raise both fares by a quarter to keep the difference at $2.'),
@@ -161,8 +161,8 @@
       'The return trip',
       'You remember a two-week bike tour as a delight. Before you book the same route, which record would best tell you how much you enjoyed it at the time?',
       'Your diary entries from each day of the trip', 'An itemized bill for the bike repairs',
-      'The diary tells you how the trip felt as you lived it. Check whether you enjoyed the difficult days as much as you remember.',
-      'A receipt tells you how many tires you fixed. The diary can tell you whether the stops were pleasant breaks or the reason you wanted to go home.'),
+      'Your diary records how the trip felt each day. Check whether you enjoyed the difficult days as much as you remember.',
+      'A receipt lists repairs. Your diary can tell you whether the stops were pleasant breaks or the reason you wanted to go home.'),
     'impact-bias': ask(
       'A week after the win',
       'You’re trying to predict your overall mood a week after winning a scooter. Which picture of next Monday is more useful?',
@@ -171,37 +171,37 @@
       'That moment tells you how much you enjoy the scooter. To predict your mood for the whole day, picture what happens after you park it.'),
     'projection-bias': ask(
       'Order for one',
-      'You skipped lunch and need to order tomorrow’s dinner by tonight. Tomorrow you’ll eat a normal lunch. When would it help to review the portion size?',
+      'You skipped lunch and need to order pizza for tomorrow’s dinner. Tomorrow you’ll eat a normal lunch. When would it help to review the portion size?',
       'After a snack, once my appetite feels normal', 'Right now, while I feel hungriest',
       'A more typical appetite is a better guide to how much dinner you’ll want tomorrow.',
-      'Right now you’re hungry enough for two meals. Eat something first, then see whether the same order still makes sense.'),
+      'Skipping lunch today could make a larger portion look appealing. Have a snack, then check the order again.'),
     'denominator-neglect': ask(
       'One ticket, one draw',
       'Every winner gets the same prize. You can draw one ticket at random. Which drum gives you the better chance of winning?',
       '3 winners in 50 tickets', '12 winners in 300 tickets',
       'Double both numbers in the smaller drum to get 6 winners in 100. Divide both numbers in the larger drum by 3 to get 4 in 100.',
-      'The larger drum has 12 winners in 300 tickets, or 4 in 100. The smaller one has 3 in 50, or 6 in 100. You have better odds in the smaller drum.'),
+      'The large drum offers 4 winners per 100 tickets. The small one offers 6 per 100, so it gives you a better chance.'),
     'simpsons-paradox': ask(
       'The same number of turns',
       'Eve hits 40% of the time one year and 20% the next. Bo hits 30% and then 10%. Give each batter ten turns each year. At those rates, who gets more hits?',
       'Eve', 'Bo',
       'Eve gets four hits plus two. Bo gets three plus one. Equal chances in each season preserve Eve’s lead.',
-      'Bo can pull ahead if he gets more of his turns in the good year. With ten turns each per year, he trails by six hits to four.'),
+      'Bo can pull ahead if he gets more of his turns in the good year. With ten turns each per year, Bo gets four hits and Eve gets six.'),
     'survivorship-bias': ask(
       'Life on tour',
       'A film about successful bands suggests that quitting your job to tour helps you earn a living from music. Which comparison would tell you more about the odds?',
-      'Compare success rates for all musicians who quit and those who kept their jobs', 'Compare the touring schedules of more successful bands',
+      'Compare success rates for musicians who quit and those who kept their jobs', 'Compare the touring schedules of more successful bands',
       'Including people who left music lets you compare success rates for both groups. Other differences between them could still matter.',
       'Even a longer list of successful bands leaves out musicians who tried touring and couldn’t make a living from it.'),
     'selection-into-a-program': ask(
       'What did the lessons add?',
-      'A dance school awards 20 places by lottery among 40 qualified applicants. You have all 40 audition scores. How could you estimate the benefit of winning a place?',
+      'A dance school awards 20 places by lottery among 40 qualified applicants. You know all 40 audition scores. How could you estimate the benefit of winning a place?',
       'Compare how much both groups improve on the same test', 'Compare the graduates’ scores with those of local beginners',
-      'The lottery makes the two groups comparable at the start. Test all 40 again, including anyone who left the course.',
-      'The school’s applicants may have been better dancers than beginners before lessons started. Compare progress among the lottery winners and the other applicants.'),
+      'A lottery gives every applicant the same chance of a place. Test all 40 again, including anyone who left the course.',
+      'The applicants may already dance better than beginners. Compare progress among lottery winners and the other applicants.'),
     'sampling-bias': ask(
       'The missing riders',
-      'A survey aboard a bus finds few complaints about the new steps. The company wants to hear from people who stopped riding because of the steps. What should it do next?',
+      'Few passengers on the bus complain about the new steps. How could the company find out if anyone stopped riding because of them?',
       'Contact former riders as well as current passengers', 'Survey more passengers on the same buses',
       'Former riders can tell you whether the steps caused them to stop using the service.',
       'A larger survey on board still leaves out anyone who can no longer get on the bus. Contact former riders directly.'),
@@ -230,20 +230,20 @@
       'Comparing equally hot days keeps temperature similar. Differences in sales are then less likely to come from the heat.',
       'Both the seating and temperature change in that comparison. Choose days with similar weather and vary the seating.'),
     'narrative-bias': ask(
-      'Did defeat change the training plan?',
-      'A documentary says losing a final inspired a team to start a new training routine. What would you check to see if the dates support the story?',
-      'Dated training logs from before and after the final', 'Interviews about how upsetting the loss was',
-      'If the routine started before the loss, the defeat couldn’t have inspired it. If it started later, the story is possible but still needs evidence.',
-      'Players can be upset even if the routine was already in place. Check training dates against the date of the final.'),
+      'When did the trophy break?',
+      'A film says a broken trophy inspired a team to win the final. What would you check first to see whether the story is possible?',
+      'Dated footage of the trophy breaking and the final', 'Interviews about how upset the players were',
+      'If the trophy broke after the match, it couldn’t have inspired the win. An earlier break would leave the story possible.',
+      'Players could be upset even if the trophy broke after the match. Check which event happened first.'),
     'associations-and-contagion': ask(
       'The lucky glove',
-      'Two identical gloves fit equally well. One costs $60. The other costs $100 because a champion wore it once. What would you be paying the extra $40 for?',
+      'Two baseball gloves look and fit alike. One costs $60. The other costs $100 because a champion wore it once. What would you be paying the extra $40 for?',
       'The connection to the player', 'Evidence that the glove catches balls better',
-      'The previous owner may make the glove worth collecting. You can decide whether that connection is worth $40 to you.',
+      'The glove could be worth $40 more to you as a souvenir even if the two gloves perform exactly alike.',
       'A champion wearing the glove once tells you who used it. To judge performance, try both gloves under the same conditions.'),
     'the-forer-effect': ask(
       'Whose report is it?',
-      'Five friends each receive a personality report. Before opening yours, how could you check whether it describes you more specifically than the others?',
+      'You and four friends each receive a personality report. Before reading yours, how could you check whether it fits you better than the others?',
       'Hide the names and try to identify your own report', 'Open yours and list examples that fit',
       'Comparing all five without names tests whether yours stands out. Finding it once could be luck, so repeat the check if you can.',
       'You might find examples for nearly every report. Compare all five with the names hidden to see whether yours fits you best.'),
@@ -285,21 +285,21 @@
       'By then someone has to challenge a public decision. Ask privately while the plan is still open to change.'),
     'false-consensus': ask(
       'How hot is too hot?',
-      'You and your three usual dinner companions love chili oil. You expect most of the 30 guests at movie night will want it too. How can you check before ordering?',
+      'You and your three usual dinner companions love spicy pizza. You expect most of the 30 guests at movie night will want it too. How can you check before ordering?',
       'Ask all 30 guests privately to choose plain or spicy', 'Check how often my dinner group orders spicy food',
       'The people who’ll eat the pizza get to answer for themselves. Compare their votes with your original estimate.',
-      'Your usual group may eat together because you share the same tastes. Ask the other guests as well before deciding how much to order.'),
+      'You already know what your friends like. Ask everyone before deciding how many spicy pizzas to order.'),
     'authority-bias': ask(
       'Who should inspect the watch?',
       'A famous chef has worn a vintage watch for years. You want to know if the mechanism inside is original. Whose experience is more useful?',
-      'A repairer who services this model', 'The chef who has worn it every day',
-      'The repairer can open the watch and compare its parts with original ones from the same model.',
+      'A watchmaker who services this model', 'The chef who has worn it every day',
+      'The watchmaker can open the watch and compare its parts with original ones from the same model.',
       'The chef knows how the watch performs in daily use. Identifying replacement parts takes experience with the mechanism inside.'),
     'halo-effect': ask(
       'A chess coach for beginners',
       'You know a candidate is an excellent chess player. What would give you separate evidence that they can teach a beginner?',
       'Watch them teach a child how to get out of check', 'Ask them to beat the club’s strongest player',
-      'You can watch how the coach explains a move and check whether the child can use it on a new board.',
+      'You can watch how the coach explains a move and check whether the child can use it in a new position.',
       'Winning gives you more evidence of playing skill. To judge teaching, you need to see how the candidate helps a learner.'),
     liking: ask(
       'Judging the mugs',
@@ -327,7 +327,7 @@
       'A new rule can affect everyone and still be motivated by rivalry. Score this year’s entries against the criteria the club announced.'),
     'attribution-error': ask(
       'A late arrival',
-      'Your bus is twelve minutes late every morning. How could you check whether rush hour on this route explains the delay?',
+      'Your bus has a new driver and arrives twelve minutes late every morning. How could you check whether rush hour on this route explains the delay?',
       'Compare other drivers on the same route at the same hour', 'Compare the same driver on a quiet afternoon route',
       'If other drivers lose twelve minutes at the same bridge, the route or timetable could explain the pattern.',
       'The afternoon trip changes both the traffic and the route. To see whether others face the same delay, compare drivers on the same morning run.'),
@@ -336,13 +336,13 @@
       'You credit a bull’s-eye to practice and blame a miss on a tilted board. How could you check both explanations fairly?',
       'Check my throwing technique and the board after hits and misses', 'Check my technique after hits and the board after misses',
       'You’re checking your own contribution and outside conditions in both cases. You could discover a lucky hit or a poor throw.',
-      'That gives you credit only for hits and the board blame only for misses. Check both possible causes each time.'),
+      'You could overlook a bad throw by blaming the board. Check both the board and your throw after every dart.'),
     'social-loafing': ask(
       'After rowing practice',
-      'The crew needs to clean six boats. Last week two people ended up doing most of it. What would make each person’s contribution clear this time?',
-      'Assign each boat to a named pair and ask them to check it off', 'Set a finishing time for the whole crew and check all six boats',
-      'Each pair knows which boat they’re responsible for and how to show the job is done.',
-      'A deadline tells everyone when to finish. It still leaves the work to whoever steps forward. Give each pair a specific boat.'),
+      'Six rowers need to clean six boats. Last week two people did most of the work. How could you make each person’s share clear this time?',
+      'Give each rower one boat to clean and check off', 'Set a finishing time for the whole crew and check all six boats',
+      'Each rower knows which boat to clean, and the crew can see which boats still need work.',
+      'A deadline tells everyone when to finish. It still leaves the work to whoever steps forward. Give each rower a specific boat.'),
     'misaligned-incentives': ask(
       'Shade for walkers',
       'A town wants shade on its walking paths. The crew can earn a planting bonus by putting all the trees beside the parking lot. Which new measure would reward the intended result?',
@@ -351,16 +351,16 @@
       'Survival matters, but every tree could survive beside the parking lot. Measure shade where people walk.'),
     'rewards-and-motivation': ask(
       'Do they still paint for fun?',
-      'A school offers prizes for each painting children finish. Which comparison would help you check whether the children still choose painting for fun?',
-      'Free time spent painting before the prizes and after they stop', 'Number of paintings finished before the prizes and while they’re offered',
+      'A school offers a prize for each painting a child finishes this month. Which comparison would help you check whether the children still choose painting for fun?',
+      'How often they choose to paint before prizes start and after they end', 'How many paintings they finish this month compared with last month',
       'With the same free time and supplies, you can see whether children choose to paint as often once the reward is gone.',
       'Extra paintings during the offer may show that children want prizes. Check what they choose when there’s no prize to earn.'),
     'strategic-misrepresentation': ask(
       'A busy marina',
-      'A manager says a fully booked holiday weekend was typical last year. Which record would best help you check what she knew when she made that claim?',
-      'Last year’s weekly booking totals she reviewed before the meeting', 'Weekly booking totals for the year after the meeting',
-      'The earlier totals show whether the holiday weekend was typical and what information the manager had when she spoke.',
-      'Later bookings may reflect a change in demand. Check the figures the manager had already seen for the year she described.'),
+      'A marina manager says the fully booked regatta weekend was typical of last year. Which record would help you check what she knew when she made that claim?',
+      'Last year’s weekend bookings, which she reviewed before the meeting', 'Weekend bookings for the year after the meeting',
+      'Compare the regatta with the other weekends. If most were quiet, the figures she saw gave her reason to question her claim.',
+      'Demand may have changed since the meeting. Check the records she had already seen for the year she described.'),
     'the-sleeper-effect': ask(
       'The candle recommendation',
       'A podcast host says a candle keeps mosquitoes away, then admits she hasn’t tried it. Which note would help you judge the claim before you recommend it this summer?',
@@ -371,7 +371,7 @@
       'A second taste',
       'Guests will have lemon tart on its own. You’ve just eaten caramel and the tart tastes too sour. What’s a useful check before changing the recipe?',
       'Drink water, wait and try the tart alone', 'Repeat the caramel and tart tasting',
-      'Tasting the tart on its own tells you how it will taste to your guests.',
+      'If the tart tastes less sour on its own, the caramel may have influenced your first impression.',
       'Eating caramel first could make the tart taste unusually sour both times. Try the tart on its own.'),
     framing: ask(
       'Count the peaches',
@@ -405,9 +405,9 @@
       'The number of songs gives a rough estimate. Checking the clock and the chime tells you whether you can trust the silence.'),
     'availability-heuristic': ask(
       'What goes in the bike bag?',
-      'You can carry one repair kit. Both types of breakdown would delay you equally. A long walk home after a snapped chain sticks in your mind. Last year you had one snapped chain and five flats. What should you pack for similar rides?',
+      'A snapped bike chain once left you walking home. Last year you had one broken chain and five flat tires. If both cause the same delay, which kit does your record favor?',
       'A tire patch kit', 'A spare chain',
-      'You had five times as many flats as broken chains. With similar rides and delays, the patch kit is more likely to help.',
+      'A patch kit could have helped on five rides last year. A chain would have helped on just one. How similar will your next rides be?',
       'That walk was memorable. Your log shows that a flat tire was much more common over the same year.'),
     'the-identifiable-victim': ask(
       'One puppy gets a portrait',
@@ -417,7 +417,7 @@
       'A photo makes Pickle’s injury easy to picture. You still need the same assessment of urgency for all four puppies.'),
     'news-as-a-sample': ask(
       'A season of repairs',
-      'Torn sails keep making the sailing club newsletter. The club wants to get boats back on the water sooner. Which record would tell you whether torn sails or broken ropes cost more sailing time this year?',
+      'Torn sails often make the club newsletter. How could you tell whether torn sails or broken ropes kept boats off the water longer this year?',
       'Total days boats spent waiting for each repair', 'Number of reports about each repair in the newsletter',
       'The repair log counts every day boats were unavailable, including delays that never appeared in the newsletter.',
       'A torn sail makes a good photo. A boat can spend weeks waiting for rope without making the news. Compare days lost in the log.'),
@@ -426,7 +426,7 @@
       'A garden shop will lend you a watering can with seven spray settings for a month. You enjoyed the demonstration. How could you decide whether the extra settings are worth paying for?',
       'Track the settings you still use in the last week', 'Count how many settings you enjoy trying on day one',
       'After a few weeks you’ll know which settings actually help you look after your plants.',
-      'The first day tells you how much you enjoy exploring the settings. A few weeks of ordinary use will tell you which ones you need.'),
+      'All seven settings might be fun to try in the shop. Check which ones you still use after a few weeks.'),
     'affect-heuristic': ask(
       'The parachute film',
       'A beautiful skydiving video puts you at ease. You were concerned about how often the equipment is checked. Which new information addresses that concern?',
@@ -437,7 +437,7 @@
       'Where’s the buzz?',
       'A violin repairer hears a buzz and suspects a loose seam. A necklace might also be touching the instrument. How could the player check the second explanation?',
       'Remove the necklace and play the same passage', 'Inspect the seams under a brighter light',
-      'Playing the same passage without the necklace tests whether contact with the pendant caused the buzz.',
+      'If the buzz stops, put the necklace back on and try again. Does the sound return?',
       'Brighter light might help find a loose seam. To test the other explanation, take off the necklace and play again.'),
     'when-to-slow-down': ask(
       'Oil by the liter',
@@ -479,13 +479,13 @@
       'The last doughnut',
       'You’re about to buy the last coconut doughnut when the baker brings out twelve more at the same price. Which reaction suggests that scarcity made it tempting?',
       'I lose interest as soon as the tray fills up', 'I still want the same doughnut just as much',
-      'The recipe and price stayed the same. Losing interest when the supply changes is a clue that the shortage was part of the appeal.',
+      'The doughnut you wanted still costs the same. Losing interest when the supply changes is a clue that the shortage was part of the appeal.',
       'If you still want it just as much with a full tray in front of you, there’s little sign that the shortage mattered.'),
     'winners-curse': ask(
       'Repairing the cabin',
-      'Your quote to repair a cabin is far below the others. You priced the job assuming all the beams are sound. What should you do before agreeing to a fixed fee?',
+      'Your quote to repair a cabin roof is far below the others. You priced the job assuming all the beams are sound. What should you do before agreeing to a fixed fee?',
       'Recalculate the cost if some beams need replacing', 'Check the arithmetic again using the same list of work',
-      'Pricing the missing repairs tests the assumption that made your quote so low. You can then decide whether the fee still covers your costs.',
+      'The other roofers may have allowed for rotten beams. Include that repair and see whether your fee would still cover the work.',
       'The sums could be perfect and still leave out a costly repair. Estimate what you’d spend if the beams are rotten.'),
     'house-money-effect': ask(
       'A $60 rematch',
@@ -503,14 +503,14 @@
       'Saturday mornings',
       'You chose orchestra over football because both meet on Saturday morning. You can pay $25 to hold a place on the team until Friday. Which detail gives you a practical reason to pay?',
       'On Thursday you’ll learn if practice is moving to Sunday', 'On Thursday the team will announce its new uniform',
-      'A move to Sunday would let you do both. Holding the place until Friday gives you time to learn whether that’s possible.',
+      'A move to Sunday would free up Saturday for orchestra. Holding the place until Friday gives you time to learn whether that’s possible.',
       'A new uniform leaves the schedule conflict in place. What could you learn by Friday that would let you play?'),
     'choice-overload': ask(
       'Dinner music',
-      'You want quiet instrumental music so your guests can talk. With ten minutes to choose from a large record collection, how can you narrow the search without losing either requirement?',
-      'Pick from the first three quiet instrumental records', 'Pick from the first three records without vocals',
-      'Each record meets both needs. You can compare three good candidates and still have time to put one on.',
-      'Instrumental music can be loud. Check the volume and the absence of vocals before you make your shortlist.'),
+      'Your guests arrive in ten minutes. You want quiet instrumental music for dinner. With 500 albums on the shelf, how can you choose in time?',
+      'Compare the first three quiet instrumental albums I find', 'Rank all 500 albums and play the best one',
+      'All three fit the occasion. Pick your favorite and you can have music playing when the doorbell rings.',
+      'Ten minutes gives you barely a second per album. Stop looking once you’ve found three that fit and choose among those.'),
     'default-effect': ask(
       'The birthday collection',
       'You’re about to contribute to a gift. Everyone can choose their own amount. How can you tell whether a prefilled amount nudges you to spend more than you intended?',
@@ -519,7 +519,7 @@
       'Once you see the suggestion, it can influence what feels reasonable. Decide on an amount first so you have something to compare it with.'),
     'anticipated-regret': ask(
       'Enough for the picnic',
-      'You need one watermelon. You’re considering buying two because the first might be unripe. Which question checks the downside of the other choice?',
+      'You need one watermelon. You’re considering buying two because the first might be unripe. Which question helps you weigh the downside of buying two?',
       'If both are ripe, how likely am I to waste one?', 'If the first is unripe, how hard is it to buy another?',
       'Now you can weigh the risk of wasting a good melon against the risk of having no ripe fruit for the picnic.',
       'That helps you judge the risk of buying one. Also consider what you might regret if you buy two and both are ripe.'),
@@ -539,11 +539,11 @@
       'One truffle now',
       'It’s Friday. You can have one truffle today or two tomorrow. Which comparison keeps the same wait and removes the chance to eat one immediately?',
       'One next Friday or two next Saturday', 'One next Friday or two the following Monday',
-      'Both rewards move one week later and the wait for the extra truffle stays at one day. See whether you still want the earlier one.',
+      'Both dates move a week later. You still wait just one extra day for two truffles. See whether you still want the earlier one.',
       'Waiting from Friday to Monday takes three days. Move both choices forward by the same amount to keep the wait at one day.'),
     procrastination: ask(
       'Muddy shoes',
-      'You keep delaying cleaning your shoes because you hate scraping mud off the soles. Which two-minute start tackles the part you’re avoiding?',
+      'Your race is tomorrow. You’ve put off cleaning your shoes because you hate scraping mud off the soles. Which two-minute start tackles the part you’re avoiding?',
       'Scrub the first few grooves on one shoe', 'Lay out my running clothes for tomorrow',
       'You’ve started the unpleasant part without committing to the whole job. When the timer rings, you can decide whether to keep going.',
       'Getting ready for the race is useful, but the part you dread is still untouched. Try scrubbing one small patch first.'),
@@ -551,7 +551,7 @@
       'A suitcase on your mind',
       'At choir practice you keep worrying about what to pack. You can’t get to your suitcase until you’re home. Which reminder gives you a clear next step?',
       'When I get home at eight, put my passport in my red bag', 'Before tomorrow’s flight, make sure I’ve packed everything',
-      'You’ve named a specific job and a time to do it. That can help you set the thought aside until you get home.',
+      'You know what to pack next and when you’ll do it. That can help you set the thought aside until you get home.',
       'The flight gives you a deadline, but you still have to remember what’s missing. Name the next item and when you’ll pack it.'),
     overconfidence: ask(
       'Counting jelly beans',
@@ -561,7 +561,7 @@
       'A majority would be enough if you’d claimed only a little over 50% confidence. Your target was about 90 out of 100.'),
     'forecast-quality': ask(
       'Thirty days of weather',
-      'In 30 days it rained six times. A forecaster correctly predicted rain or dry weather on 23 days. Which method got more days right?',
+      'It rained on six of the last 30 days. A forecaster correctly predicted rain or dry weather on 23 days. Which method got more days right?',
       'Predicting dry weather every day', 'Using the forecaster’s predictions',
       'There were 24 dry days, so predicting dry weather every day would have been correct 24 times. The forecaster got 23 right.',
       'The forecast was right most days, but it was dry on 24 of the 30 days. Always predicting dry weather would have won by one day.'),
@@ -579,7 +579,7 @@
       'The color may still delight you, but a first ride tells you little about that. Look for a benefit you expect to keep using.'),
     expectations: ask(
       'A game of fetch',
-      'You expect your nephew to say no to playing fetch. How can you find out what he wants without letting your expectation decide for him?',
+      'You expect your nephew won’t want to play fetch with your dog. How can you find out what he wants without letting your expectation decide for him?',
       'Offer him a turn, let him decline and wait for his answer', 'Play at the far end of the park and see if he follows',
       'He gets a clear invitation and time to decide for himself. Either answer will tell you more than your guess.',
       'He might hold back because he thinks he wasn’t invited. Give him the same chance you’d offer someone you expected to say yes.'),
@@ -609,16 +609,16 @@
       'One in twenty is the rate for the whole batch. You picked from the 25 spotted apples. Five of those have worms.'),
     'probability-neglect': ask(
       'Two car raffles',
-      'Two raffles each offer one identical car. One sells 100 tickets, the other 1,000. Each ticket has an equal chance in its raffle. How do your chances compare if you buy one ticket?',
+      'Two raffles each offer a car to one randomly drawn ticket. One sells 100 tickets and the other sells 1,000. How do your chances compare if you buy one ticket?',
       'Ten times better in the smaller raffle', 'The same because each raffle has one car',
       'Your ticket is one of 100 in the smaller raffle and one of 1,000 in the larger. The same prize is ten times as likely in the smaller one.',
       'The prize stays the same, but the number of tickets competing for it changes. One in 100 is ten times as likely as one in 1,000.'),
     'conjunction-fallacy': ask(
       'Rain at the picnic',
-      'You predict rain and a broken umbrella at tomorrow’s picnic. Your friend predicts rain, whatever happens to the umbrella. Who wins if it rains and every umbrella stays intact?',
+      'You bet it will rain and an umbrella will blow inside out. Your friend bets on rain alone. If it rains and every umbrella stays the right way up, who wins?',
       'Only my friend', 'Both of us',
-      'Your friend only needed rain. Removing the second requirement gives her an extra way to win.',
-      'Rain satisfies one part of your prediction. You also needed a broken umbrella, so only your friend wins.'),
+      'Your friend wins whenever it rains. You also need an umbrella to blow inside out, so there are fewer ways for you to win.',
+      'Rain satisfies just one part of your bet. You needed an umbrella to blow inside out too. Only your friend wins.'),
     'small-samples': ask(
       'One more seed',
       'Two of two seeds sprout from one packet and 90 of 100 from another. Plant one more seed from each packet. Neither sprouts. Which packet’s success rate drops more?',
@@ -635,11 +635,11 @@
       'Sorting pumpkins',
       'One crate holds pumpkins weighing 2 and 4 pounds. Another holds pumpkins weighing 5 and 9 pounds. Move the 5-pound pumpkin to the first crate. Which average weight rises?',
       'Both crates’ averages', 'Only the first crate’s average',
-      'Five is above the first crate’s average of 3 and below the second’s average of 7. Adding it to one and removing it from the other raises both averages.',
+      'The first average rises from 3 to about 3.7 pounds. The second rises from 7 to 9. No pumpkin gained an ounce.',
       'Look at the second crate too. Removing the 5-pound pumpkin leaves just the 9-pound one. Its average rises from 7 to 9 pounds.'),
     'clusters-and-coincidences': ask(
       'That song again',
-      'A café plays 30 songs in random order, allowing repeats. You’d notice any song that played twice in a row. How many pairs of consecutive songs could match?',
+      'A café plays 30 songs at random. Songs can repeat. You’d notice any song that played twice in a row. How many pairs of consecutive songs could match?',
       '29 pairs', '15 pairs',
       'Songs 1 and 2 could match, then 2 and 3, all the way to 29 and 30. Every song after the first gives you another chance.',
       'Fifteen counts separate pairs like 1 and 2, then 3 and 4. You’d also notice songs 2 and 3 matching. There are 29 consecutive pairs.'),
@@ -659,7 +659,7 @@
       'Two taps for red',
       'You think tapping a gumball machine twice helps you get red. You can refill it with the same mix before each try. Which test would give you a fair comparison?',
       'Flip a coin each time to decide whether to tap', 'Tap every time and count how often I get red',
-      'A coin flip gives you both kinds of tries. Compare the share of red gumballs on the tapping turns with the share on the other turns.',
+      'Try many times, refilling each time. Compare how often you get red on turns with taps and on turns without.',
       'Counting reds after tapping tells you only half the story. You also need the rate on turns when you skip the taps.'),
     'outcome-bias': ask(
       'The spare key',
@@ -669,10 +669,10 @@
       'That neighbor suffered the worse outcome. Stop the story before the theft and both keys were equally exposed.'),
     'ambiguity-aversion': ask(
       'Two jars, one prize',
-      'Red wins. Jar A is half red. You decide you’ll switch to jar B if more than half its marbles are red. The host shows you that 12 of its 20 marbles are red. Which choice meets your rule?',
+      'Draw a red marble to win. Half the marbles in jar A are red. You’ll switch to jar B if its share is higher. The host reveals that 12 of the 20 in B are red. What fits your rule?',
       'Switch to jar B', 'Stay with jar A',
-      'Half of 20 is 10. Jar B has 12 red marbles, so it clears the threshold you set before seeing the count.',
-      'Jar A was easier to judge at first. Now you know jar B gives you a 60% chance, above the 50% you required.'),
+      'Half of 20 is 10. Jar B has 12 red marbles, so you’re more likely to draw red from B.',
+      'Jar A was easier to judge at first. Now you know you have a 60% chance with jar B and 50% with jar A.'),
     'rare-shocks': ask(
       'The good china',
       'Two shelves have the same small chance of collapse. If one falls, the other is unaffected. How could you keep one shelf failure from destroying all twelve plates?',

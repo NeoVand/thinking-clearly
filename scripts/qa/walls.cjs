@@ -29,8 +29,11 @@ async function run(){
         await p.setViewportSize({width,height});
         await p.evaluate(()=>document.fonts.ready);
         if(!safari){
-          await p.evaluate(()=>Promise.all([...document.querySelectorAll('.intro img,.deck img')]
-            .filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>i.decode())));
+          // A resize can replace the banner while decode() is pending.
+          // Wait for the actual visible sources, with the page timeout.
+          await p.waitForFunction(()=>[...document.querySelectorAll('.intro img,.deck img')]
+            .filter(i=>i.offsetWidth && i.getBoundingClientRect().top<innerHeight)
+            .every(i=>i.complete && i.naturalWidth>0));
           await p.screenshot({path:dest+route+width+'.jpg',quality:92});
         }
         const failures=await p.evaluate(()=>{

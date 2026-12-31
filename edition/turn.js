@@ -5,6 +5,7 @@
   const root=document.documentElement;
   const sheet=document.querySelector('dialog');
   const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+  const pocket=matchMedia('screen and (max-width:680px)');
   const print=matchMedia('print');
   let current,hot,timer,drying;
 
@@ -58,6 +59,7 @@
 
   function warm(entry,priority){
     if(!entry||entry.id==='gambler'||window.resolvePlate)return;
+    if(pocket.matches && !quiet.matches)return;
     const file=entry.id==='inattentional-blindness'?'ornaments/whale':'folio/'+entry.plate;
     const source=asset('art/'+file+'.webp');
     if(hot?.getAttribute('src')!==source){
@@ -108,17 +110,32 @@
 
   // Use the existing square study while the portrait decodes. The preview
   // lives in the portrait’s final space and cannot change the page geometry.
+  let waiting;
   function develop(plate,entry){
     if(!plate)return;
-    const source=plate.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g,'');
     const small=sheet.querySelector('.margin-print img');
-    const mark=()=>window.familyIcon(entry.family);
     const fallback=()=>{
       if(!small.isConnected)return;
-      small.parentElement.innerHTML=mark();
+      plate.closest('.frontispiece').classList.add('no-study');
+      small.parentElement.innerHTML=window.familyIcon(entry.family);
     };
     if(small.complete&&!small.naturalWidth)fallback();
     else small.addEventListener('error',fallback,{once:true});
+    // Only request the full portrait if it will be seen. A rotation,
+    // motion preference change or unavailable film still can reveal it.
+    if(!plate.getClientRects().length){
+      waiting=new ResizeObserver(([box],observer)=>{
+        if(!box.contentRect.width||!plate.isConnected)return;
+        observer.disconnect();
+        developPortrait(plate,entry,small);
+      });
+      waiting.observe(plate);
+      return;
+    }
+    developPortrait(plate,entry,small);
+  }
+  function developPortrait(plate,entry,small){
+    const source=plate.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g,'');
     const image=hot?.getAttribute('src')===source?hot:new Image();
     hot=null;
     image.fetchPriority='high';
@@ -128,7 +145,7 @@
     const proof=document.createElement('span');
     proof.className='ink-proof';
     proof.setAttribute('aria-hidden','true');
-    proof.innerHTML=mark();
+    proof.innerHTML=window.familyIcon(entry.family);
     plate.append(proof);
     const stamp=()=>{
       if(!proof.isConnected||!small.naturalWidth)return;
@@ -159,6 +176,8 @@
   }
 
   window.beginTurn=(last,next)=>{
+    waiting?.disconnect();
+    waiting=null;
     if(next)return ()=>develop(sheet.querySelector('.full-plate'),next);
   };
 })();

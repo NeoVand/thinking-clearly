@@ -41,7 +41,7 @@ Press **/** to search by idea, family, situation or a name from the history note
 
 Below Research notes, **See also** connects each article to three other stories. Follow a link and use your browser’s Back button to return to the same place. **Share** gives each idea a stable public link, such as [Sunk cost fallacy](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/), with a [large illustrated preview](https://neovand.github.io/thinking-clearly/ideas/sunk-cost/card.jpg).
 
-Prints animate one at a time as they come into view. Hover or focus a card to replay its animation. Open an article to see the print and text dissolve in place. While the full portrait loads, a smaller illustration holds its place. Playback cycles automatically while the page is visible and respects the device’s reduced-motion setting.
+Prints animate one at a time. On phones the main illustration plays as the article opens. The die waits for you to roll it. In the galleries a touch screen gives priority to the visible print closest to the center. Hover or focus a print to replay it with a mouse or keyboard. Playback pauses when the page is hidden. With reduced motion enabled the phone shows the still portrait instead.
 
 ## Publishing
 
@@ -75,6 +75,8 @@ npm run review
 ## Artwork
 
 The six chapters, Posters and Examples use [32 illustrated headings](edition/art/frontispieces/). Each has a wide and a compact composition in daylight and at night. The [three design studies and image generation prompts](art/edition/frontispieces/) trace the route from screenshots of the earlier site to the original lettering and scenery. The [second set of illustration prompts](art/edition/bestiary/) covers the illustrated characters. The [Posters lettering](art/edition/press/) keeps the octopus and ship from the original gallery.
+
+The [editorial review](editorial/review) records historical sources, numerical checks and revisions for all six families. The [reading room artwork](art/edition/reading-room) includes the prompts for the six small engravings beside History and the carved edge on the example illustrations.
 
 The [map and reader illustrations](art/edition/atelier) include a hand-lettered title, six chapter scenes, six horizons and a set of small engravings. Each cloud has its own wind speed, vertical drift and response to the pointer. A small WebGL canvas adds reflected light to the water. The complete print remains in place when WebGL is unavailable.
 

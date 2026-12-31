@@ -2,6 +2,7 @@
 // each, then the visible set repeats. Tabbing to or hovering a print always gives it priority.
 ;(() => {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const touch = matchMedia('(hover: none), (pointer: coarse)');
   const paper = matchMedia('print');
   const dialog = document.querySelector('dialog');
   const main = document.querySelector('main');
@@ -33,7 +34,21 @@
         queue(here.length===1 ? 1800 : 750);
         return;
       }
-      const next = eligible.find(e=>e.classList.contains('main-art')) || eligible[0];
+      // On touch screens, start with the print the reader brought into view.
+      // Resolve ties in reading order, and let each visible print take a turn.
+      let next = eligible.find(e=>e.classList.contains('main-art'));
+      if(!next && touch.matches && eligible.length>1){
+        let best = -Infinity;
+        for(const el of eligible){
+          const {top,bottom,height}=el.getBoundingClientRect();
+          if(!height)continue;
+          const fraction=(Math.min(innerHeight,bottom)-Math.max(0,top))/height;
+          const distance=Math.abs(top+bottom-innerHeight)/(2*innerHeight);
+          const score=Math.min(1,fraction)-.25*distance;
+          if(score>best){best=score;next=el}
+        }
+      }
+      next ||= eligible[0];
       if(next) play(next);
     }, wait);
   }
@@ -205,16 +220,18 @@
   }
 
   const observer = new IntersectionObserver(records => {
+    let opening = false;
     for(const {target,isIntersecting,intersectionRatio} of records){
       if(isIntersecting && intersectionRatio >= .36 && root().contains(target)){
         visible.add(target);
+        if(target.classList.contains('main-art'))opening=true;
       }else{
         visible.delete(target);
         if(pending?.el === target)cancel();
         if(active?.el === target)retire();
       }
     }
-    queue();
+    queue(opening ? 90 : 240);
   }, {threshold:[0,.36]});
 
   let observedRoot;

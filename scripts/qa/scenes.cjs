@@ -54,6 +54,19 @@ const base='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     dialog.append(sample);
     let scenes=0;
     for(const e of atlas){
+      sample.innerHTML=study(e);
+      const cases=sample.querySelector('.casebook'),glance=sample.querySelector('.glance');
+      const links=[...sample.querySelectorAll('.history-links a')].map(a=>a.textContent);
+      if(new Set(links).size!==links.length)bad.push(e.id+' duplicate history labels');
+      if(!glance.querySelector('h2').offsetHeight)bad.push(e.id+' missing glance heading');
+      for(const alternate of innerWidth>1040?[false,true]:[false]){
+        cases.classList.toggle('other-scene',alternate);
+        if(innerWidth>1040 && Math.abs(glance.getBoundingClientRect().bottom-cases.getBoundingClientRect().bottom)>1)
+          bad.push(e.id+' uneven reading columns');
+        for(const node of sample.querySelectorAll('.spread :is(h1,h2,h3,p,.history-links,.open-scene,.case,dd)')){
+          if(node.scrollWidth>node.clientWidth+2)bad.push(e.id+' reading overflow '+node.className);
+        }
+      }
       for(const [i,[title,story,alt]] of e.cases.entries()){
         sample.innerHTML=window.printExample(e,i);
         const link=sample.querySelector('.scene-idea'),pic=sample.querySelector('.case-print img');
