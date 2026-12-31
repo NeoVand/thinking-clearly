@@ -469,10 +469,15 @@ function render(immediate=false){
      heading.focus({preventScroll:true});
      const reveal=()=>summary.scrollIntoView({block:'start',behavior:'instant'});
      reveal();
-     const position=dialog.scrollTop;
-     // On a cold load, web fonts can change the height of the chapter above.
+     // On a cold load, font swaps can move the heading and the browser's
+     // scroll anchor by different amounts. Let any reader input take priority.
+     const waiting=new AbortController();
+     for(const event of ['wheel','pointerdown','keydown','touchstart']){
+       dialog.addEventListener(event,()=>waiting.abort(),{signal:waiting.signal,passive:true});
+     }
      document.fonts.ready.then(()=>{
-       if(details.isConnected&&details.open&&document.activeElement===heading&&dialog.scrollTop===position)reveal();
+       if(!waiting.signal.aborted&&details.isConnected&&details.open&&document.activeElement===heading)reveal();
+       waiting.abort();
      });
      details.addEventListener('toggle',()=>{
        if(!details.open&&details.isConnected&&location.hash.endsWith('/research'))

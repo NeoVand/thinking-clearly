@@ -21,9 +21,12 @@ const base=process.env.EDITION_URL||pathToFileURL('edition/index.html').href;
     };
     // Intercept clipboard writes in the test page only.
     await p.setViewportSize({width:390,height:844});
+    await p.goto(base+'#posters/confirmation/research');
+    await selectedIdea('confirmation');
+    const article=p.locator('.folio-notes details[open]');
+    assert.ok(await article.locator('summary').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<8));
     await p.goto(base+'#posters/denominator-neglect/research');
     await selectedIdea('denominator-neglect');
-    const article=p.locator('.folio-notes details[open]');
     await article.locator('.study-print').evaluate(img=>img.decode());
     assert.ok(await article.locator('summary').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<8));
     assert.deepEqual(await article.locator('.bean-grid').evaluateAll(grids=>
