@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="atlas.css?v=17">
   <link rel="stylesheet" href="collection.css?v=20">
   <link rel="stylesheet" href="experiments.css?v=18">
-  <link rel="stylesheet" href="marks.css?v=17">
+  <link rel="stylesheet" href="marks.css?v=29">
   <link rel="stylesheet" href="ink.css?v=17">
   <link rel="stylesheet" href="folio.css?v=17">
   <link rel="stylesheet" href="walls.css?v=21">
@@ -72,12 +72,12 @@
   <link rel="stylesheet" href="tablet-map.css?v=28">
   <link rel="stylesheet" href="tablet-walls.css?v=1">
   <link rel="stylesheet" href="tablet-reader.css?v=1">
-  <script defer src="marks.js?v=17"></script>
+  <script defer src="marks.js?v=29"></script>
   <script defer src="outline.js?v=21"></script>
   <script defer src="stories.js?v=23"></script>
   <script defer src="ideas.js?v=23"></script>
   <script defer src="experiments.js?v=21"></script>
-  <script defer src="gaze.js?v=28"></script>
+  <script defer src="gaze.js?v=29"></script>
   <script defer src="walls.js?v=22"></script>
   <script defer src="artbook.js?v=26"></script>
   <script defer src="connections.js?v=26"></script>
@@ -110,8 +110,10 @@
             <g class="gaze" transform="translate(0 0)" fill="#1c170f">
               <circle class="iris" r="20.8" fill="#df3715" stroke="#1c170f" stroke-width="2.7"/>
               <path opacity=".64" d="M-1-21H1L0-13ZM5-20 7-19 4-15ZM12-17 14-16 8-11ZM17-12 19-10 12-8ZM20-6 21-4 13-3ZM21 0V2L13 1ZM20 7 19 9 14 6ZM17 13 15 15 10 10ZM12 17 10 19 7 12ZM5 20 2 21 3 13ZM-2 21-5 20-3 14ZM-9 19-11 18-6 12ZM-14 16-16 14-10 9ZM-18 11-19 9-12 6ZM-20 5-21 3-14 3ZM-21-2-20-5-13-2ZM-19-9-18-11-11-6ZM-16-14-14-16-10-9ZM-11-18-9-19-6-13ZM-7-20-4-21-4-14Z"/>
-              <circle class="ink-pupil" r="11.2"/>
-              <circle class="glint" cx="6.6" cy="-6.6" r="4.3" fill="#fff"/>
+              <circle class="ink-pupil" fill="#0e0805" r="11.2"/>
+              <g class="glint" transform="translate(6.6 -6.6)" fill="#fff">
+                <circle r="4.1"/><circle cx="1.4" cy="6.5" r="1.15"/>
+              </g>
             </g>
           </g>
         </g>

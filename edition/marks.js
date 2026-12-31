@@ -228,8 +228,7 @@
     function look(){
       // The highlight stays nearer the light source as the iris turns away.
       gaze.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(1-.14*(x/17)**2).toFixed(3)} 1)`);
-      glint.setAttribute('cx',(6.6-x*.09).toFixed(2));
-      glint.setAttribute('cy',(-6.6-y*.12).toFixed(2));
+      glint.setAttribute('transform','translate('+(6.6-x*.09).toFixed(2)+' '+(-6.6-y*.12).toFixed(2)+')');
     }
     function tick(now){
       frame = null;

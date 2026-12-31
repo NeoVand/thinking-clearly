@@ -101,7 +101,7 @@ header nav svg.ink-mark :is(.needle,.print-sun,.quote) { fill:var(--mark-red,#cc
   /* The night seal shares the compass eye's printed iris and pinlight. */
   html[data-theme=dark] .seal .sclera { fill:#ffeac3 }
   html[data-theme=dark] .seal .hatching { fill:#966141 }
-  html[data-theme=dark] .seal .iris { fill:#ff5124;stroke:#130f10 }
+  html[data-theme=dark] :is(.seal,.lens) .iris { fill:#ff5124;stroke:#130f10 }
   html[data-theme=dark] .seal .gaze { fill:#180f11 }
   html[data-theme=dark] .seal .eyelids { stroke:#ffd483 }
   html[data-theme=dark] .seal .lashes { stroke:#ffe5a6 }

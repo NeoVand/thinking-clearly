@@ -68,11 +68,12 @@
         <path d="${shadows}"/><path transform="translate(1048 0) scale(-1 1)" d="${shadows}"/>
         <g transform="translate(524 350)">
           <g class="pupil" style="transition:none" transform="translate(0 0)">
-            <circle r="89" fill="url(#cinnabar)" stroke="${ink}" stroke-width="6"/>
+            <circle class="iris" r="89" fill="#df3715" stroke="${ink}" stroke-width="6"/>
+            <ellipse rx="86" ry="86" fill="url(#cinnabar)" opacity=".64"/>
             <path d="${grooves}"/>
             <path fill="#ffae47" opacity=".57" d="${threads}"/>
             <circle class="core" r="45" fill="#0e0805"/>
-            <g class="glint" transform="translate(31 -30)" fill="#fffdf2">
+            <g class="glint" transform="translate(31 -30)" fill="#fff">
               <circle r="13.5"/><circle cx="5" cy="22" r="3.6"/>
             </g>
           </g>
