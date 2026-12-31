@@ -2,12 +2,10 @@
 // overwriting the visitor's preference until they choose it themselves.
 ;(()=>{
  const root=document.documentElement,button=document.getElementById('theme');
- const darkOS=matchMedia('(prefers-color-scheme:dark)');
  const quiet=matchMedia('(prefers-reduced-motion:reduce)');
  const key='second-look.theme';
- let preview=new URLSearchParams(location.search).get('theme'),override,current,pending;
+ let preview=new URLSearchParams(location.search).get('theme'),current,pending;
  if(!['light','dark'].includes(preview))preview=null;
- try{override=localStorage.getItem(key)}catch{}
  root.toggleAttribute('data-local-files',location.protocol==='file:'&&!window.resolvePlate);
 
  // Choose the right printing before attaching a picture. Keep the same image
@@ -108,7 +106,6 @@
  function choose(){
   const theme=(pending||root.dataset.theme)==='dark'?'light':'dark';
   preview=null;
-  override=theme;
   try{localStorage.setItem(key,theme)}catch{}
   if(new URLSearchParams(location.search).has('theme')){
     const url=new URL(location.href);url.searchParams.delete('theme');
@@ -161,11 +158,9 @@
  button.addEventListener('pointerenter',prepare);
  button.addEventListener('pointerleave',()=>clearTimeout(timer));
  button.addEventListener('click',()=>{clearTimeout(timer);choose()});
- darkOS.addEventListener('change',e=>{if(!preview&&!override)refresh(e.matches?'dark':'light')});
  window.addEventListener('storage',e=>{
-   if(e.key!==key||preview)return;
-   override=e.newValue;
-   refresh(override||(darkOS.matches?'dark':'light'));
+   if(preview||e.storageArea!==localStorage||(e.key!==key&&e.key!==null))return;
+   refresh(e.newValue==='dark'?'dark':'light');
  });
  const stop=()=>current?.skipTransition();
  window.addEventListener('hashchange',stop);

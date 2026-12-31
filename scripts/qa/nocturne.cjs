@@ -53,7 +53,8 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       const match=r.url().match(/motion\/((?:night|map)\d)\.gif/);
       if(match)reels.add(match[1]);
     });
-    await p.goto(home+'#map');
+    // Start with a night preview so the daylight artwork is still cold.
+    await p.goto(home+'?theme=dark#map');
     await expectTheme('dark');
     assert.match(await p.locator('.seascape').getAttribute('src'),/nocturne/);
     const checkMap=async prefix=>{
@@ -79,7 +80,8 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     const overcast=new Promise(resolve=>{sunrise=resolve});
     await p.route('**/atelier/map-sunset*.webp*',async r=>{await overcast;await r.continue()});
     assert.ok(await p.evaluate(()=>ink.includes('sun-eye')));
-    await p.emulateMedia({colorScheme:'light'});await expectTheme('light');
+    await p.emulateMedia({colorScheme:'light'});
+    await p.locator('#theme').click();await expectTheme('light');
     await checkMap('map');
     await p.locator('.door.t0').hover();
     await p.locator('.door.t0 img[data-playing]').waitFor();
@@ -161,6 +163,19 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
       }
     }
     assert.equal(await p.evaluate(()=>ink.length),0);
+    // No saved preference. A dark OS must neither select night on load nor
+    // switch the artwork when the system setting changes later.
+    await p.evaluate(()=>localStorage.removeItem('second-look.theme'));
+    await p.emulateMedia({colorScheme:'dark'});
+    await p.goto(home);
+    await expectTheme('light');
+    await checkMap('map');
+    for(const colorScheme of ['light','dark']){
+      await p.emulateMedia({colorScheme});
+      await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+      assert.equal(await p.locator('html').getAttribute('data-theme'),'light');
+    }
+    assert.equal(await p.evaluate(()=>localStorage.getItem('second-look.theme')),null);
     assert.deepEqual(errors,[]);
     console.log(safari?'WebKit':'Chrome','verified night/day preference, a delayed print, navigation interruptions, quiet modes, five screen sizes and the masthead.');
   }finally{await b.close()}

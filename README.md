@@ -18,7 +18,7 @@ The web manifest and eye icon support a Home Screen shortcut. Run `node scripts/
 
 [![The moonlit map, poster wall, reading spread and harbor](docs/night.webp)](https://neovand.github.io/thinking-clearly/?theme=dark#posters)
 
-Open [the night map](https://neovand.github.io/thinking-clearly/?theme=dark#map) or [the daylight gallery](https://neovand.github.io/thinking-clearly/?theme=light#posters). A first visit follows the device setting. Use the moon or sun beside the navigation to save a choice on this device. Preview links leave that choice alone.
+Open [the night map](https://neovand.github.io/thinking-clearly/?theme=dark#map) or [the daylight gallery](https://neovand.github.io/thinking-clearly/?theme=light#posters). Second Look opens in daylight by default, even on devices set to dark mode. Use the moon or sun beside the navigation to save a choice on this device. Preview links leave that choice alone.
 
 The map, lettering, horizons, six chapter headings and reading ornaments have a second set of illustrations. All 96 ideas keep their original prints and animated films. The [landscapes](edition/art/nocturne/) and [generation prompts](art/edition/nocturne/) are included here.
 

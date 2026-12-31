@@ -3,14 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#fffcef">
   <script>
     // Set the paper before the stylesheets load, including in the offline reader.
     (()=>{
       let theme=new URLSearchParams(location.search).get('theme');
-      try { theme ||= localStorage.getItem('second-look.theme') } catch {}
-      if(!['dark','light'].includes(theme))theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
+      if(theme!=='dark'&&theme!=='light'){
+        try { theme=localStorage.getItem('second-look.theme') } catch {}
+      }
+      if(theme!=='dark')theme='light';
       document.documentElement.dataset.theme=theme;
       document.documentElement.style.colorScheme=theme;
       if(theme==='dark')document.documentElement.style.backgroundColor='#081624';
@@ -35,7 +37,7 @@
   <meta name="twitter:description" content="An illustrated field guide to the ways we fool ourselves.">
   <meta name="twitter:image" content="https://neovand.github.io/thinking-clearly/whale.jpg">
   <meta name="twitter:image:alt" content="How We Fool Ourselves. A ship with red sails rides the waves above an enormous blue whale.">
-  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="manifest" href="manifest.webmanifest?v=2">
   <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=17">
   <link rel="stylesheet" href="board.css?v=17">
@@ -78,7 +80,7 @@
   <script defer src="finder.js?v=18"></script>
   <script defer src="sharing.js?v=18"></script>
   <script defer src="weather.js?v=17"></script>
-  <script defer src="theme.js?v=20"></script>
+  <script defer src="theme.js?v=21"></script>
   <script defer src="turn.js?v=23"></script>
   <script defer src="entrance.js?v=17"></script>
   <script defer src="spot-it.js?v=21"></script>
