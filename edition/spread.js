@@ -158,7 +158,18 @@
       !sources.some(([credit,,href])=>url===href||name.startsWith(credit)));
     return `<div class="folio-notes">
       <details>
-        <summary>${spot('book')}Research notes<span class="note-count">${sources.length} sources</span></summary>
+        <summary>${spot('book')}Research notes<span class="note-count">${sources.length} sources</span>
+          <svg class="note-key" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="20" r="18.65" fill="var(--paper)" stroke="var(--rim)" stroke-width="var(--hairline)"/>
+            <circle cx="20" cy="20" r="16.15" fill="none" stroke="var(--brass)" stroke-width=".85"/>
+            <path fill="var(--brass)" d="M2.4 20A17.6 17.6 0 0 1 20 2.4Q5 5 2.4 20ZM37.6 20A17.6 17.6 0 0 1 20 37.6Q35 35 37.6 20Z"/>
+            <g fill="var(--brass)" transform="rotate(45 20 20)">
+              <path d="M20 4 21.4 7 20 10 18.6 7ZM36 20 33 21.4 30 20 33 18.6ZM20 36 21.4 33 20 30 18.6 33ZM4 20 7 18.6 10 20 7 21.4Z"/>
+            </g>
+            <path fill="currentColor" d="M7 20 10 18.3Q20 18.9 30 18.3L33 20 30 21.7Q20 21.1 10 21.7Z"/>
+            <path class="key-stem" fill="currentColor" d="M20 7 21.7 10Q21.1 20 21.7 30L20 33 18.3 30Q18.9 20 18.3 10Z"/>
+          </svg>
+        </summary>
         <section class="citations" aria-labelledby="study-title">
           <div class="study-article">
             <div class="study-subject">${escapeText(e.name)}</div>

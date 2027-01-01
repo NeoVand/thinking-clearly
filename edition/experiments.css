@@ -20,21 +20,26 @@
   object-fit:contain;
 }
 .exp-medallion {
+  --rim:#754321;
+  --minute:#ae783a;
   position:relative;
   border-radius:50%;
-  border:1px solid var(--ink);
-  padding:4%;
+  padding:3.5%;
+  box-shadow:inset 0 0 0 1px var(--rim);
 }
-.exp-medallion::before,.exp-medallion::after{
+.exp-medallion::before {
   content:"";
   position:absolute;
-  border:1px solid var(--rule-color);
+  inset:1%;
   border-radius:50%;
-  inset:1.8%;
+  background:repeating-conic-gradient(var(--minute) 0 1deg,transparent 1deg 6deg);
+  mask:radial-gradient(closest-side,transparent 94%,#000 95%);
   pointer-events:none;
 }
-.exp-medallion::after{border-color:var(--ink);inset:4%}
-.exp-medallion img {width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.exp-medallion img {position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover}
+@media screen {
+  html[data-theme=dark] .exp-medallion {--rim:#eab768b8;--minute:#d99d4f}
+}
 .exp-intro,.exp-controls {min-width:0}
 .exp-label {
   display:flex;gap:.48em;align-items:center;margin-bottom:.42em;
@@ -134,7 +139,13 @@
 @media(prefers-reduced-motion:no-preference) {
   html[data-motion=on] .exp-answer > span {animation:answer-appears .24s ease-out}
   html[data-motion=on] .exp-choices .exp-letter {transition:color .15s,background-color .15s}
-  html[data-motion=on] .experiment .exp-quotes i {transition:transform .24s ease,background-color .24s ease}
+  html[data-motion=on] .experiment .exp-quotes i {
+    transition:transform .48s cubic-bezier(.55,0,.22,1),opacity .09s;
+  }
+  html[data-motion=on] .experiment.exp-traced .exp-quotes i {transition-delay:0s,.37s}
+  html[data-motion=on] .exp-steps path {transition:transform .1s ease-in}
+  html[data-motion=on] .exp-steps [aria-pressed=true] .step-tick,
+  html[data-motion=on] .exp-steps [aria-pressed=false] .add-step {transition:transform .14s ease-out .08s}
 }
 @keyframes answer-appears {
   from{opacity:.1;transform:translateY(.12em)}
@@ -165,12 +176,17 @@
   font:500 clamp(16px,1.22cqw,24px)/1 var(--reading);
 }
 .experiment .exp-steps b {
-  display:block;
+  display:flex;align-items:center;justify-content:center;gap:.2em;
   font-size:1.08em;
   margin-bottom:3px;
 }
-.exp-steps b::before {content:"+ "}
-.exp-steps [aria-pressed=true] b::before {content:"✓ "}
+.experiment .exp-steps svg {
+  width:.8em;height:.8em;fill:currentColor;stroke:none;
+}
+.exp-steps path {transform-origin:center}
+.exp-steps .add-step {fill:var(--vermilion)}
+.exp-steps [aria-pressed=true] .add-step,
+.exp-steps [aria-pressed=false] .step-tick {transform:scale(0)}
 .experiment :is(.exp-picks,.exp-steps) button[aria-pressed=true] {
   color:var(--exp-type);background-color:var(--exp-accent);border-color:currentColor;
 }
@@ -180,19 +196,16 @@
 }
 .exp-pair {display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
 .exp-quotes {
-  display:flex;gap:3px;font:890 36px/1 var(--display);
+  display:flex;font-size:35px;
 }
 .exp-quotes i {
-  display:block;
-  width:.9em;height:.9em;line-height:1.35;
-  border-radius:50%;
-  background:var(--exp-accent);color:var(--exp-type);
-  text-align:center;font-style:normal;
-  transform-origin:center;
+  display:grid;place-items:center;width:1em;height:1em;
 }
+.exp-quotes svg.ink-mark {width:.9em;height:.9em}
+/* The six apparent witnesses converge on a single original review. */
+.exp-traced .exp-quotes i {transform:translateX(calc((2.5 - var(--review)) * 100%))}
 .exp-traced .exp-quotes i:not(:first-child) {
-  transform:scale(.18);
-  background:var(--ink);color:var(--ink);
+  opacity:0;
 }
 .exp-price {
   display:inline-flex;
@@ -237,7 +250,7 @@
   .experiment .exp-choices{gap:.18em}
   .experiment .exp-switch{font-size:15px;padding-inline:12px}
   .exp-pair{gap:10px;justify-content:space-between}
-  .exp-quotes{font-size:28px;gap:1px}
+  .exp-quotes{font-size:26px}
   .exp-price{font-size:25px}
   .exp-bill{grid-template-columns:1fr auto;gap:0}
   .exp-bill input{grid-area:2 / 1 / auto / -1}

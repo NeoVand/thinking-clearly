@@ -1,7 +1,7 @@
 /* Marginal history with a short path back to the original sources. */
 .folio .second .lessons{display:block;border:none}
 .folio .lessons h2{white-space:nowrap}
-.folio .lessons h2 .quill{width:1em;height:1em}
+.folio .lessons h2 .quill{width:1.12em;height:1.12em}
 .folio .lesson .history-links{margin-top:.32em;column-gap:.85em}
 .history-links a{text-underline-offset:.19em;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent)}
 /* Make the click target explicit without an arrow in the headline. */
@@ -10,7 +10,7 @@
   font:800 clamp(15px,1.16cqw,21px)/1.08 var(--caps);color:var(--lake);
   letter-spacing:.02em;margin-top:.23em;white-space:nowrap
 }
-.folio .case .open-scene .spot{width:1.44em;height:1.23em;flex:none;aspect-ratio:auto}
+.folio .case .open-scene .spot{width:1.72em;height:1.4em;flex:none;aspect-ratio:auto}
 .folio .case:is(:hover,:focus-visible) .open-scene{text-decoration:underline;text-underline-offset:.18em}
 .folio .case h3{color:var(--accent)}
 /* Mask the paper once, so the same carved edge contains the still and
@@ -44,7 +44,7 @@
 .history-links svg,.scene-nav svg,.scene-idea svg,.case h3 svg{
   height:.91em;width:.91em;vertical-align:middle
 }
-.folio .lessons .jump .rose{width:1.55em;height:1.55em}
+.folio .lessons .jump .rose{width:1.78em;height:1.78em}
 .folio .casebook .case h3 svg{color:var(--accent);width:.74em;height:.74em}
 .casebook .case:is(:hover,:focus-visible) h3{color:var(--accent)}
 .experiment .exp-practice:not([hidden]){

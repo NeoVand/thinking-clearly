@@ -128,7 +128,7 @@
    --chart-foot:calc(.74 * var(--phone-face) + env(safe-area-inset-bottom))
  }
  #masthead header>nav{
-   --frame:var(--binding-day);--rim:27%;--seals:var(--seals-day);
+   --frame:var(--binding-day);--rim:27%;
    --lacquer:#9c1d10;--line:#ffce70;--fade:22px;
    position:fixed;inset:auto 0 0;z-index:2;
    display:grid;grid-template-columns:28fr 33fr 39fr;
@@ -159,12 +159,12 @@
  }
  #masthead header>nav svg.ink-mark{
    display:block;flex:none;width:1.76em;height:1.76em;
-   background:var(--seals) var(--seal,0%) center / 300% 100% no-repeat;
+   --pen:#3b1907;--enamel:#fff1bd;--brass:#c4822e;--keyline:1.32;--ridge:#064747;
    filter:drop-shadow(0 1px 1px #280700a6)
  }
- #masthead header>nav svg.ink-mark>*{display:none}
- #masthead header>nav a[href="#posters"]{--seal:50%}
- #masthead header>nav a[href="#examples"]{--seal:100%}
+ [data-theme=dark] #masthead header>nav svg.ink-mark{
+   --pen:#ffce77;--brass:#e6a444;--keyline:1.26;--enamel:#071e2f;--vermilion:#ff5e27
+ }
  #masthead header>nav a+a:before{
    content:"";position:absolute;left:0;top:52.5%;transform:translate(-50%,-50%);
    width:1px;height:39%;background:linear-gradient(transparent,#ffcf77 18% 82%,transparent)
@@ -179,7 +179,7 @@
  #masthead header>nav a:active svg{scale:.91}
  #masthead header>nav a:focus-visible{outline:2px solid #ffe7a9;outline-offset:-5px;border-radius:1.3em}
  [data-theme=dark] #masthead header>nav{
-   --frame:var(--binding-night);--rim:20%;--seals:var(--seals-night);--lacquer:#061626;--line:#ff4e20;
+   --frame:var(--binding-night);--rim:20%;--lacquer:#061626;--line:#ff4e20;
    grid-template-columns:repeat(3,1fr);padding-inline:6vw
  }
  [data-theme=dark] #masthead header>nav:after{
@@ -197,12 +197,12 @@
  }
  [data-theme=dark] #masthead header>nav a:after{bottom:16%}
  @media(prefers-reduced-motion:no-preference){
-   html[data-motion=on] #masthead header>nav a[aria-current=page] svg{animation:seal-settle .5s ease-out}
+   html[data-motion=on] #masthead header>nav a[aria-current=page] .bearing{
+     transform-origin:12px 12px;animation:bearings .84s ease-in-out
+   }
+   html[data-motion=on] #masthead header>nav a[aria-current=page] .dawn{animation:sunrise .83s ease-in-out}
+   html[data-motion=on] #masthead header>nav a[aria-current=page] .speech{animation:speak .5s ease-in-out var(--beat,0s)}
  }
-}
-@keyframes seal-settle{
- from{rotate:-12deg;scale:.88}
- 55%{rotate:4deg;scale:1.06}
 }
 
 /* In landscape the thumb rail shares the top line. The six links flank

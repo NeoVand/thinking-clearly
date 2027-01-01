@@ -12,8 +12,6 @@ header nav a{
 }
 header nav a span{margin-left:-.17em}
 header nav svg.ink-mark{width:1.08em;height:1.08em;display:block}
-header nav :is(.needle,.print-sun){fill:var(--red)}
-header nav .quote{fill:#ffda7f}
 header nav a[aria-current=page]{color:var(--accent)}
 header nav a[aria-current=page] svg{color:var(--ink)}
 header nav a:after{bottom:.06em;height:.15em}

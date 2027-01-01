@@ -1,6 +1,5 @@
 /* A reading column and its facing plate share the paper of the open folio.
    The same endnotes work in the narrow edition under the last paragraph. */
-.folio-notes summary:after { flex:none;margin-left:0 }
 .note-count {
   margin-left:auto; padding-top:.15em;
   color:var(--lake);font:italic 530 clamp(18px,1.5cqw,28px)/1.1 var(--reading);
@@ -91,7 +90,7 @@ html[data-theme=dark] .study-print { filter:brightness(.94) saturate(.96) }
 }
 @media(max-width:365px){
   .note-count {display:none}
-  .folio-notes summary:after {margin-left:auto}
+  .folio-notes .note-key {margin-left:auto}
 }
 @media print{
   .copy-study,.study-url {display:none}

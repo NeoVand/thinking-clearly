@@ -73,7 +73,7 @@
   .family-sheet .wall-topics a:first-child{display:flex;justify-content:flex-start;gap:.5em}
   .family-sheet .wall-topics a:first-child::after{align-self:center}
   .family-sheet .wall-topics a[aria-current=true]{
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23de5d2c' d='M1 13L4 10L10 15L21 2L23 4L10 21Z'/%3E%3C/svg%3E") right 6px center / 22px no-repeat;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23de5d2c' d='M1.3 12.2 4.8 9.3 9.2 15.4Q15.8 6.5 22.3 2.8L23 3.6Q16 10.5 9.6 21.6Z'/%3E%3C/svg%3E") right 6px center / 22px no-repeat;
   }
 
   /* A wide print introduces each set of five. The other four form two pairs.

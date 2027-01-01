@@ -314,7 +314,6 @@
     color:var(--lake);
     font:italic 630 19px/1 var(--display);
   }
-  #phone-tools .share-notice:before { color:inherit }
   @media (prefers-reduced-motion:no-preference) {
     html[data-motion=on] .share-kit .share-options { animation:share-up .21s ease-out }
     @keyframes share-up { from { opacity:0;translate:0 30px } }

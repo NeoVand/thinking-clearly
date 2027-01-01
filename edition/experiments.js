@@ -41,7 +41,9 @@
       question: 'Six food blogs call the cherry pie “the best in town.” Would you count that as six independent reviews?',
       controls: `
         <div class="exp-pair">
-          <span class="exp-quotes" aria-hidden="true">${'<i>“</i>'.repeat(6)}</span>
+          <span class="exp-quotes" aria-hidden="true">
+            ${Array.from({length:6}, (_, i) => `<i style="--review:${i}">${window.inkIcon('life')}</i>`).join('')}
+          </span>
           ${button('Trace the reviews', 'class="exp-switch"')}
         </div>
         ${status('Check how many writers actually tasted the pie.')}`,
@@ -106,7 +108,10 @@
       controls: `
         <div class="exp-steps" role="group" aria-label="Include steps in the baking plan">
           ${[['Mix', 15], ['Cool', 20], ['Frost', 10]].map(([name, minutes]) =>
-            button(`<b>${name}</b> ${minutes} min`, `aria-pressed="false" data-minutes="${minutes}"`)
+            button(`<b><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path class="add-step" d="M1 10 3 8.4 8.8 8.8 8.4 3 10 1 11.6 3 11.2 8.8 17 8.4 19 10 17 11.6 11.2 11.2 11.6 17 10 19 8.4 17 8.8 11.2 3 11.6Z"/>
+              <path class="step-tick" d="M1 10Q3.2 6.4 7.2 12Q12.6 4.3 19.5 2Q13.4 7.8 8 18Q5.5 13 1 10Z"/>
+            </svg>${name}</b> ${minutes} min`, `aria-pressed="false" data-minutes="${minutes}"`)
           ).join('')}
         </div>
         ${status('11:30 am. So far, you’ve counted only the baking time.')}`,

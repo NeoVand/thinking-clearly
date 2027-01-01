@@ -2,14 +2,17 @@
   <style>
     @media (prefers-color-scheme:dark) {
       .tile{fill:#081624}
-      .edge{fill:#ffd483}
+      .crown{fill:#ffda88}
+      .lid{stroke:#ffdb92;stroke-width:4}
       .iris{fill:#ff5124}
     }
   </style>
   <rect class="tile" width="100" height="100" rx="21" fill="#fff8e9"/>
-  <path class="edge" fill="#160e09" d="M50 4L55 23H45ZM17 13L34 26L26 32ZM83 13L74 32L66 26ZM1 56Q50 -4 99 56Q50 116 1 56Z"/>
-  <path fill="#fff5d9" d="M12 56Q50 14 88 56Q50 98 12 56"/>
-  <circle class="iris" cx="50" cy="56" r="22.5" fill="#df3715" stroke="#160e09" stroke-width="4"/>
-  <circle cx="50" cy="56" r="12.8" fill="#0e0805"/>
-  <circle cx="58" cy="48" r="5" fill="white"/>
+  <path class="crown" fill="#160e09" d="M46 29L50 5 54 29ZM26 36 18 13 34 32ZM10 48 4 29 17 41ZM66 32 82 13 74 36ZM83 41 96 29 90 48Z"/>
+  <path class="lid" fill="#160e09" stroke-linejoin="round" d="M3 55Q50 -7 97 55Q50 117 3 55Z"/>
+  <path fill="#fff4d7" d="M11 55Q50 7 89 55Q50 103 11 55Z"/>
+  <path fill="#b67e38" d="M23 42Q8 55 23 68Q16 55 23 42ZM77 42Q92 55 77 68Q84 55 77 42Z"/>
+  <circle class="iris" cx="50" cy="55" r="22" fill="#df3715" stroke="#180f0a" stroke-width="3"/>
+  <circle cx="50" cy="55" r="11.6" fill="#0e0805"/>
+  <circle cx="56.5" cy="48.5" r="4.6" fill="white"/>
 </svg>

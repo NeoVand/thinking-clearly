@@ -106,14 +106,19 @@
     'projection-bias': ['present-bias', 'false-consensus', 'You imagine wanting the same warmth on an ordinary commute that you want in a blizzard.']
   };
 
-  const eye = `<svg class="spot-eye" viewBox="0 0 36 28" aria-hidden="true">
-    <path d="M1 16Q18-3 35 16Q18 35 1 16Z" stroke-width="2.5"/>
-    <path d="M5 7L3 5M11 4 10 1.8M18 3V.9M25 4 26 1.8M31 7 33 5"/>
-    <circle cx="18" cy="16" r="8" fill="var(--red)" stroke-width="1.4"/>
-    <path d="M15.5 14a2.6 2.6 0 1 1 4.1 2.1q-1.6.9-1.6 1.9M18 21v.1" stroke="var(--paper)" stroke-width="2.2"/>
-  </svg>`;
-  const check = `<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M1 12L4 9.5 9 14.9Q14 7 23 1L23.5 3Q15 12 10 23Z"/>
+  const eye = `<svg class="ink-mark spot-eye" viewBox="0 0 36 28" aria-hidden="true" focusable="false">
+    <path fill="var(--sclera)" d="M1.6 15.8Q18 -2.5 34.4 15.8Q18 33.5 1.6 15.8Z"/>
+    <path fill="var(--stamp-ink)" d="M4.7 12Q3.4 10.5 2.1 7.4L6.9 10.2ZM9.6 8.6Q8.7 6.4 8.4 2.8L12.1 7.3ZM16.6 6.4 18 .3 19.4 6.4ZM23.9 7.3 27.6 2.8Q27.3 6.4 26.4 8.6ZM29.1 10.2 33.9 7.4Q32.6 10.5 31.3 12Z"/>
+    <path fill="var(--stamp-ink)" opacity=".6" d="M3.2 15.8 7.5 12Q4.9 15.8 7.5 19.6ZM6.5 15.8Q6.5 13.7 9.2 11.8Q7.2 15.8 9.2 19.8Q6.5 17.9 6.5 15.8ZM32.8 15.8 28.5 12Q31.1 15.8 28.5 19.6ZM29.5 15.8Q29.5 13.7 26.8 11.8Q28.8 15.8 26.8 19.8Q29.5 17.9 29.5 15.8Z"/>
+    <g class="spot-iris">
+      <circle cx="18" cy="15.8" r="8.2" fill="#28150d"/>
+      <circle cx="18" cy="15.8" r="7" fill="#db3b18"/>
+      <path fill="#92210f" d="M11 15.8a7 7 0 0 1 14 0C23 9.8 13 9.8 11 15.8Z"/>
+      <path fill="#ff9d48" d="M11.8 16 13.8 17 12.3 17.1ZM12.5 18 14.8 18.6 13.5 19.4ZM22.2 17 24.2 16 23.7 17.1ZM21.2 18.6 23.5 18 22.5 19.4Z"/>
+      <path fill="#fff7df" d="M17.1 17.9C16.6 15.5 19.2 15.2 19.2 13.2C19.2 11.9 17.4 11.6 16.8 12.5A1.36 1.36 0 1 1 14.5 13.6C14.2 10 21.7 9.8 21.7 13.3C21.7 15.8 18.4 15.9 18.4 17.9Z"/>
+      <circle cx="17.8" cy="19.9" r="1.35" fill="#fff7df"/>
+    </g>
+    <path fill="var(--stamp-ink)" fill-rule="evenodd" d="M0 15.8Q18 -5.2 36 15.8Q18 35.2 0 15.8ZM2.9 15.8Q18 -.25 33.1 15.8Q18 32.6 2.9 15.8Z"/>
   </svg>`;
   const button = () => `<button type="button" class="spot-toggle" aria-pressed="false">
     ${eye}<span>Guess the bias</span>
@@ -131,7 +136,7 @@
 
   function reveal(box,entry,picked,focus) {
     const correct = entry === picked;
-    const label = correct ? check+' Correct' : icon('close')+' <span><span class="sr">Incorrect. </span>You chose '+picked.name+'</span>';
+    const label = correct ? icon('check')+' Correct' : icon('close')+' <span><span class="sr">Incorrect. </span>You chose '+picked.name+'</span>';
     box.className = 'spot-result';
     box.innerHTML = `<span class="spot-mark ${correct?'spot-yes':'spot-no'}" id="mark-${entry.id}">${label}</span>
       <a href="${pathFor(entry)}" aria-describedby="mark-${entry.id} why-${entry.id}">

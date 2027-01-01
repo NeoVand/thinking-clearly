@@ -14,7 +14,7 @@ const safari = process.argv.includes('--webkit');
 // even where the foreground engraving obscures the red sunset.
 async function palette(browser) {
   const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
-  const families=[];
+  const families=[], lineWeights=[];
   for(const theme of ['light','dark']){
     await p.goto(url+'?theme='+theme+'#map');
     await p.evaluate(()=>document.fonts.ready);
@@ -30,6 +30,10 @@ async function palette(browser) {
     assert.equal(masthead[2],'rgb(255, 255, 255)');
     assert.equal(symbols.length,6);
     families.push(symbols);
+    lineWeights.push(await p.evaluate(()=>[
+      '[data-mark=map] circle','[data-mark=search] circle',
+      '.door [data-family=Evidence] circle','.door [data-family=Chance] [data-side="5"] path'
+    ].map(selector=>parseFloat(getComputedStyle(document.querySelector(selector)).strokeWidth))));
     const screen=await p.screenshot(),reds=[];
     for(const icon of await p.locator('header nav .ink-mark').all()){
       const box=await icon.boundingBox();
@@ -44,6 +48,9 @@ async function palette(browser) {
     assert.ok(Math.min(...reds)>24&&Math.max(...reds)<2*Math.min(...reds),theme+' red coverage '+reds);
   }
   for(const [i,mark] of families[0].entries())assert.notDeepEqual(mark,families[1][i],'missing night printing '+i);
+  for(const [i,weight] of lineWeights[0].entries()){
+    assert.ok(lineWeights[1][i]>0 && lineWeights[1][i]<weight,'night line weight '+i);
+  }
   await p.close();
 }
 
@@ -140,6 +147,23 @@ async function palette(browser) {
     assert.ok((await gaze(phone))[1]>10,'no tracking on touch');
     await phone.clock.runFor(1250);
     assert.ok((await gaze(phone)).every(d=>Math.abs(d)<.2),'touch glance did not settle');
+    // The phone borrows the rail from the wall. It should introduce the
+    // visible engravings once the sheet is open, without a hover gesture.
+    await phone.clock.pauseAt(new Date(await phone.evaluate(()=>Date.now()+500)));
+    await phone.locator('.family-picker').dispatchEvent('click');
+    const mobile=phone.locator('.family-sheet[open] .family-mark');
+    const impressions=()=>mobile.evaluateAll(list=>list.map(el=>el.innerHTML));
+    const first=await impressions();
+    assert.equal(first.length,6);
+    await phone.clock.runFor(530);
+    assert.notEqual((await impressions())[0],first[0],'no touch introduction');
+    await phone.clock.runFor(800);
+    assert.deepEqual(await impressions(),first,'first sheet icon did not settle');
+    assert.ok(await phone.evaluate(()=>{
+      const lids=[...document.querySelectorAll('.family-mark clipPath')];
+      return lids.length>1 && lids.every(lid=>document.getElementById(lid.id)===lid &&
+        lid.closest('svg').querySelector('[clip-path]').getAttribute('clip-path')==='url(#'+lid.id+')');
+    }),'blinking icons share a clipping path');
     await palette(browser);
     assert.deepEqual(errors,[]);
     console.log(safari?'WebKit':'Chrome','passed mark interaction and motion preferences.');

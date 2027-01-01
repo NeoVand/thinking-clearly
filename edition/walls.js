@@ -124,7 +124,7 @@
   window.familyRail = (life,family=wallFamily()) => {
     const href=id=>life ? wallURL(id) : '#'+(id||'posters');
     return `<button class="family-picker" type="button" aria-haspopup="dialog" aria-expanded="false">
-      <span>${familyName(family)}</span><svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg>
+      <span>${familyName(family)}</span><svg viewBox="0 0 16 10" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M.35 1.65 1.22 .5 8 5.4 14.78 .5 15.65 1.65 8 9.7Z"/></svg>
     </button>
     <nav class="wall-topics" aria-label="Filter ${life?'examples':'posters'}">
       <a data-group="" href="${href('')}" aria-current="${!family}" aria-label="Show all ${life?'examples':'posters'}">All</a>
@@ -175,6 +175,7 @@
     document.body.appendChild(sheet);
     sheet.appendChild(rail);
     sheet.showModal();
+    sheet.dispatchEvent(new Event('family-sheet-open',{bubbles:true}));
   });
   window.toTop = () => `<button type="button" class="wall-top">${icon('next')} Back to top</button>`;
   document.addEventListener('click',ev=>{

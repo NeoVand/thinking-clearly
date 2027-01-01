@@ -1,22 +1,19 @@
 /* The guessing game is stamped in marigold ink, with a red eye and a
    second inner keyline. The paper-coloured state reveals the answers. */
 .wall .spot-toggle{
-  --stamp:#ffc454;--stamp-ink:#28150d;
+  --stamp:#ffc454;--stamp-ink:#28150d;--sclera:#fff7df;
   flex:none;gap:.48em;min-height:clamp(44px,3.57cqw,72px);padding:.36em 1.04em .4em .79em;
   font:800 clamp(16px,1.37cqw,25px)/1 var(--caps);letter-spacing:.015em;
   background:var(--stamp);color:var(--stamp-ink);
   border:1.3px solid var(--stamp-ink);border-radius:4em;
   box-shadow:0 2px 0 #40220c,inset 0 0 0 2.25px var(--stamp),inset 0 0 0 3px #86420c;
 }
-.wall .spot-toggle .spot-eye{width:1.85em;height:1.44em;overflow:visible;stroke:var(--stamp-ink)}
-.wall .spot-toggle .spot-eye path:first-child{fill:#fff7df}
-.wall .spot-toggle .spot-eye circle{fill:#c83015}
-.wall .spot-toggle .spot-eye path:last-child{stroke:#fff7db}
-.wall .spot-toggle[aria-pressed=true]{--stamp:var(--edge-paper);--stamp-ink:var(--ink);box-shadow:none}
+.wall .spot-toggle .spot-eye{width:1.85em;height:1.44em;overflow:visible;stroke:none}
+.wall .spot-toggle[aria-pressed=true]{--stamp:var(--edge-paper);--stamp-ink:var(--ink);--sclera:var(--paper);box-shadow:none}
+[data-theme=dark] .wall .spot-toggle[aria-pressed=true]{--stamp-ink:#ffcf87;border-color:#dfb26d}
 [data-theme=dark] .wall .spot-toggle[aria-pressed=false]{border-color:var(--stamp);box-shadow:inset 0 0 0 2px var(--stamp),inset 0 0 0 3px #4a221c}
 .wall .spot-toggle:is(:hover,:focus-visible){--stamp:#ffd989}
 .wall .spot-toggle[aria-pressed=true]:is(:hover,:focus-visible){--stamp:var(--paper);color:var(--accent)}
-.wall .spot-toggle[aria-pressed=true] .spot-eye path:first-child{fill:var(--paper)}
 .wall .spot-toggle:active{transform:translateY(1px)}
 .wall .spot-tally {
   margin:0 var(--inset) .9em;display:flex;gap:1.2em;justify-content:center;align-items:center;
@@ -82,7 +79,7 @@
 }
 .wall .spot-result .spot-mark svg.ink-mark {
   width:1.37em;height:1.37em;flex:none;padding:.19em;border-radius:50%;
-  border:1.4px solid currentColor;transform:rotate(-6deg)
+  border:1px solid currentColor
 }
 .wall .spot-result a {
   display:flex;align-items:center;gap:.38em;max-width:100%;font:750 clamp(21px,5.6cqi,30px)/1.03 var(--reading);
@@ -97,8 +94,19 @@
 }
 .wall .spot-result a svg.ink-mark {color:var(--accent);width:.9em;height:.9em;vertical-align:-.09em}
 .wall .spot-result p {font-style:italic;font-size:clamp(17px,4.25cqi,24px);line-height:1.2}
-@media (prefers-reduced-motion:no-preference) {
+@media screen and (prefers-reduced-motion:no-preference) {
   html[data-motion=on] .wall .spot-result {animation:spot-reveal 230ms ease-out}
+  html[data-motion=on] .wall .spot-toggle:is(:hover,:focus-visible) .spot-iris{animation:spot-glance .68s ease-in-out}
+  html[data-motion=on] .wall .spot-yes .ink-mark path{animation:spot-sign .26s ease-out}
+}
+@keyframes spot-glance {
+  0%,100%{transform:translateX(0)}
+  22%,36%{transform:translateX(-1.8px)}
+  58%,80%{transform:translateX(1.8px)}
+}
+@keyframes spot-sign {
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0)}
 }
 @keyframes spot-reveal {from{opacity:.45}to{opacity:1}}
 @media(max-width:739px){

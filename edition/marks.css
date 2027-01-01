@@ -27,7 +27,7 @@ header .actions{gap:clamp(6px,.8vw,14px)}
  .brand{font-size:20px}
 }
 html[data-motion=off] *{transition:none!important}
-html[data-motion=off] .cut:hover img,html[data-motion=off] .door:hover img,html[data-motion=off] .broadside:hover img,html[data-motion=off] #surprise:hover svg{transform:none}
+html[data-motion=off] .cut:hover img,html[data-motion=off] .door:hover img,html[data-motion=off] .broadside:hover img{transform:none}
 @media(min-width:365px) and (max-width:695px){
  header nav svg.ink-mark{display:block;width:1.08em;height:1.08em}
  header nav a{gap:.3em}
@@ -64,66 +64,59 @@ svg.family-mark,.section-title svg.family-mark{
  .door:nth-of-type(n) h2{gap:.13em}
 }
 
-/* One gesture per hover or keyboard visit. Leave the labels in place. */
+/* Light ink spreads optically on the blue stock. Use finer strokes and
+   reserve the brightest colour for cuts that catch the light. */
+svg.ink-mark,svg.family-mark{
+  --pen:#211811;--brass:#b47623;--enamel:#fff2d2;--vermilion:#c72510;
+  --sea:#095159;--ridge:#123a3c;--inlay:#f3c976;--crown:#fff9e6;--shade:#e8c483;
+  --keyline:1.7;--chain:1.22;--etch:1.08;--facet:1.6;--loupe:2.22
+}
+@media screen{
+  html[data-theme=dark] :is(svg.ink-mark,svg.family-mark){
+    --pen:#ffdf9f;--brass:#db993e;--enamel:#0c283a;--vermilion:#ff5732;
+    --sea:#69bbbd;--ridge:#166778;--inlay:#72431c;--crown:#19465b;--shade:#081c30;
+    --keyline:1.29;--chain:1.04;--etch:.86;--facet:1.08;--loupe:1.84
+  }
+}
+/* One gesture per visit. Touch navigation plays on arrival, since a
+   finger leaves the selected page before a hover animation could end. */
 @media screen and (prefers-reduced-motion:no-preference){
-  html[data-motion=on] header nav a:is(:hover,:focus-visible) .needle{
-    transform-origin:12px 12px;animation:bearings .73s ease-in-out
+  html[data-motion=on] header nav a:is(:hover,:focus-visible) .bearing{
+    transform-origin:12px 12px;animation:bearings .84s ease-in-out
   }
-  html[data-motion=on] header nav a:is(:hover,:focus-visible) .print-sun{
-    animation:sunrise .71s ease-in-out
-  }
-  html[data-motion=on] header nav a:is(:hover,:focus-visible) .quote{
-    animation:speak .43s ease-in-out var(--beat,0s)
-  }
-  header nav .quote+.quote{--beat:.12s}
+  html[data-motion=on] header nav a:is(:hover,:focus-visible) .dawn{animation:sunrise .83s ease-in-out}
+  html[data-motion=on] header nav a:is(:hover,:focus-visible) .speech{animation:speak .5s ease-in-out var(--beat,0s)}
+  .speech.echo{--beat:.105s}
+  html[data-motion=on] #theme:is(:hover,:focus-visible) .rays{transform-origin:12px 12px;animation:orient .84s ease-in-out}
+  html[data-motion=on] #theme:is(:hover,:focus-visible) .pole-star{transform-origin:18px 6px;animation:glimmer .69s ease-in-out}
+  html[data-motion=on] #find:is(:hover,:focus-visible) .lens-cut{transform-origin:9.7px 9.7px;animation:bearings .8s ease-in-out}
+  html[data-motion=on] #about:is(:hover,:focus-visible) .dot-cap{animation:speak .46s ease-in-out}
+  html[data-motion=on] #surprise:is(:hover,:focus-visible) :is(.shuffle-up,.shuffle-down){animation:shuffle .47s ease-in-out var(--beat,0s)}
+  .shuffle-down{--beat:.08s}
 }
 @keyframes bearings{
-  35%{transform:rotate(-66deg)}
-  73%{transform:rotate(17deg)}
+  35%{transform:rotate(-62deg)}
+  68%{transform:rotate(14deg)}
+  84%{transform:rotate(-4deg)}
 }
 @keyframes sunrise{
-  28%{transform:translateY(5px)}
-  63%{transform:translate(1.2px,-.9px)}
+  32%{transform:translate(2px,5.5px)}
+  73%{transform:translate(0,-.7px)}
 }
 @keyframes speak{
-  40%{transform:translateY(-1.8px)}
-  70%{transform:translateY(.8px)}
+  37%{transform:translateY(-1.52px)}
+  67%{transform:translateY(.53px)}
 }
-
-/* Red is a second ink, independent of the active link colour. */
-header nav svg.ink-mark { color:var(--ink) }
-header nav svg.ink-mark :is(.needle,.print-sun,.quote) { fill:var(--mark-red,#cc2f12) }
-.family-mark .chasing { display:none }
-.family-mark .ink-pupil { fill:#1c170f }
+@keyframes orient{to{transform:rotate(45deg)}}
+@keyframes glimmer{45%{transform:scale(.6) rotate(14deg)}70%{transform:rotate(-6deg)}}
+@keyframes shuffle{30%{transform:translateX(-.53px) scaleX(.85)}65%{transform:translateX(.24px)}}
 
 @media screen {
-  html[data-theme=dark] header nav svg.ink-mark { --mark-red:#ff5d37 }
   /* The night seal shares the compass eye's printed iris and pinlight. */
-  html[data-theme=dark] .seal .sclera { fill:#ffeac3 }
-  html[data-theme=dark] .seal .hatching { fill:#966141 }
+  html[data-theme=dark] .seal .hatching { fill:#68421f }
   html[data-theme=dark] :is(.seal,.lens) .iris { fill:#ff5124;stroke:#130f10 }
   html[data-theme=dark] .seal .gaze { fill:#180f11 }
-  html[data-theme=dark] .seal .eyelids { stroke:#ffd483 }
-  html[data-theme=dark] .seal .lashes { fill:#ffe5a6 }
-
-  /* Gold, coral and blue enamel. The additional cuts only appear at night.
-     The same moving parts turn and settle in both printings. */
-  html[data-theme=dark] .family-mark {
-    --gilt:#ffd180;--ivory:#ffedcf;--coral:#ff6f45;--teal:#79cdc8;
-  }
-  html[data-theme=dark] .family-mark .chasing { display:inline }
-  html[data-theme=dark] .family-mark[data-family]:not([data-family=Chance]) { fill:var(--gilt) }
-  html[data-theme=dark] .family-mark :is(.robin,.cameo-1,.pan,.sand) { fill:var(--coral) }
-  html[data-theme=dark] .family-mark .cameo-0 { fill:var(--teal) }
-  html[data-theme=dark] .family-mark .cameo-2 { fill:var(--ivory) }
-  html[data-theme=dark] .family-mark[data-family=Evidence] .chasing { fill:var(--ivory) }
-  html[data-theme=dark] .family-mark[data-family=Attention] .chasing { fill:var(--ivory) }
-  html[data-theme=dark] .family-mark .iris { fill:#ff5124;stroke:#130f10;stroke-width:.65 }
-  html[data-theme=dark] .family-mark .ink-pupil { fill:#180f11 }
-
-  html[data-theme=dark] .family-mark [data-side]>path { fill:#113449;stroke:var(--gilt) }
-  html[data-theme=dark] .family-mark [data-side="5"]>path { fill:#20485c }
-  html[data-theme=dark] .family-mark [data-side="1"]>path { fill:#116074 }
-  html[data-theme=dark] .family-mark [data-side]>g { fill:var(--gilt) }
-  html[data-theme=dark] .family-mark [data-side="1"]>g { fill:#ff4c20;stroke:#ffe6ae;stroke-width:.95 }
+  html[data-theme=dark] .seal .lid { fill:#180f0a;stroke:#ffdb92;stroke-width:2.1;stroke-linejoin:round }
+  html[data-theme=dark] .seal .lid-cut { stroke:#ecae51;stroke-width:.82 }
+  html[data-theme=dark] .seal .lashes { fill:#ffe0a0 }
 }

@@ -1,8 +1,25 @@
 // Draw at print resolution only on request. Zooming never rerasterizes a plate.
 ;(() => {
-  const magnify = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M10 6.8V13.2M6.8 10H13.2"/></svg>';
-  const save = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2V15M6.5 10L12 15.5 17.5 10M3 15.5V21H21V15.5"/></svg>';
-  const printer = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V2H18V8M6 17H2V8H22V17H18M6 13H18V22H6ZM18 10.5H19"/></svg>';
+  const tool=paths=>`<svg class="ink-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill-rule="evenodd">${paths}</svg>`;
+  const crossbar='<path d="M4 10.7Q12 11.15 20 10.7V13.3Q12 12.85 4 13.3Z"/>';
+  const add=crossbar+'<path d="M10.7 4Q11.15 12 10.7 20H13.3Q12.85 12 13.3 4Z"/>';
+  const magnify=tool(`
+    <path d="M14 16.2 16.2 14 22.7 20Q23.8 21.1 22.4 22.4Q21.1 23.8 20 22.7Z"/>
+    <path fill="var(--ink)" d="M1 9.7a8.7 8.7 0 1 0 17.4 0 8.7 8.7 0 1 0-17.4 0ZM3 9.5a6.5 6.5 0 1 0 13 0 6.5 6.5 0 1 0-13 0ZM15.6 16.9 16.9 15.6 18 16.6 16.6 18Z"/>
+    <g class="loupe-cross" transform="translate(9.5 9.5) scale(.55) translate(-12 -12)" fill="var(--red)">${add}</g>`);
+  const save=tool(`
+    <g class="receive-arrow">
+      <path fill="var(--press-red)" d="M12 16.4 4.5 8 10.65 10.5 10.95 1.9 12 1 13.05 1.9 13.35 10.5 19.5 8Z"/>
+      <path fill="var(--press-cut)" d="M12 16.4 19.5 8 13.35 10.5 12 3Z"/>
+    </g>
+    <path d="M1.8 14 5.2 15.2 4.4 16.4V19.9Q12 20.25 19.6 19.9V16.4L18.8 15.2 22.2 14 21.8 20.8Q21.7 22 20.2 22.1Q12 22.55 3.8 22.1Q2.3 22 2.2 20.8Z"/>`);
+  const printer=tool(`
+    <path d="M5.3 1.6H18.7V7H21Q23 7 23 9V16Q23 17.8 21 17.8H18.6V16H21V9H3V16H5.4V17.8H3Q1 17.8 1 16V9Q1 7 3 7H5.3ZM7.2 3.3V7H16.8V3.3Z"/>
+    <circle cx="18.2" cy="11.1" r="1.35" fill="var(--press-red)"/>
+    <g class="proof-sheet">
+      <path d="M5.3 13H18.7L19.3 21.6Q12 22.2 4.7 21.6ZM7.1 14.8 6.8 20H17.2L16.9 14.8Z"/>
+      <path fill="var(--press-red)" d="M8.4 16.7H15.6V18H8.4Z"/>
+    </g>`);
   const local = location.protocol==='file:' && !window.resolvePlate;
   const ink = '#20170e', red = '#a72b13', stock = '#fff4da';
   const fonts = ['italic 765 100px News','italic 700 35px Print','800 42px AlegreyaSC',
@@ -342,9 +359,9 @@
           '<button type="button" data-turn="-1" aria-label="Previous poster">'+inkIcon('back')+'</button><span class="print-count"></span><button type="button" data-turn="1" aria-label="Next poster">'+inkIcon('next')+'</button>'}
         </div>
         <div class="zoom-tools">
-          <button type="button" class="zoom-out" aria-label="Zoom out" disabled>−</button>
+          <button type="button" class="zoom-out" aria-label="Zoom out" disabled>${tool(crossbar)}</button>
           <button type="button" class="zoom-fit" aria-label="Fit poster to screen" title="Fit poster to screen" disabled>Fit</button>
-          <button type="button" class="zoom-in" aria-label="Zoom in" disabled>+</button>
+          <button type="button" class="zoom-in" aria-label="Zoom in" disabled>${tool(add)}</button>
         </div>
         <button type="button" autofocus class="print-close" aria-label="Close preview">${inkIcon('close')}</button>
       </div>

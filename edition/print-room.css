@@ -9,7 +9,7 @@
   font:800 clamp(14px,5.4cqi,23px)/1 var(--caps);
   letter-spacing:.01em;color:var(--accent);white-space:nowrap
 }
-.print-card .view-print svg{width:1.1em;height:1.1em;stroke-width:2.35}
+.print-card .view-print svg{width:1.16em;height:1.16em}
 .print-card .view-print:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:.19em}
 .print-card .view-print:focus-visible{outline-offset:-4px;outline-color:var(--accent)}
 @container (width < 277px){.print-card .view-print{padding-inline:.25em .66em}}
@@ -25,6 +25,7 @@
    for panning. The physical print has its own one-sheet layout below. */
 dialog.print-room[open]{
   --lit:#fff0cf;--gold:#ffc66a;--faint:#ffebc45e;--press:#0d171f;
+  --press-red:#ff8969;--press-cut:#e8593c;
   display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
   width:100%;height:100dvh;max-height:none;overflow:hidden;gap:6px;
   margin:0;padding:clamp(9px,1.65dvh,24px) 0;outline:none;box-shadow:none;
@@ -57,7 +58,7 @@ dialog.print-room::backdrop{
   font:italic 700 1.6em/.92 var(--display);letter-spacing:-.05em
 }
 .print-room .zoom-tools{margin-left:auto}
-.print-room .zoom-tools button:not(.zoom-fit){font:500 25px/1 DM,sans-serif}
+.print-room .zoom-tools svg.ink-mark{width:22px;height:22px}
 .print-room .zoom-tools .zoom-fit{min-width:4.6em;font-size:.85em}
 .print-room .print-easel{
   display:flex;min-height:0;overflow:auto;overscroll-behavior:contain;
@@ -75,10 +76,11 @@ dialog.print-room::backdrop{
   display:inline-flex;align-items:center;gap:.46em;min-height:44px;white-space:nowrap;
 }
 .print-room .print-actions .print-save{
+  --press-red:#c42e15;--press-cut:#861d10;
   border-radius:30px;background:var(--lit);color:var(--press);padding:.7em 1.15em;
   box-shadow:inset 0 0 0 3px var(--lit),inset 0 0 0 4px #64471b8c;
 }
-.print-room .print-actions svg{width:1.12em;height:1.12em;stroke-width:2.1}
+.print-room .print-actions svg{width:1.12em;height:1.12em}
 .collection-room .print-actions:has(.guide-download){width:calc(100% - 18px)}
 .print-room .print-actions .ink-mark{stroke:none}
 .print-room .print-chapters{display:none}
@@ -158,7 +160,12 @@ dialog.print-room::backdrop{
   .print-room .press-tools .print-close{order:-1;margin:0}
   .print-room .zoom-tools{margin:0}
 }
-@media(prefers-reduced-motion:no-preference){
+@media screen and (prefers-reduced-motion:no-preference){
+  html[data-motion=on] :is(.receive-arrow,.proof-sheet,.loupe-cross path){transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+  html[data-motion=on] .print-actions :is(a,button:enabled):is(:hover,:focus-visible) .receive-arrow{transform:translateY(1.65px)}
+  html[data-motion=on] .print-paper:enabled:is(:hover,:focus-visible) .proof-sheet{transform:translateY(1.35px)}
+  .view-print .loupe-cross path{transform-origin:12px 12px}
+  html[data-motion=on] .view-print:is(:hover,:focus-visible) .loupe-cross path{transform:scale(1.24)}
   html[data-motion=on] .print-room[open] .print-easel[aria-busy=false] canvas{
     animation:print-resolve .2s ease-out;
   }

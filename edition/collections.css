@@ -320,7 +320,6 @@ html:not([data-local-files]) .wall .broadside .impression{
 .chapter-turn>a .ink-mark{color:var(--accent)}
 .chapter-turn div{gap:1.6em;font-size:.93em}
 .chapter-turn div a{justify-content:center}
-.chapter-turn div .print-sun,.chapter-turn div .quote{fill:var(--red)}
 .chapter .chapter-foot{
   margin-top:1.1cqw;height:auto;aspect-ratio:2172/237;object-fit:contain;object-position:bottom
 }

@@ -56,9 +56,6 @@
     mix-blend-mode:screen;
     filter:none;
   }
-  /* Hold the space while the companion engravings load. */
-  html[data-theme=dark] .folio-notes summary .book { aspect-ratio:9/7 }
-
   /* Keep the animated die and its landing frames in exactly the same crop. */
   html[data-theme=dark] .die-game img.main-art {
     mask:linear-gradient(black,black), var(--edge2) center / 100% 100%;

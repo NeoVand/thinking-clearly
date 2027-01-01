@@ -33,9 +33,10 @@ const sizes=[[365,640],[640,365],[320,568],[568,320],[375,667],[390,844],[844,39
         image.src=src;
         await image.decode();
       };
-      const seals=links.map(a=>getComputedStyle(a.querySelector('svg')));
-      await Promise.all([art(frame.borderImageSource,'binding'),art(seals[0].backgroundImage,'seals')]);
-      if(new Set(seals.map(s=>s.backgroundPosition)).size!==3)errors.push('repeated seal');
+      await art(frame.borderImageSource,'binding');
+      const seals=links.map(a=>a.querySelector('svg'));
+      if(seals.map(svg=>svg.dataset.mark).join()!=='map,posters,life')errors.push('wrong navigation artwork');
+      if(seals.some(svg=>!svg.querySelector('path') || !svg.firstElementChild.getBoundingClientRect().width))errors.push('invisible seal');
       for(const a of links){
         // Measure the text itself, since the whole anchor can fit while its label wraps.
         const range=new Range();

@@ -21,7 +21,7 @@ function img(file,alt='',cls='') {
 }
 document.documentElement.style.setProperty('--grain','url("'+asset('art/ornaments/paper.webp')+'")');
 const phoneNav=header.querySelector('nav');
-for(const plate of ['binding-day','binding-night','seals-day','seals-night']){
+for(const plate of ['binding-day','binding-night']){
   phoneNav.style.setProperty('--'+plate,'url("'+asset('art/phone/'+plate+'.webp')+'")');
 }
 const etching=name=>asset('art/atelier/'+name+'.webp');
@@ -48,7 +48,7 @@ const familyLabel=family=>window.familyIcon(family)+family;
 for(const a of document.querySelectorAll('header nav a')){
   a.insertAdjacentHTML('afterbegin',icon(routes[a.hash.slice(1)]));
 }
-for(const name of ['surprise','about']){
+for(const name of ['surprise','about','theme','more']){
   document.getElementById(name).insertAdjacentHTML('afterbegin',icon(name));
 }
 let mode='', selected=null;
@@ -327,11 +327,7 @@ function galleryRibbon(group){
     ${familyRail(false,group?.id)}
     <button type="button" class="index-toggle"></button>
     <button type="button" id="collection-print" title="Preview, save or print the entire collection on one sheet">
-      <svg viewBox="0 0 30 34" fill="none" aria-hidden="true">
-        <path d="M2 1H28V33H2Z" stroke="currentColor" stroke-width="2" />
-        <path stroke="currentColor" stroke-width="2" d="M6 6H24M6 10H24M6 25H11M13 25H17M19 25H24M6 29H11M13 29H17M19 29H24"/>
-        <path fill="#ffcc61" d="M6 13h5v8H6zM13 13h4v8h-4zM19 13h5v8h-5z"/>
-      </svg><span class="wide-print-label">All in one poster</span><span class="phone-print-label">Full poster</span>
+      ${icon('broadside')}<span class="wide-print-label">All in one poster</span><span class="phone-print-label">Full poster</span>
     </button>
   </div>`;
 }
