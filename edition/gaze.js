@@ -74,6 +74,19 @@
         +'Q'+point(bendX+width*.72,bendY)+' '+point(x+width,y+width*slope)+'Z';
     }).join('');
   }
+  // Draw each cut from one moving rim to the other. Each corner has a
+  // different opening on a sideways glance, so sample both independently.
+  function cornerHatching(top,base){
+    return around(2,side=>around(20,i=>{
+      const sign=side?1:-1, inset=14+6.45*i;
+      const t=sign*(1-inset/radius), x=middle+radius*t;
+      const start=top(t),end=base(t),mid=(start+end)/2;
+      const bow=sign*.43*(end-start);
+      const weight=sign*(.18+5.45*(1-i/20)**1.55);
+      return 'M'+point(x,start)+'Q'+point(x+bow+weight,mid)+' '+point(x,end)
+        +'Q'+point(x+bow-weight,mid)+' '+point(x,start)+'Z';
+    }));
+  }
   function lids(closed,pitch=0,yaw=0) {
     const open=1-closed,up=Math.min(0,pitch),down=Math.max(0,pitch);
     // The globe lifts the upper lid on an upward glance. On a downward
@@ -89,16 +102,11 @@
     const lowerFold='M'+contour(t=>base(t)+shape(t)*(26+closed*9),radius,false,32);
     const shade=upper+contour(t=>top(t)+shape(t)*19,radius,true,32)+'Z';
     const tearLine='M'+contour(t=>base(t)-shape(t)*6,radius,false,32);
-    return {opening,upper,fold,lowerFold,shade,tearLine,
+    return {opening,upper,fold,lowerFold,shade,tearLine,hatching:cornerHatching(top,base),
       lash:lashes(fringe,top,closed),lowerLash:lashes(fine,base,closed,true)};
   }
 
   const rest=lids(0);
-  const shadows=around(20,i=>{
-    const x=255+i*5.1, h=9+i*2.36, tip=44-i*.78;
-    return 'M'+fixed(x+tip)+' '+fixed(353-h)+'q-'+fixed(tip*1.8)+' '+fixed(h)+' 0 '+fixed(2*h)
-      +'q-'+fixed(tip*1.6+i*.32)+' -'+fixed(h-2)+' 0 -'+fixed(2*h)+'Z';
-  });
   // Cut two interleaved rings rather than repeating one flat spoke.
   const cuts=(count,r,depth,width)=>around(count,i=>{
     const a=(i+.17*Math.cos(i*8.7))*2*Math.PI/count;
@@ -146,7 +154,7 @@
       <path d="${ground}" stroke="${ink}" stroke-width="5" fill="none" stroke-linejoin="round"/>
       <g clip-path="url(#map-aperture)">
         <rect class="sclera" x="260" y="240" width="528" height="220" fill="url(#ivory)"/>
-        <path d="${shadows}"/><path transform="translate(1048 0) scale(-1 1)" d="${shadows}"/>
+        <path class="hatching" d="${rest.hatching}" stroke="${ink}" stroke-width=".44" stroke-linejoin="round"/>
         <g transform="translate(524 350)">
           <g class="pupil" style="transition:none" transform="translate(0 0)">
             <circle class="iris" r="89" fill="#df3715" stroke="${ink}" stroke-width="6"/>
