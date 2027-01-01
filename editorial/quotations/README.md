@@ -61,3 +61,9 @@ TOP ROW: Pierre-Simon Laplace, French mathematician; Grant Sanderson of 3Blue1Br
 ### Sheet 11
 
 TOP ROW: Michael Mauboussin, financial writer; Warren Buffett; Epictetus, Greek stoic; Annie Duke writer and poker player. BOTTOM ROW: William Shakespeare; Bertrand Russell; Hans Rosling; Judea Pearl, professor of computer science.
+
+### Individual replacement for Rare shocks
+
+For this chapter, a passage from the Challenger investigation replaced the original Russell selection. The corresponding portrait replaces the sixth image on sheet 11. Full prompt, with transparent background enabled:
+
+One square hand-engraved cameo portrait of physicist Richard Feynman, aged 67 during the 1986 Challenger investigation, characteristic wavy swept-back greying hair, clean shaven, intent, thoughtful with furrowed brow, wearing an open-collar shirt and a dark jacket. Very recognizable face, three quarter view gazing to the right of the page. The face fills the image, head through collar, no hands. Style of meticulous old banknote wood engraving, sharply drawn black ink strokes, dramatic large black shadow shapes, cream ivory light on cheeks, a tiny vermilion and antique ochre accent on clothing, bold and legible at a tiny size. Unframed, graceful tapering hatch marks terminating organically at the shoulders, silhouette cut away to fully transparent alpha outside body and hair. No backdrop, badges, lettering or borders. Keep five percent clear margin around all of the art.

@@ -322,9 +322,10 @@ const quotations = {
   ],
   "scarcity": [
     "Mark Twain",
-    "in order to make a man or a boy covet a thing, it is only necessary to make the thing difficult to attain.",
-    "The Adventures of Tom Sawyer, chapter II · Tom discovers the appeal of whitewashing a fence",
-    "https://www.gutenberg.org/cache/epub/74/pg74-images.html#:~:text=make%20a%20man%20or%20a%20boy%20covet"
+    "He did not want the apple for the apple’s sake, he wanted it only because it was forbidden.",
+    "Pudd’nhead Wilson’s Calendar, collected in Moments with Mark Twain",
+    "https://www.gutenberg.org/cache/epub/61338/pg61338-images.html#:~:text=He%20did%20not%20want%20the%20apple",
+    "on Adam"
   ],
   "winners-curse": [
     "Pyrrhus of Epirus",
@@ -566,10 +567,10 @@ const quotations = {
     "https://www.folger.edu/explore/shakespeares-works/hamlet/read/3/1/"
   ],
   "rare-shocks": [
-    "Bertrand Russell",
-    "in spite of frequent repetitions there sometimes is a failure at the last",
-    "The Problems of Philosophy, chapter VI · On Induction",
-    "https://www.gutenberg.org/cache/epub/5827/pg5827-images.html#:~:text=in%20spite%20of%20frequent%20repetitions%20there%20sometimes%20is%20a%20failure%20at%20the%20last"
+    "Richard Feynman",
+    "When playing Russian roulette the fact that the first shot got off safely is little comfort for the next.",
+    "Personal Observations on Reliability of Shuttle, appendix F of the report on the Challenger disaster, 1986",
+    "https://www.nasa.gov/history/rogersrep/v2appf.htm#:~:text=When%20playing%20Russian%20roulette"
   ],
   "denominator-neglect": [
     "Hans Rosling",
