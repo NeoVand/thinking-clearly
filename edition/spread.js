@@ -66,20 +66,51 @@
     </button>`;
   }
 
+  const authorArt=id=>asset('art/authors/'+id+'.webp');
+  // Typeset excerpts as sentences. Preserve the original words, including
+  // internal punctuation and any editorial ellipses, in the source data.
+  function passage(text){
+    const line=text[0].toUpperCase()+text.slice(1);
+    return '“'+escapeText(line)+(/[.!?…’]$/.test(line)?'':'.')+'”';
+  }
+
+  function epigraph(e){
+    const [author,text,,url,context]=quotations[e.id];
+    return `<figcaption class="epigraph${text.length>102?' long-quote':''}">
+      <blockquote cite="${escapeText(url)}">${passage(text)}</blockquote>
+      <button class="byline" type="button" aria-haspopup="dialog"
+        aria-label="${escapeText(author)}${context?", "+escapeText(context):""}, view portrait and quotation source" title="View portrait and source">
+        <img src="${authorArt(e.id)}" alt="" width="352" height="352" decoding="async">
+        <span>${escapeText(author)}${context?` <small>· ${escapeText(context)}</small>`:''}</span>
+      </button>
+    </figcaption>`;
+  }
+
+  function showCredit(e){
+    const [author,text,work,url]=quotations[e.id];
+    showEngraving(`<img width="352" height="352" src="${authorArt(e.id)}" alt="Illustrated likeness of ${escapeText(author)}">
+      <h2 id="object-caption">${escapeText(author)}</h2>
+      <p class="source-quote">${passage(text)}</p>
+      <div class="object-references"><a href="${escapeText(url)}" target="_blank" rel="noreferrer">${escapeText(work)} ${icon('up')}</a></div>`);
+  }
+
   function studyObject(e){
     const [year,title,caption]=window.essays[e.id].object;
     // Put the work depicted here ahead of other milestones in the same history.
     const sources=[...e.historySources].sort(([a],[b])=>Number(b.includes(year))-Number(a.includes(year)));
-    const view=document.createElement('dialog');
-    view.className='object-view';
-    view.setAttribute('aria-labelledby','object-caption');
-    view.innerHTML=`<button type="button" aria-label="Close illustration" autofocus>${icon('close')}</button>
-      <img width="298" height="298" src="${asset('art/objects/'+e.id+'.webp')}" alt="">
+    showEngraving(`<img width="298" height="298" src="${asset('art/objects/'+e.id+'.webp')}" alt="">
       <div class="object-label">Illustrated history · ${escapeText(year)}</div>
       <h2 id="object-caption">${escapeText(title)}</h2>
       <p>${escapeText(caption)}</p>
       <div class="object-references">${sources.map(([name,url])=>
-        `<a href="${escapeText(url)}" target="_blank" rel="noreferrer">${escapeText(name)} ${icon('up')}</a>`).join('')}</div>`;
+        `<a href="${escapeText(url)}" target="_blank" rel="noreferrer">${escapeText(name)} ${icon('up')}</a>`).join('')}</div>`);
+  }
+
+  function showEngraving(body){
+    const view=document.createElement('dialog');
+    view.className='object-view';
+    view.setAttribute('aria-labelledby','object-caption');
+    view.innerHTML=`<button type="button" aria-label="Close illustration" autofocus>${icon('close')}</button>${body}`;
     document.body.append(view);
     const close=()=>view.close();
     view.querySelector('button').addEventListener('click',close);
@@ -278,8 +309,11 @@
           ${e.aliases.length?`<div class="other-names"><b>Also called</b> ${e.aliases.map(escapeText).join(' · ')}</div>`:''}
           <p class="${e.idea.length>168?'long-lead':''}">${escapeText(e.idea)}</p>
         </div>
-        <figure class="hero-plate">
-          ${feature ? `<div class="full-plate" role="img" aria-label="${escapeText(alt)}" style="background-image:${art}"></div>` : `<div class="plate-ink">${dieExperiment()}</div>`}
+        <figure class="reading-print">
+          <div class="hero-plate">
+            ${feature ? `<div class="full-plate" role="img" aria-label="${escapeText(alt)}" style="background-image:${art}"></div>` : `<div class="plate-ink">${dieExperiment()}</div>`}
+          </div>
+          ${epigraph(e)}
         </figure>
         <section class="glance">
           <h2>At a glance</h2>
@@ -314,6 +348,7 @@
   };
 
   document.querySelector('dialog').addEventListener('click',event=>{
+    if(event.target.closest('.byline'))return showCredit(selected);
     if(event.target.closest('.history-object'))return studyObject(selected);
     if(event.target.closest('.turn-page')){
       turnBy(1);

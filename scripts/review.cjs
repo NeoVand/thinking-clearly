@@ -122,9 +122,14 @@ check(plates.size===features&&Object.keys(folioArt).length===folios&&
 // A reader should be able to explore the whole book by following “See also”.
 check(Object.keys(connections).length===families.size,'One set of suggestions per story');
 check(Object.keys(studies).length===families.size,'One research note per story');
+const quotations=vm.runInNewContext(fs.readFileSync('edition/quotations.js','utf8')+'\nquotations');
+check(Object.keys(quotations).length===families.size,'One quotation per story');
 let suggestions=0;
 for(const [id,family] of families){
  checkResearch(id);
+ const [author,quote,work,url]=quotations[id]||[];
+ check([author,quote,work].every(s=>s?.trim().length>2)&&/^https:\/\//.test(url)&&URL.canParse(url),id+' · quotation and source');
+ unique('quotation',quote,id);
  const edges=connections[id]||[];
  const essay=essays[id];
  for(const [key,len] of [['title',2],['object',3],['pair',3],['links',3]]){
@@ -133,7 +138,7 @@ for(const [id,family] of families){
  check(essay.alt?.length>20,id+' · panorama description');
  unique('panorama',essay.alt,id);
  unique('comparison',essay.pair[0],id);
- for(const folder of ['endings','objects','contrasts','studies']){
+ for(const folder of ['endings','objects','contrasts','studies','authors']){
   const file='edition/art/'+folder+'/'+id+'.webp';
   if(!fs.existsSync(file)){errors.push('Missing '+file);continue}
   const bytes=fs.readFileSync(file);

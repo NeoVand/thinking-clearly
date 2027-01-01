@@ -15,3 +15,11 @@ console.log('Compiled',plates.length,'stories with',Object.keys(alts).length,'re
 require('./essays.cjs');
 require('./studies.cjs');
 require('./names.cjs');
+
+// Each set follows the eight sitters on one sheet of engraved portraits.
+const quotations=fs.readdirSync('editorial/quotations').filter(file=>file.endsWith('.json'))
+  .sort((a,b)=>parseInt(a)-parseInt(b))
+  .flatMap(file=>require('../editorial/quotations/'+file));
+const byIdea=Object.fromEntries(quotations.map(([id,...credit])=>[id,credit]));
+if(Object.keys(byIdea).length!==quotations.length)throw Error('Duplicate quotation id');
+fs.writeFileSync('edition/quotations.js','// Generated from editorial/quotations by scripts/assemble.cjs\nconst quotations = '+JSON.stringify(byIdea,null,2)+';\n');

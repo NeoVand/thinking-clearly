@@ -1,0 +1,100 @@
+/* Each illustration and its epigraph share the middle track. Leave the
+   caption at its natural height and let the plate take the remaining paper. */
+.reading-print {
+  grid-area:picture;
+  margin:0;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-self:stretch;
+}
+.reading-print .hero-plate {grid-area:auto}
+.epigraph {
+  --portrait:clamp(66px,6.2cqw,110px);
+  --indent:calc(var(--portrait) + 1.25cqw);
+  position:relative;
+  padding-left:var(--indent);
+  min-height:var(--portrait);
+  margin:1.1cqw auto 0;
+  max-width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:start;
+  justify-content:center;
+  text-align:left;
+}
+.epigraph blockquote {
+  margin:0;
+  font:italic 540 clamp(18px,1.57cqw,29px)/1.13 var(--reading);
+  letter-spacing:-.012em;
+  text-indent:-.36em;
+  text-wrap:balance;
+}
+.long-quote blockquote {font-size:clamp(17px,1.41cqw,26px)}
+.byline {
+  color:var(--accent);
+  font:770 clamp(16px,1.25cqw,23px)/1.16 var(--caps);
+  letter-spacing:.03em;
+  margin-top:.22em;
+  cursor:zoom-in;
+  text-align:left;
+}
+.byline img {
+  position:absolute;
+  left:0;
+  inset-block:0;
+  margin-block:auto;
+  width:var(--portrait);
+  height:var(--portrait);
+  mix-blend-mode:multiply;
+}
+.byline::before {content:"";position:absolute;inset:0 auto 0 0;width:var(--indent)}
+.byline small {font:italic 500 1em/1.1 var(--reading);letter-spacing:0;color:var(--ink)}
+.byline:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:.18em}
+html[data-theme=dark] .byline img {mix-blend-mode:normal}
+.object-view .source-quote {font-style:italic;text-wrap:balance}
+
+@media screen and (min-width:1041px) {
+  .reading-print .hero-plate {flex:1 0 auto}
+  .frontispiece .reading-print .hero-plate {min-height:43cqw;max-height:50.3cqw;margin-block:auto}
+  .frontispiece .reading-print .full-plate {bottom:0}
+  .reading-print .hero-plate:has(.die-game) {align-items:center}
+}
+@media screen and (min-width:681px) and (max-width:1040px),
+       screen and (min-width:1041px) and (max-width:1200px) and (max-aspect-ratio:6/5) {
+  .reading-print {align-self:center}
+  .frontispiece .reading-print .hero-plate {min-height:0;max-height:none}
+  .frontispiece .reading-print .full-plate {bottom:-1.7cqw}
+  .epigraph {--portrait:8.4cqw;--indent:10.2cqw;margin-top:3cqw}
+  .epigraph blockquote {font-size:clamp(18px,2.24cqw,24px)}
+  .byline {font-size:clamp(16px,1.92cqw,20px)}
+}
+@media screen and (max-width:680px) {
+  /* Keep the film and its still in precisely the same phone grid cell. */
+  .folio .reading-print {display:contents}
+  .folio .reading-print .hero-plate {grid-area:picture}
+  .folio .spread {
+    grid-template-areas:
+      "back chapter next"
+      "title title title"
+      "names names names"
+      "picture picture picture"
+      "intro intro intro"
+      "quote quote quote"
+      "glance glance glance"
+      "side side side";
+  }
+  .epigraph {
+    --portrait:clamp(59px,17cqw,85px);
+    --indent:calc(var(--portrait) + 4cqw);
+    grid-area:quote;
+    margin:clamp(20px,5.8cqw,31px) auto 0;
+  }
+  .epigraph blockquote {font-size:clamp(18px,5cqw,23px);line-height:1.2}
+  .byline {font-size:clamp(16px,4.5cqw,20px)}
+  .byline span {padding-block:10px;margin-block:-10px}
+}
+@media print {
+  .reading-print {display:contents}
+  .epigraph {break-inside:avoid;margin-bottom:1em}
+}
