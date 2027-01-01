@@ -38,6 +38,34 @@ fs.mkdirSync(out,{recursive:true});
     const cx=box.x+box.width/2,cy=box.y+box.height/2;
     const open=await opening(p);
     assert.ok(open>50,'missing eye opening');
+    // Measure the *drawn* tapers against the clipping path on every lid
+    // update, including the frames in which lashes turn over in a blink.
+    await p.locator('.sun-eye .lens').evaluate(lens=>{
+      const aperture=lens.querySelector('#map-aperture path');
+      const stats=window.lashProof={frames:0,maxGap:0,minCount:Infinity,roll:[],rimMatches:true};
+      function inspect(){
+        const d=aperture.getAttribute('d');
+        stats.frames++;
+        stats.rimMatches &&= lens.querySelector('.rim').getAttribute('d')===d;
+        const points=d.slice(1,-1).trim().split(/\s+/).map(pair=>pair.split(',').map(Number));
+        const mid=points.length/2;
+        for(const [selector,lid] of [['.lash',points.slice(0,mid)],['.lowerLash',points.slice(mid).reverse()]]){
+          const tapers=lens.querySelector(selector).getAttribute('d').split('Z').filter(Boolean);
+          stats.minCount=Math.min(stats.minCount,tapers.length);
+          for(const taper of tapers){
+            // Each taper starts and ends on opposite sides of its root.
+            const coords=taper.match(/-?\d+(?:\.\d+)?/g).map(Number);
+            const x=(coords[0]+coords.at(-2))/2,y=(coords[1]+coords.at(-1))/2;
+            const u=(x-lid[0][0])/(lid[1][0]-lid[0][0]),i=Math.floor(u);
+            const expected=lid[i][1]+(u-i)*(lid[i+1][1]-lid[i][1]);
+            stats.maxGap=Math.max(stats.maxGap,Math.abs(y-expected));
+            if(selector==='.lash'&&Math.abs(x-lid[Math.floor(mid/2)][0])<12)stats.roll.push(coords[5]-y);
+          }
+        }
+      }
+      new MutationObserver(inspect).observe(aperture,{attributes:true,attributeFilter:['d']});
+      inspect();
+    });
     async function aim(x,y){
       await p.mouse.move(x,y);
       await p.clock.runFor(180);
@@ -47,7 +75,10 @@ fs.mkdirSync(out,{recursive:true});
     assert.ok((await aim(1350,cy))[0]>140,'look right');
     assert.ok((await aim(25,cy))[0]<-140,'look left');
     assert.ok((await aim(cx,2))[1]<-40,'look up');
+    assert.ok(await opening(p)>open+5,'upper lid should lift when looking up');
+    await proof('up');
     assert.ok((await aim(cx,850))[1]>40,'look down');
+    assert.ok(await opening(p)<open-10,'lid should follow the iris down');
     const [x,y]=await aim(1300,850);
     assert.ok(x>75 && y>24,'follow diagonally');
     await proof('diagonal');
@@ -60,6 +91,11 @@ fs.mkdirSync(out,{recursive:true});
     await proof('closed');
     await p.clock.runFor(300);
     assert.ok(Math.abs(await opening(p)-open)<1,'lids failed to reopen');
+    const {frames,maxGap,minCount,roll,rimMatches}=await p.evaluate(()=>window.lashProof);
+    assert.ok(frames>50 && minCount>=35 && rimMatches,'missing moving fringes or mismatched lid');
+    assert.ok(maxGap<.25,'lash detached from lid by '+maxGap+' SVG units');
+    assert.ok(Math.min(...roll)<-20 && Math.max(...roll)>20,'upper lashes should roll over during a blink');
+    console.log(engine,frames,'lid poses, max lash root error',maxGap.toFixed(3),'SVG units');
     for(const state of ['reduced','printing']){
       if(state==='reduced')await p.emulateMedia({reducedMotion:'reduce'});
       if(state==='printing')await p.emulateMedia({reducedMotion:'no-preference',media:'print'});
