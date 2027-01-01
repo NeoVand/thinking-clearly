@@ -77,8 +77,14 @@ const home=process.env.EDITION_PORT?'http://127.0.0.1:'+process.env.EDITION_PORT
     assert.equal(await drifting(),6);
     await p.mouse.move(1350,700);
     await p.waitForFunction(()=>parseFloat(document.querySelector('.mist4').style.getPropertyValue('--x')) < -6);
+    // A written parallax target can precede the first painted frame. Wait
+    // for all six CSS timelines to advance before reversing the preference.
+    await p.waitForFunction(()=>Array.from(document.querySelectorAll('.sky .mist')).every(
+      n=>n.getAnimations().some(a=>a.animationName==='breeze'&&a.currentTime>150)
+    ),null,{timeout:15000});
     await p.emulateMedia({reducedMotion:'reduce'});
-    await p.waitForFunction(()=>document.documentElement.dataset.motion==='off');
+    // Avoid depending on an animation frame to detect stopped animation.
+    await p.locator('html[data-motion="off"] .sky[data-still]').waitFor({state:'attached',timeout:15000});
     assert.equal(await drifting(),0);
     assert.deepEqual(errors,[]);
     console.log(safari?'WebKit':'Chrome','verified shared masthead across 7 sizes, article search, cloud drift, parallax and reduced motion.');

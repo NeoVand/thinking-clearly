@@ -49,7 +49,7 @@
   mix-blend-mode:multiply;
 }
 .byline::before {content:"";position:absolute;inset:0 auto 0 0;width:var(--indent)}
-.byline small {font:italic 500 1em/1.1 var(--reading);letter-spacing:0;color:var(--ink)}
+.byline small {display:inline-block;font:italic 500 1em/1.1 var(--reading);letter-spacing:0;color:var(--ink)}
 .byline:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:.18em}
 html[data-theme=dark] .byline img {mix-blend-mode:normal}
 .object-view .source-quote {font-style:italic;text-wrap:balance}
