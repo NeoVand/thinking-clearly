@@ -53,6 +53,18 @@ const url=home+'?theme=dark#posters/';
       assert.ok(overflow.length&&overflow.every(n=>n<=1),p.url()+' overflows '+overflow);
     };
     const visibleInk=async selector=>{
+      // Wait for the portrait itself. Fonts and the article can be ready
+      // before the browser has decoded the background on a direct visit.
+      if(selector==='.full-plate'){
+        const portrait=p.locator('.full-plate:not([aria-busy])');
+        await portrait.waitFor();
+        await portrait.evaluate(async el=>{
+          const mask=new Image();
+          mask.src=getComputedStyle(el).maskImage.slice(5,-2);
+          await mask.decode();
+        });
+        assert.equal(await p.locator('.ink-proof').count(),0,'expected the full portrait');
+      }
       // A blocked or broken mask renders the entire plate transparent.
       const shot=await p.locator(selector).screenshot();
       const {data}=await sharp(shot).resize(56,64).removeAlpha().raw().toBuffer({resolveWithObject:true});

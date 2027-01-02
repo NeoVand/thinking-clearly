@@ -117,18 +117,22 @@
     plate.setAttribute('aria-busy','true');
     // Give a slow connection a quiet loading cue. Never put a second
     // illustration in this space while the real portrait is decoding.
+    let mark;
     const notice=setTimeout(()=>{
-      if(!plate.isConnected||!sheet.open)return;
-      const mark=document.createElement('span');
+      if(image.complete||!plate.isConnected||!sheet.open)return;
+      mark=document.createElement('span');
       mark.className='awaiting-portrait';
       mark.setAttribute('aria-hidden','true');
       mark.innerHTML=window.familyIcon(entry.family);
       plate.before(mark);
     },400);
-    const done=()=>{
+    const removeNotice=()=>{
       clearTimeout(notice);
-      const mark=plate.previousElementSibling;
-      if(mark?.matches('.awaiting-portrait'))mark.remove();
+      mark?.remove();
+    };
+    image.addEventListener('load',removeNotice,{once:true});
+    const done=()=>{
+      removeNotice();
       plate.removeAttribute('aria-busy');
       if(!sheet.open||!plate.isConnected)return;
       if(!image.complete||!image.naturalWidth){
@@ -136,7 +140,7 @@
         return;
       }
       if(!motion()||performance.now()-begin<95)return;
-      drying=plate.animate([{opacity:0},{opacity:1}],{duration:145,easing:'ease-out'});
+      drying=plate.animate([{opacity:.78},{opacity:1}],{duration:130,easing:'ease-out'});
     };
     image.decode().then(done,done);
   }

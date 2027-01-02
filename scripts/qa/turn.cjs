@@ -80,6 +80,7 @@ fs.mkdirSync(folder,{recursive:true});
       }else{
         assert.equal(await sheet.locator('.ink-proof').count(),0,'no square study while the portrait loads');
         assert.equal(await sheet.locator('.full-plate').getAttribute('aria-busy'),'true');
+        assert.ok(await sheet.locator('.full-plate').evaluate(el=>Number(getComputedStyle(el).opacity)>=.65),'do not hide a drawable portrait while decoding');
         assert.match(await sheet.locator('.full-plate').evaluate(el=>el.style.backgroundImage),/folio\/0\.webp/);
       }
       await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-reader-turn'));

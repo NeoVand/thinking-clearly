@@ -1,13 +1,14 @@
-/* While a large print decodes, reserve exactly its resting footprint.
-   Daylight multiply and the night mask already belong to .full-plate. */
-.full-plate[aria-busy=true]{opacity:0}
+/* A CSS background can paint before Image.decode() settles. Keep the
+   print visible in its final mask even during that interval. */
+@media screen and (prefers-reduced-motion:no-preference){
+ html[data-motion=on] .full-plate[aria-busy=true]{opacity:.78}
+}
 .detail .awaiting-portrait{
  position:absolute;inset:0;display:grid;place-items:center;
  color:var(--accent);opacity:.48;pointer-events:none;
 }
 .detail .awaiting-portrait .family-mark{width:14%;height:auto}
 @media print{
- .full-plate[aria-busy=true]{opacity:1}
  .detail .awaiting-portrait{display:none}
 }
 
