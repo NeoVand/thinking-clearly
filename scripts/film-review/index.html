@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moving prints · Second Look</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/review.css">
+  <script src="/review.js" defer></script>
+</head>
+<body>
+<header><strong><img src="/favicon.svg" width="43" height="33" alt="">Second Look</strong>
+  <span id="count">Waiting for prints…</span><a href="#wall" id="wallLink">Poster wall</a><a href="/api/export" download>Export</a></header>
+<main hidden>
+  <section class="easel" aria-label="Preview">
+    <div class="modes"><button id="loop">Animation</button><button id="poster">Poster</button><button id="compare">Compare</button></div>
+    <div id="stage">
+      <figure id="previous"><img alt="Previous edition"><figcaption>Previous</figcaption></figure>
+      <figure id="print"><img id="art" alt=""><figcaption><b id="thought"></b><strong id="title"></strong><span id="caption"></span></figcaption></figure>
+    </div>
+    <div class="frames"><button id="play">Inspect</button><input aria-label="Frame" type="range" min="0" max="15" value="0" id="frame"><output id="time">Loop</output><a target="_blank" rel="noopener" id="proof">All frames ↗</a></div>
+  </section>
+  <section class="desk">
+    <div class="position"><button id="prev" aria-label="Previous print">←</button><span id="position"></span><button id="next" aria-label="Next print">→</button><select id="takes" hidden aria-label="Choose take"></select></div>
+    <p class="tag" id="family"></p><h1 id="name"></h1><p id="line"></p>
+    <div id="audit"><b id="status"></b><span id="comment"></span></div>
+    <div class="label"><label for="note">Your notes</label><span id="saved" role="status"></span></div>
+    <textarea maxlength="5000" rows="2" id="note" placeholder="What would you change?"></textarea>
+    <div class="choices">
+      <button id="good"><kbd>1</kbd> Good</button>
+      <button id="redo"><kbd>2</kbd> Redo</button>
+      <button id="idea"><kbd>3</kbd> New idea</button>
+    </div>
+    <div class="actions"><button id="undo" disabled>Undo</button><button id="clear">Clear vote</button><button id="pending">Next unreviewed →</button></div>
+    <p id="hint">Saved on this Mac only. Voting never publishes or regenerates art.</p>
+  </section>
+</main>
+<aside><div class="filters"><label for="filter">The collection</label>
+  <select id="filter" aria-label="Filter"><option value="all">All prints</option><option value="open">Unreviewed</option><option value="flags">Flagged in audit</option><option value="redo">Your redos</option><option value="idea">Your new ideas</option><option value="good">Your picks</option><option value="prior">Earlier takes</option></select>
+  <select id="group" aria-label="Category"><option value="all">All categories</option></select>
+  <span id="live" role="status"></span></div><div id="strip"></div></aside>
+<section id="wall" hidden aria-label="Poster wall"></section>
+</body></html>
