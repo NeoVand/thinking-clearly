@@ -100,22 +100,6 @@
     p89: 'Jo delivers on time more often than Ray on both hills and flat routes. Yet Ray has the higher overall rate.'
   };
 
-  // Carry each print's background ink into the quote below it. Matching by
-  // plate keeps the color with its drawing through filtering and reordering.
-  const inkByPlate = {};
-  for (const [ink, ids] of Object.entries({
-    marigold: '0 p6 p14 p19 p22 p24 p28 p32 p38 p40 p46 p47 p48 p52 p55 p56 p64 p70 p71 p77 p81 p84 p87',
-    rose: '2 p9 p30 p42 p50 p58 p62 p66 p74 p82',
-    straw: '3 p0 p1 p2 p5 p35 p43 p51 p59 p60 p69 p72 p78 p79',
-    cyan: '1 p15 p16 p17 p23 p25 p29 p33 p39 p41 p49 p54 p57 p63 p67 p68 p73 p75 p83 p86',
-    vermilion: '5 p4 p10 p12 p20 p26 p31 p53 p61 p65',
-    marine: '4 p3 p8 p11 p13 p18 p27 p36 p37 p44 p45 p76 p80 p85 p88 p89',
-    midnight: 'p7 p21 p34'
-  })) {
-    for (const id of ids.split(' ')) inkByPlate[id] = ink;
-  }
-
-  window.posterInk = e => inkByPlate[e.plate];
   window.wallFamily = () => readRoute().filter;
   window.wallEntries = () => byGroup[wallFamily()]?.articles || wall;
   window.wallURL = (id=wallFamily()) => '#examples' + (id ? '/' + id : '');
@@ -188,15 +172,15 @@
       window.scrollTo(0,0);
     }
   });
-  window.posterDeck = entries => `<div class="deck">${entries.map(poster).join('')}</div>`;
+  window.posterDeck = entries => `<div class="deck print-wall">${entries.map(poster).join('')}</div>`;
 
   function poster(e) {
     const length = e.thought.length;
     const size = length <= 17 && e.id === 'confirmation' ? 'opening' :
       length < 16 ? 'brief' : length < 19 ? 'short' : length < 28 ? 'medium' : length < 40 ? 'long' : 'longest';
     return `<article class="print-card"><a class="broadside" href="${pathFor(e)}" aria-describedby="desc-${e.id}">
-      <div class="impression" data-ink="${posterInk(e)}">
-        ${img(e.plate,e.art,'thumbnail')}
+      <div class="impression">
+        <span class="portrait-print">${window.portraitPlayer(e)}</span>
         <div class="quote">
           <h2 class="${size}">${e.thought}</h2>
           <b>${e.name}</b>

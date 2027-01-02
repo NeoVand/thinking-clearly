@@ -47,7 +47,7 @@ Press **/** to search by idea, alternate name, family, situation or researcher. 
 
 Open the little illustration beside **History** to examine an object and follow its sources. **But sometimes…** changes a detail to show when the same choice could make sense. Below Research notes, **See also** tells one story in three linked scenes. The landscape separates into three illustrations on a phone. Follow a link and use your browser’s Back button to return to the same place. **Share** gives each idea a public link, such as [Sunk cost fallacy](https://neovand.github.io/thinking-clearly/ideas/sunk-cost-fallacy/), with a [large illustrated preview](https://neovand.github.io/thinking-clearly/ideas/sunk-cost-fallacy/card.jpg).
 
-Prints animate one at a time. On phones the main illustration plays as the article opens. The die waits for you to roll it. In the galleries a touch screen gives priority to the visible print closest to the center. Hover or focus a print to replay it with a mouse or keyboard. Playback pauses when the page is hidden. With reduced motion enabled the phone shows the still portrait instead.
+Prints animate one at a time. Opening an article carries the poster’s animation into the reader. A direct visit plays the portrait once. Tap, hover or focus the portrait to replay it. The interactive die waits for you to roll it. In the galleries a touch screen gives priority to the visible print closest to the center. Playback pauses when the page is hidden. Reduced motion and printing use the high-resolution still portrait in the reader.
 
 ## Publishing
 
@@ -92,10 +92,10 @@ The [reading edition](art/edition/folio) and prints share 95 portraits. [Gambler
 
 The [Sunburst edition](art/edition/sunburst/) includes the generation prompts for 96 portraits, 96 illustrated connections, the artwork for 32 banner layouts and all 306 animations. The banners retain the original hand lettering. Full-size portraits appear in the reader and individual print views. The wall chart uses smaller copies made from the same files to keep the download manageable.
 
-The films cover 96 main prints, 192 examples, six wide index illustrations and twelve Map scenes. The source GIFs each contain 16 frames at 160 ms per frame. The site delivers animated WebP at the same dimensions and timing. Each resting image comes from the first encoded frame. The player gives each animation its own clock, including repeat hovers.
+The 96 portrait animations were made from the full-size engravings. The 192 examples, six wide index illustrations and twelve Map scenes have their own films. Each GIF contains 16 frames at 160 ms per frame. The site delivers animated WebP at the same dimensions and timing. Each resting image comes from the first encoded frame. The player gives each animation its own clock, including repeat hovers.
 
 - Run `npm run animate` to verify the animations, prepare contact sheets in `reports/animation/`, refresh the README preview and build transparent Map assets for phones.
-- To import replacement GIF masters, run `node scripts/motion/import.cjs path/to/gifs edition/art` before rebuilding. Keep these originals outside version control. The older renderer writes comparison files to `reports/legacy-motion/`.
+- To import finished GIF masters named by plate ID, run `node scripts/motion/import.cjs path/to/gifs edition/art` before rebuilding. Portraits use a 3:4 crop and a minimum width of 576 pixels. `npm run import:motion` imports only the supporting films from the original square and wide batch. Keep the GIFs outside version control.
 - Run `node scripts/motion/verify.cjs` to check movement, loop continuity, timing and exact agreement between the resting print and first frame.
 - Run `node scripts/motion/continuity.cjs --proof` to identify large changes between consecutive frames and inspect them in `reports/continuity/`.
 - Compare the drawings at specific points in a cycle with `node scripts/motion/study.cjs reports/poses.jpg 220 1 0,.24,.52,.76 0 1 2 3 4`. The arguments select the output path, panel height, column count, times and print IDs.

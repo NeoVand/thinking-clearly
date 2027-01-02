@@ -10,6 +10,9 @@
   window.printMotion = { get enabled(){return !preference.matches} };
   const root = () => dialog.open ? dialog : main;
   const selector = 'img[data-motion]:not([data-playing])';
+  const portrait = el => el.classList.contains('portrait-still');
+  const readerPortrait = el => portrait(el) && !!el.closest('.full-plate');
+  const featured = el => el.classList.contains('main-art') || readerPortrait(el);
   const visible = new Set();
   const played = new WeakSet(), failed = new WeakSet();
   const fade = 90;
@@ -19,13 +22,18 @@
     const value=preference.matches ? 'off' : 'on';
     const state=document.documentElement.dataset;
     if(state.motion!==value)state.motion=value;
+    const plate=dialog.open&&dialog.querySelector('.full-plate .portrait-still');
+    if(plate)window.syncPortrait(plate);
   }
 
   function queue(wait = 240){
     if(!available() || pending || active) return;
     clearTimeout(nextTimer);
     nextTimer = setTimeout(() => {
-      const here = [...visible].filter(e=>root().contains(e) && !failed.has(e));
+      // Let the opening illustration settle after its first run. A new hover,
+      // click or keyboard activation can then play it again on request.
+      const here = [...visible].filter(e=>root().contains(e) && !failed.has(e) && !e.hasAttribute('data-fallback') &&
+        !(readerPortrait(e) && played.has(e)));
       const eligible = here.filter(e=>!played.has(e));
       if(here.length && !eligible.length){
         // Leave a breath after the last frame. Recheck visibility when the
@@ -36,7 +44,7 @@
       }
       // On touch screens, start with the print the reader brought into view.
       // Resolve ties in reading order, and let each visible print take a turn.
-      let next = eligible.find(e=>e.classList.contains('main-art'));
+      let next = eligible.find(featured);
       if(!next && touch.matches && eligible.length>1){
         let best = -Infinity;
         for(const el of eligible){
@@ -101,7 +109,7 @@
   function retire(){
     const run = active;
     if(!run || run.done) return run?.done;
-    if(run.transparent){
+    if(run.transparent || portrait(run.el)){
       active=null;
       release(run);
       queue(390);
@@ -132,21 +140,19 @@
     layer.setAttribute('aria-hidden','true');
     layer.dataset.motion = el.dataset.motion;
     layer.dataset.playing = '';
+    if(portrait(el)){
+      // The still and film share a frame and one mask. No per-frame geometry
+      // measurements and no fade that would double-expose the engraving.
+      el.after(layer);
+      run.started=performance.now();
+      run.timer=setTimeout(retire,16*160+40);
+      return;
+    }
     // Any paper blending belongs on the parent. A multiplying film would let
     // the original pose show through every white portion of the animation.
     layer.style.cssText = 'position:absolute;top:0;left:0;margin:0;width:0;height:0;max-width:none;pointer-events:none;transform:none;mix-blend-mode:normal;opacity:0;transition:opacity '+fade+'ms linear';
     function align(){
       const style = getComputedStyle(el);
-      // A raised poster has perspective. Its screen rectangle includes the
-      // bend, so use the image's original fractional size in the print.
-      if(parent.matches('.impression')){
-        const wide=getComputedStyle(parent).flexDirection==='row';
-        Object.assign(layer.style,{
-          width:style.width,height:style.height,top:wide?'50%':'0',
-          translate:wide?'0 -50%':'none',objectFit:style.objectFit
-        });
-        return;
-      }
       const box = el.getBoundingClientRect(), bounds = parent.getBoundingClientRect();
       Object.assign(layer.style,{
         left: (box.left - bounds.left - parent.clientLeft + parent.scrollLeft) + 'px',
@@ -181,8 +187,8 @@
   }
 
   async function start(run){
-    const {el} = run;
     try {
+      const {el} = run;
       // A slow still must not consume any of the film's first frame.
       const still = !el.complete && el.decode ? el.decode().catch(()=>{}) : null;
       const [url] = await Promise.all([source(run),retire(),still]);
@@ -200,26 +206,36 @@
         });
       }
       if(pending !== run) return;
-      if(!available() || !root().contains(el) || !el.getClientRects().length){
+      if(portrait(run.el)&&4*layer.naturalWidth!==3*layer.naturalHeight){
+        // A stale, square film could cover a newly installed portrait.
+        throw Error('Unexpected portrait dimensions');
+      }
+      if(!available() || !root().contains(run.el) || !run.el.getClientRects().length ||
+         run.el.hasAttribute('data-fallback') || (portrait(run.el)&&!run.el.naturalWidth)){
         cancel();
         queue();
         return;
       }
     } catch {
       if(pending !== run) return;
-      failed.add(el);
+      failed.add(run.el);
+      if(readerPortrait(run.el)){
+        run.el.parentElement.setAttribute('data-reel-failed','');
+        window.syncPortrait(run.el);
+      }
       cancel();
       queue();
       return;
     }
-    failed.delete(el);
-    played.add(el);
+    failed.delete(run.el);
+    played.add(run.el);
     pending = null;
     active = run;
     mount(run);
   }
   function play(el, hover){
-    if(!available() || !root().contains(el) || pending?.el === el)return;
+    if(!available() || !root().contains(el) || pending?.el === el ||
+       el.hasAttribute('data-fallback'))return;
     clearTimeout(nextTimer);
     cancel();
     if(active?.el === el && !active.done)return;
@@ -234,7 +250,7 @@
     for(const {target,isIntersecting,intersectionRatio} of records){
       if(isIntersecting && intersectionRatio >= .36 && root().contains(target)){
         visible.add(target);
-        if(target.classList.contains('main-art'))opening=true;
+        if(featured(target))opening=true;
       }else{
         visible.delete(target);
         if(pending?.el === target)cancel();
@@ -246,6 +262,24 @@
 
   let observedRoot;
   const observed = new Set();
+  // Reparent the live decoder, including its current pose. Moving between a
+  // wall and a reader never restarts a film or creates a second copy. Match
+  // only the same portrait, not a similarly named thumbnail or a study.
+  function handoff(run,container){
+    if(!run||!portrait(run.el)||run.done)return;
+    const el=container.querySelector('.portrait-still[data-motion="'+run.el.dataset.motion+'"]');
+    if(!el||el.hasAttribute('data-fallback'))return;
+    run.el=el;
+    run.hover=null;
+    if(run!==active)return;
+    played.add(el);
+    el.after(run.layer);
+    // Clicking late in a loop should still reveal the full action in context.
+    if(readerPortrait(el) && performance.now()-run.started>800){
+      clearTimeout(run.timer);
+      run.timer=setTimeout(retire,2*16*160+40-(performance.now()-run.started));
+    }
+  }
   function refresh(){
     // A preference change can coincide with a view transition. Check the
     // media query again as the new view takes over the playback queue.
@@ -255,6 +289,10 @@
     if(observedRoot !== container){
       observedRoot=container;
       for(const el of group)played.delete(el);
+      if(available()){
+        handoff(active,container);
+        handoff(pending,container);
+      }
     }
     if(!available() || (active && !group.has(active.el)))clear();
     if(pending && !group.has(pending.el))cancel();
@@ -285,8 +323,14 @@
   changes.observe(dialog,{childList:true,subtree:true,attributes:true,attributeFilter:['open']});
 
   function focusPrint(event){
-    if(!available() || event.pointerType==='touch' || !(event.target instanceof Element))return;
-    const region = event.target.closest('.door, .cut, .broadside, .vignette, .cover, .link-idea, .case, .main-art, .reader');
+    // Restoring focus to a card as a dialog closes runs before the mutation
+    // observer. Let handoff keep its clock instead of starting a fresh run.
+    if(observedRoot!==root() || !available() || event.pointerType==='touch' || !(event.target instanceof Element))return;
+    // A stationary cursor can land over an example when the new page opens.
+    // That synthetic crossing must not steal the portrait's opening loop.
+    if(event.type==='pointerover' && document.documentElement.hasAttribute('data-reader-turn') &&
+       !(event.relatedTarget instanceof Node && root().contains(event.relatedTarget)))return;
+    const region = event.target.closest('.door, .cut, .broadside, .vignette, .cover, .link-idea, .case, .main-art, .reader, .full-plate .portrait-player[role=button]');
     if(!region || (event.relatedTarget instanceof Node && region.contains(event.relatedTarget)))return;
     const el = region.matches(selector)?region:region.querySelector(selector);
     if(el)play(el, event.type === 'pointerover' ? region : null);
@@ -300,6 +344,17 @@
     }
   });
   document.addEventListener('focusin',focusPrint);
+  function replay(event){
+    const player=event.target.closest('.full-plate .portrait-player[role=button]');
+    if(!player)return;
+    if(event.type==='keydown'){
+      if(event.key!=='Enter'&&event.key!==' ')return;
+      event.preventDefault();
+    }
+    play(player.querySelector('.portrait-still'));
+  }
+  dialog.addEventListener('click',replay);
+  dialog.addEventListener('keydown',replay);
   function watch(query,fn){
     if(query.addEventListener)query.addEventListener('change',fn);
     else query.addListener(fn);

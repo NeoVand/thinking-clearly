@@ -54,16 +54,18 @@ const url=home+'?theme=dark#posters/';
     };
     const visibleInk=async selector=>{
       // Wait for the portrait itself. Fonts and the article can be ready
-      // before the browser has decoded the background on a direct visit.
+      // before the browser has decoded the artwork on a direct visit.
       if(selector==='.full-plate'){
-        const portrait=p.locator('.full-plate:not([aria-busy])');
-        await portrait.waitFor();
+        const portrait=p.locator('.full-plate');
+        await portrait.locator('.portrait-player:not([aria-busy])').waitFor();
         await portrait.evaluate(async el=>{
           const mask=new Image();
           mask.src=getComputedStyle(el).maskImage.slice(5,-2);
-          await mask.decode();
+          await Promise.all([mask.decode(),el.querySelector('.portrait-still').decode()]);
         });
-        assert.equal(await p.locator('.ink-proof').count(),0,'expected the full portrait');
+        assert.equal(await p.locator('.full-plate .portrait-still[data-master]').count(),1,'expected the original full portrait');
+        assert.equal(await p.locator('.full-plate [data-playing],.full-plate [data-portrait-failed]').count(),0);
+        assert.equal(await css('.full-plate .portrait-still','objectPosition'),await css('.full-plate','maskPosition'),'mask aligns with the drawing');
       }
       // A blocked or broken mask renders the entire plate transparent.
       const shot=await p.locator(selector).screenshot();
@@ -90,7 +92,8 @@ const url=home+'?theme=dark#posters/';
     }
     assert.match(await css('.folio','backgroundImage'),/paper.webp/);
     assert.equal(await css('.spread','backgroundImage'),'none','The grain should continue through the divider');
-    assert.equal(await css('.full-plate','backgroundPositionY'),'0%');
+    assert.equal(await css('.full-plate .portrait-still','objectPosition'),'50% 0%');
+    assert.match(await p.locator('.full-plate .portrait-still').getAttribute('src'),/folio\/0\.webp/);
     await visibleInk('.full-plate');
     await p.locator('#theme').click();
     assert.match(await css('.spread','backgroundImage','::after'),/print-house\/shore-0\.webp/);
@@ -130,6 +133,7 @@ const url=home+'?theme=dark#posters/';
     }
     await open('inattentional-blindness');
     await visibleInk('.full-plate');
+    assert.match(await p.locator('.full-plate .portrait-still').getAttribute('src'),/ornaments\/whale\.webp/);
     await p.locator('.jump').click();
     await p.keyboard.press('Enter');
     await p.locator('.exp-answer strong').waitFor();

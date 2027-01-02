@@ -12,7 +12,7 @@
     "quick": "node scripts/polish.cjs --quick",
     "review": "node scripts/polish.cjs",
     "offline": "node scripts/assemble.cjs && node build-edition.cjs",
-    "import:motion": "node scripts/motion/import.cjs output/Design/Sunburst/press/raw/films edition/art",
+    "import:motion": "node scripts/motion/import.cjs output/Design/Sunburst/press/raw/films edition/art --support-only",
     "animate": "node scripts/motion/verify.cjs && node scripts/motion/proof.cjs && node scripts/motion/banner.cjs && node scripts/motion/phone.cjs --maps"
   },
   "devDependencies": {

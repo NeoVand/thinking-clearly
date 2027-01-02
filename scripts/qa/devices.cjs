@@ -95,10 +95,10 @@ async function run(){
         details.open=true;
         const plate=sheet.querySelector('.full-plate');
         if(plate){
-          const image=new Image();
-          image.src=plate.style.backgroundImage.slice(5,-2);
+          const image=plate.querySelector('img.portrait-still');
           await image.decode().catch(()=>result.push('feature print '+title));
-          if(image.naturalWidth<450||!plate.getAttribute('aria-label')||!plate.clientHeight)result.push('print size or description '+title);
+          if(image.naturalWidth<450||!image.alt||!image.clientHeight||!image.hasAttribute('data-master')||
+             sheet.querySelectorAll('.portrait-player').length!==1)result.push('print size or description '+title);
         } else if(!sheet.querySelector('#roll'))result.push('no feature print '+title);
         const pictures=[...sheet.querySelectorAll('img')];
         for(const picture of pictures)picture.loading='eager';

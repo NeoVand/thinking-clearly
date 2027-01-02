@@ -1,13 +1,5 @@
 /* Give the opening film room as a tall phone widens into a small tablet. */
 @media screen and (min-width:501px) and (max-width:680px) {
-  .folio .margin-print,
-  html[data-motion=on] .frontispiece:not(.no-study) .hero-plate {
-    --study-size:min(79cqw, max(50vw, 42svh), 452px);
-    width:var(--study-size);
-    height:var(--study-size);
-    --clearance:calc(var(--study-size) * .46);
-  }
-  html[data-motion=on] .frontispiece:not(.no-study) .hero-plate {width:100%}
   .frontispiece .hero-plate {--portrait-height:min(84cqw,max(57vw,45svh),512px)}
 }
 
@@ -33,7 +25,6 @@
   }
   .folio .return {font-size:clamp(17px,5.6cqw,22px)}
   .folio .chapter-link {font-size:clamp(18px,6.2cqw,25px)}
-  .folio .margin-print {width:29cqw}
   .detail .folio .first h1 {font-size:var(--title-size)}
   .folio .first>p {font-size:clamp(21px,7cqw,30px);line-height:1.29}
   .folio .first>p.long-lead {font-size:clamp(20px,6.6cqw,28px)}

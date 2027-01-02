@@ -1,33 +1,22 @@
-/* A CSS background can paint before Image.decode() settles. Keep the
-   print visible in its final mask even during that interval. */
-@media screen and (prefers-reduced-motion:no-preference){
- html[data-motion=on] .full-plate[aria-busy=true]{opacity:.78}
+/* The mask belongs to the entire illustration. Keep the keyboard focus
+   indicator outside it and leave room for the loose engraved edges. */
+.hero-plate:has(.portrait-player:focus-visible){
+ outline:2px solid var(--accent);outline-offset:3px;
 }
-.detail .awaiting-portrait{
- position:absolute;inset:0;display:grid;place-items:center;
- color:var(--accent);opacity:.48;pointer-events:none;
-}
-.detail .awaiting-portrait .family-mark{width:14%;height:auto}
-@media print{
- .detail .awaiting-portrait{display:none}
-}
+.hero-plate .portrait-player:focus-visible{outline:none}
 
-/* Only used when a portrait file is unavailable. */
-.detail .ink-proof{
- position:absolute;inset:0;display:grid;place-items:center;container-type:size;
- background:white center/contain no-repeat;
- color:var(--red);pointer-events:none;
+/* Reserve one space for still and film. Only a slow connection or a missing
+   illustration needs the chapter emblem in the middle of the paper. */
+.portrait-status{
+ position:absolute;inset:0;z-index:-1;display:none;place-items:center;
+ color:var(--accent);pointer-events:none;
 }
-html[data-theme=dark] .detail .ink-proof{background-color:var(--paper)}
-.detail .ink-proof.has-study:after{
- content:"";width:min(100cqw,100cqh);aspect-ratio:1;
- background:var(--edge2) center / 100% 100%;
+.portrait-status .family-mark{width:14%;height:auto}
+@media screen{
+ .portrait-player[aria-busy=true]+.portrait-status{
+   display:grid;visibility:hidden;opacity:.48;
+   animation:portrait-wait 0s .4s forwards;
+ }
+ @keyframes portrait-wait{to{visibility:visible}}
+ .portrait-player[data-portrait-failed]+.portrait-status{display:grid}
 }
-html[data-theme=dark] .detail .ink-proof.has-study:after{
- filter:brightness(0) saturate(100%) invert(6%) sepia(70%) saturate(632%) hue-rotate(169deg) brightness(96%);
-}
-.detail .margin-print>.family-mark{display:block;width:100%;height:auto;color:var(--accent)}
-.detail .ink-proof .family-mark{
- width:18%;height:auto;opacity:.87;
-}
-.detail .ink-proof.has-study .family-mark{display:none}

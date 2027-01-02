@@ -1,4 +1,4 @@
-// The large reading prints have separate descriptions from the moving gallery studies.
+// The poster wall and reader share these portrait descriptions.
 window.folioArt = {
   "0": "A single red bird catches the eye among the black birds reflected in a man’s red glasses.",
   "1": "A sailor pours more gold into his sinking paper boat.",

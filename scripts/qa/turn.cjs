@@ -39,50 +39,46 @@ fs.mkdirSync(folder,{recursive:true});
             if(frames.some(f=>Object.keys(f).some(k=>k!=='opacity')||f.opacity<.65) ||
                options.duration>180)window.turns.push('intrusive motion');
           }else if(this.closest('.folio')){
-            window.turns.push(this.matches('.full-plate')?'late portrait':'unexpected '+this.className);
+            window.turns.push('unexpected '+this.className);
           }
           return animate.call(this,frames,options);
         };
       });
-      let release,portraitRequests=0;
+      let release,masterRequests=0;
       const waitForPlate=new Promise(resolve=>release=resolve);
-      await p.route('**/art/folio/0.webp*',async route=>{
-        portraitRequests++;
+      await p.route('**/art/portrait-stills/0.webp*',async route=>{
         await waitForPlate;
         await route.continue();
       });
-      await p.route('**/art/folio/2.webp*',route=>route.abort());
+      p.on('request',r=>{if(r.url().includes('/art/folio/0.webp'))masterRequests++});
+      await p.route('**/art/portrait-stills/2.webp*',route=>route.abort());
       const page=slug=>p.waitForFunction(slug=>selected?.slug===slug&&document.querySelector('dialog[open] h1')?.textContent===selected.name,slug);
-      const clean=()=>p.waitForFunction(()=>!document.querySelector('[data-reader-turn],.full-plate[aria-busy],.awaiting-portrait'));
+      const clean=()=>p.waitForFunction(()=>!document.querySelector('[data-reader-turn],dialog[open] .full-plate [aria-busy]'));
       const read=()=>p.evaluate(()=>window.turns.splice(0));
-      const after=async action=>{
-        const actions=(await read()).filter(name=>name!=='late portrait');
-        assert.deepEqual(actions,[action]);
-      };
+      const after=async action=>assert.deepEqual(await read(),[action]);
       const snap=tag=>p.screenshot({path:folder+(safari?'webkit-':'')+(phone?'phone-':'desk-')+tag+'.jpg',quality:86});
       const click=el=>phone?el.tap():el.click();
       const idea=p.locator('.broadside[href="#posters/confirmation-bias"]');
       const sheet=p.locator('dialog.detail');
+      const player=sheet.locator('.full-plate .portrait-player');
+      const still=player.locator('.portrait-still');
+      const status=sheet.locator('.portrait-status .family-mark');
       const t=base+(base.includes('?')?'&':'?')+'theme='+(phone?'dark':'light');
       await p.goto(t+'#posters',{waitUntil:'domcontentloaded'});
-      await idea.locator('img:not([data-playing])').evaluate(el=>el.decode());
+      const source=await idea.locator('.portrait-still').getAttribute('src');
       await click(idea);
       await page('confirmation-bias');
       assert.equal(await sheet.locator('.bar,.paging').count(),0);
       assert.ok(await sheet.getByRole('button',{name:'Back to Posters'}).isVisible());
-      if(phone)await sheet.locator('.margin-print img[data-playing]').waitFor();
-      else await sheet.locator('.awaiting-portrait').waitFor();
+      await status.waitFor();
       assert.equal(await sheet.evaluate(el=>el.scrollTop),0);
       await after('open');
-      if(phone){
-        assert.equal(portraitRequests,0,'avoid downloading the hidden portrait');
-        assert.ok(await sheet.locator('.full-plate').isHidden());
-      }else{
-        assert.equal(await sheet.locator('.ink-proof').count(),0,'no square study while the portrait loads');
-        assert.equal(await sheet.locator('.full-plate').getAttribute('aria-busy'),'true');
-        assert.ok(await sheet.locator('.full-plate').evaluate(el=>Number(getComputedStyle(el).opacity)>=.65),'do not hide a drawable portrait while decoding');
-        assert.match(await sheet.locator('.full-plate').evaluate(el=>el.style.backgroundImage),/folio\/0\.webp/);
-      }
+      assert.equal(await sheet.locator('.margin-print,.full-plate [data-playing]').count(),0);
+      assert.equal(await player.getAttribute('aria-busy'),'true');
+      assert.equal(await still.getAttribute('src'),source,'gallery and reader should share the first frame');
+      const mask=()=>player.evaluate(el=>getComputedStyle(el.parentElement).maskImage);
+      const before=await mask();
+      assert.equal(before==='none',!phone,'the night mask should be in place before loading');
       await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-reader-turn'));
       if(!phone){
         await click(sheet.locator('.turn-scene'));
@@ -95,18 +91,21 @@ fs.mkdirSync(folder,{recursive:true});
       const box=await sheet.locator('.hero-plate').boundingBox();
       release();
       await clean();
-      assert.deepEqual(await read(),phone?[]:['late portrait'],'only a visible slow portrait should develop, in its final frame');
+      await still.evaluate(el=>el.decode());
+      assert.ok(await status.isHidden());
+      assert.equal(await mask(),before);
+      assert.equal(masterRequests,0,'only the first frame is needed for normal playback');
+      assert.deepEqual(await read(),[],'no separate transition when the portrait arrives');
       const ready=await sheet.locator('.hero-plate').boundingBox();
       assert.ok(Math.abs(box.height-ready.height)<1&&Math.abs(box.y-ready.y)<1,'portrait arrival shifted the article');
-      if(!phone)await sheet.locator('.full-plate').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
       await snap('plate');
       await p.keyboard.press('ArrowRight');
       await page('social-proof');
-      if(phone)await sheet.locator('.margin-print img[data-playing]').waitFor();
-      else{
-        await sheet.locator('.ink-proof.has-study').waitFor();
-        assert.ok(await sheet.evaluate(d=>d.querySelector('.full-plate').getAttribute('aria-label')===d.querySelector('.margin-print img').alt));
-      }
+      await clean();
+      await still.evaluate(el=>el.decode());
+      assert.match(await still.getAttribute('src'),/folio\/2\.webp/,'a missing frame should show the original portrait');
+      assert.equal(await player.getAttribute('aria-label'),await still.getAttribute('alt'));
+      assert.equal(await player.getAttribute('role'),'img');
       await after('page');
       await p.keyboard.press('ArrowLeft');
       await page('confirmation-bias');
@@ -118,7 +117,23 @@ fs.mkdirSync(folder,{recursive:true});
       await click(idea);
       await page('confirmation-bias');
       await clean();
+      await player.locator('img[data-playing]').waitFor();
+      assert.equal(await mask(),before);
       await after('open');
+      // Printing during playback should use the original full-resolution
+      // illustration. Closing the preview should restore the same page.
+      await p.emulateMedia({media:'print'});
+      await player.locator('img[data-master]').waitFor();
+      await clean();
+      assert.equal(await player.locator('img[data-playing]').count(),0);
+      assert.match(await still.getAttribute('src'),/folio\/0\.webp/);
+      const print=await player.boundingBox();
+      assert.ok(Math.abs(print.width/print.height-.75)<.005,'the print should fill a 3:4 frame');
+      await p.emulateMedia({media:'screen'});
+      await player.locator('img.portrait-still:not([data-master])').waitFor();
+      await clean();
+      assert.equal(await still.getAttribute('src'),source);
+      assert.equal(await mask(),before);
       // The entry stays the same, but each example and the return to the
       // original idea should still turn a page, on touch as well as desktop.
       for(const [index,control] of ['.casebook .case:first-child','.next-scene'].entries()){
@@ -148,18 +163,19 @@ fs.mkdirSync(folder,{recursive:true});
       await page('confirmation-bias');
       await clean();
       assert.ok(await target.evaluate(a=>a===document.activeElement));
-      // Request reduced motion as soon as the next study is in place.
+      // Request reduced motion as soon as the next portrait is in place.
       await p.keyboard.press('ArrowRight');
       await page('social-proof');
-      if(phone)await sheet.locator('.margin-print img[data-playing]').waitFor();
-      else await sheet.locator('.ink-proof.has-study').waitFor();
+      await clean();
       await p.emulateMedia({reducedMotion:'reduce'});
       await p.locator('html[data-motion=off]').waitFor({state:'attached'});
-      await sheet.locator('.ink-proof.has-study').waitFor();
       await clean();
       await read();
       await p.keyboard.press('ArrowLeft');
       await page('confirmation-bias');
+      await clean();
+      assert.match(await still.getAttribute('src'),/folio\/0\.webp/,'quiet mode should load the full master');
+      assert.equal(await player.getAttribute('role'),'img');
       await p.keyboard.press('Escape');
       await sheet.waitFor({state:'hidden'});
       assert.deepEqual(await read(),[],'system motion preference should apply immediately');
@@ -167,7 +183,7 @@ fs.mkdirSync(folder,{recursive:true});
       await p.goto(t+'&direct#posters/anchoring');
       await page('anchoring');
       assert.equal(new URL(p.url()).hash,'#posters/anchoring');
-      assert.deepEqual((await read()).filter(t=>t!=='late portrait'),[],'a direct link should not animate from a blank page');
+      assert.deepEqual(await read(),[],'a direct link should not animate from a blank page');
       // Two arrow keys within a single frame must turn exactly two pages.
       const two=await p.evaluate(()=>{
         const wanted=activeList[(activeList.indexOf(selected)+2)%activeList.length].slug;
@@ -176,7 +192,7 @@ fs.mkdirSync(folder,{recursive:true});
       });
       await page(two);
       await clean();
-      assert.deepEqual((await read()).filter(t=>t!=='late portrait'),['page','page']);
+      assert.deepEqual(await read(),['page','page']);
       await click(p.locator('#find'));
       await p.waitForFunction(()=>document.activeElement.matches('input[type=search]'));
       await after('close');
@@ -194,12 +210,14 @@ fs.mkdirSync(folder,{recursive:true});
       assert.equal(await p.getByRole('combobox').inputValue(),'sunny apartment');
       await after('close');
       await p.route('**/art/folio/p14.webp*',route=>route.abort());
-      await p.route('**/art/prints/p14.webp*',route=>route.abort());
+      await p.route('**/art/portrait-stills/p14.webp*',route=>route.abort());
       await p.goto(t+'&missing#posters/survivorship-bias');
       await page('survivorship-bias');
-      await sheet.locator('.margin-print>.family-mark').waitFor({state:phone?'attached':'visible'});
-      await sheet.locator('.ink-proof:not(.has-study) .family-mark').waitFor();
-      assert.equal(await sheet.locator('.full-plate').getAttribute('aria-label'),'Illustration unavailable');
+      await clean();
+      await status.waitFor();
+      assert.equal(await player.getAttribute('aria-label'),'Illustration unavailable');
+      assert.equal(await player.getAttribute('role'),'img');
+      assert.equal(await player.locator('img[data-playing]').count(),0);
       await p.emulateMedia({reducedMotion:'reduce'});
       await p.goto(t+'&quiet#posters/inattentional-blindness');
       await page('inattentional-blindness');
@@ -212,18 +230,16 @@ fs.mkdirSync(folder,{recursive:true});
       if(phone){
         // A shared link renders the article before the playback script runs.
         await p.emulateMedia({reducedMotion:'no-preference'});
-        portraitRequests=0;
+        masterRequests=0;
         await p.goto(t+'&shared#posters/confirmation-bias');
         await page('confirmation-bias');
-        await sheet.locator('.margin-print img[data-playing]').waitFor();
-        assert.equal(portraitRequests,0,'a direct phone link should not load the hidden portrait');
-        await Promise.all([
-          p.waitForResponse('**/art/folio/0.webp*'),
-          p.setViewportSize({width:844,height:390})
-        ]);
-        await sheet.locator('.full-plate').waitFor();
+        await player.locator('img[data-playing]').waitFor();
+        await player.evaluate(el=>window.originalPlayer=el);
+        await p.setViewportSize({width:844,height:390});
         await clean();
-        assert.equal(await sheet.locator('.ink-proof').count(),0,'rotation should reveal the full portrait');
+        assert.ok(await player.evaluate(el=>el===window.originalPlayer),'rotation should keep the same player');
+        assert.equal(await still.getAttribute('src'),source);
+        assert.equal(masterRequests,0,'rotation should not download a second drawing');
       }
       await p.close();
     }

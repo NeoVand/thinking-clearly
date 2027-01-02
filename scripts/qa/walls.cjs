@@ -57,9 +57,14 @@ async function run(){
             if(a.clientHeight<a.scrollHeight-1)bad.push(a.hash+' vertical overflow');
             const quote=a.querySelector('.quote');
             if(quote&&(!quote.querySelector('.caption')?.textContent.trim()||!quote.querySelector('b')?.textContent.trim()))bad.push(a.hash+' missing explanation');
-            if(innerWidth<=680&&quote){
+            if(quote){
               const print=a.querySelector('img').getBoundingClientRect();
-              if(Math.abs(print.width-print.height)>1)bad.push(a.hash+' cropped phone print');
+              const frame=a.querySelector('.portrait-print').getBoundingClientRect();
+              if(Math.abs(print.width*4/3-print.height)>1||Math.abs(print.width-frame.width)>1||
+                 Math.abs(print.height-frame.height)>1)bad.push(a.hash+' cropped portrait');
+              const [voice,name,definition]=['h2','b','.concise'].map(s=>quote.querySelector(s).getBoundingClientRect());
+              if(!definition.height||name.top<voice.bottom-1||definition.top<name.bottom-1||
+                 (voice.left<frame.right-1&&voice.top<frame.bottom-1))bad.push(a.hash+' overlapping lines');
             }
           });
           for(const label of document.querySelectorAll('.spot-toggle span,#collection-print')){
@@ -73,6 +78,18 @@ async function run(){
           return bad;
         });
         failures.forEach(e=>errors.add(route+' '+width+' '+e));
+      }
+      if(!examples){
+        await p.setViewportSize({width:920,height:940});
+        const input=p.getByRole('combobox',{name:'Search ideas or situations'});
+        await input.fill('strategic misrepresentation');
+        const match=p.locator('.single-match .print-card');
+        await match.waitFor();
+        assert.ok(await match.evaluate(card=>card.clientWidth>=250&&card.scrollWidth<=card.clientWidth+1),
+          'A single search result should fill its column beside the reading list');
+        await input.fill('');
+        await input.blur();
+        await p.waitForFunction(()=>activeList===wall);
       }
       // Keep the filter's close control and the backdrop available even on
       // a short landscape display. Rotating back restores the inline rail.

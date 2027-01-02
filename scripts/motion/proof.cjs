@@ -6,13 +6,13 @@ const folder='reports/animation';
 fs.mkdirSync(folder,{recursive:true});
 async function show(name,ids,steps=[.24,.57,.84],cols=1,w=240){
  const wide=ids[0].startsWith('wide');
- const h=wide?w/2:w,parts=[];
+ const h=wide?w/2:ids.some(id=>/^(?:[0-5]|p\d+)$/.test(id))?Math.round(4*w/3):w,parts=[];
  for(const [i,id] of ids.entries()){
    const f='edition/art/motion/'+id+'.webp';
    const meta=await sharp(f,{animated:true}).metadata();
    for(const [j,t] of steps.entries()){
     const page=typeof t==='function'?t(id):Math.floor(t*meta.pages);
-    parts.push({input:await sharp(f,{page}).resize(w,h,{fit:'fill'}).png().toBuffer(),left:(i%cols*steps.length+j)*(w+3),top:Math.floor(i/cols)*(h+4)});
+    parts.push({input:await sharp(f,{page}).resize(w,h,{fit:'contain',background:'#faf7eb'}).png().toBuffer(),left:(i%cols*steps.length+j)*(w+3),top:Math.floor(i/cols)*(h+4)});
    }
  }
  await sharp({create:{width:(w+3)*cols*steps.length,height:(h+4)*Math.ceil(ids.length/cols),channels:3,background:'#faf7eb'}}).composite(parts).jpeg({quality:93}).toFile(folder+'/'+name+'.jpg');

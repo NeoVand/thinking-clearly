@@ -7,17 +7,23 @@ const routes = {map:'map',posters:'posters',examples:'life'};
 // The single-file edition supplies an offline resolver for the same illustrations.
 // Keep each revised animation and its resting print on the same cache key.
 const asset = window.resolvePlate || (path=>{
+  if(/^art\/(?:motion|portrait-stills)\/(?:[0-5]|p\d+)\.webp$/.test(path))return path+'?edition=41';
   const press=/^art\/(?:frontispieces\/|folio\/|endings\/|sheet\/|ornaments\/whale\.|prints\/|(?:phone\/)?(?:motion\/|press-))/;
   const chart=/^art\/(?:phone\/)?(?:nocturne\/(?:mist|cirrus|wisp)|starchart)\.webp$/;
   const pocket=/^art\/phone\/(?:sun|star)(?:chart(?:-wide)?|scape)\.webp$/;
   return path+'?edition='+(pocket.test(path)?32:chart.test(path)?28:press.test(path)?26:path.endsWith("/confirmation.webp")?7:6);
 });
 function img(file,alt='',cls='') {
-  const url=asset(/^[ps]\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
+  const portrait=/^(?:[0-5]|p\d+)$/.test(file);
+  const url=asset(portrait?`art/portrait-stills/${file}.webp`:/^s\d+$/.test(file)?`art/prints/${file}.webp`:`art/press-${file}.webp`);
+  if(portrait){
+    if(alt)alt=window.folioArt[file]||'A whale breaches beside a tiny lighthouse.';
+    cls=(cls+' portrait-detail').trim();
+  }
   const wide=typeof file==='string'&&file.startsWith('wide');
   const sizes=mode==='map'?'(max-width: 925px) 43vw, 22vw':'(max-width: 925px) 50vw, 34vw';
   const choices=wide?`srcset="${asset('art/press-'+file.replace('wide','small')+'.webp')} 414w, ${url} 704w" sizes="${sizes}"`:'';
-  return `<img data-motion="${file}" class="${cls}" ${cls==="thumbnail"?'loading="lazy" decoding="async"':""} ${choices} src="${url}" alt="${escapeText(alt)}" draggable="false">`;
+  return `<img data-motion="${file}" class="${cls}" ${cls.includes('thumbnail')?'loading="lazy" decoding="async"':""} ${choices} src="${url}" alt="${escapeText(alt)}" draggable="false">`;
 }
 document.documentElement.style.setProperty('--grain','url("'+asset('art/ornaments/paper.webp')+'")');
 const phoneNav=header.querySelector('nav');
@@ -515,7 +521,6 @@ function render(immediate=false){
   const {view:newMode,entry,part}=readRoute();
   const last=selected;
   selected=entry;
-  const finishTurn=window.beginTurn?.(last,selected);
   clearTimeout(rollTimeout);
   rolls=[];
   if(mode!==newMode){
@@ -580,7 +585,6 @@ function render(immediate=false){
     else if(last&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
     searchRequested=false;
   }
-  finishTurn?.();
 }
 // Treat a reading session as one step in browser history, including swipes.
 function pageTo(hash){

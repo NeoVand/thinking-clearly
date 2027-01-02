@@ -1,12 +1,8 @@
-/* Paper, contact shadow and the reflection in the ink move on three
-   different planes. The caption and film are printed on the same sheet. */
+/* Keep the lettering in focus. Only the illustrated ink tilts in the light. */
 @media screen and (prefers-reduced-motion:no-preference){
   html[data-motion=on] main{
-    --release:cubic-bezier(.17,.78,.22,1);
-    --contact:#411d0891;
-    --shade:#37170647
+    --release:cubic-bezier(.17,.78,.22,1)
   }
-  html[data-motion=on][data-theme=dark] main{--contact:#000d;--shade:#0009}
   html[data-motion=on] .wall .broadside{
     --lean:0;--tip:0;
     --lift:0;
@@ -18,27 +14,16 @@
     --lift:1;--response:285ms;z-index:1
   }
   html[data-motion=on] .wall .broadside:focus-visible:not([data-lift]){--lean:-.28;--tip:-.28}
-  html[data-motion=on] .wall .broadside .impression{
+  html[data-motion=on] .wall .broadside .portrait-print{
     transform-origin:50% 55%;
     transition:transform var(--response) var(--release)
   }
-  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible,:active) .impression{
+  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible,:active) .portrait-print{
     transform:var(--paper-angle)
-  }
-  html[data-motion=on] .wall .broadside:before{
-    content:"";position:absolute;pointer-events:none;
-    inset:6px 5px calc(var(--colophon) + 5px);
-    background:var(--contact);opacity:0;transform-origin:50% 55%;
-    box-shadow:0 5px 8px -2px var(--contact),0 14px 26px var(--shade);
-    transition:transform var(--response) var(--release),opacity .34s
-  }
-  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible):before{
-    opacity:.88;
-    transform:translate3d(calc(var(--lean) * 4px),3px,0) scaleX(1.012) rotate(calc(.42deg * var(--lean)))
   }
   /* Two narrow bands of reflected light catch the fibres, followed by
      a softer area of light that moves with the angle of the print. */
-  html[data-motion=on] .wall .broadside .impression:after{
+  html[data-motion=on] .wall .broadside .portrait-print:after{
     content:"";display:block;pointer-events:none;position:absolute;inset:0;z-index:2;
     opacity:0;filter:none;mix-blend-mode:soft-light;
     background:linear-gradient(116deg,#4a1c09a8 7%,transparent 25%,#fffcd129 37%,
@@ -47,13 +32,12 @@
     background-size:255% 145%;background-position:100% 8%;
     transition:opacity .32s ease,background-position .6s var(--release)
   }
-  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible) .impression:after{
-    opacity:.8;background-position:calc(40% + 27% * var(--lean)) calc(48% - 39% * var(--tip))
+  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible) .portrait-print:after{
+    opacity:.59;background-position:calc(40% + 27% * var(--lean)) calc(48% - 39% * var(--tip))
   }
   html[data-motion=on] .wall .broadside:active{
     --lift:-.32;--lean:0!important;--tip:0!important;--response:92ms
   }
-  html[data-motion=on] .wall .broadside:active:before{opacity:.18;transition-duration:95ms}
   html[data-motion=on] .wall .broadside .print-mark,
   html[data-motion=on] .wall .broadside .print-mark i{
     transition:color .24s,translate .32s var(--release)

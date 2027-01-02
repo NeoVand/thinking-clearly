@@ -21,12 +21,14 @@ async function check(id){
      errors.push('Day and night frame timing differs: '+id);
    }
  }
- if(meta.format!=='webp'||meta.pages!==16||meta.delay.some(d=>d!==160)||meta.width<512||meta.loop!==0||meta.width!==meta.pageHeight*(id.startsWith('wide')?2:1)){
+ const portrait=/^(?:[0-5]|p\d+)$/.test(id);
+ const aspect=portrait?3/4:id.startsWith('wide')?2:1;
+ if(meta.format!=='webp'||meta.pages!==16||meta.delay.some(d=>d!==160)||meta.width<(portrait?576:512)||meta.loop!==0||meta.width!==meta.pageHeight*aspect){
     errors.push('Invalid animation '+id);return;
  }
  const data=await image.removeAlpha().raw().toBuffer();
  const stride=meta.width*meta.pageHeight*3;
- const src='edition/art/'+(/^[ps]/.test(id)?'prints/':'press-')+id+'.webp';
+ const src='edition/art/'+(portrait?'portrait-stills/':id.startsWith('s')?'prints/':'press-')+id+'.webp';
  const still=await sharp(src).removeAlpha().raw().toBuffer();
  if(!data.subarray(0,stride).equals(still))errors.push('First frame differs from the still: '+id);
  // The last frame is a pose one beat before the first. Its transition

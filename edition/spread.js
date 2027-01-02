@@ -1,4 +1,3 @@
-// The reading plate and the moving study have different compositions.
 // Use a path in the local edition and the same drawing as a blob offline.
 ;(() => {
   const printURL = file => "url('"+asset('art/'+file+'.webp')+"')";
@@ -303,7 +302,6 @@
     }[e.id] || (e.name.length>22 ? 15.5 : 17.35);
     const whale = e.id==='inattentional-blindness';
     const feature = e.id!=='gambler';
-    const art = whale ? printURL('ornaments/whale') : feature && printURL('folio/'+e.plate);
     const alt = whale ? 'An enormous whale rises out of the surf beside a tiny lighthouse.' : window.folioArt[e.plate];
     const background = `--frame:${printURL('ornaments/cartouche')};`+chapterInk(parent.index);
     const scenery = pocket('mist','mist0','mist')+pocket('cirrus','mist1','cirrus');
@@ -314,7 +312,6 @@
         <div class="first">
           <div class="folio-chapter">
             <button type="button" class="return" data-dismiss aria-label="Back to ${label()}" title="Back to ${label()} (Esc)">${icon('back')} Back</button>
-            ${feature ? `<div class="margin-print">${img(e.plate,e.art,'main-art')}</div>` : ''}
             <a class="chapter-link" href="#${parent.id}">${familyLabel(parent.family)}</a>
             ${list.length>1?`<button type="button" class="turn-page" aria-label="Next idea, ${escapeText(next.name)}">Next ${icon('next')}</button>`:''}
           </div>
@@ -324,7 +321,10 @@
         </div>
         <figure class="reading-print">
           <div class="hero-plate">
-            ${feature ? `<div class="full-plate" role="img" aria-label="${escapeText(alt)}" style="background-image:${art}"></div>` : `<div class="plate-ink">${dieExperiment()}</div>`}
+            ${feature ? `<div class="full-plate">
+              ${window.portraitPlayer(e,alt)}
+              <span class="portrait-status" aria-hidden="true">${window.familyIcon(e.family)}</span>
+            </div>` : `<div class="plate-ink">${dieExperiment()}</div>`}
           </div>
           ${epigraph(e)}
         </figure>

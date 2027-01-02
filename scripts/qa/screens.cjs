@@ -28,12 +28,8 @@ async function snap(route,tag=route.replace('/','-'),full=false){
  }
  if(tag==='about')await page.click('#about');
  await page.evaluate(async()=>{await document.fonts.ready;
-   const plate=document.querySelector('dialog[open] .full-plate');
-   if(plate){
-     const image=new Image();
-     image.src=plate.style.backgroundImage.slice(5,-2);
-     await image.decode();
-   }
+   const plate=document.querySelector('dialog[open] .full-plate .portrait-still');
+   if(plate)await plate.decode();
    await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().height).map(i=>{i.loading='eager';return i.decode().catch(()=>{})}));});
  await page.mouse.move(0,0);
  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));

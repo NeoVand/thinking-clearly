@@ -51,16 +51,7 @@ async function visibleImages(p) {
       const box = i.getBoundingClientRect();
       return box.width && box.height && box.top < innerHeight && box.bottom > 0;
     });
-    if(visible.length)return visible.every(i => i.complete && i.naturalWidth > 0);
-    // The reduced-motion pocket edition opens with an engraved background
-    // that can fill the entire viewport before any <img> scrolls into view.
-    const portrait=root.querySelector('.full-plate');
-    if(!portrait?.offsetWidth || portrait.getBoundingClientRect().top>=innerHeight)return false;
-    const src=getComputedStyle(portrait).backgroundImage.match(/^url\("(.+)"\)$/)?.[1];
-    if(!src)return false;
-    const image=new Image();
-    image.src=src;
-    return image.decode().then(()=>image.naturalWidth>0,()=>false);
+    return visible.length && visible.every(i => i.complete && i.naturalWidth > 0);
   });
 }
 
@@ -133,7 +124,7 @@ async function normal(browser) {
     await p.locator(poster).hover({position:{x:32,y:52}});
     await p.waitForFunction(selector => {
       const link = document.querySelector(selector);
-      const sheet = link.querySelector('.impression');
+      const sheet = link.querySelector('.portrait-print');
       return sheet.getBoundingClientRect().top < link.getBoundingClientRect().top - 2 &&
         !new DOMMatrix(getComputedStyle(sheet).transform).is2D;
     }, poster);
@@ -153,7 +144,10 @@ async function normal(browser) {
   });
   await check('Crossing a card does not restart or steal playback', async () => {
     const before = await playing(p, card + ' img');
-    await p.locator(card + ' h2').hover();
+    // Moving within the card should not scroll its upper half out of view.
+    const title = await p.locator(card + ' h2').boundingBox();
+    await p.mouse.move(title.x+title.width/2,title.y+title.height/2);
+    assert.ok(await p.locator(card+' h2').evaluate(e=>e.matches(':hover')));
     await p.evaluate(() => {
       const other = document.querySelector('.broadside[href="#posters/social-proof"]');
       for(const type of ['pointerover','pointerout']){
@@ -171,12 +165,12 @@ async function normal(browser) {
   });
   await p.locator(card).click();
   await p.locator('dialog[open]').waitFor();
-  await check('Article animates its main print', () => playing(p, 'dialog[open] .main-art', 5000));
+  await check('Article animates its full portrait', () => playing(p, 'dialog[open] .full-plate .portrait-still', 5000));
   await check('Changing system motion preferences clears the active article', async () => {
     await p.emulateMedia({reducedMotion:'reduce'});
     await staticPrints(p);
     await p.emulateMedia({reducedMotion:'no-preference'});
-    await playing(p, 'dialog[open] .main-art');
+    await playing(p, 'dialog[open] .full-plate .portrait-still');
     assert.equal(await p.evaluate(() => window.motionPeak), 1);
   });
   await p.keyboard.press('Escape');
@@ -185,7 +179,7 @@ async function normal(browser) {
     await p.emulateMedia({reducedMotion:'reduce'});
     await p.locator(card).hover();
     await staticPrints(p);
-    assert.equal(await p.locator(card + ' .impression').evaluate(el=>getComputedStyle(el).transform),'none');
+    assert.equal(await p.locator(card + ' .portrait-print').evaluate(el=>getComputedStyle(el).transform),'none');
     assert.equal(await p.locator('.broadside[data-lift]').count(),0);
   });
   await check('Reduced motion survives navigation and reload', async () => {
@@ -226,9 +220,9 @@ async function replay(browser) {
   const sharp = require(require.resolve('sharp', {paths:[
     process.cwd(),path.join(process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')
   ]}));
-  const film = await sharp(Buffer.from([255,0,0, 0,0,255, 255,0,0]),
-    {raw:{width:1,height:3,pageHeight:1,channels:3}})
-    .webp({lossless:true,delay:[670,1700,270],loop:0}).toBuffer();
+  const frames = [[255,0,0],[0,0,255],[255,0,0]].map(color=>Buffer.alloc(24*32*3,Buffer.from(color)));
+  const film = await sharp(Buffer.concat(frames), {raw:{width:24,height:96,pageHeight:32,channels:3}})
+    .webp({lossless:true,delay:[850,1500,210],loop:0}).toBuffer();
   const p = await browser.newPage({viewport:{width:1280,height:900}, reducedMotion:'no-preference'});
   p.setDefaultTimeout(6000);
   p.on('pageerror',e=>errors.add(e.message));
@@ -236,19 +230,35 @@ async function replay(browser) {
   await p.route('**/art/motion/*.webp*', route => route.fulfill({contentType:'image/webp',body:film}));
   async function color(channel, selector = card) {
     const layer = p.locator(selector + ' [data-playing]');
+    await p.waitForTimeout(170); // wait out the brief entrance of the ink
     assert.equal(await layer.evaluate(el => getComputedStyle(el).mixBlendMode), 'normal',
       'The still must not show through the animated ink');
     const box = await layer.boundingBox();
     const clip = {x:Math.round(box.x+box.width/2),y:Math.round(box.y+box.height/2),width:4,height:4};
     const pixels = await sharp(await p.screenshot({clip})).removeAlpha().raw().toBuffer();
-    assert.ok(pixels[channel]>220 && pixels[2-channel]<35, 'Unexpected animation pixel '+[...pixels.subarray(0,3)]);
+    // Daylight paper darkens the blue channel. Check a saturated primary
+    // with the complementary channel absent over the entire 4×4 sample.
+    for(let i=0;i<pixels.length;i+=3)assert.ok(pixels[i+channel]>190 && pixels[i+2-channel]<35,
+      'Unexpected animation pixel '+[...pixels.subarray(i,i+3)]);
   }
   try {
     await p.goto(base+'#posters');
     await p.locator(card).hover();
     const first = await playing(p, card+' img');
     await color(0);
-    await p.waitForTimeout(720);
+    await p.waitForTimeout(760);
+    await color(2);
+    // A source URL alone cannot catch a restarted decoder. Blue must stay
+    // blue through opening the plate and returning to the wall mid-film.
+    const before = await p.locator(card+' [data-playing]').elementHandle();
+    await p.locator(card).evaluate(el=>el.click());
+    const article='dialog[open] .full-plate';
+    await p.locator(article+' [data-playing]').waitFor();
+    assert.ok(await before.evaluate(img=>!!img.closest('dialog[open] .full-plate')));
+    await color(2,article);
+    await p.keyboard.press('Escape');
+    await p.locator(card+' [data-playing]').waitFor();
+    assert.ok(await before.evaluate(img=>!!img.closest('.broadside')));
     await color(2);
     await p.locator('.broadside').first().hover();
     await playing(p,'.print-card:first-child .broadside img');
@@ -265,6 +275,55 @@ async function replay(browser) {
     await p.emulateMedia({reducedMotion:'reduce'});
     await staticPrints(p);
   } finally {await p.context().close()}
+}
+
+// A click can interrupt a download as well as an already playing loop.
+// Hold that download, open the reader, then turn the page during a replay.
+async function portrait(browser) {
+  const p=await browser.newPage({viewport:{width:1400,height:940},reducedMotion:'no-preference'});
+  p.setDefaultTimeout(7000);
+  p.on('pageerror',e=>errors.add(e.message));
+  let release,count=0;
+  const blocked=new Promise(resolve=>release=resolve);
+  await p.route('**/art/motion/0.webp*',async route=>{
+    count++;
+    await blocked;
+    await route.continue();
+  });
+  // Simulate a cache still holding a square study from an earlier edition.
+  await p.route('**/art/motion/2.webp*',r=>r.fulfill({path:'edition/art/motion/s0.webp'}));
+  const player=p.locator('dialog[open] .full-plate .portrait-player');
+  const film=player.locator('[data-playing]');
+  try{
+    const request=p.waitForRequest('**/art/motion/0.webp*');
+    await p.goto(base+'?theme=dark#posters');
+    const first=p.locator('.broadside[href="#posters/confirmation-bias"]');
+    await first.focus();
+    await request;
+    const resting=await first.locator('.portrait-still').getAttribute('src');
+    await first.press('Enter');
+    await player.locator('.portrait-still').evaluate(img=>img.decode());
+    await player.focus();
+    assert.equal(await player.locator('.portrait-still').getAttribute('src'),resting);
+    assert.equal(await film.count(),0);
+    release();
+    await film.waitFor();
+    const src=await film.getAttribute('src');
+    assert.equal(count,1,'opening the same print restarted its download');
+    assert.equal(await player.locator('.portrait-still').evaluate(el=>getComputedStyle(el).opacity),'0');
+    await film.waitFor({state:'detached'});
+    await player.press('Space');
+    await film.waitFor();
+    assert.notEqual(await film.getAttribute('src'),src,'replay must begin at the first frame');
+    await p.keyboard.press('ArrowRight');
+    await p.locator('dialog[open] [data-reel-failed]').waitFor();
+    assert.equal(await film.count(),0,'stale square film displayed over a tall portrait');
+    assert.equal(await player.getAttribute('role'),'img','failed film has no replay action');
+    assert.equal(await player.locator('.portrait-still').evaluate(el=>getComputedStyle(el).opacity),'1');
+  }finally{
+    release();
+    await p.context().close();
+  }
 }
 
 // A mobile compositor can isolate a picture from the page's blend layer.
@@ -315,20 +374,20 @@ async function touch(browser,width,height){
     await check(width+'px · touch gallery and article playback',async()=>{
       await playing(p,'.broadside img');
       await p.locator('.broadside[href="#posters/confirmation-bias"]').tap();
-      await playing(p,'dialog[open] .main-art');
+      await playing(p,'dialog[open] .full-plate .portrait-still');
       if(width<=680){
-        const frame=await p.locator('dialog[open] .margin-print').boundingBox();
-        assert(frame && frame.width>=width*.68 && frame.y>=0 && frame.y+frame.height<=height,
+        const frame=await p.locator('dialog[open] .full-plate .portrait-player').boundingBox();
+        assert(frame && Math.min(frame.width,frame.height*.75)>=width*.6 && frame.y>=0 && frame.y+frame.height<=height,
           'the opening animation should be large and entirely in view');
       }
       await p.emulateMedia({reducedMotion:'reduce'});
       await staticPrints(p);
       if(width<=680){
         assert(await p.locator('dialog[open] .full-plate').isVisible());
-        assert(await p.locator('dialog[open] .margin-print').isHidden());
+        assert(await p.locator('dialog[open] .portrait-still[data-master]').isVisible());
       }
       await p.emulateMedia({reducedMotion:'no-preference'});
-      await playing(p,'dialog[open] .main-art');
+      await playing(p,'dialog[open] .full-plate .portrait-still');
       await p.locator('dialog button[data-dismiss]').tap();
       await p.locator('dialog[open]').waitFor({state:'detached'});
       await playing(p,'.broadside img');
@@ -348,6 +407,7 @@ async function run() {
     await normal(browser);
     await reduced(browser);
     if(!offline && !local)await check('A replay paints the first frame and retires cleanly',()=>replay(browser));
+    if(!offline && !local)await check('Interrupted portrait download, keyboard replay and stale film',()=>portrait(browser));
     if(!offline && !local)await check('Phone map prints and films have their own transparency',()=>phoneMap(browser));
     await touch(browser,390,844);
     await touch(browser,820,1180);

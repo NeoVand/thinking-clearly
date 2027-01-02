@@ -140,19 +140,6 @@
   .folio .hero-plate .die-game .main-art { width:min(58vw,29svh);margin-bottom:14px }
   .folio .die-game #roll { min-height:46px }
   .folio .die-game .odds { font:560 17px/1.26 var(--reading) }
-  /* The full moving study opens the pocket reader. The tall portrait
-     remains the print and reduced-motion edition of the same illustration. */
-  .folio .margin-print {
-    grid-area:picture;z-index:2;place-self:center;
-    width:min(84cqw,41svh,430px);aspect-ratio:1;
-  }
-  html[data-motion=on] .frontispiece:not(.no-study) .hero-plate {
-    height:min(84cqw,41svh,430px);
-    --clearance:min(38cqw,19svh,196px);
-  }
-  html[data-motion=on] .frontispiece:not(.no-study) .hero-plate .full-plate,
-  .folio.no-study .margin-print,
-  html[data-motion=off] .folio .margin-print{display:none}
   .folio .glance {
     margin:6cqw -1cqw 0;
     padding:clamp(24px,7.2cqw,42px) clamp(21px,7cqw,48px);

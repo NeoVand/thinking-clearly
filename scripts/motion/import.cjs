@@ -8,7 +8,7 @@ const { sharp } = require('./stage.cjs');
 const source = process.argv[2], dest = process.argv[3];
 if (!source || !dest) throw Error('Expected a GIF directory and an output art directory.');
 const all = fs.readdirSync(source).filter(f => /^(?:wide|map|night|s|p)?\d+\.gif$/.test(f));
-for (const sub of ['motion', 'prints']) fs.mkdirSync(path.join(dest,sub),{recursive:true});
+for (const sub of ['motion', 'prints', 'portrait-stills']) fs.mkdirSync(path.join(dest,sub),{recursive:true});
 
 function clearPaper(rgb) {
   // Two map plates have a pale grey wash in the outer margin.
@@ -47,15 +47,18 @@ function alignPrint(pixels,width,height,rows){
 async function convert(file) {
   const id=path.basename(file,'.gif');
   const input=path.join(source,file), film=path.join(dest,'motion',id+'.webp');
-  const print=path.join(dest,(/^[ps]/.test(id)?'prints/':'press-')+id+'.webp');
+  const portrait=/^(?:[0-5]|p\d+)$/.test(id);
+  if(portrait&&process.argv.includes('--support-only'))return;
+  const print=path.join(dest,(portrait?'portrait-stills/':id.startsWith('s')?'prints/':'press-')+id+'.webp');
   if (fs.existsSync(film)&&fs.existsSync(print)&&fs.statSync(film).mtimeMs>=fs.statSync(input).mtimeMs&&!process.argv.includes('--force')) return;
   const gif=sharp(input,{animated:true});
   const {width,pageHeight,delay,pages,loop}=await gif.metadata();
   assert.equal(pages,16,id);
   assert.equal(loop,0,id);
   assert.ok(delay.every(t=>t===160),id);
-  assert.equal(width,id.startsWith('wide')?2*pageHeight:pageHeight,id);
-  assert.ok(width>=512,id);
+  const aspect=portrait?3/4:id.startsWith('wide')?2:1;
+  assert.equal(width,aspect*pageHeight,id+' has the wrong aspect ratio');
+  assert.ok(width>=(portrait?576:512),id);
   const background=id.startsWith('night')?'#000':'#fff';
   const pixels=await gif.flatten({background}).toColourspace('srgb').raw().toBuffer();
   const stride=width*pageHeight*3;

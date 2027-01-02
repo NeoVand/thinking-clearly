@@ -1,0 +1,101 @@
+/* The page is the stock for these tall woodcuts. Blend the assembled card
+   at its outer edge so a rotated sheet never isolates the ink on white. */
+.wall .print-wall .print-card{mix-blend-mode:multiply;--unit:1cqi}
+html .wall .print-wall .impression{
+  background:none;mask:none;clip-path:none;overflow:visible;
+  border-radius:0;color:inherit
+}
+.wall .print-wall .impression .quote:before{content:none}
+.wall .portrait-print{
+  position:relative;display:block;flex:none;width:100%;aspect-ratio:3/4;
+  align-self:center;isolation:isolate
+}
+@media screen{
+  html[data-theme=dark] .wall .print-card{mix-blend-mode:normal}
+  html[data-theme=dark] .wall .broadside{--ink:inherit;--paper:inherit;color:var(--ink)}
+  html[data-theme=dark] .wall .portrait-print{
+    mask:var(--night-portrait) no-repeat center/contain;
+    filter:brightness(.93) saturate(.95)
+  }
+}
+
+/* The voice in the drawing, followed by the name and the definition.
+   Keep the short explanation visible, and the full one for description. */
+.wall .print-wall .broadside .impression .quote{
+  gap:0;justify-content:start;min-height:0;padding:0 2%;
+}
+.wall .print-wall .quote h2{
+  display:block;align-self:center;margin:0;min-height:auto;
+  font-size:calc(10.3 * var(--unit));line-height:1.04;
+  padding:.31em 0 .19em;word-spacing:.01em;letter-spacing:-.036em
+}
+.wall .print-wall .quote h2.short{font-size:calc(10.5 * var(--unit))}
+.wall .print-wall .quote h2:is(.brief,.opening){font-size:calc(11.9 * var(--unit))}
+.wall .print-wall .quote h2.long{font-size:calc(9.7 * var(--unit))}
+.wall .print-wall .quote h2.longest{font-size:calc(8.9 * var(--unit))}
+.wall .print-wall .quote b{
+  color:var(--accent);margin:.16em 0 .28em;
+  font:690 clamp(15px,calc(6.9 * var(--unit)),32px)/1.06 var(--display);
+  text-transform:none;letter-spacing:-.044em
+}
+.wall .print-wall .broadside .caption:not(.concise){display:none}
+.wall .print-wall .broadside .caption.concise{
+  display:block;max-width:32ch;margin:0 auto;
+  font:500 clamp(16px,calc(6.1 * var(--unit)),26px)/1.18 var(--reading);
+  text-wrap:balance;letter-spacing:-.014em
+}
+.wall .print-wall .print-mark{margin-top:1.5%}
+.wall .print-wall .view-print{padding-right:.1em}
+/* A direct match already shares its row with the related reading list. */
+.wall.index #shelf .single-match .print-wall{grid-template-columns:minmax(0,1fr)}
+
+/* Let a long quote set the baseline for its row, without imposing a
+   fixed number of lines on the other rows or clipping larger text. */
+@supports (grid-template-rows:subgrid){
+  @media screen and (min-width:800px){
+    /* Subgrid cannot cross a containment boundary. Measure the type
+       against one column of the whole deck, less its share of the gap. */
+    .wall.index #shelf .print-wall{row-gap:0;container-type:inline-size}
+    .print-wall .print-card:not(:only-child),
+    .wall .print-wall .print-card:not(:only-child) .broadside{container-type:normal}
+    .print-wall .print-card:not(:only-child){--unit:.237cqi}
+    @media (width < 1120px){.print-wall .print-card:not(:only-child){--unit:.318cqi}}
+    .wall .print-wall .print-card:not(:only-child) .print-mark{font-size:clamp(13px,calc(5 * var(--unit)),22px)}
+    .wall .print-wall .print-card:not(:only-child) .view-print{font-size:clamp(13px,calc(5.2 * var(--unit)),23px)}
+    .print-wall .print-card{
+      grid-row:span 5;grid-template-rows:subgrid;
+      margin-bottom:clamp(24px,2.1vw,46px)
+    }
+    .wall .print-wall .broadside,
+    .wall .print-wall .broadside .impression,
+    .wall .print-wall .broadside .impression .quote{
+      display:grid;grid-template-columns:minmax(0,1fr);
+      grid-template-rows:subgrid;grid-row:1/-1
+    }
+    .wall .print-wall .broadside .impression{grid-row:1/5}
+    .wall .print-wall .broadside .impression .quote{grid-row:2/5;justify-items:center}
+    .wall .print-wall .caption.concise{align-self:start}
+  }
+}
+
+/* On the smaller sheet a horizontal print opens each set of five.
+   Its upright picture still occupies the full height of the print. */
+@media screen and (width < 800px){
+  .wall.index #shelf .print-wall{row-gap:clamp(15px,3vw,24px)}
+  @container (width > 70vw){
+    .wall .print-wall .portrait-print{width:49%}
+    .wall .print-wall .broadside .impression .quote{
+      --unit:.58cqi;padding:0 1.2cqi 0 3cqi;justify-content:center
+    }
+    .wall .print-wall .quote h2{padding:.1em 0 .26em}
+    .wall .print-wall .quote b{font-size:clamp(15px,4.75cqi,30px)}
+    .wall .print-wall .broadside .caption.concise{font-size:clamp(14px,4.3cqi,24px)}
+  }
+  @container (width < 250px){
+    .wall .print-wall .broadside .impression .quote{padding-inline:.6cqi}
+    .wall .print-wall .quote h2{font-size:max(15px,11.4cqi);padding:.39em 0 .2em}
+    .wall .print-wall .quote h2:is(.long,.longest){font-size:max(15px,9.7cqi)}
+    .wall .print-wall .quote b{font-size:clamp(15px,9cqi,21px)}
+    .wall .print-wall .broadside .caption.concise{font-size:clamp(14px,8.5cqi,18px)}
+  }
+}

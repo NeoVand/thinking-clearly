@@ -13,11 +13,11 @@
 .cut:nth-child(9n+7){--cut:var(--edge6)}
 .cut:nth-child(9n+8){--cut:var(--edge7)}
 .cut:nth-child(9n){--cut:var(--edge8)}
-.cut>div,.link-print,.case-print,.margin-print,.example-print{
+.cut>div,.link-print,.case-print,.example-print{
   position:relative;isolation:isolate;mix-blend-mode:multiply;
   clip-path:none;border-radius:0;
 }
-.cut>div:after,.link-print:after,.case-print:after,.margin-print:after,.example-print:after{
+.cut>div:after,.link-print:after,.case-print:after,.example-print:after{
   content:"";position:absolute;inset:-.4px;pointer-events:none;
   background:var(--cut,var(--edge8)) center / 100% 100% no-repeat;
 }
@@ -45,7 +45,6 @@
  content:"";flex:1;height:4px;background:var(--rule-color);
  clip-path:polygon(0 8%,96% 0,100% 34%,0 40%,0 78%,88% 70%,99% 96%,0 100%)
 }
-.folio .margin-print{width:clamp(44px,14cqw,75px)}
 .folio .first>p:first-letter{
  float:left;font:700 2.44em/.84 var(--display);color:var(--vermilion);
  margin:.06em .064em 0 -.018em

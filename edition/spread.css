@@ -69,8 +69,7 @@ dialog.detail,
   letter-spacing:.055em;
   margin:0;
 }
-.frontispiece .folio-chapter .family-mark { display:none }
-.frontispiece .folio-chapter { margin-top:-1.8cqw }
+.frontispiece .folio-chapter .family-mark { display:block;width:1.55em;height:1.55em }
 .folio .chapter-link .family-mark { font-size:1.2em }
 .detail .folio .first h1 {
   font-size:var(--title-size);
@@ -142,7 +141,6 @@ dialog.detail,
 .full-plate {
   position:absolute;
   inset:-1.5cqw -1cqw -3cqw -1.6cqw;
-  background:no-repeat center / contain;
   mix-blend-mode:multiply;
 }
 
@@ -254,8 +252,6 @@ dialog.detail,
   .casebook.other-scene .case:first-child { display:none }
 }
 
-.margin-print { width:clamp(49px,15cqw,88px);position:relative;flex:none }
-.folio .margin-print .main-art { margin:0;width:100%;border-radius:0 }
 .folio .read-on { padding-inline:var(--folio-side) }
 .folio .experiment { scroll-margin-top:1rem }
 
@@ -294,7 +290,6 @@ dialog.detail,
     max-width:570px;
     margin:auto;
   }
-  .frontispiece .folio-chapter { margin-top:0 }
   .detail .folio .first h1 { font-size:min(var(--title-size),72px) }
   .folio .first>p { font-size:clamp(20px,5.5cqw,26px);margin-top:.65em }
   .folio .hero-plate { width:min(100%,42svh);justify-self:center }
@@ -322,6 +317,7 @@ dialog.detail,
   dialog.detail { height:auto;max-height:none;overflow:visible }
   .folio .spread { display:block;padding-top:0 }
   .folio .hero-plate { float:right;width:37%;margin:0 0 1em 1em;aspect-ratio:1 }
+  .frontispiece .hero-plate { aspect-ratio:3/4 }
   .full-plate { inset:0 }
   .detail .folio .first h1,.detail .folio .first h1.long-word { font-size:36pt }
   .glance,.lessons,.casebook { break-inside:avoid }
@@ -331,7 +327,7 @@ dialog.detail,
    columns sets the bottom of the spread, never the top of the drawing. */
 @media screen and (min-width:761px){
  .folio .hero-plate{align-items:start}
- .frontispiece .full-plate{background-position:center top}
+ .frontispiece .full-plate{--portrait-position:center top}
  html[data-theme=dark] .folio.frontispiece .hero-plate .full-plate{mask-position:center top}
  .hero-plate .die-game .main-art{width:96%}
  .hero-plate .plate-ink{margin-top:1cqw}

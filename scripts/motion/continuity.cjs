@@ -36,7 +36,7 @@ const median=arr=>{
  return n?(sorted[n>>1]+sorted[(n-1)>>1])/2:0;
 };
 const round=x=>Math.round(x*100)/100;
-const stillPath=id=>path.join(art,/^[ps]\d/.test(id)?'prints/'+id+'.webp':'press-'+id+'.webp');
+const stillPath=id=>path.join(art,(/^(?:[0-5]|p\d+)$/.test(id)?'portrait-stills/':/^s\d/.test(id)?'prints/':'press-')+id+'.webp');
 const filmPath=id=>path.join(motion,id+'.webp');
 // Resize decoded pages independently. Resampling the tall libvips strip
 // directly can mix colors across the boundaries between adjacent frames.

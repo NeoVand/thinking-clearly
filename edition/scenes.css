@@ -15,16 +15,16 @@
 .folio .case h3{color:var(--accent)}
 /* Mask the paper once, so the same carved edge contains the still and
    its decoded film. The letters and links always stay on the page. */
-:is(.case-print,.margin-print,.example-print,.link-print){
+:is(.case-print,.example-print,.link-print){
   mask:var(--cameo) no-repeat center / 100% 100%;
   clip-path:none;
 }
-:is(.case-print,.margin-print,.example-print,.link-print):after{display:none}
-[data-local-files] :is(.case-print,.margin-print,.example-print,.link-print){
+:is(.case-print,.example-print,.link-print):after{display:none}
+[data-local-files] :is(.case-print,.example-print,.link-print){
   mask:none;border-radius:50%;overflow:hidden
 }
 .casebook .case-print{shape-outside:circle(50%);shape-margin:.4em}
-.folio .casebook .case-print img,.folio .margin-print img{display:block}
+.folio .casebook .case-print img{display:block}
 .folio .casebook .case p{line-height:1.3}
 
 .folio .lessons h2,.folio .lesson .history-links,.folio .lessons .jump{

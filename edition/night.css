@@ -29,8 +29,8 @@ html.eclipse::view-transition-old(root){
   --paper:#081624;--ink:#ffedcf;--accent:#ffbd62;--red:#ff876a;--lake:#83d5cd;--rule-color:#bc985773;
   --vermilion:var(--red);--surface:#112839;--brass:#dab577;--chalk:#c6d9df;--carbon:#11151b
  }
- [data-theme=dark] :is(.cut>div,.link-print,.case-print,.margin-print,.example-print,.finder-picture,.cover){mix-blend-mode:normal}
- [data-theme=dark] :is(.cut>div,.link-print,.case-print,.margin-print,.example-print,.finder-picture,.cover,.wall .impression):after{
+ [data-theme=dark] :is(.cut>div,.link-print,.case-print,.example-print,.finder-picture,.cover){mix-blend-mode:normal}
+ [data-theme=dark] :is(.cut>div,.link-print,.case-print,.example-print,.finder-picture,.cover,.wall .impression):after{
   filter:brightness(0) saturate(100%) invert(6%) sepia(70%) saturate(632%) hue-rotate(169deg) brightness(96%)
  }
  [data-theme=dark] .family-mark{fill:var(--ink);color:var(--ink)}

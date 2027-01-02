@@ -1,4 +1,4 @@
-// The print is the moving part. Its link stays in place, including the
+// The woodcut moves. Its lettering and link stay in place, including the
 // bottom edge where the pointer can move between reading and printing.
 ;(()=>{
   const root=document.documentElement, main=document.querySelector('main');
@@ -46,8 +46,7 @@
     window.addEventListener(event,reset);
   document.addEventListener('visibilitychange',reset);
   reduce.addEventListener('change',reset);
-  // A modal makes the gallery inert. Reset after the old impression has
-  // been captured so it can start its flight at the exact angle of the lift.
+  // Leave the portrait at rest when a modal makes the gallery inert.
   new MutationObserver(reset).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
   new MutationObserver(reset).observe(main,{childList:true});
 })();
