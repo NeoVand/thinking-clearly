@@ -98,7 +98,25 @@ const url=home+'?theme=dark#posters/';
     await p.locator('#theme').click();
     assert.match(await css('.spread','backgroundImage','::after'),/print-house\/shore-0\.webp/);
     assert.equal(await css('.full-plate','maskImage'),'none');
+    assert.match(await css('.full-plate .portrait-player','maskImage'),/reader-impression/,
+      'the light still and every moving frame must share one cut edge');
     assert.equal(await css('.full-plate','mixBlendMode'),'multiply');
+    // Make even a one-pixel leak obvious. Measure the fitted drawing, not
+    // the enclosing column, which can have space below or beside the ink.
+    const still=p.locator('.full-plate .portrait-still');
+    const box=await still.boundingBox();
+    const width=Math.min(box.width,box.height*.75),height=width*4/3;
+    const x=Math.ceil(box.x+(box.width-width)/2),y=Math.ceil(box.y);
+    const probe=await p.addStyleTag({content:'.full-plate .portrait-still{filter:brightness(0)}'});
+    const clip={x,y,width:Math.floor(width)-1,height:Math.floor(height)-1};
+    const pixels=await sharp(await p.screenshot({clip})).greyscale().raw().toBuffer();
+    await probe.evaluate(el=>el.remove());
+    assert.ok(pixels.includes(0),'the ink in the middle should remain visible');
+    for(let i=0;i<pixels.length;i++){
+      const col=i%clip.width,row=Math.floor(i/clip.width);
+      if(!col||!row||col===clip.width-1||row===clip.height-1)
+        assert.ok(pixels[i]>170,'exposed film edge at '+col+','+row);
+    }
     await p.locator('#theme').click();
     await p.locator('.share-toggle').click();
     assert.equal(await css('.share-options','backgroundColor'),await css('dialog.detail','backgroundColor'));

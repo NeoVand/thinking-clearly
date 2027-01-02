@@ -196,7 +196,7 @@
    clip-path:polygon(50% 0,60% 42%,100% 50%,60% 58%,50% 100%,40% 58%,0 50%,40% 42%)
  }
  [data-theme=dark] #masthead header>nav a:after{bottom:16%}
- @media(prefers-reduced-motion:no-preference){
+ @media (hover:none) and (prefers-reduced-motion:no-preference){
    html[data-motion=on] #masthead header>nav a[aria-current=page] .bearing{
      transform-origin:12px 12px;animation:bearings .84s ease-in-out
    }

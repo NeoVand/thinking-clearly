@@ -16,6 +16,7 @@
   const visible = new Set();
   const played = new WeakSet(), failed = new WeakSet();
   const fade = 90;
+  const cycle = 16 * 160;
   let active, pending, nextTimer, serial = Date.now();
 
   function syncMotion(){
@@ -126,6 +127,21 @@
     return run.done;
   }
 
+  // The WebP loops on its own. Keep its decoder running while a poster or
+  // illustration is under the pointer, then retire on the matching first
+  // pose. Measure from the original start so long hovers never drift.
+  function finishCycle(run, opening = false){
+    clearTimeout(run.timer);
+    const elapsed = (performance.now() - run.started) % cycle;
+    const extra = opening && elapsed > 800 ? cycle : 0;
+    run.timer = setTimeout(() => {
+      if(active !== run) return;
+      if(run.hover?.matches(':hover') && run.hover.closest('.wall.index, .folio')){
+        finishCycle(run);
+      }else retire();
+    }, cycle - elapsed + extra + 40);
+  }
+
   // Keep the responsive WebP as the layout and accessibility source, even
   // while decoding. Nothing swaps sizes or goes blank between still and film.
   function mount(run){
@@ -145,7 +161,7 @@
       // measurements and no fade that would double-expose the engraving.
       el.after(layer);
       run.started=performance.now();
-      run.timer=setTimeout(retire,16*160+40);
+      finishCycle(run);
       return;
     }
     // Any paper blending belongs on the parent. A multiplying film would let
@@ -181,9 +197,8 @@
       el.style.setProperty('opacity','0','important');
     }
     layer.style.opacity = '1';
-    // Swap back during the matching first pose of the next cycle. Leave
-    // a little headroom for the browser to start the animation clock.
-    run.timer = setTimeout(retire, 16 * 160 + 40);
+    run.started=performance.now();
+    finishCycle(run);
   }
 
   async function start(run){
@@ -234,11 +249,18 @@
     mount(run);
   }
   function play(el, hover){
-    if(!available() || !root().contains(el) || pending?.el === el ||
-       el.hasAttribute('data-fallback'))return;
+    if(!available() || !root().contains(el) || el.hasAttribute('data-fallback'))return;
+    // The pointer may arrive during an automatic preview or its download.
+    if(pending?.el === el){
+      if(hover)pending.hover = hover;
+      return;
+    }
     clearTimeout(nextTimer);
     cancel();
-    if(active?.el === el && !active.done)return;
+    if(active?.el === el && !active.done){
+      if(hover)active.hover = hover;
+      return;
+    }
     const run = pending = {el,hover,controller:new AbortController()};
     // Don't fetch a film for each tile crossed on the way to another one.
     if(hover) run.timer = setTimeout(() => start(run), 65);
@@ -275,10 +297,7 @@
     played.add(el);
     el.after(run.layer);
     // Clicking late in a loop should still reveal the full action in context.
-    if(readerPortrait(el) && performance.now()-run.started>800){
-      clearTimeout(run.timer);
-      run.timer=setTimeout(retire,2*16*160+40-(performance.now()-run.started));
-    }
+    finishCycle(run,readerPortrait(el));
   }
   function refresh(){
     // A preference change can coincide with a view transition. Check the

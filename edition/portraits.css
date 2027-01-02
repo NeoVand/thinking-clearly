@@ -1,5 +1,4 @@
-/* Place a single pair of ink layers in the same local coordinate system.
-   The surrounding paper owns the blend and the dark edition's cut edges. */
+/* The still and film always share one edge and one coordinate system. */
 .portrait-player{
   display:block;position:relative;width:100%;aspect-ratio:3/4;
 }
@@ -16,3 +15,25 @@
 .portrait-player:has(>img[data-playing])>.portrait-still{opacity:0!important}
 .portrait-player[data-portrait-failed]>.portrait-still{visibility:hidden}
 .portrait-player.at-press:before{inset:0;aspect-ratio:auto}
+
+/* Keep the outermost rows of the film off the page. Open the engraved cut
+   a little further on light paper to keep the fine hatching at the edge. */
+@media screen {
+  html:not([data-theme=dark]) .full-plate { container-type:size }
+  html:not([data-theme=dark]) .full-plate .portrait-player {
+    mask:var(--portrait-edge) no-repeat var(--portrait-position,center) / contain;
+  }
+  @supports (width:1cqh) {
+    /* Match the contained 3:4 image, including in a tall text column. */
+    html:not([data-theme=dark]) .full-plate .portrait-player {
+      --print-width:min(100cqw,75cqh);
+      mask-size:calc(var(--print-width) * 1.03) auto;
+    }
+    @media (min-width:761px) {
+      /* The desktop image starts at the top. Center the extra 3% on it. */
+      html:not([data-theme=dark]) .full-plate .portrait-player {
+        mask-position:center calc(var(--print-width) * -.02);
+      }
+    }
+  }
+}

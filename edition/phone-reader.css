@@ -122,11 +122,10 @@
     html[data-motion=on] .folio .hero-plate:after { animation:reader-breeze 13s ease-in-out -5s infinite alternate-reverse }
     @keyframes reader-breeze { to { translate:-2cqw -1cqw } }
   }
-  .folio.frontispiece .hero-plate {
-    background:var(--paper) var(--grain) center / 620px auto;
-    background-blend-mode:multiply;
+  /* Let the article's paper continue through the sky and the portrait. */
+  html:not([data-theme=dark]) .folio.frontispiece .hero-plate {
+    mix-blend-mode:multiply;
   }
-  html[data-theme=dark] .folio.frontispiece .hero-plate { background:transparent }
   .folio .spot { content:var(--day-spot);mix-blend-mode:normal }
   html[data-theme=dark] .folio img.spot { content:var(--dusk-spot);mix-blend-mode:normal }
   .folio .first>p {

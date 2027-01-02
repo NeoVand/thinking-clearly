@@ -60,9 +60,14 @@ async function run(){
             if(quote){
               const print=a.querySelector('img').getBoundingClientRect();
               const frame=a.querySelector('.portrait-print').getBoundingClientRect();
+              const sheet=a.querySelector('.impression');
+              if(!sheet.dataset.ink || !getComputedStyle(sheet).getPropertyValue('--stock'))
+                bad.push(a.hash+' missing paper color');
               if(Math.abs(print.width*4/3-print.height)>1||Math.abs(print.width-frame.width)>1||
                  Math.abs(print.height-frame.height)>1)bad.push(a.hash+' cropped portrait');
               const [voice,name,definition]=['h2','b','.concise'].map(s=>quote.querySelector(s).getBoundingClientRect());
+              if(sheet.getBoundingClientRect().bottom-definition.bottom<9)
+                bad.push(a.hash+' caption touches the cut edge');
               if(!definition.height||name.top<voice.bottom-1||definition.top<name.bottom-1||
                  (voice.left<frame.right-1&&voice.top<frame.bottom-1))bad.push(a.hash+' overlapping lines');
             }

@@ -209,12 +209,6 @@
 .wall .broadside{flex-direction:column}
 .wall .broadside:is(:hover,:focus-visible) .print-mark{color:var(--accent)}
 .wall .broadside .impression:after{display:none}
-html:not([data-local-files]) .wall .broadside .impression{
-  mask-image:linear-gradient(black,black),var(--cut,var(--edge8));
-  mask-size:100% 100%;mask-composite:exclude;
-}
-.wall .print-card:nth-child(3n+2){--cut:var(--edge1)}
-.wall .print-card:nth-child(3n){--cut:var(--edge4)}
 .wall .broadside .impression .quote{
   justify-content:start;gap:2.9cqi;min-height:0;padding:3.5cqi 5.1cqi 5cqi;
   border-top:0

@@ -263,8 +263,15 @@ async function replay(browser) {
     await p.locator('.broadside').first().hover();
     await playing(p,'.print-card:first-child .broadside img');
     await p.locator(card).hover();
-    assert.notEqual(await playing(p,card+' img'),first);
+    const replay = await playing(p,card+' img');
+    assert.notEqual(replay,first);
     await color(0);
+    // A held hover must actually paint the second cycle, without swapping
+    // the image or letting another automatic preview take its place.
+    await p.waitForTimeout(16*160+920);
+    assert.equal(await playing(p,card+' img'),replay);
+    await color(2);
+    await p.mouse.move(1,1);
     await p.locator(card+' [data-playing]').waitFor({state:'detached'});
     assert.equal(await p.locator(card+' img').count(),1,'The still should be the only remaining image');
     await p.getByRole('button', {name:'Index', exact:true}).click();
@@ -406,7 +413,7 @@ async function run() {
   try {
     await normal(browser);
     await reduced(browser);
-    if(!offline && !local)await check('A replay paints the first frame and retires cleanly',()=>replay(browser));
+    if(!offline && !local)await check('Hover loops the painted frames until pointer exit',()=>replay(browser));
     if(!offline && !local)await check('Interrupted portrait download, keyboard replay and stale film',()=>portrait(browser));
     if(!offline && !local)await check('Phone map prints and films have their own transparency',()=>phoneMap(browser));
     await touch(browser,390,844);

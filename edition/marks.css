@@ -84,8 +84,8 @@ svg.ink-mark,svg.family-mark{
   html[data-motion=on] header nav a:is(:hover,:focus-visible) .bearing{
     transform-origin:12px 12px;animation:bearings .84s ease-in-out
   }
-  html[data-motion=on] header nav a:is(:hover,:focus-visible) .dawn{animation:sunrise .83s ease-in-out}
-  html[data-motion=on] header nav a:is(:hover,:focus-visible) .speech{animation:speak .5s ease-in-out var(--beat,0s)}
+  html[data-motion=on] :is(header nav,.chapter-turn) a:is(:hover,:focus-visible) .dawn{animation:sunrise .83s ease-in-out}
+  html[data-motion=on] :is(header nav,.chapter-turn) a:is(:hover,:focus-visible) .speech{animation:speak .5s ease-in-out var(--beat,0s)}
   .speech.echo{--beat:.105s}
   html[data-motion=on] #theme:is(:hover,:focus-visible) .rays{transform-origin:12px 12px;animation:orient .84s ease-in-out}
   html[data-motion=on] #theme:is(:hover,:focus-visible) .pole-star{transform-origin:18px 6px;animation:glimmer .69s ease-in-out}

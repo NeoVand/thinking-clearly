@@ -35,15 +35,27 @@
 .wall .broadside [data-ink="straw"]{--stock:#feebc9}
 .wall .broadside [data-ink="cyan"]{--stock:#9bcee5}
 .wall .broadside [data-ink="vermilion"]{--stock:#cc280d;--letter:#fff2d4}
-.wall .broadside [data-ink="vermilion"] .quote{background:linear-gradient(#ec3710,transparent 16%)}
 .wall .broadside [data-ink="marine"]{--stock:#056364;--letter:#fff1cb}
 .wall .broadside [data-ink="midnight"]{--stock:#0d2639;--letter:#ffeac5}
 .wall .broadside .impression{
   position:relative;flex:1;isolation:isolate;display:flex;flex-direction:column;
-  color:var(--letter,var(--ink));background:var(--stock,var(--paper));padding:0;border:0;
+  color:var(--letter,#1b120d);padding:0;border:0;
+}
+/* Cut just the paper. The print can lift beyond the sheet without a
+   straight edge slicing through the drawing or clipping its lettering. */
+.wall .print-card:nth-child(3n+2){--cut:var(--edge1)}
+.wall .print-card:nth-child(3n){--cut:var(--edge3)}
+.wall .broadside .impression:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   clip-path:polygon(.25% .5%,10% .26%,25% .49%,36% .14%,59% .24%,74% .05%,93% .2%,99.8% 0,
     99.64% 13%,99.91% 47%,99.65% 66%,99.94% 79%,99.56% 89%,99.87% 99.62%,
     82% 99.91%,59% 99.65%,46% 99.95%,22% 99.78%,.2% 99.93%,.31% 82%,0 69%,.27% 51%,.12% 35%,.44% 27%)
+}
+html:not([data-local-files]) .wall .broadside .impression:before{
+  /* Only the common outer cut should expose the page. The isolated
+     pinholes in any one sheet would shine white through dark inks. */
+  mask-image:linear-gradient(black,black),var(--cut,var(--edge8)),var(--edge0),var(--edge2);
+  mask-size:100% 100%;mask-composite:exclude,intersect,intersect;
 }
 .wall .impression img{display:block;height:auto;aspect-ratio:1;width:100%;object-fit:contain}
 .wall .impression .quote{

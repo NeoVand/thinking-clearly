@@ -136,6 +136,15 @@ async function palette(browser) {
       assert.deepEqual(await frames(),still,policy+' did not stop icon');
       assert.deepEqual(await gaze(),[0,0],policy+' did not stop eye');
     }
+    // The same engravings appear below the last poster in every chapter.
+    await page.emulateMedia({media:'screen',reducedMotion:'no-preference'});
+    await page.goto(url+'#value');
+    for(const [part,gesture] of [['dawn','sunrise'],['speech','speak']]){
+      const link=page.locator('.chapter-turn a:has(.'+part+')');
+      await link.hover();
+      assert.equal(await link.locator('.'+part).first().evaluate(el=>getComputedStyle(el).animationName),
+        gesture,'missing chapter footer animation');
+    }
     const phone = await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
     phone.on('pageerror',err=>errors.push(err.message));
     await phone.clock.install();

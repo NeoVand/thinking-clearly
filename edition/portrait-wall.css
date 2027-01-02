@@ -1,20 +1,34 @@
-/* The page is the stock for these tall woodcuts. Blend the assembled card
-   at its outer edge so a rotated sheet never isolates the ink on white. */
+/* Blend the assembled print with the page, keeping the stock independent
+   of the moving portrait and its highlights. */
 .wall .print-wall .print-card{mix-blend-mode:multiply;--unit:1cqi}
 html .wall .print-wall .impression{
-  background:none;mask:none;clip-path:none;overflow:visible;
-  border-radius:0;color:inherit
+  overflow:visible;border-radius:0
 }
 .wall .print-wall .impression .quote:before{content:none}
 .wall .portrait-print{
   position:relative;display:block;flex:none;width:100%;aspect-ratio:3/4;
   align-self:center;isolation:isolate
 }
+.wall .broadside .impression:before,
+.wall .portrait-print:before{
+  background:var(--stock,var(--paper)) var(--grain) center top / 620px auto;
+  background-blend-mode:multiply;
+}
 @media screen{
+  .wall .portrait-print{mask:var(--portrait-edge) no-repeat center / 103% auto}
+  /* Let the sheet supply the whites between the outer hatch marks.
+     The interior, including white highlights, retains its original ink. */
+  .wall .portrait-print:before{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    mix-blend-mode:darken;
+    mask:linear-gradient(black,black),var(--portrait-edge) center / var(--ink-width,96%) auto no-repeat;
+    mask-composite:exclude;
+  }
+  /* The die's red sky has a deeper unprinted fringe along its left side. */
+  .wall .portrait-print:has(.portrait-still[data-motion="5"]){--ink-width:90%}
   html[data-theme=dark] .wall .print-card{mix-blend-mode:normal}
   html[data-theme=dark] .wall .broadside{--ink:inherit;--paper:inherit;color:var(--ink)}
-  html[data-theme=dark] .wall .portrait-print{
-    mask:var(--night-portrait) no-repeat center/contain;
+  html[data-theme=dark] .wall .portrait-player{
     filter:brightness(.93) saturate(.95)
   }
 }
@@ -22,7 +36,8 @@ html .wall .print-wall .impression{
 /* The voice in the drawing, followed by the name and the definition.
    Keep the short explanation visible, and the full one for description. */
 .wall .print-wall .broadside .impression .quote{
-  gap:0;justify-content:start;min-height:0;padding:0 2%;
+  /* A percentage bottom padding can collapse during subgrid sizing. */
+  gap:0;justify-content:start;min-height:0;padding:0 4.5% max(14px,7 * var(--unit));
 }
 .wall .print-wall .quote h2{
   display:block;align-self:center;margin:0;min-height:auto;
@@ -34,7 +49,7 @@ html .wall .print-wall .impression{
 .wall .print-wall .quote h2.long{font-size:calc(9.7 * var(--unit))}
 .wall .print-wall .quote h2.longest{font-size:calc(8.9 * var(--unit))}
 .wall .print-wall .quote b{
-  color:var(--accent);margin:.16em 0 .28em;
+  color:var(--letter,#761f0d);margin:.16em 0 .28em;
   font:690 clamp(15px,calc(6.9 * var(--unit)),32px)/1.06 var(--display);
   text-transform:none;letter-spacing:-.044em
 }
@@ -85,14 +100,14 @@ html .wall .print-wall .impression{
   @container (width > 70vw){
     .wall .print-wall .portrait-print{width:49%}
     .wall .print-wall .broadside .impression .quote{
-      --unit:.58cqi;padding:0 1.2cqi 0 3cqi;justify-content:center
+      --unit:.58cqi;padding:4cqi 4cqi 4cqi 2cqi;justify-content:center
     }
     .wall .print-wall .quote h2{padding:.1em 0 .26em}
     .wall .print-wall .quote b{font-size:clamp(15px,4.75cqi,30px)}
     .wall .print-wall .broadside .caption.concise{font-size:clamp(14px,4.3cqi,24px)}
   }
   @container (width < 250px){
-    .wall .print-wall .broadside .impression .quote{padding-inline:.6cqi}
+    .wall .print-wall .broadside .impression .quote{padding-inline:4.1cqi}
     .wall .print-wall .quote h2{font-size:max(15px,11.4cqi);padding:.39em 0 .2em}
     .wall .print-wall .quote h2:is(.long,.longest){font-size:max(15px,9.7cqi)}
     .wall .print-wall .quote b{font-size:clamp(15px,9cqi,21px)}

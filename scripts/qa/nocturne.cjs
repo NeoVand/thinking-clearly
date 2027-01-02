@@ -124,7 +124,10 @@ const home='http://127.0.0.1:'+(process.env.EDITION_PORT||4179)+'/';
     await p.locator('html[data-motion=off]').waitFor();
     await p.locator('#theme').click();await expectTheme('light');
     assert.equal(await print.getAttribute('src'),original);
-    assert.equal(await mask(),'none');
+    assert.equal(await mask(),impression,'the light print also needs a cut edge');
+    assert.match(await first.locator('.portrait-print').evaluate(el=>getComputedStyle(el).maskSize),/^103%/);
+    assert.equal(await first.locator('.impression').evaluate(el=>getComputedStyle(el).maskImage),'none',
+      'the caption box must not clip the lifted portrait');
     await checkTitle('posters','day');
     await p.evaluate(()=>ink.length=0);
     for(const route of ['life','attention','map','posters']){
