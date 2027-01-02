@@ -14,6 +14,16 @@ html[data-theme=dark] #theme .icon-sun{display:block;color:var(--accent)}
  header .actions{gap:0}
  header .brand{font-size:19px}
 }
+/* Only day and night share an image of the same layout. Hold both
+   impressions in place while the light changes. */
+html.eclipse::view-transition{pointer-events:none}
+html.eclipse::view-transition-group(root),html.eclipse::view-transition-new(root){
+  animation:none;mix-blend-mode:normal
+}
+html.eclipse::view-transition-old(root){
+  z-index:1;mix-blend-mode:normal;animation:dusk .24s ease-in-out both
+}
+@keyframes dusk{from{opacity:1}to{opacity:0}}
 @media screen{
  html[data-theme=dark]{
   --paper:#081624;--ink:#ffedcf;--accent:#ffbd62;--red:#ff876a;--lake:#83d5cd;--rule-color:#bc985773;
@@ -24,18 +34,6 @@ html[data-theme=dark] #theme .icon-sun{display:block;color:var(--accent)}
   filter:brightness(0) saturate(100%) invert(6%) sepia(70%) saturate(632%) hue-rotate(169deg) brightness(96%)
  }
  [data-theme=dark] .family-mark{fill:var(--ink);color:var(--ink)}
-}
-/* The disc grows from the little sun or crescent. Keep both sheets in
-   register, so the two sets of engraved lines never blur into grey. */
-html.eclipse::view-transition-group(root),html.eclipse::view-transition-old(root){
-  mix-blend-mode:normal;animation:none
-}
-html.eclipse::view-transition-new(root){
-  z-index:1;mix-blend-mode:normal;animation:dusk .56s cubic-bezier(.45,.06,.18,1) both
-}
-@keyframes dusk{
-  from{clip-path:circle(0 at var(--eclipse-origin))}
-  to{clip-path:circle(var(--eclipse-radius) at var(--eclipse-origin))}
 }
 @media screen{
  [data-theme=dark] .sky,[data-theme=dark] .etching{mix-blend-mode:screen}

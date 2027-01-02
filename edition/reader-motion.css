@@ -11,9 +11,8 @@
     transition:scale .56s var(--settle),translate .56s var(--settle)
   }
   @media(min-width:730px){
-    /* A page turn needs the chosen third as its own snapshot again. */
-    html:not([data-reader-turn]) .link-idea:first-child .story-third{overflow:visible;pointer-events:none}
-    html:not([data-reader-turn]) .link-idea:not(:first-child) .story-third img{visibility:hidden}
+    html[data-motion=on] .link-idea:first-child .story-third{overflow:visible;pointer-events:none}
+    html[data-motion=on] .link-idea:not(:first-child) .story-third img{visibility:hidden}
     .link-idea:first-child .story-third{transform-origin:150% 54%}
     .link-idea:last-child .story-third{transform-origin:-50% 54%}
     .suggestions:has(.link-idea:focus-visible) .story-third{scale:1.021}

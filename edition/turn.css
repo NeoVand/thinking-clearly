@@ -1,82 +1,17 @@
-/* Pass a single illustration between the gallery and reader. Maintain its
-   proportions even when the square on the wall becomes a full portrait. */
-html[data-reader-turn]:not(.eclipse){--travel:416ms}
-html[data-transfer][data-reader-turn]:not(.eclipse){--travel:520ms}
-html[data-transfer][data-reader-turn=close]:not(.eclipse){--travel:445ms}
-html[data-reader-turn] [data-carry=print],
-html[data-reader-turn] [data-carry=film]>img:last-of-type{
-  view-transition-name:engraving
+/* While a large print decodes, reserve exactly its resting footprint.
+   Daylight multiply and the night mask already belong to .full-plate. */
+.full-plate[aria-busy=true]{opacity:0}
+.detail .awaiting-portrait{
+ position:absolute;inset:0;display:grid;place-items:center;
+ color:var(--accent);opacity:.48;pointer-events:none;
 }
-html[data-reader-turn] [data-carry=film]>img:not(:last-of-type){visibility:hidden}
-html[data-transfer]::view-transition-group(engraving){
-  z-index:2;
-  /* A shared layer inherits the destination's blend mode. The poster must
-     stay opaque while it passes over other illustrations on the wall. */
-  mix-blend-mode:normal;
-  animation-duration:calc(var(--travel) * .82);
-  animation-timing-function:cubic-bezier(.22,.16,.07,1)
-}
-/* The daylight portrait loses its multiply backdrop in transit. Trim the
-   paper with the small inline cut so even a cold page has a clean edge. */
-html[data-theme=light] .full-plate[data-carry]{
-  mask:var(--night-portrait) center top / contain no-repeat;
-  background-color:var(--paper);background-blend-mode:multiply
-}
-html[data-transfer]::view-transition-old(engraving),
-html[data-transfer]::view-transition-new(engraving){
-  width:100%;height:100%;object-fit:contain;
-  mix-blend-mode:normal;
-  animation:cut-in var(--travel) cubic-bezier(.55,.06,.26,1) both;
-  mask:var(--proof-edge) var(--ink-start) 50% / 350% 100% no-repeat
-}
-html[data-transfer]::view-transition-old(engraving){
-  mask-image:var(--proof-edge),linear-gradient(#000,#000);
-  mask-size:350% 100%,100% 100%;
-  mask-composite:exclude;
-  animation-name:cut-out
-}
-/* This part of the gesture is deliberately quite fast. The ink changes
-   hands as the print travels, before the reader sees the new type. */
-@keyframes cut-out{
-  0%,14%{mask-position:var(--ink-start) 50%,0 0}
-  55%,100%{mask-position:50% 50%,0 0}
-}
-@keyframes cut-in{
-  0%,14%{mask-position:var(--ink-start) 50%}
-  55%,100%{mask-position:50% 50%}
-}
-@supports (-webkit-nbsp-mode:space){
-  html[data-transfer]::view-transition-old(engraving){
-    mask:none;
-    animation:hand-over var(--travel) cubic-bezier(.22,.16,.07,1) both
-  }
-  @keyframes hand-over{
-    0%{transform:none}
-    30%{opacity:1;animation-timing-function:ease-in}
-    44%,100%{transform:var(--destination,none);opacity:0}
-  }
+.detail .awaiting-portrait .family-mark{width:14%;height:auto}
+@media print{
+ .full-plate[aria-busy=true]{opacity:1}
+ .detail .awaiting-portrait{display:none}
 }
 
-/* Only an illustration crosses the divide between two texts. Never lay
-   one line of type over another, even during a quick next/previous turn. */
-html[data-reader-turn]:not(.eclipse)::view-transition-old(root){
-  animation:release-page var(--travel) cubic-bezier(.35,.1,.42,.9) both
-}
-html[data-reader-turn]:not(.eclipse)::view-transition-new(root){
-  mask:none;
-  animation:receive-page var(--travel) cubic-bezier(.18,.66,.24,1) both
-}
-html[data-reader-turn=page]:not(.eclipse){--old-shift:-4.2%}
-html[data-reader-turn=page][data-reverse]:not(.eclipse){--old-shift:4.2%}
-@keyframes release-page{
-  from{opacity:1;transform:none}
-  36%,100%{opacity:0;transform:translateX(var(--old-shift)) scale(.99)}
-}
-@keyframes receive-page{
-  0%,38%{opacity:0;transform:translateX(calc(-1 * var(--old-shift)))}
-  to{opacity:1;transform:none}
-}
-
+/* Only used when a portrait file is unavailable. */
 .detail .ink-proof{
  position:absolute;inset:0;display:grid;place-items:center;container-type:size;
  background:white center/contain no-repeat;

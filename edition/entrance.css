@@ -1,69 +1,8 @@
-/* A moving woodcut edge exposes the new print. Only the snapshot moves,
-   so type layout, incoming focus and all live hit targets stay in place. */
-::view-transition{pointer-events:none}
-html:is(.changing-scene,[data-reader-turn]):not(.eclipse){
-  --travel:445ms;
-  --ease-print:cubic-bezier(.4,.08,.32,1);
-  --gap:2.4%;
-  --old-shift:-2%;
-  --ink-start:0%
-}
-html:is(.changing-scene,[data-reader-turn])[data-reverse]{
-  --old-shift:2%;
-  --gap:-2.4%;
-  --ink-start:100%
-}
-html:is(.changing-scene,[data-reader-turn]):not(.eclipse)::view-transition-group(root){
-  animation:none;
-  background:var(--paper) var(--grain) center / 620px auto;
-  background-blend-mode:multiply
-}
-html[data-theme=dark]:is(.changing-scene,[data-reader-turn]):not(.eclipse)::view-transition-group(root){
-  background-image:var(--grain),linear-gradient(#eedcc8,#eedcc8);
-  background-blend-mode:difference,normal;
-  background-size:560px auto,auto
-}
-html:is(.changing-scene,[data-reader-turn]):not(.eclipse)::view-transition-old(root){
-  mix-blend-mode:normal;animation:pull-away var(--travel) var(--ease-print) both
-}
-/* Offset the two cuts just enough to leave a sliver of paper between
-   the receding type and the incoming illustration. */
-@supports not (-webkit-nbsp-mode:space){
-  html.changing-scene:not(.eclipse)::view-transition-old(root){
-    mask:var(--proof-edge) var(--ink-start) 50% / 350% 100% no-repeat,linear-gradient(#000,#000);
-    mask-composite:exclude
-  }
-}
-html:is(.changing-scene,[data-reader-turn]):not(.eclipse)::view-transition-new(root){
-  mix-blend-mode:normal;z-index:1;
-  mask:var(--proof-edge) var(--ink-start) 50% / 350% 100% no-repeat;
-  animation:roll-on var(--travel) var(--ease-print) both
-}
-@keyframes pull-away{
-  from{mask-position:var(--ink-start) 50%,0 0}
-  to{mask-position:calc(50% + var(--gap)) 50%,0 0;opacity:.15;transform:translateX(var(--old-shift)) scale(.99)}
-}
-@keyframes roll-on{
-  from{mask-position:var(--ink-start) 50%;transform:translateX(calc(-1 * var(--old-shift)))}
-  to{mask-position:50% 50%;transform:none}
-}
-
-/* The masthead belongs to both pages. When scrolled past it, leave it in
-   the snapshot instead of dragging it back from outside the viewport. */
-html.changing-scene:not(.eclipse) #masthead,
-html[data-stationary-head]:not(.eclipse) header{view-transition-name:running-head}
-::view-transition-group(running-head){animation:none;z-index:4}
-::view-transition-old(running-head){animation:none;opacity:0}
-::view-transition-new(running-head){animation:none;mix-blend-mode:normal}
-@supports (-webkit-nbsp-mode:space){
-  html.changing-scene:not(.eclipse) #masthead,
-  html[data-stationary-head]:not(.eclipse) header{view-transition-name:none}
-  html.changing-scene:not(.eclipse)::view-transition-old(root){animation:none}
-  html.changing-scene:not(.eclipse)::view-transition-new(root){animation-name:roll-fixed}
-  @keyframes roll-fixed{
-    from{mask-position:var(--ink-start) 50%}
-    to{mask-position:50% 50%}
-  }
+/* Opacity isolates the new sheet. Give the etchings their paper inside
+   that layer so a white or black rectangle never flashes in the sky. */
+html:is(.changing-scene,[data-reader-turn=close]) main{
+  background:inherit;
+  background-blend-mode:inherit
 }
 
 /* An engraved printer's eye only becomes visible on a slow connection.

@@ -24,17 +24,23 @@ fs.mkdirSync(folder,{recursive:true});
       p.on('pageerror',e=>errors.push(e.message));
       await p.addInitScript(()=>{
         window.turns=[];
+        // The outgoing sheet must be gone before the next one settles.
+        // No old snapshot, no transport or masks on a separate art layer.
         const capture=document.startViewTransition;
         if(capture)document.startViewTransition=function(...args){
-          const mode=document.documentElement.dataset.readerTurn;
-          if(mode)window.turns.push(mode);
+          window.turns.push('unexpected snapshot');
           return capture.apply(this,args);
         };
-        // The only independently animated element in the spread should be
-        // a genuinely late preview. Never hide or move a line of type.
         const animate=Element.prototype.animate;
         Element.prototype.animate=function(frames,options){
-          if(this.closest('.folio'))window.turns.push(this.matches('.ink-proof')?'preview':'unexpected '+this.className);
+          const mode=document.documentElement.dataset.readerTurn;
+          if(mode&&this.matches('dialog > article,main')){
+            window.turns.push(mode);
+            if(frames.some(f=>Object.keys(f).some(k=>k!=='opacity')||f.opacity<.65) ||
+               options.duration>180)window.turns.push('intrusive motion');
+          }else if(this.closest('.folio')){
+            window.turns.push(this.matches('.full-plate')?'late portrait':'unexpected '+this.className);
+          }
           return animate.call(this,frames,options);
         };
       });
@@ -47,10 +53,10 @@ fs.mkdirSync(folder,{recursive:true});
       });
       await p.route('**/art/folio/2.webp*',route=>route.abort());
       const page=slug=>p.waitForFunction(slug=>selected?.slug===slug&&document.querySelector('dialog[open] h1')?.textContent===selected.name,slug);
-      const clean=()=>p.waitForFunction(()=>!document.querySelector('[data-reader-turn],.ink-proof:not(.only-study)'));
+      const clean=()=>p.waitForFunction(()=>!document.querySelector('[data-reader-turn],.full-plate[aria-busy],.awaiting-portrait'));
       const read=()=>p.evaluate(()=>window.turns.splice(0));
       const after=async action=>{
-        const actions=(await read()).filter(name=>name!=='preview');
+        const actions=(await read()).filter(name=>name!=='late portrait');
         assert.deepEqual(actions,[action]);
       };
       const snap=tag=>p.screenshot({path:folder+(safari?'webkit-':'')+(phone?'phone-':'desk-')+tag+'.jpg',quality:86});
@@ -65,13 +71,17 @@ fs.mkdirSync(folder,{recursive:true});
       assert.equal(await sheet.locator('.bar,.paging').count(),0);
       assert.ok(await sheet.getByRole('button',{name:'Back to Posters'}).isVisible());
       if(phone)await sheet.locator('.margin-print img[data-playing]').waitFor();
-      else await sheet.locator('.ink-proof.has-study').waitFor();
+      else await sheet.locator('.awaiting-portrait').waitFor();
       assert.equal(await sheet.evaluate(el=>el.scrollTop),0);
       await after('open');
       if(phone){
         assert.equal(portraitRequests,0,'avoid downloading the hidden portrait');
         assert.ok(await sheet.locator('.full-plate').isHidden());
-      }else assert.ok(await sheet.evaluate(d=>d.querySelector('.ink-proof').style.backgroundImage.includes('press-0.webp')));
+      }else{
+        assert.equal(await sheet.locator('.ink-proof').count(),0,'no square study while the portrait loads');
+        assert.equal(await sheet.locator('.full-plate').getAttribute('aria-busy'),'true');
+        assert.match(await sheet.locator('.full-plate').evaluate(el=>el.style.backgroundImage),/folio\/0\.webp/);
+      }
       await p.waitForFunction(()=>!document.documentElement.hasAttribute('data-reader-turn'));
       if(!phone){
         await click(sheet.locator('.turn-scene'));
@@ -80,19 +90,20 @@ fs.mkdirSync(folder,{recursive:true});
         await sheet.locator('.case:last-child').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
       }
       await p.evaluate(()=>document.fonts.ready);
-      await snap('study');
+      await snap('waiting');
       const box=await sheet.locator('.hero-plate').boundingBox();
       release();
       await clean();
-      assert.deepEqual(await read(),phone?[]:['preview'],'only a visible slow portrait should develop over the small drawing');
+      assert.deepEqual(await read(),phone?[]:['late portrait'],'only a visible slow portrait should develop, in its final frame');
       const ready=await sheet.locator('.hero-plate').boundingBox();
       assert.ok(Math.abs(box.height-ready.height)<1&&Math.abs(box.y-ready.y)<1,'portrait arrival shifted the article');
+      if(!phone)await sheet.locator('.full-plate').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)));
       await snap('plate');
       await p.keyboard.press('ArrowRight');
       await page('social-proof');
       if(phone)await sheet.locator('.margin-print img[data-playing]').waitFor();
       else{
-        await sheet.locator('.only-study.has-study').waitFor();
+        await sheet.locator('.ink-proof.has-study').waitFor();
         assert.ok(await sheet.evaluate(d=>d.querySelector('.full-plate').getAttribute('aria-label')===d.querySelector('.margin-print img').alt));
       }
       await after('page');
@@ -140,10 +151,10 @@ fs.mkdirSync(folder,{recursive:true});
       await p.keyboard.press('ArrowRight');
       await page('social-proof');
       if(phone)await sheet.locator('.margin-print img[data-playing]').waitFor();
-      else await sheet.locator('.only-study.has-study').waitFor();
+      else await sheet.locator('.ink-proof.has-study').waitFor();
       await p.emulateMedia({reducedMotion:'reduce'});
       await p.locator('html[data-motion=off]').waitFor({state:'attached'});
-      await sheet.locator('.only-study.has-study').waitFor();
+      await sheet.locator('.ink-proof.has-study').waitFor();
       await clean();
       await read();
       await p.keyboard.press('ArrowLeft');
@@ -155,9 +166,8 @@ fs.mkdirSync(folder,{recursive:true});
       await p.goto(t+'&direct#posters/anchoring');
       await page('anchoring');
       assert.equal(new URL(p.url()).hash,'#posters/anchoring');
-      assert.deepEqual((await read()).filter(t=>t!=='preview'),[],'a direct link should not animate from a blank page');
-      // Two keys before the browser can capture a single frame must turn
-      // exactly two pages, including on WebKit with a pending snapshot.
+      assert.deepEqual((await read()).filter(t=>t!=='late portrait'),[],'a direct link should not animate from a blank page');
+      // Two arrow keys within a single frame must turn exactly two pages.
       const two=await p.evaluate(()=>{
         const wanted=activeList[(activeList.indexOf(selected)+2)%activeList.length].slug;
         for(let n=0;n<2;n++)document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
@@ -165,7 +175,7 @@ fs.mkdirSync(folder,{recursive:true});
       });
       await page(two);
       await clean();
-      assert.deepEqual((await read()).filter(t=>t!=='preview'),['page','page']);
+      assert.deepEqual((await read()).filter(t=>t!=='late portrait'),['page','page']);
       await click(p.locator('#find'));
       await p.waitForFunction(()=>document.activeElement.matches('input[type=search]'));
       await after('close');
@@ -187,7 +197,7 @@ fs.mkdirSync(folder,{recursive:true});
       await p.goto(t+'&missing#posters/survivorship-bias');
       await page('survivorship-bias');
       await sheet.locator('.margin-print>.family-mark').waitFor({state:phone?'attached':'visible'});
-      await sheet.locator('.only-study:not(.has-study) .family-mark').waitFor();
+      await sheet.locator('.ink-proof:not(.has-study) .family-mark').waitFor();
       assert.equal(await sheet.locator('.full-plate').getAttribute('aria-label'),'Illustration unavailable');
       await p.emulateMedia({reducedMotion:'reduce'});
       await p.goto(t+'&quiet#posters/inattentional-blindness');
@@ -212,7 +222,7 @@ fs.mkdirSync(folder,{recursive:true});
         ]);
         await sheet.locator('.full-plate').waitFor();
         await clean();
-        assert.equal(await sheet.locator('.only-study').count(),0,'rotation should reveal the full portrait');
+        assert.equal(await sheet.locator('.ink-proof').count(),0,'rotation should reveal the full portrait');
       }
       await p.close();
     }

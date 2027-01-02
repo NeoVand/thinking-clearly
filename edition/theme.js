@@ -119,11 +119,6 @@
    refresh(theme);
    return;
   }
-  const box=button.getBoundingClientRect();
-  const x=box.x+box.width/2,y=box.y+box.height/2;
-  const radius=Math.ceil(Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y)));
-  root.style.setProperty('--eclipse-origin',x+'px '+y+'px');
-  root.style.setProperty('--eclipse-radius',radius+'px');
   root.classList.add('eclipse');
   // A bounded wait lets a cold cache catch up without trapping a slow reader.
   pending=theme;
@@ -138,8 +133,6 @@
    if(transition===current){
     current=null;
     root.classList.remove('eclipse');
-    root.style.removeProperty('--eclipse-origin');
-    root.style.removeProperty('--eclipse-radius');
    }
   };
   transition.finished.then(release,release);
