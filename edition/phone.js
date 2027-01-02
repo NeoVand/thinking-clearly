@@ -6,6 +6,7 @@
  const [theme,find,about,surprise,more,tools]=['theme','find','about','surprise','more','phone-tools'].map(id=>document.getElementById(id));
  let inStory=false,lastLayout='desktop';
  function toggle(open){
+   tools.inert=!open;
    tools.hidden=!open;
    more.setAttribute('aria-expanded',String(open));
  }

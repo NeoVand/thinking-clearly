@@ -5,7 +5,8 @@
   /* Unbundled file: pages cannot use external image masks. This is a 120px
      reduction of the same mask. The published and standalone editions use
      the full-resolution cut above. */
-  html[data-theme=dark][data-local-files] {
+  html[data-theme=dark][data-local-files],
+  html[data-theme=light][data-reader-turn] {
     --night-portrait:url(data:image/webp;base64,UklGRjwCAABXRUJQVlA4WAoAAAAQAAAAdwAAnwAAQUxQSMgBAAARH6CgbRsWl+LdiYhAn4Bc29by5MVtittfANZC6IDICzZ2bSEloB34+5EOkhZSgqNTd5ebC4wj+s/AbSQnoQ4dZnb5g/ztIe4RSYiqNmpiPNEoIhL/gvSuR9dHNw/u7tyZu/ydaWI6Ma2Bd2Rw5uzQ7On8+Yvh8M49c3Njje+XvX3+8bDoEck+A4MXJCiyBFIERRUhCs5CIEGQdpwlHg4uqjyi+OyGJ2IgTSJroChAgu1CEYItLngO9qMOgqJN5JabDUigef6ncOrgIChuIVGH1IGzWxRQnFDTfsHtKjyxKHIJfWfqIbMit7z6dahiEecU/c7oIWgmf22v49YC6gK6mf2db3iH9IP167DFKbFfgfRTcfDZBTU5p7wLzVIv1I5zgp6G1gLxn1KHjgRS4/ZJaEYV3XjqasRs1KFSwENOeB0phHYzah3FRC6I/Yr6d+7GHTwBWQNPKxJrkJrJZjA5bXjfuPibf6t2dDP1kCDoYAyv7hsINJO42AA9KqB55l0ohNdCAZwtQf6CeESydz8n/0b81J7zb5w/33072RvSsGRmZ65Zbsbs7vzQcndmrtmMRz4O6YTqtGa0STObqqqNaR3weOTfGgRWUDggTgAAAFAHAJ0BKngAoAA/OZzKXq8rKKUgaAHgJwlpbuF1QAA7odVSbJiHVUmyYh1VJsmIdVSbJiHVUmyYh1VJsmIdVSbJhYAA/v7EAAAAAAAAAA==);
   }
   html[data-theme=dark][data-local-files] .die-game img.main-art {

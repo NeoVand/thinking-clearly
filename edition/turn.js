@@ -7,31 +7,88 @@
   const quiet=matchMedia('(prefers-reduced-motion: reduce)');
   const pocket=matchMedia('screen and (max-width:680px)');
   const print=matchMedia('print');
+  // WebKit sometimes paints a live root over the incoming named layers
+  // (especially in modal dialogs). Leave the destination in the page there
+  // and move just the outgoing impression to meet it.
+  const single=CSS.supports('-webkit-nbsp-mode:space');
   let current,hot,timer,drying;
 
   function motion(){
     return !quiet.matches&&!print.matches&&!document.hidden&&root.dataset.motion==='on';
   }
-  function registerInk(){
-    const focus=document.activeElement?.closest('.case,.link-idea');
-    const image=focus?.querySelector('.case-print,.story-third')||sheet.querySelector('.hero-plate');
-    if(!image)return;
-    const box=image.getBoundingClientRect();
-    if(!box.width||box.bottom<0||box.top>=innerHeight)return;
-    root.style.setProperty('--reader-art',box.x+'px '+box.y+'px / '+box.width+'px '+box.height+'px');
+  // Capture the illustration the reader actually pressed, including the
+  // current film frame. Keyboard activation and touch don't always focus it.
+  let pressed, shownPart;
+  document.addEventListener('click',event=>{
+    pressed=event.target.closest?.('a[href^="#"]');
+  },true);
+  function visible(el){
+    if(!el?.isConnected)return false;
+    const r=el.getBoundingClientRect();
+    return r.width>0 && r.height>0 && r.bottom>0 && r.top<innerHeight &&
+      r.right>0 && r.left<innerWidth && getComputedStyle(el).visibility!=='hidden';
+  }
+  function studyIn(link){
+    if(!link || !visible(link))return;
+    if(link.matches('.broadside,.cut')){
+      // Keep a playing image and its still together. CSS names only the
+      // last layer even if a frame starts or stops during capture.
+      const media=link.querySelector('.impression,div');
+      return visible(media?.querySelector('img'))?media:null;
+    }
+    return link.querySelector('.example-print,.case-print,.story-third,.link-print');
+  }
+  function picture(){
+    const page=sheet.querySelector('.vignette-page');
+    if(page)return page.querySelector('.case-print');
+    const full=sheet.querySelector('.full-plate');
+    return visible(full)?full:sheet.querySelector('.margin-print,.die-game .main-art');
+  }
+  function returningTo(entry){
+    // Next and previous can change which print is now under the reader.
+    // Never transport the portrait to a neighbouring or offscreen card.
+    if(!entry)return;
+    for(const a of document.querySelectorAll('main :is(.broadside,.cut,.vignette)[href]')){
+      if(readRoute(a.hash).entry===entry)return studyIn(a);
+    }
+  }
+  function imprint(job,el){
+    if(!visible(el))return;
+    job.art=el;
+    el.dataset.carry=el.matches('.impression,.cut>div')?'film':'print';
+    if(single){
+      const frame=el.dataset.carry==='film'?el.querySelector('img:last-of-type'):el;
+      job.box=frame.getBoundingClientRect();
+    }
+    root.setAttribute('data-transfer','');
+  }
+  function unpin(job){
+    job.art?.removeAttribute('data-carry');
+    job.art=null;
   }
   function draw(job){
     if(job!==current||!job.pending)return;
     job.pending=false;
+    unpin(job);
     job.render();
-    if(sheet.open)registerInk();
+    if(job.transfer){
+      const to=!sheet.open?returningTo(job.last):job.restore?studyIn(document.activeElement):picture();
+      if(!single)imprint(job,to);
+      else if(job.box && visible(to)){
+        const a=job.box;
+        const b=(to.matches('.impression,.cut>div')?to.querySelector('img'):to).getBoundingClientRect();
+        const x=b.x-a.x+(b.width-a.width)/2,y=b.y-a.y+(b.height-a.height)/2;
+        const scale=Math.min(b.width/a.width,b.height/a.height);
+        root.style.setProperty('--destination',`translate(${x}px,${y}px) scale(${scale})`);
+      }
+    }
   }
   function clear(job){
     if(current!==job)return;
+    unpin(job);
     current=null;
-    delete root.dataset.readerTurn;
-    root.style.removeProperty('--reader-head');
-    root.style.removeProperty('--reader-art');
+    if(single)root.style.removeProperty('--destination');
+    for(const attr of ['reader-turn','stationary-head','transfer','reverse'])root.removeAttribute('data-'+attr);
   }
   function stop(){
     drying?.cancel();
@@ -88,21 +145,37 @@
   window.turnReader=render=>{
     clearTimeout(timer);
     stop();
-    const next=readRoute().entry;
-    // Direct visits and browsers without native snapshots open immediately.
-    if(!mode||next===selected||!motion()||!document.startViewTransition||
-       root.classList.contains('eclipse'))return false;
+    const {entry:next,part}=readRoute(), last=selected;
+    const link=pressed?.hash===location.hash?pressed:null;
+    pressed=null;
+    if(!mode || (!next&&!last) || (next===last && shownPart===part) ||
+       !motion() || root.classList.contains('eclipse'))return false;
     warm(next,'high');
-    root.dataset.readerTurn=next?(selected?'page':'open'):'close';
-    const stable=header.getBoundingClientRect().top===0&&
-      (next?!history.state?.reader&&!location.hash.includes('/case-'):scrollY===0);
-    if(stable){
-      root.style.setProperty('--reader-head',Math.ceil(header.getBoundingClientRect().bottom)+'px');
+    if(!document.startViewTransition){
+      render();
+      // In engines without snapshots, develop the destination in place.
+      const target=sheet.open?sheet:document.querySelector('main');
+      target.animate?.([{opacity:.58},{opacity:1}],{duration:240,easing:'ease-out'});
+      return true;
     }
-    if(!next)registerInk();
-    const job=current={render,pending:true};
+    const restore=next&&history.state?.reader?.id===next.id;
+    const action=next?(last?'page':'open'):'close';
+    const stable=header.getBoundingClientRect().top===0 && (next ?
+      !restore && part!=='research' : scrollY===0 || readRoute().view!==mode);
+    const list=last&&readingOrder(last);
+    const previous=list && list[(list.indexOf(last)+list.length-1)%list.length];
+    const back=!next || restore || (last===next && !!shownPart && (!part || part==='case-1'))
+      || (next===previous && !link);
+    const from=studyIn(link);
+    const job=current={render,pending:true,restore,last,
+      transfer:!!from || !!restore || (!next && !!returningTo(last)) ||
+        (action==='page' && visible(picture()) && part!=='research')};
+    root.dataset.readerTurn=action;
+    root.toggleAttribute('data-stationary-head',stable);
+    root.toggleAttribute('data-reverse',back);
+    if(job.transfer)imprint(job,from || picture());
     const t=job.transition=document.startViewTransition(()=>draw(job));
-    t.ready.catch(()=>{}); // A rapid turn can intentionally skip this snapshot.
+    t.ready.catch(()=>{}); // Superseded by a faster second gesture.
     t.finished.then(()=>clear(job),()=>clear(job));
     return true;
   };
@@ -175,6 +248,7 @@
   }
 
   window.beginTurn=(last,next)=>{
+    shownPart=readRoute().part;
     // A direct visit draws the article before motion.js starts. Choose the
     // visible print before layout can request the hidden portrait.
     root.dataset.motion ??= quiet.matches?'off':'on';

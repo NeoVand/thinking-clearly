@@ -1,0 +1,126 @@
+/* Reserve the reader's place while the etching decodes, clear of the
+   sticky close button. Its day and night woodcuts have different crops. */
+@media screen {
+  dialog.about .bar{background:inherit;background-blend-mode:inherit;min-height:49px;padding-block:2px 3px}
+  dialog.about .reader{aspect-ratio:557/519;margin-top:0}
+  [data-theme=dark] dialog.about .reader{aspect-ratio:1}
+}
+
+/* A tool opens from its button. A sheet has its weight at the lower edge.
+   Keep all targets in their final layout, including the fixed share sheet
+   that can be opened from inside the small phone menu. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  html[data-motion=on] {
+    --unfold:cubic-bezier(.16,.76,.21,1);
+    --return:cubic-bezier(.38,0,.68,.32);
+  }
+  html[data-motion=on] #phone-tools {
+    clip-path:inset(-35px round 14px);
+    transition:clip-path .25s var(--unfold),opacity .16s ease-out;
+  }
+  html[data-motion=on] #phone-tools:has(.share-options) { clip-path:none;transition:none }
+  html[data-motion=on] #phone-tools[hidden] {
+    clip-path:inset(0 0 82% 50% round 14px);opacity:0;pointer-events:none;
+    transition:clip-path .14s var(--return),opacity .12s ease-in,display .14s allow-discrete
+  }
+  @starting-style {
+    html[data-motion=on] #phone-tools:not([hidden]) {
+      clip-path:inset(0 0 86% 68% round 14px);opacity:0
+    }
+  }
+  html[data-motion=on] #more .ink-mark circle:not(:first-child) {
+    transform-origin:12px 12px;transition:transform .31s var(--unfold)
+  }
+  html[data-motion=on] #more[aria-expanded=true] .ink-mark circle:not(:first-child) {transform:rotate(90deg)}
+
+  html[data-motion=on] .share-kit .share-options {
+    --stored:perspective(700px) rotateX(-7deg) scale(.94);
+    transform-origin:80% 0%;
+    animation:none;
+    transition:transform .27s var(--unfold),opacity .15s ease-out
+  }
+  html[data-motion=on] .share-kit .share-options[data-retiring] {
+    opacity:0;transform:var(--stored);transition:transform .13s var(--return),opacity .13s ease-in
+  }
+  @starting-style {
+    html[data-motion=on] .share-kit .share-options {opacity:0;transform:var(--stored)}
+  }
+  html[data-motion=on] :is(.share-options .share-status,.share-notice):not(:empty) .ink-mark {
+    animation:write-check .27s var(--unfold)
+  }
+  @keyframes write-check{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  html[data-motion=on] .share-links :is(a,button) .ink-mark {transition:translate .22s var(--unfold)}
+  html[data-motion=on] .share-links :is(a,button):is(:hover,:focus-visible) .ink-mark {translate:0 -2px}
+  html[data-motion=on] .share-preview {animation:expose .26s ease-out}
+  @keyframes expose{from{opacity:.24}}
+
+  html[data-motion=on] dialog.family-sheet[open] {
+    animation:none;
+    transition:translate .34s var(--unfold),opacity .15s ease-out
+  }
+  html[data-motion=on] dialog.family-sheet[open][data-retiring] {
+    translate:0 min(36%,170px);opacity:0;
+    transition:translate .155s var(--return),opacity .155s ease-in
+  }
+  @starting-style {
+    html[data-motion=on] dialog.family-sheet[open] {translate:0 min(100%,340px);opacity:0}
+  }
+  html[data-motion=on] dialog.family-sheet[open] .wall-topics a:not(:first-child):before {
+    animation:etch-sample .3s var(--unfold) var(--sample-wait,35ms) backwards
+  }
+  .family-sheet .wall-topics a:nth-child(3){--sample-wait:55ms}
+  .family-sheet .wall-topics a:nth-child(4){--sample-wait:75ms}
+  .family-sheet .wall-topics a:nth-child(5){--sample-wait:95ms}
+  .family-sheet .wall-topics a:nth-child(6){--sample-wait:115ms}
+  .family-sheet .wall-topics a:nth-child(7){--sample-wait:135ms}
+  @keyframes etch-sample{from{clip-path:inset(0 96% 0 0)}to{clip-path:inset(0)}}
+  html[data-motion=on] dialog:is(.family-sheet,.print-room)[open]::backdrop {animation:veil .25s ease-out}
+  html[data-motion=on] dialog:is(.family-sheet,.print-room)[data-retiring]::backdrop {animation:unveil .15s ease-in both}
+  @keyframes veil{from{opacity:0}}
+  @keyframes unveil{to{opacity:0}}
+
+  html[data-motion=on] dialog.about {
+    opacity:0;transform:scale(.968) translateY(9px);
+    transition:opacity .14s ease-in,transform .14s var(--return),display .14s allow-discrete,overlay .14s allow-discrete
+  }
+  html[data-motion=on] dialog.about[open] {
+    opacity:1;transform:none;
+    transition:opacity .2s ease-out,transform .32s var(--unfold)
+  }
+  @starting-style {
+    html[data-motion=on] dialog.about[open]{opacity:0;transform:perspective(1050px) rotateX(-3deg) scale(.952) translateY(14px)}
+  }
+  html[data-motion=on] dialog.about::backdrop{opacity:0;transition:opacity .14s ease-out,display .14s allow-discrete,overlay .14s allow-discrete}
+  html[data-motion=on] dialog.about[open]::backdrop{opacity:1}
+  @starting-style{html[data-motion=on] dialog.about[open]::backdrop{opacity:0}}
+  html[data-motion=on] dialog.about[open][data-retiring] {
+    opacity:0;transform:scale(.968) translateY(9px);transition:opacity .14s,transform .14s var(--return)
+  }
+  html[data-motion=on] dialog.about[open][data-retiring]::backdrop {animation:unveil .14s ease-in both}
+  html[data-motion=on] dialog.about[open] .reader {animation:reader-arrives .42s var(--unfold) both}
+  @keyframes reader-arrives{from{clip-path:ellipse(12% 8% at 50% 70%)}to{clip-path:ellipse(86% 86% at 50% 50%)}}
+
+  html[data-motion=on] dialog.print-room[open] .print-easel[aria-busy=false] canvas {animation:none}
+  html[data-motion=on] dialog.print-room[open] .print-status:not(.sr){animation:veil .2s .14s ease-out backwards}
+  html[data-motion=on] dialog.print-room[open] :is(.press-tools,.print-actions,.print-chapters){animation:expose .27s ease-out}
+  html[data-motion=on] dialog.print-room[open][data-retiring] {animation:leave-press .15s ease-in both}
+  @keyframes leave-press {to{opacity:0;scale:.979}}
+  html[data-motion=on] .print-room :is(.print-save,.press-tools button,.print-read,.print-paper){
+    transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s
+  }
+  html[data-motion=on] :is(.family-heading button,.about .bar button,.print-close,.share-heading button) .ink-mark {
+    transition:rotate .24s var(--unfold)
+  }
+  html[data-motion=on] :is(.family-heading button,.about .bar button,.print-close,.share-heading button):is(:hover,:focus-visible) .ink-mark {
+    rotate:90deg
+  }
+}
+@media screen and (max-width:680px) and (prefers-reduced-motion:no-preference),
+       screen and (max-width:960px) and (max-height:500px) and (orientation:landscape) and (prefers-reduced-motion:no-preference) {
+  html[data-motion=on] .share-kit .share-options {
+    --stored:translateY(min(36%,140px));
+    transition-duration:.32s,.15s
+  }
+  html[data-motion=on] :is(header,#phone-tools):has(.share-options):before{animation:veil .2s ease-out}
+  html[data-motion=on] :is(header,#phone-tools):has(.share-options[data-retiring]):before{pointer-events:none;animation:unveil .13s ease-in both}
+}

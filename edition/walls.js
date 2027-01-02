@@ -161,13 +161,17 @@
       sheet.close();
       sheet.remove();
     }
+    // When following a link, give the rail back before the route changes.
+    // On a simple dismissal, let the illustrations travel with the sheet.
+    const lower=()=>retireSurface(sheet,dismiss);
     sheet.onclick=e=>{
-      if(e.target.closest('button,a'))return dismiss();
+      if(e.target.closest('a'))return dismiss();
+      if(e.target.closest('button'))return lower();
       if(e.target!==sheet)return;
       const r=sheet.getBoundingClientRect();
-      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)lower();
     };
-    sheet.oncancel=e=>{e.preventDefault();dismiss()};
+    sheet.oncancel=e=>{e.preventDefault();lower()};
     sheet.onkeydown=e=>e.stopPropagation();
     phone.addEventListener('change',dismiss);
     window.addEventListener('hashchange',dismiss,true);

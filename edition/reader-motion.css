@@ -1,0 +1,126 @@
+/* At wider sizes the three links share one uninterrupted engraving.
+   Paint it once so subpixel rounding can't leave seams when it moves.
+   Each third still belongs to the original link for taps and focus. */
+@media screen and (prefers-reduced-motion:no-preference){
+  html[data-motion=on] :is(.folio,.object-view){
+    --settle:cubic-bezier(.18,.76,.21,1);
+    --quill-cut:polygon(0 60%,8% 29%,46% 4%,81% 19%,100% 47%,90% 71%,54% 68%,37% 100%,6% 81%);
+  }
+  html[data-motion=on] .story-third{
+    transform-origin:50% 54%;
+    transition:scale .56s var(--settle),translate .56s var(--settle)
+  }
+  @media(min-width:730px){
+    /* A page turn needs the chosen third as its own snapshot again. */
+    html:not([data-reader-turn]) .link-idea:first-child .story-third{overflow:visible;pointer-events:none}
+    html:not([data-reader-turn]) .link-idea:not(:first-child) .story-third img{visibility:hidden}
+    .link-idea:first-child .story-third{transform-origin:150% 54%}
+    .link-idea:last-child .story-third{transform-origin:-50% 54%}
+    .suggestions:has(.link-idea:focus-visible) .story-third{scale:1.021}
+    .suggestions:has(.link-idea:first-child:focus-visible){--drift:1.3%}
+    .suggestions:has(.link-idea:last-child:focus-visible){--drift:-1.3%}
+    @media(hover:hover){
+      .suggestions:hover .story-third{scale:1.021}
+      .suggestions:has(.link-idea:first-child:hover){--drift:1.3%}
+      .suggestions:has(.link-idea:last-child:hover){--drift:-1.3%}
+    }
+    .suggestions .story-third{translate:var(--drift,0) 0}
+    html[data-motion=on] .suggestions:has(.link-idea:active) .story-third{scale:1.008;transition-duration:.085s}
+  }
+  @media(max-width:729px){
+    .link-idea:focus-visible .story-third{scale:1.045}
+    html[data-motion=on] .link-idea:active .story-third{scale:.958;transition-duration:.07s}
+  }
+  /* Draw the rule under the actual letters, including wrapped titles. */
+  html[data-motion=on] .link-idea h3 span{
+    padding-bottom:.095em;
+    background:linear-gradient(90deg,transparent,currentColor 8% 85%,transparent) 50% 99% / 0 .065em no-repeat;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    transition:background-size .32s var(--settle)
+  }
+  html[data-motion=on] .link-idea:is(:hover,:focus-visible) h3{text-decoration:none}
+  html[data-motion=on] .link-idea:is(:hover,:focus-visible) h3 span{background-size:100% .065em}
+
+  /* Keep the playing frame and the still the same size inside their mask.
+     Story switches change the column's height in time with the new scene. */
+  html[data-motion=on] .folio :is(.case-print,.link-print,.open-scene .book,.jump .rose,.folio-notes .book){
+    transition:translate .34s var(--settle),rotate .42s var(--settle)
+  }
+  html[data-motion=on] .casebook .case .open-scene{
+    position:relative;transition:color .18s ease-out
+  }
+  html[data-motion=on] .casebook .case .open-scene:after{
+    content:"";position:absolute;inset:auto 0 .17em 2em;height:3px;
+    clip-path:var(--quill-cut);background:currentColor;scale:0 1;
+    transform-origin:left;transition:scale .34s var(--settle)
+  }
+  html[data-motion=on] .casebook .case:is(:hover,:focus-visible) .open-scene{
+    text-decoration:none;color:var(--accent)
+  }
+  html[data-motion=on] .casebook .case:is(:hover,:focus-visible) .open-scene:after{scale:1 1}
+  html[data-motion=on] .folio .turn-scene svg.ink-mark{transition:transform .35s var(--settle)}
+  html[data-motion=on] .scenes.turning{animation:refit-example .36s var(--settle)}
+  .other-scene .turning{--direction:1}
+  html[data-motion=on] .turning .case{animation:reset-type .22s ease-out}
+  html[data-motion=on] .turning .case-print{animation:change-print .35s var(--settle)}
+  @keyframes refit-example{from{height:var(--from-story)}to{height:var(--to-story)}}
+  @keyframes reset-type{from{opacity:.15}}
+  @keyframes change-print{from{translate:calc(9% * var(--direction,-1)) 0}}
+
+  /* Fold at the book. Keep native summary, focus and keyboard handling.
+     The leaf has zero minimum height so even the padding folds away. */
+  @supports selector(details::details-content){
+    html[data-motion=on] .folio-notes details::details-content{
+      display:grid;grid-template-rows:0fr;overflow:clip;visibility:hidden
+    }
+    /* WebKit otherwise collapses the content before the final fold. */
+    html[data-motion=on] .folio-notes details.hand-opened::details-content{
+      content-visibility:visible;
+      transition:grid-template-rows .35s cubic-bezier(.4,0,.28,1),visibility .35s
+    }
+    html[data-motion=on] .folio-notes details[open]::details-content{grid-template-rows:1fr;visibility:visible}
+    .study-leaf{min-height:0;min-width:0}
+    .hand-opened[open] .study-print{animation:develop-note .46s var(--settle)}
+    @keyframes develop-note{from{opacity:.24;scale:.966}}
+  }
+  html[data-motion=on] .folio-notes .note-key{transition:rotate .35s var(--settle)}
+  html[data-motion=on] .folio-notes .hand-opened[open] .note-key{rotate:180deg}
+
+  /* Magnification carries the paper illustration into its caption. */
+  html[data-motion=on] .object-view[open]{animation:inspect-print .26s var(--settle)}
+  html[data-motion=on] .object-view[open]>img{animation:enlarge-print .38s var(--settle)}
+  html[data-motion=on] .object-view[data-retiring]{animation:return-print .14s ease-in both}
+  html[data-motion=on] .object-view[open]::backdrop{animation:veil .24s ease-out}
+  html[data-motion=on] .object-view[data-retiring]::backdrop{animation:unveil .14s ease-in both}
+  @keyframes inspect-print{from{opacity:0;scale:.938}65%{opacity:1}}
+  @keyframes enlarge-print{from{scale:.82}}
+  @keyframes return-print{to{opacity:0;scale:.96}}
+
+  /* Let each small arrow move in the direction it points. */
+  html[data-motion=on] :is(.folio,.object-view) :is(.ink-mark,.history-object img,.byline img){
+    transition:translate .31s var(--settle),scale .38s var(--settle)
+  }
+  html[data-motion=on] .folio :is(.ref-number,.source-list strong,summary,.history-links a,.read-on a,.return){
+    transition:color .2s,translate .29s var(--settle),text-decoration-color .24s
+  }
+  .folio :is(.read-on a,.turn-page,.scene-idea,.next-scene,.companions a):is(:hover,:focus-visible) [data-mark=next]{translate:.21em 0}
+  .folio .jump:is(:hover,:focus-visible) [data-mark=next]{translate:0 .19em}
+  .folio .return:is(:hover,:focus-visible) [data-mark=back]{translate:-.2em 0}
+  :is(.source-list,.object-references) a:is(:hover,:focus-visible) [data-mark=up]{translate:.13em -.13em}
+  .history-links a:is(:hover,:focus-visible){color:var(--accent);text-decoration-color:currentColor}
+  .source-list li a:is(:hover,:focus-visible) .ref-number{translate:0 -.09em}
+  .casebook .case:focus-visible .case-print,.scene-idea:focus-visible .link-print{translate:0 -3px}
+  @media(hover:hover){
+    .casebook .case:hover .case-print,.scene-idea:hover .link-print{translate:0 -3px}
+    .folio .case:hover .open-scene .book,.folio-notes summary:hover .book{translate:0 -2px;rotate:-6deg}
+    .folio .jump:hover .rose{rotate:24deg}
+    .history-object:hover img,.byline:hover img{scale:1.066}
+    .history-object:hover .ink-mark{translate:-.12em -.11em;scale:1.14}
+  }
+  html[data-motion=on] :is(.history-object,.byline):active img{
+    scale:.97;transition:scale .08s ease-out
+  }
+  html[data-motion=on] .folio :is(.casebook a,.scene-idea):active :is(.case-print,.link-print){
+    translate:0 1.5px;transition-duration:.08s
+  }
+}

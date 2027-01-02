@@ -136,8 +136,18 @@
     // the original pose show through every white portion of the animation.
     layer.style.cssText = 'position:absolute;top:0;left:0;margin:0;width:0;height:0;max-width:none;pointer-events:none;transform:none;mix-blend-mode:normal;opacity:0;transition:opacity '+fade+'ms linear';
     function align(){
-      const box = el.getBoundingClientRect(), bounds = parent.getBoundingClientRect();
       const style = getComputedStyle(el);
+      // A raised poster has perspective. Its screen rectangle includes the
+      // bend, so use the image's original fractional size in the print.
+      if(parent.matches('.impression')){
+        const wide=getComputedStyle(parent).flexDirection==='row';
+        Object.assign(layer.style,{
+          width:style.width,height:style.height,top:wide?'50%':'0',
+          translate:wide?'0 -50%':'none',objectFit:style.objectFit
+        });
+        return;
+      }
+      const box = el.getBoundingClientRect(), bounds = parent.getBoundingClientRect();
       Object.assign(layer.style,{
         left: (box.left - bounds.left - parent.clientLeft + parent.scrollLeft) + 'px',
         top: (box.top - bounds.top - parent.clientTop + parent.scrollTop) + 'px',

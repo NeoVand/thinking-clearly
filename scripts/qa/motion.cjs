@@ -128,6 +128,17 @@ async function normal(browser) {
     assert.equal(await p.evaluate(() => window.motionPeak), 1);
   });
   await p.locator('header a[href="#posters"]').click();
+  await check('A tilted poster keeps the film registered with its still', async () => {
+    const poster = '.broadside[href="#posters/anchoring"]';
+    await p.locator(poster).hover({position:{x:32,y:52}});
+    await p.waitForFunction(selector => {
+      const link = document.querySelector(selector);
+      const sheet = link.querySelector('.impression');
+      return sheet.getBoundingClientRect().top < link.getBoundingClientRect().top - 2 &&
+        !new DOMMatrix(getComputedStyle(sheet).transform).is2D;
+    }, poster);
+    await playing(p, poster + ' img');
+  });
   await check('Hover transfers playback between gallery prints', async () => {
     const first = '.broadside[href="#posters/social-proof"]';
     const before = await p.locator(first + ' img:not([data-playing])').evaluate(i => i.src);
@@ -174,6 +185,8 @@ async function normal(browser) {
     await p.emulateMedia({reducedMotion:'reduce'});
     await p.locator(card).hover();
     await staticPrints(p);
+    assert.equal(await p.locator(card + ' .impression').evaluate(el=>getComputedStyle(el).transform),'none');
+    assert.equal(await p.locator('.broadside[data-lift]').count(),0);
   });
   await check('Reduced motion survives navigation and reload', async () => {
     await p.locator('header nav a[href="#map"]').click();

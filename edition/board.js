@@ -637,7 +637,7 @@ document.getElementById('about').addEventListener('click',()=>{
  const leave=()=>guide.close();
  guide.addEventListener('close',()=>{
    window.removeEventListener('hashchange',leave);
-   guide.remove();
+   retireSurface(guide);
  },{once:true});
  window.addEventListener('hashchange',leave,{once:true});
  guide.showModal();

@@ -40,7 +40,7 @@
   // One masthead travels between the gallery and the article dialog. A
   // clipboard request or device share can finish after the reader moves on.
   window.syncShare=(idea,example=-1)=>{
-    close();
+    close(false,true);
     entry=example<0?idea:{
       name:idea.cases[example][0],line:idea.line,
       exampleURL:home+'#examples/'+encode(idea.slug)+'/case-'+(example+1)
@@ -76,17 +76,22 @@
     </section>`;
   }
 
-  function close(restore=false){
+  function close(restore=false,navigating=false){
     revision++;
     clearTimeout(noticeTimer);
     notice.textContent='';
     if(entry)trigger.setAttribute('aria-expanded','false');
     else trigger.removeAttribute('aria-expanded');
     trigger.removeAttribute('aria-controls');
-    kit.querySelector('.share-options')?.remove();
+    const options=kit.querySelector('.share-options');
+    if(options){
+      if(navigating||kit.closest('[hidden]'))options.remove();
+      else retireSurface(options);
+    }
     if(restore)trigger.focus({preventScroll:true});
   }
   function show(html){
+    kit.querySelector('[data-retiring]')?.remove();
     kit.insertAdjacentHTML('beforeend',html);
     trigger.setAttribute('aria-controls','share-options');
     trigger.setAttribute('aria-expanded','true');

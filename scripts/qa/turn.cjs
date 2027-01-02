@@ -106,6 +106,21 @@ fs.mkdirSync(folder,{recursive:true});
       await click(idea);
       await page('confirmation-bias');
       await clean();
+      await after('open');
+      // The entry stays the same, but each example and the return to the
+      // original idea should still turn a page, on touch as well as desktop.
+      for(const [index,control] of ['.casebook .case:first-child','.next-scene'].entries()){
+        await click(sheet.locator(control));
+        await p.waitForFunction(i=>document.querySelector('dialog[open] .vignette-page h1')?.textContent===
+          lookup.confirmation.cases[i][0],index);
+        await clean();
+        await after('page');
+      }
+      await click(sheet.locator('.scene-idea'));
+      await page('confirmation-bias');
+      await clean();
+      await after('page');
+      assert.equal(await p.locator('[data-carry], [data-transfer]').count(),0,'illustration still pinned');
       const target=sheet.locator('.link-idea').first();
       await target.scrollIntoViewIfNeeded();
       await p.waitForFunction(()=>{

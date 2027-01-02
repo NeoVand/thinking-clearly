@@ -33,7 +33,7 @@
         <div class="story-third"><img src="${src}" alt="" width="2304" height="768" loading="lazy" decoding="async"></div>
         <div class="link-copy">
           <span class="moment">${escapeText(stage)}</span>
-          <h3 id="link-title-${i}">${escapeText(target.name)}</h3>
+          <h3 id="link-title-${i}"><span>${escapeText(target.name)}</span></h3>
           <p id="link-note-${i}">${escapeText(caption)}</p>
         </div>
       </a>`;
@@ -112,16 +112,18 @@
     view.setAttribute('aria-labelledby','object-caption');
     view.innerHTML=`<button type="button" aria-label="Close illustration" autofocus>${icon('close')}</button>${body}`;
     document.body.append(view);
-    const close=()=>view.close();
+    const close=()=>window.retireSurface(view,()=>view.close());
+    view.addEventListener('cancel',event=>{event.preventDefault();close()});
     view.querySelector('button').addEventListener('click',close);
     view.addEventListener('click',event=>{
       if(event.target!==view)return;
       const r=view.getBoundingClientRect();
       if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)close();
     });
-    window.addEventListener('hashchange',close,{once:true});
+    const leave=()=>view.close();
+    window.addEventListener('hashchange',leave,{once:true});
     view.addEventListener('close',()=>{
-      window.removeEventListener('hashchange',close);
+      window.removeEventListener('hashchange',leave);
       view.remove();
     },{once:true});
     view.showModal();
@@ -170,7 +172,7 @@
             <path class="key-stem" fill="currentColor" d="M20 7 21.7 10Q21.1 20 21.7 30L20 33 18.3 30Q18.9 20 18.3 10Z"/>
           </svg>
         </summary>
-        <section class="citations" aria-labelledby="study-title">
+        <div class="study-leaf"><section class="citations" aria-labelledby="study-title">
           <div class="study-article">
             <div class="study-subject">${escapeText(e.name)}</div>
             <h2 id="study-title">${escapeText(title)}</h2>
@@ -189,7 +191,7 @@
             ${window.studyLinkButton(e)}
             </div>
           </div>
-        </section>
+        </section></div>
       </details>
     </div>`;
   }
@@ -358,7 +360,14 @@
     </article>`;
   };
 
-  document.querySelector('dialog').addEventListener('click',event=>{
+  const reader=document.querySelector('dialog');
+  reader.addEventListener('animationend',event=>{
+    if(event.animationName==='refit-example')event.target.classList.remove('turning');
+  });
+  reader.addEventListener('click',event=>{
+    // Leave programmatic opens instantaneous for /research and history restores.
+    const summary=event.target.closest('.folio-notes summary');
+    if(summary)summary.parentElement.classList.add('hand-opened');
     if(event.target.closest('.byline'))return showCredit(selected);
     if(event.target.closest('.history-object'))return studyObject(selected);
     if(event.target.closest('.turn-page')){
@@ -367,8 +376,21 @@
     }
     const button=event.target.closest('.turn-scene');
     if(!button)return;
-    const second=button.closest('.casebook').classList.toggle('other-scene');
+    const book=button.closest('.casebook');
+    const scenes=book.querySelector('.scenes');
+    const animate=event.isTrusted && document.documentElement.dataset.motion==='on';
+    const before=animate && scenes.getBoundingClientRect().height;
+    scenes.classList.remove('turning');
+    const second=book.classList.toggle('other-scene');
     button.querySelector('span').textContent=second?'2 / 2':'1 / 2';
     button.setAttribute('aria-label',second?'Show first example':'Show second example');
+    // The two stories wrap around different drawings. Let the surrounding
+    // columns absorb the height change in time with the arriving example.
+    if(before){
+      const after=scenes.getBoundingClientRect().height;
+      scenes.style.setProperty('--from-story',before+'px');
+      scenes.style.setProperty('--to-story',after+'px');
+      scenes.classList.add('turning');
+    }
   });
 })();

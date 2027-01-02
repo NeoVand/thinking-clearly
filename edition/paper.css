@@ -1,0 +1,101 @@
+/* Paper, contact shadow and the reflection in the ink move on three
+   different planes. The caption and film are printed on the same sheet. */
+@media screen and (prefers-reduced-motion:no-preference){
+  html[data-motion=on] main{
+    --release:cubic-bezier(.17,.78,.22,1);
+    --contact:#411d0891;
+    --shade:#37170647
+  }
+  html[data-motion=on][data-theme=dark] main{--contact:#000d;--shade:#0009}
+  html[data-motion=on] .wall .broadside{
+    --lean:0;--tip:0;
+    --lift:0;
+    --paper-angle:perspective(1150px) translate3d(0,calc(-7px * var(--lift)),0)
+        rotateX(calc(3.6deg * var(--tip))) rotateY(calc(-4deg * var(--lean))) scale(calc(1 + .022 * var(--lift)));
+    --response:460ms;
+  }
+  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible){
+    --lift:1;--response:285ms;z-index:1
+  }
+  html[data-motion=on] .wall .broadside:focus-visible:not([data-lift]){--lean:-.28;--tip:-.28}
+  html[data-motion=on] .wall .broadside .impression{
+    transform-origin:50% 55%;
+    transition:transform var(--response) var(--release)
+  }
+  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible,:active) .impression{
+    transform:var(--paper-angle)
+  }
+  html[data-motion=on] .wall .broadside:before{
+    content:"";position:absolute;pointer-events:none;
+    inset:6px 5px calc(var(--colophon) + 5px);
+    background:var(--contact);opacity:0;transform-origin:50% 55%;
+    box-shadow:0 5px 8px -2px var(--contact),0 14px 26px var(--shade);
+    transition:transform var(--response) var(--release),opacity .34s
+  }
+  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible):before{
+    opacity:.88;
+    transform:translate3d(calc(var(--lean) * 4px),3px,0) scaleX(1.012) rotate(calc(.42deg * var(--lean)))
+  }
+  /* Two narrow bands of reflected light catch the fibres, followed by
+     a softer area of light that moves with the angle of the print. */
+  html[data-motion=on] .wall .broadside .impression:after{
+    content:"";display:block;pointer-events:none;position:absolute;inset:0;z-index:2;
+    opacity:0;filter:none;mix-blend-mode:soft-light;
+    background:linear-gradient(116deg,#4a1c09a8 7%,transparent 25%,#fffcd129 37%,
+      #ffffe78c 41%,#fff9 42%,#fff8d55e 42.4%,#fff8d57d 43.4%,#fff9c453 44%,
+      #fff6cb2b 48%,transparent 53%,#1b060190 70%);
+    background-size:255% 145%;background-position:100% 8%;
+    transition:opacity .32s ease,background-position .6s var(--release)
+  }
+  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible) .impression:after{
+    opacity:.8;background-position:calc(40% + 27% * var(--lean)) calc(48% - 39% * var(--tip))
+  }
+  html[data-motion=on] .wall .broadside:active{
+    --lift:-.32;--lean:0!important;--tip:0!important;--response:92ms
+  }
+  html[data-motion=on] .wall .broadside:active:before{opacity:.18;transition-duration:95ms}
+  html[data-motion=on] .wall .broadside .print-mark,
+  html[data-motion=on] .wall .broadside .print-mark i{
+    transition:color .24s,translate .32s var(--release)
+  }
+  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible) .print-mark i{
+    translate:0 -2px;color:var(--accent)
+  }
+
+  /* Keep the central eye and the sky free to move around the map. */
+  html[data-motion=on] .door .print,
+  html[data-motion=on] .door .count:before,
+  html[data-motion=on] .door .count:after,
+  html[data-motion=on] .vignette .example-print,
+  html[data-motion=on] .index .cut>div,
+  html[data-motion=on] .index .cover img,
+  html[data-motion=on] .wall-topics a svg,
+  html[data-motion=on] .wall .incident .ink-mark{
+    transition:translate .42s var(--release),color .28s
+  }
+  html[data-motion=on] :is(.wall-topics a,.chapter-turn a,.wall-tools button,header nav a,.door .map-question,.incident h2,.cut h3){
+    transition:color .21s,background-color .21s,box-shadow .21s
+  }
+  html[data-motion=on] .wall-tools button:active{translate:0 1px}
+  html[data-motion=on] .door:active .print{translate:0 3px;transition-duration:95ms}
+  html[data-motion=on] .finder:not([hidden]){animation:open-finder .24s cubic-bezier(.24,.78,.29,1)}
+  html[data-motion=on] .finder .finder-picture,
+  html[data-motion=on] .finder .finder-copy{transition:translate .22s var(--release)}
+  html[data-motion=on] .finder [role=option]:is(:hover,[aria-selected=true]) .finder-copy{translate:3px 0}
+  html[data-motion=on] .finder [role=option]:is(:hover,[aria-selected=true]) .finder-picture{translate:0 -2px}
+  html[data-motion=on] .finder-above{transform-origin:bottom}
+  @media (hover:hover){
+    html[data-motion=on] .door:is(:hover,:focus-visible) .print{translate:0 -5px}
+    html[data-motion=on] .door:is(:hover,:focus-visible) .count:before{translate:-.32em 0}
+    html[data-motion=on] .door:is(:hover,:focus-visible) .count:after{translate:.32em 0}
+    html[data-motion=on] .vignette:is(:hover,:focus-visible) .example-print,
+    html[data-motion=on] .index .cut:is(:hover,:focus-visible)>div,
+    html[data-motion=on] .wall-topics a:is(:hover,:focus-visible) svg{translate:0 -3px}
+    html[data-motion=on] .vignette:is(:hover,:focus-visible) .incident .ink-mark{translate:.16em 0}
+    html[data-motion=on] .vignette:active .example-print{translate:0 1px;transition-duration:90ms}
+  }
+  @keyframes open-finder{
+    from{opacity:.38;clip-path:inset(0 0 28% round 16px)}
+    to{opacity:1;clip-path:inset(-42px round 16px)}
+  }
+}

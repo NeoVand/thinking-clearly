@@ -211,6 +211,21 @@
     const visible=()=>proof.isConnected?proof:original();
     const limit=full?18:5;
     let zoom=1,fillWidth=false,chapter=null;
+    const still=matchMedia('(prefers-reduced-motion:reduce), print');
+    let shift,widthAtFit,heightAtFit;
+    function settle(){
+      shift?.cancel();
+      shift=null;
+    }
+    function move(sheet,from,duration){
+      if(still.matches||!viewer.open||viewer.inert||document.hidden||
+         document.documentElement.dataset.motion!=='on'||!sheet.animate)return;
+      shift=sheet.animate([from,{transform:'none',opacity:1}],{
+        duration,easing:'cubic-bezier(.18,.76,.22,1)'
+      });
+    }
+    still.addEventListener('change',settle);
+    window.addEventListener('beforeprint',settle);
     // WebKit can drop fine strokes when scaling a 6,000px print directly
     // to a small viewport. Halve in stages, then fit the physical pixels.
     function show(sheet,width) {
@@ -252,11 +267,14 @@
       }
       proof.style.width=width+'px';
     }
-    function size(to,x,y){
+    function size(to,x,y,animate=true){
       const sheet=original();
       if(!sheet)return;
       const frame=easel.getBoundingClientRect();
       const box=visible().getBoundingClientRect();
+      settle();
+      widthAtFit=easel.clientWidth;
+      heightAtFit=easel.clientHeight;
       const available=easel.clientWidth-12;
       const width=Math.min(available,(easel.clientHeight-6)*sheet.width/sheet.height);
       const wide=available/width;
@@ -272,6 +290,14 @@
       const resized=visible().getBoundingClientRect();
       easel.scrollBy({left:resized.left+(chapter?.x??u)*resized.width-left,
         top:resized.top+(chapter?.y??v)*resized.height-top,behavior:'instant'});
+      // Set the true size and scroll anchor first. A second tap can then
+      // pick up at any point on the way to the full-resolution impression.
+      if(animate&&box.width&&resized.width){
+        const end=visible().getBoundingClientRect();
+        const dx=box.left-end.left+(box.width-end.width)/2;
+        const dy=box.top-end.top+(box.height-end.height)/2;
+        move(visible(),{transform:`translate(${dx}px,${dy}px) scale(${box.width/end.width})`},275);
+      }
       minus.disabled=zoom===1;
       plus.disabled=zoom===limit;
       const canWiden=zoom===1&&wide>1.02;
@@ -288,11 +314,30 @@
     });
     const reset=()=>size(1);
     fit.onclick=()=>size(zoom===1?'width':1);
-    function start(){
+    function start(step,opener){
       // The whole wall can be tiny in a wide window. Start at the masthead
       // with one vertical scroll. Fit and the 0 key still show the full sheet.
-      size(full?'width':1);
+      size(full?'width':1,undefined,undefined,false);
       easel.scrollTo({left:0,top:0,behavior:'instant'});
+      const sheet=visible();
+      if(step){
+        move(sheet,{transform:`perspective(1100px) translateX(${step*8}%) rotateY(${step*5}deg)`,opacity:.34},295);
+        return;
+      }
+      const source=opener?.closest('.print-card')?.getBoundingClientRect();
+      const target=sheet.getBoundingClientRect();
+      if(!source?.width||source.top>=innerHeight||source.bottom<=0||!target.width){
+        move(sheet,{transform:'translateY(14px)',opacity:.2},310);
+        return;
+      }
+      const scale=Math.min(.86,source.width/target.width);
+      // A print button can still be on screen after the upper half of
+      // its card has scrolled away. Keep the incoming sheet in the easel.
+      const frame=easel.getBoundingClientRect();
+      const inset=(center,min,max,radius)=>Math.max(min+radius,Math.min(max-radius,center));
+      const x=inset(source.left+source.width/2,frame.left,frame.right,target.width*scale/2)-target.left-target.width/2;
+      const y=inset(source.top+source.height/2,frame.top,frame.bottom,target.height*scale/2)-target.top-target.height/2;
+      move(sheet,{transform:`translate(${x}px,${y}px) scale(${scale})`,opacity:.6},385);
     }
     let drag,moved;
     easel.onpointerdown=e=>{
@@ -333,12 +378,19 @@
       else size(full?'width':1,e.clientX,e.clientY);
     };
     const resize=new ResizeObserver(()=>{
+      if(widthAtFit===easel.clientWidth && heightAtFit===easel.clientHeight)return;
       const atTop=easel.scrollTop===0;
-      size(chapter||(fillWidth?'width':zoom));
+      size(chapter||(fillWidth?'width':zoom),undefined,undefined,false);
       if(atTop&&!chapter)easel.scrollTop=0;
     });
     resize.observe(easel);
-    return {start,reset,destroy:()=>resize.disconnect(),get zoom(){return zoom}};
+    function destroy(){
+      settle();
+      resize.disconnect();
+      still.removeEventListener('change',settle);
+      window.removeEventListener('beforeprint',settle);
+    }
+    return {start,reset,destroy,get zoom(){return zoom}};
   }
 
   let room;
@@ -388,6 +440,7 @@
     const status=viewer.querySelector('.print-status');
     const count=viewer.querySelector('.print-count');
     const close=()=>viewer.close();
+    const leave=()=>retireSurface(viewer,close);
     const zoom=loupe(viewer,easel,full);
     const say=(message,visible=false)=>{
       status.textContent=message;
@@ -432,7 +485,7 @@
         print.disabled=false;
         if(download)download.disabled=false;
         viewer.querySelectorAll('.print-chapters button').forEach(b=>b.disabled=false);
-        zoom.start();
+        zoom.start(step,opener);
         say(full?'Collection poster ready.':e.name+', '+count.textContent);
       }catch{
         if(!sheet.isConnected)return;
@@ -443,11 +496,12 @@
       }
     }
     for(const b of viewer.querySelectorAll('[data-turn]'))b.onclick=()=>display(Number(b.dataset.turn));
-    viewer.querySelector('.print-close').onclick=close;
+    viewer.querySelector('.print-close').onclick=leave;
+    viewer.oncancel=e=>{e.preventDefault();leave()};
     if(read)read.onclick=e=>{
       if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)close();
     };
-    viewer.onclick=e=>{if(e.target===viewer||e.target===easel)close()};
+    viewer.onclick=e=>{if(e.target===viewer||e.target===easel)leave()};
     const keys=e=>{
       if(!viewer.open)return;
       e.stopImmediatePropagation();
