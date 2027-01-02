@@ -7,6 +7,6 @@ The four catalogues contain the prompts used for the selected drawings. Image ge
 - [12 sheets of banner art](banners.json) combined with existing lettering into 32 [frontispieces](../../../edition/art/frontispieces/). Eight headings have day and night versions for desktop and phone. These references came from the [harbor studies](../harbour/).
 - [306 animations](films.json) with 16 frames each at 160 ms per frame. The 96 portrait films are 576 × 768. The 204 square films are 512 × 512 and the six wide ones are 704 × 352.
 
-Each portrait film began with the full-resolution PNG of its engraving. The finished loops keep the engraved margins in place, start with the original composition and use the model’s drawings for the action. Selected takes were realigned or retimed before encoding. The resting images in `edition/art/portrait-stills` are exact copies of the first frames.
+Each portrait film began with the full-resolution PNG of its engraving. The model produced a complete animated GIF. The site encodes all 16 full frames in their original order and timing, without motion masks, compositing, geometric corrections or an inserted still. The resting images in `edition/art/portrait-stills` are exact copies of the first encoded frames. The catalogue records the SHA-256 of each selected source GIF.
 
 The site uses WebP copies. Full PNG and GIF masters stay outside the repository. To check the animations, run `npm run check`. To rebuild the collection poster’s smaller illustrations after changing a portrait, run `node scripts/motion/sheet.cjs`.

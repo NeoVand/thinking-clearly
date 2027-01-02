@@ -92,11 +92,12 @@ The [reading edition](art/edition/folio) and prints share 95 portraits. [Gambler
 
 The [Sunburst edition](art/edition/sunburst/) includes the generation prompts for 96 portraits, 96 illustrated connections, the artwork for 32 banner layouts and all 306 animations. The banners retain the original hand lettering. Full-size portraits appear in the reader and individual print views. The wall chart uses smaller copies made from the same files to keep the download manageable.
 
-The 96 portrait animations were made from the full-size engravings. The 192 examples, six wide index illustrations and twelve Map scenes have their own films. Each GIF contains 16 frames at 160 ms per frame. The site delivers animated WebP at the same dimensions and timing. Each resting image comes from the first encoded frame. The player gives each animation its own clock, including repeat hovers.
+The 96 portrait animations use the complete frames of the model-generated GIFs, including the opening pose. The web copies preserve frame order, dimensions and timing without masking or repositioning any part of a drawing. Each resting image comes directly from the first encoded WebP frame. The 192 examples, six wide index illustrations and twelve Map scenes have their own films. Each GIF contains 16 frames at 160 ms per frame.
 
 - Run `npm run animate` to verify the animations, prepare contact sheets in `reports/animation/`, refresh the README preview and build transparent Map assets for phones.
 - To import finished GIF masters named by plate ID, run `node scripts/motion/import.cjs path/to/gifs edition/art` before rebuilding. Portraits use a 3:4 crop and a minimum width of 576 pixels. `npm run import:motion` imports only the supporting films from the original square and wide batch. Keep the GIFs outside version control.
 - Run `node scripts/motion/verify.cjs` to check movement, loop continuity, timing and exact agreement between the resting print and first frame.
+- With the original GIFs named by plate ID, run `node scripts/motion/import.cjs path/to/gifs edition/art --check-portraits` to verify the source hashes and reproduce every web animation and still in memory. This checks exact encoded bytes, so use the same Sharp and libwebp versions as the import.
 - Run `node scripts/motion/continuity.cjs --proof` to identify large changes between consecutive frames and inspect them in `reports/continuity/`.
 - Compare the drawings at specific points in a cycle with `node scripts/motion/study.cjs reports/poses.jpg 220 1 0,.24,.52,.76 0 1 2 3 4`. The arguments select the output path, panel height, column count, times and print IDs.
 

@@ -7,7 +7,7 @@ const routes = {map:'map',posters:'posters',examples:'life'};
 // The single-file edition supplies an offline resolver for the same illustrations.
 // Keep each revised animation and its resting print on the same cache key.
 const asset = window.resolvePlate || (path=>{
-  if(/^art\/(?:motion|portrait-stills)\/(?:[0-5]|p\d+)\.webp$/.test(path))return path+'?edition=41';
+  if(/^art\/(?:motion|portrait-stills)\/(?:[0-5]|p\d+)\.webp$/.test(path))return path+'?edition=42';
   const press=/^art\/(?:frontispieces\/|folio\/|endings\/|sheet\/|ornaments\/whale\.|prints\/|(?:phone\/)?(?:motion\/|press-))/;
   const chart=/^art\/(?:phone\/)?(?:nocturne\/(?:mist|cirrus|wisp)|starchart)\.webp$/;
   const pocket=/^art\/phone\/(?:sun|star)(?:chart(?:-wide)?|scape)\.webp$/;

@@ -3,12 +3,20 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const {createHash} = require('node:crypto');
 const { sharp } = require('./stage.cjs');
 
 const source = process.argv[2], dest = process.argv[3];
 if (!source || !dest) throw Error('Expected a GIF directory and an output art directory.');
-const all = fs.readdirSync(source).filter(f => /^(?:wide|map|night|s|p)?\d+\.gif$/.test(f));
-for (const sub of ['motion', 'prints', 'portrait-stills']) fs.mkdirSync(path.join(dest,sub),{recursive:true});
+const checking=process.argv.includes('--check-portraits');
+const originals=new Map(require('../../art/edition/sunburst/films.json').works
+  .filter(work=>work.gifSha256).map(work=>[work.id,work.gifSha256]));
+const all = checking ? Array.from(originals.keys(),id=>id+'.gif')
+  : fs.readdirSync(source).filter(f => /^(?:wide|map|night|s|p)?\d+\.gif$/.test(f));
+if(checking){
+  assert.equal(originals.size,96);
+  assert.ok(!process.argv.includes('--support-only'));
+}else for (const sub of ['motion', 'prints', 'portrait-stills']) fs.mkdirSync(path.join(dest,sub),{recursive:true});
 
 function clearPaper(rgb) {
   // Two map plates have a pale grey wash in the outer margin.
@@ -50,7 +58,10 @@ async function convert(file) {
   const portrait=/^(?:[0-5]|p\d+)$/.test(id);
   if(portrait&&process.argv.includes('--support-only'))return;
   const print=path.join(dest,(portrait?'portrait-stills/':id.startsWith('s')?'prints/':'press-')+id+'.webp');
-  if (fs.existsSync(film)&&fs.existsSync(print)&&fs.statSync(film).mtimeMs>=fs.statSync(input).mtimeMs&&!process.argv.includes('--force')) return;
+  if(checking){
+    const digest=createHash('sha256').update(fs.readFileSync(input)).digest('hex');
+    assert.equal(digest,originals.get(id),id+' does not match the selected model output');
+  }else if (fs.existsSync(film)&&fs.existsSync(print)&&fs.statSync(film).mtimeMs>=fs.statSync(input).mtimeMs&&!process.argv.includes('--force')) return;
   const gif=sharp(input,{animated:true});
   const {width,pageHeight,delay,pages,loop}=await gif.metadata();
   assert.equal(pages,16,id);
@@ -66,7 +77,10 @@ async function convert(file) {
   if(id==='map2'||id==='map3')clearPaper(pixels);
   if(registration[id])alignPrint(pixels,width,pageHeight,registration[id]);
   const raw={width,height:pageHeight*pages,pageHeight,channels:3};
-  const data=await sharp(pixels,{raw}).webp({quality:84,effort:4,delay,loop}).toBuffer();
+  // Use each complete portrait frame as drawn. No registration, matte,
+  // replacement opening frame or retiming. Compress once for the web.
+  const settings=portrait?{quality:75,effort:5}:{quality:84,effort:4};
+  const data=await sharp(pixels,{raw}).webp({...settings,delay,loop}).toBuffer();
   const meta=await sharp(data,{animated:true}).metadata();
   assert.equal(meta.pages,pages,id+' lost a frame');
   assert.deepEqual(meta.delay,delay,id+' timing');
@@ -84,6 +98,11 @@ async function convert(file) {
   still.writeUInt32LE(still.length-8,4);
   const img=sharp(still), m=await img.metadata();
   assert.ok(m.width===width&&m.height===pageHeight,id+' first frame cropped');
+  if(checking){
+    assert.ok(fs.readFileSync(film).equals(data),id+' differs from the full-frame GIF conversion');
+    assert.ok(fs.readFileSync(print).equals(still),id+' differs from the first encoded frame');
+    return;
+  }
   if (id.startsWith('wide')) await img.resize(414,207).webp({quality:92}).toFile(path.join(dest,'press-'+id.replace('wide','small')+'.webp'));
   fs.writeFileSync(print,still);
   fs.writeFileSync(film,data);
@@ -100,4 +119,5 @@ async function convert(file) {
  }
  await Promise.all([job(),job(),job()]);
  if(errors.length)throw Error('Check '+errors.join(', '));
+ if(checking)console.log('Verified '+all.length+' original GIFs, web animations and resting images.');
 })().catch(error=>{console.error(error.message);process.exitCode=1});
