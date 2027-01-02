@@ -1,49 +1,64 @@
-/* Keep the lettering in focus. Only the illustrated ink tilts in the light. */
+/* A single animated length drives both the notch and the turned paper.
+   Separate clip-path and width transitions can drift a frame apart. */
+@property --fold{
+  syntax:"<length>";
+  initial-value:0px;
+  inherits:true
+}
+.paper-curl{display:none}
 @media screen and (prefers-reduced-motion:no-preference){
   html[data-motion=on] main{
     --release:cubic-bezier(.17,.78,.22,1)
   }
+  /* Move the printed sheet as one piece. Its link and print control stay put. */
   html[data-motion=on] .wall .broadside{
-    --lean:0;--tip:0;
-    --lift:0;
-    --paper-angle:perspective(1150px) translate3d(0,calc(-7px * var(--lift)),0)
-        rotateX(calc(3.6deg * var(--tip))) rotateY(calc(-4deg * var(--lean))) scale(calc(1 + .022 * var(--lift)));
-    --response:460ms;
+    --turn-time:280ms;
+    --fold-delay:0ms;
   }
   html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible){
-    --lift:1;--response:285ms;z-index:1
+    --fold-delay:45ms;
+    --turn-time:360ms;
+    --rise:-7px;
+    --sheet-shadow:0 7px 5px #421e0f42;
   }
-  html[data-motion=on] .wall .broadside:focus-visible:not([data-lift]){--lean:-.28;--tip:-.28}
-  html[data-motion=on] .wall .broadside .portrait-print{
-    transform-origin:50% 55%;
-    transition:transform var(--response) var(--release)
-  }
-  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible,:active) .portrait-print{
-    transform:var(--paper-angle)
-  }
-  /* Two narrow bands of reflected light catch the fibres, followed by
-     a softer area of light that moves with the angle of the print. */
-  html[data-motion=on] .wall .broadside .portrait-print:after{
-    content:"";display:block;pointer-events:none;position:absolute;inset:0;z-index:2;
-    opacity:0;filter:none;mix-blend-mode:soft-light;
-    background:linear-gradient(116deg,#4a1c09a8 7%,transparent 25%,#fffcd129 37%,
-      #ffffe78c 41%,#fff9 42%,#fff8d55e 42.4%,#fff8d57d 43.4%,#fff9c453 44%,
-      #fff6cb2b 48%,transparent 53%,#1b060190 70%);
-    background-size:255% 145%;background-position:100% 8%;
-    transition:opacity .32s ease,background-position .6s var(--release)
-  }
-  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible) .portrait-print:after{
-    opacity:.59;background-position:calc(40% + 27% * var(--lean)) calc(48% - 39% * var(--tip))
+  html[data-motion=on][data-theme=dark] .wall .broadside:is([data-lift],:focus-visible):not(:active){
+    --sheet-shadow:0 8px 6px #000a
   }
   html[data-motion=on] .wall .broadside:active{
-    --lift:-.32;--lean:0!important;--tip:0!important;--response:92ms
+    --rise:-2px;--sheet-shadow:0 2px 2px #180e0638;--turn-time:95ms
   }
-  html[data-motion=on] .wall .broadside .print-mark,
-  html[data-motion=on] .wall .broadside .print-mark i{
-    transition:color .24s,translate .32s var(--release)
+  html[data-motion=on] .print-wall .impression{
+    --fold:0px;
+    transition:transform var(--turn-time) var(--release),filter var(--turn-time) var(--release),
+      --fold var(--turn-time) cubic-bezier(.32,.03,.25,1) var(--fold-delay);
   }
-  html[data-motion=on] .wall .broadside:is([data-lift],:focus-visible) .print-mark i{
-    translate:0 -2px;color:var(--accent)
+  html[data-motion=on] .broadside:is([data-lift],:focus-visible) .impression{
+    --fold:var(--curl-size,0px)
+  }
+  html[data-motion=on] .broadside:is([data-lift],:focus-visible,:active) .impression{
+    transform:translateY(var(--rise));
+    filter:drop-shadow(var(--sheet-shadow))
+  }
+
+  html[data-motion=on] .print-wall .paper-curl{
+    display:block;position:absolute;right:.13%;bottom:.38%;pointer-events:none;z-index:2;
+    width:var(--fold);height:calc(.8 * var(--fold));
+    filter:drop-shadow(-.6px -.5px .4px #351c0878) drop-shadow(-1px -1.5px 1.7px #27150236)
+  }
+  /* A rolled lip with a little of the front ink showing through the grain. */
+  .paper-curl:before{
+    content:"";position:absolute;inset:0;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80C14 64 21 44 23 18Q23 14 27 15C55 20 80 14 100 0L100 2Q56 47 2 80Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23653a13' stroke-width='.9'%3E%3Cpath d='M1 80Q48 49 99 2M3 76Q52 45 97 2M12 66Q54 40 90 7M20 58Q49 40 70 22' opacity='.35'/%3E%3Cpath d='M23 20Q39 25 59 20M23 23Q37 28 53 24M22 26Q35 30 44 29M21 29L37 32M21 32L31 34M20 35L28 36M20 38L25 39M19 41L22 42' opacity='.45'/%3E%3Cpath d='M19 35C18 51 12 66 3 77M31 13Q60 19 91 5' stroke='%23fffcda' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat,
+      linear-gradient(141deg,#583305a8 13%,#87452354 23%,transparent 36%,#fffde3e6 42%,#dab07180 49%,#8e4f1e9c 54%,#63300db8 59%),
+      var(--grain) center / 260px auto;
+    background-color:#f9ebcf;
+    background-color:color-mix(in srgb,var(--stock) 17%,#fff6df);
+    background-blend-mode:normal,normal,multiply;
+  }
+  html[data-motion=on] .wall .broadside .print-mark{
+    transition:color .24s
   }
 
   /* Keep the central eye and the sky free to move around the map. */

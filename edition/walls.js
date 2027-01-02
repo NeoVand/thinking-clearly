@@ -202,6 +202,7 @@
           <p class="caption" id="desc-${e.id}">${escapeText(e.idea)}</p>
           <p class="caption concise">${escapeText(e.line)}</p>
         </div>
+        <span class="paper-curl" aria-hidden="true"></span>
       </div>
       <span class="print-mark"><i>Nº ${String(wall.indexOf(e)+1).padStart(2,'0')}</i> ${familyLabel(e.family)}</span>
     </a>

@@ -119,16 +119,41 @@ async function normal(browser) {
     assert.equal(await p.evaluate(() => window.motionPeak), 1);
   });
   await p.locator('header a[href="#posters"]').click();
-  await check('A tilted poster keeps the film registered with its still', async () => {
+  await check('Paper, ink and caption lift together while the link stays still', async () => {
     const poster = '.broadside[href="#posters/anchoring"]';
-    await p.locator(poster).hover({position:{x:32,y:52}});
-    await p.waitForFunction(selector => {
-      const link = document.querySelector(selector);
-      const sheet = link.querySelector('.portrait-print');
-      return sheet.getBoundingClientRect().top < link.getBoundingClientRect().top - 2 &&
-        !new DOMMatrix(getComputedStyle(sheet).transform).is2D;
-    }, poster);
+    const link = p.locator(poster);
+    const positions = () => link.evaluate(el => {
+      const top = el.getBoundingClientRect().top;
+      const box = node => {
+        const r = node.getBoundingClientRect();
+        return {top:r.top-top,width:r.width,height:r.height};
+      };
+      return ['.impression','.portrait-print','.portrait-still','.quote h2','.caption.concise','.print-mark']
+        .map(s=>box(el.querySelector(s))).concat(box(el.parentNode.querySelector('.view-print')));
+    });
+    await p.mouse.move(1,1);
+    await p.evaluate(()=>document.fonts.ready);
+    await link.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    const rest=await positions();
+    await link.hover({position:{x:32,y:52}});
+    await link.locator('.paper-curl').waitFor();
+    await link.evaluate(el=>Promise.all(el.querySelector('.impression').getAnimations().map(a=>a.finished)));
+    const raised=await positions();
+    const lift=rest[0].top-raised[0].top;
+    assert.ok(lift>3,'the sheet should lift');
+    raised.forEach((r,i)=>{
+      assert.ok(Math.abs(r.width-rest[i].width)<.5 && Math.abs(r.height-rest[i].height)<.5,'unexpected zoom');
+      assert.ok(Math.abs(rest[i].top-r.top-(i<5?lift:0))<.5,'the artwork, paper or controls slipped');
+    });
     await playing(p, poster + ' img');
+    const print = link.locator('..').locator('.view-print');
+    assert.ok(await print.evaluate(button => {
+      const r = button.getBoundingClientRect();
+      return button.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+    }), 'the poster link must leave View print clickable');
+    await print.hover();
+    await link.locator('.paper-curl').waitFor({state:'hidden'});
+    await p.mouse.move(1,1);
   });
   await check('Hover transfers playback between gallery prints', async () => {
     const first = '.broadside[href="#posters/social-proof"]';
@@ -159,8 +184,10 @@ async function normal(browser) {
   });
   await check('Keyboard focus transfers a print exactly once', async () => {
     const next = '.broadside[href="#posters/social-proof"]';
-    await p.locator(next).focus();
+    await p.locator(card).press('ArrowRight');
+    assert.ok(await p.locator(next).evaluate(el=>el.matches(':focus-visible')));
     await playing(p, next + ' img');
+    await p.locator(next+' .paper-curl').waitFor();
     assert.equal(await p.evaluate(() => window.motionPeak), 1);
   });
   await p.locator(card).click();
@@ -179,7 +206,8 @@ async function normal(browser) {
     await p.emulateMedia({reducedMotion:'reduce'});
     await p.locator(card).hover();
     await staticPrints(p);
-    assert.equal(await p.locator(card + ' .portrait-print').evaluate(el=>getComputedStyle(el).transform),'none');
+    assert.equal(await p.locator(card + ' .impression').evaluate(el=>getComputedStyle(el).transform),'none');
+    assert.equal(await p.locator(card + ' .paper-curl').isVisible(),false);
     assert.equal(await p.locator('.broadside[data-lift]').count(),0);
   });
   await check('Reduced motion survives navigation and reload', async () => {

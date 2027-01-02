@@ -1,52 +1,52 @@
-// The woodcut moves. Its lettering and link stay in place, including the
-// bottom edge where the pointer can move between reading and printing.
+// The back of the turned corner must fit below or beside the last line.
+// Measure once on entry, never on each pointer move or animation frame.
 ;(()=>{
-  const root=document.documentElement, main=document.querySelector('main');
+  const main=document.querySelector('main');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let current,frame,point;
-  const available=()=>!reduce.matches && root.dataset.motion==='on' && !document.hidden;
+  let current;
 
+  function fit(link){
+    const sheet=link.querySelector('.impression').getBoundingClientRect();
+    const text=document.createRange();
+    text.selectNodeContents(link.querySelector('.caption.concise'));
+    // Allow for the curved tip and its contact shadow, including the
+    // landscape posters whose caption runs alongside the engraving.
+    let width=Math.min(52,sheet.width*.14,sheet.height*.13);
+    for(const line of text.getClientRects()){
+      const right=sheet.right-line.right-4;
+      const bottom=sheet.bottom-line.bottom-5;
+      width=Math.min(width,Math.max(right/.85,bottom/.68));
+    }
+    link.style.setProperty('--curl-size',Math.max(0,Math.floor(width))+'px');
+  }
   function reset(){
-    cancelAnimationFrame(frame);
-    frame=null;
-    if(!current)return;
-    current.removeAttribute('data-lift');
-    current.style.removeProperty('--lean');
-    current.style.removeProperty('--tip');
+    if(current)current.removeAttribute('data-lift');
     current=null;
   }
-  function light(){
-    frame=null;
-    if(!current?.isConnected || !available())return reset();
-    const b=current.getBoundingClientRect();
-    // Measure the still link, never the tilting sheet. Clamp the inclination
-    // at the edges so walking down the labels can't lever a print too far.
-    const slope=f=>Math.min(1,Math.max(-1,2*f-1)).toFixed(3);
-    current.style.setProperty('--lean',slope((point.x-b.x)/b.width));
-    current.style.setProperty('--tip',slope((point.y-b.y)/b.height));
+  function enter(e){
+    if(e.pointerType==='touch'||reduce.matches||document.hidden||e.buttons)return;
+    const link=e.target.closest?.('.broadside');
+    if(!link||(e.relatedTarget instanceof Node && link.contains(e.relatedTarget)))return;
+    if(link!==current)fit(link);
+    if(e.type==='focusin')return;
+    reset();
+    current=link;
     current.setAttribute('data-lift','');
   }
-  function follow(e){
-    if(e.pointerType==='touch'||!available()||e.buttons)return;
-    const link=e.target.closest?.('.broadside');
-    if(link!==current){
-      reset();
-      current=link;
-    }
-    if(!current)return;
-    point=e;
-    if(frame==null)frame=requestAnimationFrame(light);
-  }
-  main.addEventListener('pointerover',follow);
-  main.addEventListener('pointermove',follow,{passive:true});
+  main.addEventListener('pointerover',enter);
+  main.addEventListener('focusin',enter);
   main.addEventListener('pointerout',e=>{
-    if(current && (!(e.relatedTarget instanceof Node)||!current.contains(e.relatedTarget)))reset();
+    if(current && !(e.relatedTarget instanceof Node && current.contains(e.relatedTarget)))reset();
   });
-  for(const event of ['pointercancel','blur','resize','beforeprint','pagehide'])
+  for(const event of ['pointercancel','blur','beforeprint','pagehide'])
     window.addEventListener(event,reset);
+  window.addEventListener('resize',()=>{
+    if(current)fit(current);
+    const focus=main.querySelector('.broadside:focus-visible');
+    if(focus && focus!==current)fit(focus);
+  });
   document.addEventListener('visibilitychange',reset);
   reduce.addEventListener('change',reset);
-  // Leave the portrait at rest when a modal makes the gallery inert.
   new MutationObserver(reset).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
   new MutationObserver(reset).observe(main,{childList:true});
 })();
